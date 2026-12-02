@@ -1,0 +1,156 @@
+{
+  "schema": 1,
+  "version": "report-candidate-1.1.0",
+  "license": "course-authored; private course use",
+  "rules": [
+    {
+      "file": "lab03_01_file.yml",
+      "sha256": "a19460afc004c49a166b2bebe0a3ef908c1f3df13574e4be327a1814deff8d71",
+      "source": "course:uploaded/lab3#pp.16–19",
+      "source_sha256": "4e8ad1b5df33afd1e3a2130e1190be92f4581847f26915ac44d39b0ae6f82fbb",
+      "kind": "behavior_candidate",
+      "samples": [
+        "Lab03-01.exe"
+      ],
+      "version": "1.0.0",
+      "license": "course-authored; private course use"
+    },
+    {
+      "file": "lab03_01_run.yml",
+      "sha256": "dcc442ab02291e0e4a66aaedd69bbb449c3e73a5b004e1b658c696449ce70f70",
+      "source": "course:uploaded/lab3#pp.17–19",
+      "source_sha256": "4e8ad1b5df33afd1e3a2130e1190be92f4581847f26915ac44d39b0ae6f82fbb",
+      "kind": "behavior_candidate",
+      "samples": [
+        "Lab03-01.exe"
+      ],
+      "version": "1.0.0",
+      "license": "course-authored; private course use"
+    },
+    {
+      "file": "lab03_02_service.yml",
+      "sha256": "ba0e62082aeda9b5573cbf9b46ff5c84715be6e9fec7fa7020195f9e554b688a",
+      "source": "course:uploaded/lab3#pp.27–29",
+      "source_sha256": "4e8ad1b5df33afd1e3a2130e1190be92f4581847f26915ac44d39b0ae6f82fbb",
+      "kind": "behavior_candidate",
+      "samples": [
+        "Lab03-02.dll"
+      ],
+      "version": "1.0.0",
+      "license": "course-authored; private course use"
+    },
+    {
+      "file": "lab03_03_child.yml",
+      "sha256": "557bb50d166653493dd25b5750a701f34e79478c7a7b7ea58ae0f8e80cf13869",
+      "source": "course:uploaded/lab3#pp.33–40",
+      "source_sha256": "4e8ad1b5df33afd1e3a2130e1190be92f4581847f26915ac44d39b0ae6f82fbb",
+      "kind": "behavior_candidate",
+      "samples": [
+        "Lab03-03.exe"
+      ],
+      "version": "1.0.0",
+      "license": "course-authored; private course use"
+    },
+    {
+      "file": "lab03_04_delete_intent.yml",
+      "sha256": "c2bac32504f1db2aac90e2594ed8acfadfb4b085f40c70ce88b3501361c0e1f6",
+      "source": "course:uploaded/lab3#pp.44–54",
+      "source_sha256": "4e8ad1b5df33afd1e3a2130e1190be92f4581847f26915ac44d39b0ae6f82fbb",
+      "kind": "behavior_candidate",
+      "samples": [
+        "Lab03-04.exe"
+      ],
+      "version": "1.0.0",
+      "license": "course-authored; private course use"
+    },
+    {
+      "file": "lab07_03_file.yml",
+      "sha256": "0cdf618806a8485c62f05cff428f3f3ff5829cf186e725444af4cdff770bc1be",
+      "source": "course:uploaded/lab7#section 3.4 Q1, figures 83–86",
+      "source_sha256": "b5c143dfd63916062a2fe39d6e5554ebaea4e68bcc561d07deb5dbe4d28eab06",
+      "kind": "behavior_candidate",
+      "samples": [
+        "Lab07-03.exe",
+        "Lab01-01.exe"
+      ],
+      "version": "1.0.0",
+      "license": "course-authored; private course use"
+    },
+    {
+      "file": "lab07_01_service.yml",
+      "sha256": "45000a049638cfc1e7d56747d9269090a8ca5c1bc8fcf6cd7d8deecf8eb7f1a6",
+      "source": "course:uploaded/lab7#pp.15–22",
+      "source_sha256": "b5c143dfd63916062a2fe39d6e5554ebaea4e68bcc561d07deb5dbe4d28eab06",
+      "kind": "behavior_candidate",
+      "samples": [
+        "Lab07-01.exe"
+      ],
+      "version": "1.0.0",
+      "license": "course-authored; private course use"
+    },
+    {
+      "file": "lab03_01_dns.yml",
+      "sha256": "cf7bbd091eceb18a5cfe6dcdc05e301927e687da405075c7dd46e4cb46cc977a",
+      "source": "course:uploaded/lab3#p.19",
+      "source_sha256": "4e8ad1b5df33afd1e3a2130e1190be92f4581847f26915ac44d39b0ae6f82fbb",
+      "kind": "behavior_candidate",
+      "samples": [
+        "Lab03-01.exe"
+      ],
+      "version": "1.0.0",
+      "license": "course-authored; private course use"
+    },
+    {
+      "file": "identity_lab01_01_dll.yml",
+      "sha256": "71297ded72d5fe229b5d5aeb914eed313dee6c9eaad1031b2778798b2d555277",
+      "source": "course:report_identities/66_image8.png",
+      "source_sha256": "2caa42dd5040c1f819f19230c194761bccf923dd16644d5868ca0a9d5dfef0a0",
+      "kind": "sample_identity",
+      "samples": [
+        "Lab01-01.dll"
+      ],
+      "version": "1.0.0",
+      "license": "course-authored; private course use",
+      "evidence_level": "historical_screenshot_identity"
+    },
+    {
+      "file": "identity_lab01_02_exe.yml",
+      "sha256": "572c2e6a91cd038dd76d73b2eba0026f71baeba1da9239fef1438662ab0f6f81",
+      "source": "course:report_identities/131_image31.png",
+      "source_sha256": "6e9dd058627624905c4b3e88fb74a9d8c769bc7cf1444879f59fd491331efa37",
+      "kind": "sample_identity",
+      "samples": [
+        "Lab01-02.exe"
+      ],
+      "version": "1.0.0",
+      "license": "course-authored; private course use",
+      "evidence_level": "historical_screenshot_identity"
+    },
+    {
+      "file": "identity_lab01_03_exe.yml",
+      "sha256": "6aab13ff1456e90678bf2b24fa77068dedb651293a38a9094dd71e7f21d15683",
+      "source": "course:report_identities/174_image51.png",
+      "source_sha256": "ced052a68b9b915a2662872388bbccc6a5175d313687d96589ad2c44bdcc4a2e",
+      "kind": "sample_identity",
+      "samples": [
+        "Lab01-03.exe"
+      ],
+      "version": "1.0.0",
+      "license": "course-authored; private course use",
+      "evidence_level": "historical_screenshot_identity"
+    },
+    {
+      "file": "identity_lab01_04_exe.yml",
+      "sha256": "dec9d8fb52d5fd3ada37256d6cae43bc688f28b3bd4f3577fd5d331e90fcd37b",
+      "source": "course:report_identities/204_image64.png",
+      "source_sha256": "d82829d6db0e1ef7eee34fd322b43c2758884f7c6e5e3c91a897541ad630b60f",
+      "kind": "sample_identity",
+      "samples": [
+        "Lab01-04.exe"
+      ],
+      "version": "1.0.0",
+      "license": "course-authored; private course use",
+      "evidence_level": "historical_screenshot_identity"
+    }
+  ]
+}

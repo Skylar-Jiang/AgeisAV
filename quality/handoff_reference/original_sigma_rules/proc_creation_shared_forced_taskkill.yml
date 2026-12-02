@@ -1,0 +1,28 @@
+title: '样本相关 taskkill 强制终止命令'
+id: '4e400e54-1f5e-4bd3-b923-fde1869e3fb6'
+status: 'experimental'
+description: '检测已记录的强制终止命令被启动；不证明目标进程成功退出，也不独立归因于某一个样本。'
+author: '2412096'
+date: '2026-11-02'
+version: '1.0.0'
+logsource:
+  category: 'process_creation'
+  product: 'windows'
+  service: 'sysmon'
+detection:
+  selection:
+    Image|endswith: '\taskkill.exe'
+    CommandLine|re: '(?i)\s/f\s+(?:.*\s)?/im\s+"?(?:explorer|taskmgr|regedit|notepad|chrome|firefox|msedge)\.exe(?:"|\s|$)|\s/im\s+"?(?:explorer|taskmgr|regedit|notepad|chrome|firefox|msedge)\.exe"?\s+(?:.*\s)?/f(?:\s|$)'
+  condition: 'selection'
+fields:
+  - 'Image'
+  - 'CommandLine'
+  - 'ParentImage'
+  - 'Hashes'
+  - 'ProcessGuid'
+  - 'User'
+falsepositives:
+  - '教学复现或同名组件；需结合样本哈希和进程树核对。'
+level: 'medium'
+tags:
+  - 'attack.impact'

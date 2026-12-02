@@ -1,0 +1,20 @@
+title: lab03_01_dns
+id: 55ba11ba-be76-51ac-b0c2-b884c73de50b
+status: experimental
+description: Historical ApateDNS query; Sysmon attribution is candidate only, teaching
+  domain not malicious alone.
+author: AegisAV course integration
+version: 1.0.0
+logsource:
+  category: dns_query
+  product: windows
+  service: sysmon
+detection:
+  selection:
+    Image|endswith: \Lab03-01.exe
+    QueryName: www.practicalmalwareanalysis.com
+  condition: selection
+falsepositives:
+- Authorized teaching replay or similar legitimate component; corroborate sample identity
+  and host/process evidence.
+level: medium

@@ -1,0 +1,133 @@
+{
+  "schema": 1,
+  "teacher_complete_scope_confirmed": false,
+  "known_report_supported_samples": [
+    "Lab01-01.exe",
+    "Lab01-01.dll",
+    "Lab01-02.exe",
+    "Lab01-03.exe",
+    "Lab01-04.exe",
+    "Lab03-01.exe",
+    "Lab03-02.dll",
+    "Lab03-03.exe",
+    "Lab03-04.exe",
+    "Lab07-01.exe",
+    "Lab07-02.exe",
+    "Lab07-03.exe",
+    "Lab07-03.dll",
+    "1-WannaCrypt0r",
+    "2-hrtg",
+    "3-BUG32",
+    "4-yhzll",
+    "5-BossDaMajor"
+  ],
+  "report_supported_chapters": [
+    1,
+    3,
+    7
+  ],
+  "five_extra_samples": [
+    "1-WannaCrypt0r",
+    "2-hrtg",
+    "3-BUG32",
+    "4-yhzll",
+    "5-BossDaMajor"
+  ],
+  "not_assumed": "Neither the known 18 files nor the entire textbook is declared to be the complete teacher-assigned roster.",
+  "additional_local_material_to_reconcile": [
+    "lab8截图.docx exists in the same local course folder; chapter/file roster and assignment status still need explicit review"
+  ],
+  "report_sources": [
+    {
+      "sha256": "c394ef797cbd7c68f21eb50f4d2f6144ce1e49a48f9787d3f89940b4bd7c10cf",
+      "bytes": 10466670,
+      "mentioned_labs": [],
+      "file": "2412096-王麒萱-sigma规则实验分享.pptx"
+    },
+    {
+      "sha256": "77e8e09c476955768f3682f71de25b28d092fb91e20fbb4f1cca6e6b9eb7f4e9",
+      "bytes": 28104217,
+      "mentioned_labs": [
+        "lab01-01",
+        "lab01-01.dll",
+        "lab01-01.exe",
+        "lab01-02",
+        "lab01-02.exe",
+        "lab01-03",
+        "lab01-03.exe",
+        "lab01-04",
+        "lab01-04.exe"
+      ],
+      "file": "2412096-王麒萱-实验一.zip"
+    },
+    {
+      "sha256": "3a1d300c056236431a8766122e552ee1573e0577630738ed816d8c2f35ba3636",
+      "bytes": 16214075,
+      "mentioned_labs": [
+        "lab03-01",
+        "lab03-01.exe",
+        "lab03-02.dll",
+        "lab03-03",
+        "lab03-03.exe",
+        "lab03-04",
+        "lab03-04.exe"
+      ],
+      "file": "2412096-王麒萱-实验三基本动态分析实验报告.docx"
+    },
+    {
+      "sha256": "4e8ad1b5df33afd1e3a2130e1190be92f4581847f26915ac44d39b0ae6f82fbb",
+      "bytes": 9123688,
+      "file": "2412096-王麒萱-实验三基本动态分析实验报告.pdf"
+    },
+    {
+      "sha256": "fe225fa86f700e3a57e97a081a5b534dd12a59f0ce05ca32e58baf1b76aa97cc",
+      "bytes": 7515988,
+      "file": "2412096-王麒萱-实验三实验报告.pdf"
+    },
+    {
+      "sha256": "0525f2d1d20393f48385836ea8dfd57f3473738bc56ea18fc65e894b908c2e90",
+      "bytes": 12411670,
+      "file": "2412096-王麒萱-实验五.zip"
+    },
+    {
+      "sha256": "7911a254a20cf8670888a613f99918f3f3ff12b62807cb9f263ae9e03096a5aa",
+      "bytes": 6351190,
+      "mentioned_labs": [],
+      "file": "2412096-王麒萱-实验五Sigma检测规则实验报告.docx"
+    },
+    {
+      "sha256": "bbb6bf6ce9480e4fed23a00cd5d1232c2878593402a952ab5c27e4104934bce7",
+      "bytes": 15015687,
+      "file": "2412096-王麒萱-实验五Sigma检测规则实验报告.pdf"
+    },
+    {
+      "sha256": "b5c143dfd63916062a2fe39d6e5554ebaea4e68bcc561d07deb5dbe4d28eab06",
+      "bytes": 16332037,
+      "mentioned_labs": [
+        "lab07-01.exe",
+        "lab07-02.exe",
+        "lab07-03.dll",
+        "lab07-03.exe"
+      ],
+      "file": "2412096-王麒萱-实验六Windows恶意代码实验报告.docx"
+    },
+    {
+      "sha256": "c04a353fd12bde27a4010e139d4ade43cec8208fc8651e61eb5fdb667d439a05",
+      "bytes": 8142074,
+      "file": "2412096-王麒萱-实验六Windows恶意代码实验报告.pdf"
+    },
+    {
+      "sha256": "17829016aa66db7f91346c48b04aa3b9a0d776c54b2e73a8840d8c90f0354a00",
+      "bytes": 162,
+      "read_status": "BadZipFile",
+      "file": "~$lab8截图.docx"
+    }
+  ],
+  "verification_levels": [
+    "implemented",
+    "harmless_function_tested",
+    "real_sample_verified",
+    "independently_evaluated",
+    "final_accepted"
+  ]
+}

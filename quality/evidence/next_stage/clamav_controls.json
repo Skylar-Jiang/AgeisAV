@@ -1,0 +1,26 @@
+{
+  "control": "standard harmless EICAR stream, memory only",
+  "positive": {
+    "engine_id": "clamav",
+    "engine_version": "ClamAV 1.5.5",
+    "artifact_version": "28197",
+    "status": "matched",
+    "elapsed_ms": 21.699,
+    "risk_signal": "suspicious",
+    "evidence": [
+      {
+        "signature": "Eicar-Test-Signature"
+      }
+    ]
+  },
+  "negative": {
+    "engine_id": "clamav",
+    "engine_version": "ClamAV 1.5.5",
+    "artifact_version": "28197",
+    "status": "no_match",
+    "elapsed_ms": 52.03,
+    "risk_signal": null,
+    "evidence": []
+  },
+  "real_malware_samples": 0
+}

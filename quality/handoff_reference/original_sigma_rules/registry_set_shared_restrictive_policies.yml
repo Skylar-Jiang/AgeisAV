@@ -1,0 +1,39 @@
+title: 'BUG32 与 BossDaMajor 系统策略写入'
+id: '2d09b377-1f1f-4e2f-86f5-5f5d973a749c'
+status: 'experimental'
+description: '检测样本静态字符串对应的限制性策略写入；正常管理也可命中，不单独用于家族归因，策略写入不等于策略生效。'
+author: '2412096'
+date: '2026-11-02'
+version: '1.0.0'
+logsource:
+  category: 'registry_set'
+  product: 'windows'
+  service: 'sysmon'
+detection:
+  selection_disable:
+    TargetObject|endswith:
+      - '\Software\Microsoft\Windows\CurrentVersion\Policies\System\DisableTaskMgr'
+      - '\Software\Microsoft\Windows\CurrentVersion\Policies\System\DisableRegistryTools'
+      - '\Software\Policies\Microsoft\Windows\System\DisableCMD'
+      - '\Software\Microsoft\Windows\CurrentVersion\Policies\Explorer\NoWinKeys'
+      - '\Software\Policies\Microsoft\Windows Defender\DisableAntiSpyware'
+    Details: 'DWORD (0x00000001)'
+  selection_cmd:
+    TargetObject|endswith: '\Software\Policies\Microsoft\Windows\System\DisableCMD'
+    Details: 'DWORD (0x00000002)'
+  selection_uac:
+    TargetObject|endswith: '\Software\Microsoft\Windows\CurrentVersion\Policies\System\ConsentPromptBehaviorAdmin'
+    Details: 'DWORD (0x00000000)'
+  condition: '1 of selection_*'
+fields:
+  - 'Image'
+  - 'TargetObject'
+  - 'Details'
+  - 'ProcessGuid'
+  - 'User'
+falsepositives:
+  - '教学复现或同名组件；需结合样本哈希和进程树核对。'
+level: 'medium'
+tags:
+  - 'attack.defense_evasion'
+  - 'attack.t1112'

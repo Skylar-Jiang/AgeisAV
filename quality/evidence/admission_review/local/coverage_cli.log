@@ -1,0 +1,16 @@
+Traceback (most recent call last):
+  File "D:\AgeisAV_CourseReview_20261130\candidate\quality\next_stage\coverage_audit.py", line 108, in <module>
+    if __name__=='__main__':main()
+                            ^^^^^^
+  File "D:\AgeisAV_CourseReview_20261130\candidate\quality\next_stage\coverage_audit.py", line 104, in main
+    value=audit(a.root)
+          ^^^^^^^^^^^^^
+  File "D:\AgeisAV_CourseReview_20261130\candidate\quality\next_stage\coverage_audit.py", line 54, in audit
+    yara,sigma=catalog(root)
+               ^^^^^^^^^^^^^
+  File "D:\AgeisAV_CourseReview_20261130\candidate\quality\next_stage\coverage_audit.py", line 47, in catalog
+    sigma[key]={'profile':profile,'kind':r['kind'],'source':r['source'],'samples':r['samples'],'category':doc['logsource']['category'],'file':f.relative_to(root).as_posix(),'sha256':r['sha256'],'evidence_level':r.get('evidence_level')}
+                                                                                                                                              ^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\lenovo\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\pathlib.py", line 682, in relative_to
+    raise ValueError(f"{str(self)!r} is not in the subpath of {str(other)!r}")
+ValueError: 'D:\\AgeisAV_CourseReview_20261130\\candidate\\rules\\sigma\\course\\proc_creation_sample_1_sha256.yml' is not in the subpath of '.'

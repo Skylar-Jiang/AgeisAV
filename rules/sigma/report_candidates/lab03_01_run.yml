@@ -1,0 +1,19 @@
+title: lab03_01_run
+id: 6276dd4f-aab6-55bb-bdbf-195c802ec42b
+status: experimental
+description: Reported Run value and data.
+author: AegisAV course integration
+version: 1.0.0
+logsource:
+  category: registry_set
+  product: windows
+  service: sysmon
+detection:
+  selection:
+    TargetObject|endswith: \Microsoft\Windows\CurrentVersion\Run\VideoDriver
+    Details|endswith: \system32\vmx32to64.exe
+  condition: selection
+falsepositives:
+- Authorized teaching replay or similar legitimate component; corroborate sample identity
+  and host/process evidence.
+level: medium

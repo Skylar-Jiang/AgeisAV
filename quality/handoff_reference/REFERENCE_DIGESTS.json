@@ -1,0 +1,270 @@
+[
+  {
+    "path": "references/course_report_original.docx",
+    "sha256": "4b075f5b97ff3960048c7ce71a1039dab988a11134e188e605530fedfaf666db"
+  },
+  {
+    "path": "references/course_report_text.txt",
+    "sha256": "265e0884f31c746a5fb1afde2e494067ef1a1cb0712eb4e6261d78ab29bd3dd6"
+  },
+  {
+    "path": "references/pma_lab01_yara/\u5b9e\u9a8c\u62a5\u544a_\u53ef\u63d0\u4ea4.md",
+    "sha256": "48b1b542ddd91fceff8d29f97bdc739a1f05711b966a4257712790db2dd3db41"
+  },
+  {
+    "path": "references/pma_lab01_yara/README_\u64cd\u4f5c\u4e0e\u622a\u56fe\u6e05\u5355.md",
+    "sha256": "bfbc51bbd77c17ad0aa506254e95781de38b9aa348a83f0138eb34047f5f9dc8"
+  },
+  {
+    "path": "references/sigma_lab/build_rules.py",
+    "sha256": "2701a7568fb51f55b4a813574678db0e992de719d30bcdc888ee788fa64d7e74"
+  },
+  {
+    "path": "references/sigma_lab/requirements.txt",
+    "sha256": "0969da99a0bc2a1b71ed50584560f4588a37567ac63af3ddbaf3c4617ca5621a"
+  },
+  {
+    "path": "references/sigma_lab/sample_manifest.json",
+    "sha256": "00aff1e06a9ba56c1110ba9f4f14824ea795d82ca86f2e4016008b79e7c640c7"
+  },
+  {
+    "path": "references/sigma_lab/rule_catalog.json",
+    "sha256": "62d8f09bfce14de304872cc9729b566e9215c6dad0bcb44cf5c0f8edbadfc7af"
+  },
+  {
+    "path": "references/sigma_lab/run_lab.py",
+    "sha256": "ace4932e0dc302df78da12485fe6f23fe4c478d85d1c1af594fac3ec2f281b45"
+  },
+  {
+    "path": "references/sigma_lab/VERIFICATION.txt",
+    "sha256": "597aeed35f688d6ae3fb87087ecb79fa7f4adad6ae419e9ac0e36fe2754d8865"
+  },
+  {
+    "path": "references/sigma_lab/setup.ps1",
+    "sha256": "846e87cbcd403965dc4db714373a19ef5fb0102ea7d4ba1fc2534798c252ed3d"
+  },
+  {
+    "path": "references/sigma_lab/README.md",
+    "sha256": "3377f545ba1e84916b4cd0c6b93c7a91e642573102640bde9f73181c6f22da7b"
+  },
+  {
+    "path": "references/sigma_lab/build_delivery.py",
+    "sha256": "b97156c6236ae75b06483819abc38c17dc7b63877ef59379aff644465a5327d5"
+  },
+  {
+    "path": "references/sigma_lab/Copy-Evidence.ps1",
+    "sha256": "e1925e0655e4e7a27b64969adbd5734d97d7ac6c65c439c93aac2dc5e537cebf"
+  },
+  {
+    "path": "references/sigma_lab/docs/\u5168\u6d41\u7a0b\u4e0e\u622a\u56fe\u6e05\u5355.md",
+    "sha256": "519e687c14c83879f4eef1da07a1225af626de8e4f177bf6380b39fe3fe08c1a"
+  },
+  {
+    "path": "references/sigma_lab/docs/\u89c4\u5219\u4f9d\u636e\u4e0e\u8986\u76d6\u8bf4\u660e.md",
+    "sha256": "91bf5f9861c20e3479c44d65a597d14fcc2c148c0659532dd97fe6ca2e4c29d8"
+  },
+  {
+    "path": "references/sigma_lab/evidence/hash_zoom_495.png",
+    "sha256": "f601c04a8ad1ca30ce42076b690d8d911e106db4f8f1750f6f5399e978b8db1e"
+  },
+  {
+    "path": "references/sigma_lab/evidence/hash_paragraph_572.png",
+    "sha256": "de8cfcd5ca25378e99303be69bd1662933a0b285e0c50239329fc91ddce5a502"
+  },
+  {
+    "path": "references/sigma_lab/evidence/hash_zoom_338.png",
+    "sha256": "50d4276cba8255044674d911af4442e96f74b2dd8473dc4f051a178a6610a630"
+  },
+  {
+    "path": "references/sigma_lab/evidence/hash_paragraph_495.png",
+    "sha256": "4599fe05cd7f2b5b934e469c9d7c7a7d77ccdf4e45b6e1af840c7cb5b5387256"
+  },
+  {
+    "path": "references/sigma_lab/evidence/hash_zoom_410.png",
+    "sha256": "511586406ef4d8a074735b10e20deaa382c41e1a2fb259ddd5d8f255c095ebe9"
+  },
+  {
+    "path": "references/sigma_lab/evidence/hash_paragraph_263.png",
+    "sha256": "40a31d9a1d5c2c330739ca3928f327f96f4ae85b86ea0be325ffc46cfa189352"
+  },
+  {
+    "path": "references/sigma_lab/evidence/hash_paragraph_338.png",
+    "sha256": "cf77d447073df1d7317724a44e538e830f0f274f6275b5ed0698b41b82067792"
+  },
+  {
+    "path": "references/sigma_lab/evidence/hash_paragraph_410.png",
+    "sha256": "b4adcaa1c58f2e7df7f7265d794282f1543f130c2079c75151f3cc2ece7a4fff"
+  },
+  {
+    "path": "references/sigma_lab/evidence/hash_ocr.txt",
+    "sha256": "697ba4c70ee78cf3cf1fa8eb908616731321c8882cd139aa72adad85a2b0ee3b"
+  },
+  {
+    "path": "references/sigma_lab/evidence/hash_zoom_572.png",
+    "sha256": "57ff32062c97b73bb96a17c27b6059c285ccdef2367185b840ad9c837adca300"
+  },
+  {
+    "path": "references/sigma_lab/rules/file_event_wannacryptor_components.yml",
+    "sha256": "a1e6d56cfbfac53e589bda14127b0aa5aa91e02a0fe53b7ff66f8dfcda81ba3c"
+  },
+  {
+    "path": "references/sigma_lab/rules/proc_creation_sample_1_sha256.yml",
+    "sha256": "85cdda0be4626264b3b8fce6f5c96fae89eddebab95ee52237f198f09be4d55e"
+  },
+  {
+    "path": "references/sigma_lab/rules/proc_creation_shared_forced_taskkill.yml",
+    "sha256": "4b865f8ce76ea38995e6df51a2717c26f361b24fed9103b3a9fa1a69ec5d8dff"
+  },
+  {
+    "path": "references/sigma_lab/rules/proc_creation_bug32_bossdamajor_scripts.yml",
+    "sha256": "7bae501440f6dc543d13366c26d7bd05c555bc3ba05eeff665ce1121a94d9045"
+  },
+  {
+    "path": "references/sigma_lab/rules/file_event_yhzll_syste2.yml",
+    "sha256": "89a903048d21a2cc3fbac11d8d94fc3efd83116dbf4cd87f938970c180321c18"
+  },
+  {
+    "path": "references/sigma_lab/rules/registry_set_bossdamajor_winlogon_shell.yml",
+    "sha256": "b16855a51347c036cd98387466a0ecccb9dc556cc82d2e081536163f8c030517"
+  },
+  {
+    "path": "references/sigma_lab/rules/proc_creation_sample_3_sha256.yml",
+    "sha256": "37dfe59bfef11b8c9cc8d7f2e43975e8a51c507fe0c78962d0770c7da3d264ed"
+  },
+  {
+    "path": "references/sigma_lab/rules/file_event_bug32_components.yml",
+    "sha256": "32d64d03df6dbdac31fe1265a5009d185e8f7f34195ace1c37d9c9d8e652a05d"
+  },
+  {
+    "path": "references/sigma_lab/rules/proc_creation_sample_2_sha256.yml",
+    "sha256": "f9598cf1fa734fcad333ff2fd025a4bb20bf9acaaeb8a7206748630e6690bb65"
+  },
+  {
+    "path": "references/sigma_lab/rules/registry_set_shared_restrictive_policies.yml",
+    "sha256": "1c910a2871c9b906e055bca0367ea8f2233a28e0289102715ca3db37c01238b7"
+  },
+  {
+    "path": "references/sigma_lab/rules/proc_creation_sample_4_sha256.yml",
+    "sha256": "33d631c64a2eb2d4724ac47062364b50fe686a3099c857ac8ee75648241af759"
+  },
+  {
+    "path": "references/sigma_lab/rules/file_event_bossdamajor_components.yml",
+    "sha256": "6fb4b59cf6c9166aace784b17e539be9fc969c1b54babb003f897afec1fbb258"
+  },
+  {
+    "path": "references/sigma_lab/rules/proc_creation_sample_5_sha256.yml",
+    "sha256": "dfcf5340addf67ecab8f063f5ce4830e060982e5586587be27afd0a0a6580f1c"
+  },
+  {
+    "path": "references/sigma_lab/rules/registry_set_yhzll_syste2_run.yml",
+    "sha256": "3d98a7c60b4305618d257a14d5a326b3df6b260f49ca4edc3397dea9e9324cc6"
+  },
+  {
+    "path": "references/sigma_lab/rules/registry_set_bug32_winlogon_shell.yml",
+    "sha256": "11b20bfe15b44297074b9e9c03d650c4038571b42a569e361d7227f81195672a"
+  },
+  {
+    "path": "references/sigma_lab/vm/sysmon-lab.xml",
+    "sha256": "f5b79dc4921505266c8d4235d8d09e6a4713d145eea5af978d70825631bc880d"
+  },
+  {
+    "path": "references/sigma_lab/vm/Verify-Samples.ps1",
+    "sha256": "4802747e8429a1f4fb46eb8c118a47e3d2fa5b66c0c3299a29cdbf11339845be"
+  },
+  {
+    "path": "references/sigma_lab/vm/Prepare-Samples.ps1",
+    "sha256": "23b4b777cddf78715cb3cd84cf174f8005ff5228a136aae72336faf3a79ca29a"
+  },
+  {
+    "path": "references/sigma_lab/vm/Capture-Logs.ps1",
+    "sha256": "ddbb7836709ab1a1164c0f9467b0feba3e634ab38f5388102832ca97f3051a3f"
+  },
+  {
+    "path": "references/sigma_lab/vm/Test-Telemetry.ps1",
+    "sha256": "e49bba4f0fcc20767e70d47d9bcecef911b9695c08681fc6335779749b141b39"
+  },
+  {
+    "path": "references/sigma_lab/tests/e2e_expected.json",
+    "sha256": "b149b0260f65db3b6230e867d801ef18545462f038cde0e04d01f18ab9571c47"
+  },
+  {
+    "path": "references/sigma_lab/tests/synthetic_events.jsonl",
+    "sha256": "c46db14c6affb5b58dabda6171b91154a66eea8f10b6fd3a5bb7260f00c625f4"
+  },
+  {
+    "path": "references/sigma_lab/tests/rule_tests.json",
+    "sha256": "d8a568babc7b5e833a071360ace0ba80e531fb8fe1023a682bf027056daac2a2"
+  },
+  {
+    "path": "references/sigma_lab/vm/tools/Sysmon/Eula.txt",
+    "sha256": "8329bcbadc7f81539a4969ca13f0be5b8eb7652b912324a1926fc9bfb6ec005a"
+  },
+  {
+    "path": "references/pma_lab01_yara/evidence/speed_test.txt",
+    "sha256": "870ad19aa11fc011f8eee46de848fb7969f89469073e1011832681142134fec5"
+  },
+  {
+    "path": "references/pma_lab01_yara/evidence/modified_test.txt",
+    "sha256": "2ba892048b80c57f2785b559d6b944ec21b0ae6b0b38ea9e86ce140cc10025b7"
+  },
+  {
+    "path": "references/pma_lab01_yara/evidence/VERIFICATION.txt",
+    "sha256": "c28dca9cd12a61433f8b25b00aff4eb16ddd81955c68a8b6554127fcf8cc34c7"
+  },
+  {
+    "path": "references/pma_lab01_yara/evidence/baseline_test.txt",
+    "sha256": "8d9ff5b4714885cace0665a995180a485238c801b11bcab1aeaffdc0d4d77142"
+  },
+  {
+    "path": "references/pma_lab01_yara/evidence/test_exit_status.txt",
+    "sha256": "1c2bc3070ea1515d39f5cd34249471e735110e6b02cfe39b9b640483103f30e8"
+  },
+  {
+    "path": "references/pma_lab01_yara/evidence/rollback_test.yar",
+    "sha256": "23d3f9bcc76b817cc5877ed671aec1db8a198d1e1ae2d2ed13cd4e2b109cda4d"
+  },
+  {
+    "path": "references/pma_lab01_yara/evidence/lab01_optimized.diff",
+    "sha256": "3caec3684bc1635ed4c5fea39f261daa5cb76c70b06139cd3b9b0ac0f8cfec90"
+  },
+  {
+    "path": "references/pma_lab01_yara/evidence/rollback_test.txt",
+    "sha256": "34f360041ba6cfeefe7c659f48c7a5cd716f94649c20fc34ba4534a2de384bd6"
+  },
+  {
+    "path": "references/pma_lab01_yara/evidence/basic_test.txt",
+    "sha256": "a10b98bf05adb04a4a0b3d547db31ee007aaad98e7dc02ae20e3febfe88f2bf8"
+  },
+  {
+    "path": "references/pma_lab01_yara/rules/pma_lab01_basic.yar",
+    "sha256": "7b357e26f2a674e77d474548f2e390d0bdb17112bc426cd013e7b6e3565d6358"
+  },
+  {
+    "path": "references/pma_lab01_yara/rules/pma_lab01_optimized.yar",
+    "sha256": "b64a1ee91fde480a605bca0d30a3d500f74bcfc3ddb1c4bf8692ec281abc682f"
+  },
+  {
+    "path": "references/pma_lab01_yara/rollback/ROLLBACK.sh",
+    "sha256": "87661f4d0913f7e83b6558297202d2feb4771f487e3ca5704c39d9c007d8f498"
+  },
+  {
+    "path": "references/pma_lab01_yara/scripts/validate_rules_in_memory.py",
+    "sha256": "f7bd4fd63dacd33810e4bdfaaee26995408e899a03704618334ded8e48eefb42"
+  },
+  {
+    "path": "references/pma_lab01_yara/scripts/benchmark_rules_in_memory.py",
+    "sha256": "b0c8a05184f5373e3fc71ed5e33a9227f65da27f6a3f01e7c3312236c43ef6b9"
+  },
+  {
+    "path": "references/pma_lab01_yara/scripts/requirements.txt",
+    "sha256": "fccc9bfab6cb9a1d40b9e0fde2cd088a8a13820022e2283ce4df4c8cc60dd4b7"
+  },
+  {
+    "path": "references/pma_lab01_yara/scripts/setup_validation_deps.ps1",
+    "sha256": "0f193a7b26c89701149682c3b43589c87fd69b5df859f5bfdba1e27aaaf6eb38"
+  },
+  {
+    "path": "references/pma_lab01_yara/baseline/pma_lab01_rules_baseline.yar",
+    "sha256": "23d3f9bcc76b817cc5877ed671aec1db8a198d1e1ae2d2ed13cd4e2b109cda4d"
+  }
+]

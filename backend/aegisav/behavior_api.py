@@ -7,6 +7,7 @@ import sys
 from threading import BoundedSemaphore, Event
 import time
 from uuid import uuid4
+from typing import Literal
 
 from fastapi import APIRouter, HTTPException, Query, Request
 from starlette.concurrency import run_in_threadpool
@@ -22,6 +23,7 @@ class BehaviorAPI:
         self.tasks=tasks
         self.store=BehaviorStore()
         self.runner=runner or ProcessScanner([sys.executable,'-m','aegisav.behavior_worker'],memory_bytes=256*1024**2)
+        self.profile_runners={name: ProcessScanner([sys.executable,'-m','aegisav.behavior_worker',name],memory_bytes=256*1024**2) for name in ('course','report_candidates')}
         self.gate=BoundedSemaphore(1)
         self.router=APIRouter(prefix='/v1/behavior',tags=['offline behavior'])
         self.router.add_api_route('',self.submit,methods=['POST'],status_code=201)
@@ -42,7 +44,7 @@ class BehaviorAPI:
         if report is None: raise HTTPException(404,'Behavior report not found')
         return report
 
-    async def submit(self, request:Request, task:str|None=None, file:int=Query(0,ge=0,le=19)):
+    async def submit(self, request:Request, task:str|None=None, file:int=Query(0,ge=0,le=19), profile:Literal["public","course","report_candidates"]="public"):
         if not self.gate.acquire(blocking=False):
             raise HTTPException(429,'Behavior parser busy; retry shortly',headers={'Retry-After':'5'})
         try:
@@ -62,7 +64,8 @@ class BehaviorAPI:
                 raise HTTPException(408,'Behavior upload deadline exceeded; no result') from error
             cancel=Event(); started=time.monotonic()
             try:
-                report=await run_in_threadpool(self.runner.scan,bytes(raw),cancel,started+20)
+                runner=self.profile_runners.get(profile,self.runner)
+                report=await run_in_threadpool(runner.scan,bytes(raw),cancel,started+20)
             except ScanStopped as error:
                 raise HTTPException(504,'Behavior parser deadline exceeded; no result') from error
             except ValueError as error:

@@ -1,0 +1,125 @@
+{
+  "schema": 1,
+  "files": [
+    {
+      "id": "notepad.exe",
+      "path": "notepad.exe",
+      "sha256": "2d0b3948c1edc5c6a1d1f3e3658613252cfbbfa1b98b46cb7cc8e5bf2efb158f",
+      "source_kind": "benign",
+      "source": "Installed Windows System32; Valid Microsoft Authenticode",
+      "cohort": "Windows utilities narrow pilot",
+      "label": "benign",
+      "label_basis": "Valid Microsoft Authenticode, thumbprint AD714D3C4B2B794A95441375C954130E9109EF4C; narrow installed-file control, not representative independent labels",
+      "split": "confirmation",
+      "group": "Microsoft_Windows_Utilities_pilot"
+    },
+    {
+      "id": "whoami.exe",
+      "path": "whoami.exe",
+      "sha256": "23240ef9f8b0a9a324110b1c2331de31dc1b0e08f5359cb707e51a939af56cd3",
+      "source_kind": "benign",
+      "source": "Installed Windows System32; Valid Microsoft Authenticode",
+      "cohort": "Windows utilities narrow pilot",
+      "label": "benign",
+      "label_basis": "Valid Microsoft Authenticode, thumbprint 667BBA1E1F478221AA65DE4F75187A751B03A453; narrow installed-file control, not representative independent labels",
+      "split": "confirmation",
+      "group": "Microsoft_Windows_Utilities_pilot"
+    },
+    {
+      "id": "cmd.exe",
+      "path": "cmd.exe",
+      "sha256": "ccd79a7568ea9240ccd6fe124807b9d3e4dbc3a4cf92954299ac3029f4a91d02",
+      "source_kind": "benign",
+      "source": "Installed Windows System32; Valid Microsoft Authenticode",
+      "cohort": "Windows utilities narrow pilot",
+      "label": "benign",
+      "label_basis": "Valid Microsoft Authenticode, thumbprint AD714D3C4B2B794A95441375C954130E9109EF4C; narrow installed-file control, not representative independent labels",
+      "split": "confirmation",
+      "group": "Microsoft_Windows_Utilities_pilot"
+    },
+    {
+      "id": "ping.exe",
+      "path": "ping.exe",
+      "sha256": "e4224d18c3c96826e6f4240893fac02c8a1ff335ce92614fc8744369594dd468",
+      "source_kind": "benign",
+      "source": "Installed Windows System32; Valid Microsoft Authenticode",
+      "cohort": "Windows utilities narrow pilot",
+      "label": "benign",
+      "label_basis": "Valid Microsoft Authenticode, thumbprint 667BBA1E1F478221AA65DE4F75187A751B03A453; narrow installed-file control, not representative independent labels",
+      "split": "confirmation",
+      "group": "Microsoft_Windows_Utilities_pilot"
+    },
+    {
+      "id": "where.exe",
+      "path": "where.exe",
+      "sha256": "f51fab8041e5023d7290b540a2106f051ef0bd2bc3443c9daf318628b560fa29",
+      "source_kind": "benign",
+      "source": "Installed Windows System32; Valid Microsoft Authenticode",
+      "cohort": "Windows utilities narrow pilot",
+      "label": "benign",
+      "label_basis": "Valid Microsoft Authenticode, thumbprint 667BBA1E1F478221AA65DE4F75187A751B03A453; narrow installed-file control, not representative independent labels",
+      "split": "confirmation",
+      "group": "Microsoft_Windows_Utilities_pilot"
+    },
+    {
+      "id": "reg.exe",
+      "path": "reg.exe",
+      "sha256": "ef37663b44ac66920c6f33694deea01acb78ae3f3012884819373fa04c3eb5f0",
+      "source_kind": "benign",
+      "source": "Installed Windows System32; Valid Microsoft Authenticode",
+      "cohort": "Windows utilities narrow pilot",
+      "label": "benign",
+      "label_basis": "Valid Microsoft Authenticode, thumbprint 667BBA1E1F478221AA65DE4F75187A751B03A453; narrow installed-file control, not representative independent labels",
+      "split": "confirmation",
+      "group": "Microsoft_Windows_Utilities_pilot"
+    },
+    {
+      "id": "findstr.exe",
+      "path": "findstr.exe",
+      "sha256": "867816f8a714a87f5f573ebbe3a526931fbe787cc03b4ec7ac8a970c9d8c0264",
+      "source_kind": "benign",
+      "source": "Installed Windows System32; Valid Microsoft Authenticode",
+      "cohort": "Windows utilities narrow pilot",
+      "label": "benign",
+      "label_basis": "Valid Microsoft Authenticode, thumbprint 667BBA1E1F478221AA65DE4F75187A751B03A453; narrow installed-file control, not representative independent labels",
+      "split": "confirmation",
+      "group": "Microsoft_Windows_Utilities_pilot"
+    },
+    {
+      "id": "timeout.exe",
+      "path": "timeout.exe",
+      "sha256": "106490870753d87d0c5a1b4fe83045a06518d415ec595bd1d0c30fe3ed4149c1",
+      "source_kind": "benign",
+      "source": "Installed Windows System32; Valid Microsoft Authenticode",
+      "cohort": "Windows utilities narrow pilot",
+      "label": "benign",
+      "label_basis": "Valid Microsoft Authenticode, thumbprint 667BBA1E1F478221AA65DE4F75187A751B03A453; narrow installed-file control, not representative independent labels",
+      "split": "confirmation",
+      "group": "Microsoft_Windows_Utilities_pilot"
+    },
+    {
+      "id": "wevtutil.exe",
+      "path": "wevtutil.exe",
+      "sha256": "eca88a1b3c034553da5ccc25ae81fbe3ffbf5a9cb8dd0390bece47326f132164",
+      "source_kind": "benign",
+      "source": "Installed Windows System32; Valid Microsoft Authenticode",
+      "cohort": "Windows utilities narrow pilot",
+      "label": "benign",
+      "label_basis": "Valid Microsoft Authenticode, thumbprint AD714D3C4B2B794A95441375C954130E9109EF4C; narrow installed-file control, not representative independent labels",
+      "split": "confirmation",
+      "group": "Microsoft_Windows_Utilities_pilot"
+    },
+    {
+      "id": "certutil.exe",
+      "path": "certutil.exe",
+      "sha256": "541bb72a4a204df42b38eb74196d7c49b690480b02f23fce07bcb52d52501cfb",
+      "source_kind": "benign",
+      "source": "Installed Windows System32; Valid Microsoft Authenticode",
+      "cohort": "Windows utilities narrow pilot",
+      "label": "benign",
+      "label_basis": "Valid Microsoft Authenticode, thumbprint 667BBA1E1F478221AA65DE4F75187A751B03A453; narrow installed-file control, not representative independent labels",
+      "split": "confirmation",
+      "group": "Microsoft_Windows_Utilities_pilot"
+    }
+  ]
+}

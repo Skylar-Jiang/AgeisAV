@@ -1,0 +1,20 @@
+title: lab07_01_service
+id: c99d5587-7b93-5847-8688-e9010a617df1
+status: experimental
+description: Expected service registry event inferred from static analysis, not observed
+  in report.
+author: AegisAV course integration
+version: 1.0.0
+logsource:
+  category: registry_set
+  product: windows
+  service: sysmon
+detection:
+  selection:
+    TargetObject|endswith: \Services\Malservice\ImagePath
+    Details|contains: Lab07-01.exe
+  condition: selection
+falsepositives:
+- Authorized teaching replay or similar legitimate component; corroborate sample identity
+  and host/process evidence.
+level: medium

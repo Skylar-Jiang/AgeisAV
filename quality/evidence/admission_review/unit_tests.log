@@ -1,0 +1,45 @@
+test_actual_inventory (test_admission_audit.AdmissionAuditTests.test_actual_inventory) ... ok
+test_changed_bytes (test_admission_audit.AdmissionAuditTests.test_changed_bytes) ... ok
+test_distinct_file_and_declaration_counts (test_admission_audit.AdmissionAuditTests.test_distinct_file_and_declaration_counts) ... ok
+test_duplicate_declarations (test_admission_audit.AdmissionAuditTests.test_duplicate_declarations) ... ok
+test_duplicate_inventory (test_admission_audit.AdmissionAuditTests.test_duplicate_inventory) ... ok
+test_duplicate_screening (test_admission_audit.AdmissionAuditTests.test_duplicate_screening) ... ok
+test_enabled_rejected (test_admission_audit.AdmissionAuditTests.test_enabled_rejected) ... ok
+test_extra_screening (test_admission_audit.AdmissionAuditTests.test_extra_screening) ... ok
+test_invalid_timing (test_admission_audit.AdmissionAuditTests.test_invalid_timing) ... ok
+test_missing_screening (test_admission_audit.AdmissionAuditTests.test_missing_screening) ... ok
+test_narrow_negative_hit_blocks (test_admission_audit.AdmissionAuditTests.test_narrow_negative_hit_blocks) ... ok
+test_real_validation_claim_rejected (test_admission_audit.AdmissionAuditTests.test_real_validation_claim_rejected) ... ok
+test_repeated_negative_control (test_admission_audit.AdmissionAuditTests.test_repeated_negative_control) ... ok
+test_screening_failure_retained (test_admission_audit.AdmissionAuditTests.test_screening_failure_retained) ... ok
+test_sigma_witness (test_admission_audit.AdmissionAuditTests.test_sigma_witness) ... ok
+test_traversal (test_admission_audit.AdmissionAuditTests.test_traversal) ... ok
+test_unknown_match (test_admission_audit.AdmissionAuditTests.test_unknown_match) ... ok
+test_unpinned_source (test_admission_audit.AdmissionAuditTests.test_unpinned_source) ... ok
+test_wrong_digest (test_admission_audit.AdmissionAuditTests.test_wrong_digest) ... ok
+test_admission_catalog_reconciled (test_coverage_audit.CoverageAuditTests.test_admission_catalog_reconciled) ... ok
+test_historical_image_not_live_validation (test_coverage_audit.CoverageAuditTests.test_historical_image_not_live_validation) ... ok
+test_identity_not_behavior (test_coverage_audit.CoverageAuditTests.test_identity_not_behavior) ... ok
+test_missing_static (test_coverage_audit.CoverageAuditTests.test_missing_static) ... ok
+test_roster_not_complete (test_coverage_audit.CoverageAuditTests.test_roster_not_complete) ... ok
+test_rule_sets (test_coverage_audit.CoverageAuditTests.test_rule_sets) ... ok
+test_compare (test_evidence_audit.AuditTests.test_compare) ... ok
+test_counts (test_evidence_audit.AuditTests.test_counts) ... ok
+test_duplicate (test_evidence_audit.AuditTests.test_duplicate) ... ok
+test_empty (test_evidence_audit.AuditTests.test_empty) ... ok
+test_failed_duplicate (test_evidence_audit.AuditTests.test_failed_duplicate) ... ok
+test_missing (test_evidence_audit.AuditTests.test_missing) ... ok
+test_negative_time (test_evidence_audit.AuditTests.test_negative_time) ... ok
+test_repeated_id (test_evidence_audit.AuditTests.test_repeated_id) ... ok
+test_source_leakage (test_evidence_audit.AuditTests.test_source_leakage) ... ok
+test_split_leakage (test_evidence_audit.AuditTests.test_split_leakage) ... ok
+test_tampered_label (test_evidence_audit.AuditTests.test_tampered_label) ... ok
+test_tampered_manifest (test_evidence_audit.AuditTests.test_tampered_manifest) ... ok
+test_tampered_report (test_evidence_audit.AuditTests.test_tampered_report) ... ok
+test_yara_origin (test_evidence_audit.AuditTests.test_yara_origin) ... ok
+test_zero_fpr_interval (test_evidence_audit.AuditTests.test_zero_fpr_interval) ... ok
+
+----------------------------------------------------------------------
+Ran 40 tests in 0.193s
+
+OK

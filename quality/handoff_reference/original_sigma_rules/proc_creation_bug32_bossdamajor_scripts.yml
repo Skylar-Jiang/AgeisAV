@@ -1,0 +1,37 @@
+title: 'BUG32 与 BossDaMajor 组件脚本执行'
+id: 'ce56ac75-9f95-44ec-a916-8316c9291ac0'
+status: 'experimental'
+description: '实验一 2.3/2.5：runner.vbs 及 mrsmajor 组件脚本。'
+author: '2412096'
+date: '2026-11-02'
+version: '1.0.0'
+logsource:
+  category: 'process_creation'
+  product: 'windows'
+  service: 'sysmon'
+detection:
+  selection_host:
+    Image|endswith:
+      - '\wscript.exe'
+      - '\cscript.exe'
+  selection_bug32:
+    CommandLine|contains: 'C:\bug32\runner.vbs'
+  selection_boss:
+    CommandLine|contains:
+      - '\mrsmajor\Launcher.vbs'
+      - '\mrsmajor\CPUUsage.vbs'
+      - '\mrsmajor\reStart.vbs'
+  condition: 'selection_host and (selection_bug32 or selection_boss)'
+fields:
+  - 'Image'
+  - 'CommandLine'
+  - 'ParentImage'
+  - 'Hashes'
+  - 'ProcessGuid'
+  - 'User'
+falsepositives:
+  - '教学复现或同名组件；需结合样本哈希和进程树核对。'
+level: 'high'
+tags:
+  - 'attack.execution'
+  - 'attack.t1059.005'

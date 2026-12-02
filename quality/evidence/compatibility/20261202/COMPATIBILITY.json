@@ -1,0 +1,57 @@
+{
+  "date": "2026-12-02",
+  "branch": "codex/compat-upstream-20261202",
+  "upstream": "49fb037e35026583777ae8f654bf28a623e1d886",
+  "previous_upstream": "ea66a72b13d1ebb40fb986e8d398dbdb9c80708f",
+  "previous_source_sha256": "889dff5742ac016b4415ac864e50e4592619e792bdc487e8981dc9609766a057",
+  "full_backend": {
+    "passed": 590,
+    "skipped": 2,
+    "warnings": 1,
+    "elapsed_seconds": 57.45,
+    "exit": 0
+  },
+  "audit_unittest": {
+    "passed": 66,
+    "elapsed_seconds": 10.303,
+    "exit": 0
+  },
+  "upstream_baseline": {
+    "passed": 64,
+    "elapsed_seconds": 19.87,
+    "exit": 0
+  },
+  "frontend": {
+    "next": "16.4.6",
+    "typecheck_exit": 0,
+    "build_exit": 0,
+    "static_pages": 10,
+    "lock_changed_from_previous": false
+  },
+  "sigma_profiles": {
+    "public": 14,
+    "course": 29,
+    "report_candidates": 41
+  },
+  "sigma_public_provenance": {
+    "upstream_external": 2,
+    "upstream_project": 12
+  },
+  "yara_profiles": {
+    "public": 246,
+    "course": 256,
+    "report_candidates": 266
+  },
+  "new_real_sample_scans": 0,
+  "new_real_logs_scanned": 0,
+  "quarantine_candidates_activated": 0,
+  "merge_to_main": false,
+  "push": false,
+  "final_course_acceptance": false,
+  "conflict_files": [
+    "backend/aegisav/behavior.py",
+    "frontend/src/components/behavior-workspace.tsx",
+    "frontend/src/lib/behavior.ts"
+  ],
+  "first_regression_failure": "New DNS positive fixture used a non-matching Image. Corrected to the existing report-supported Lab03-01.exe image; assertions retained. First run 586 passed/1 failed/2 skipped. Final complete run 590 passed/2 skipped includes three additional API profile tests."
+}

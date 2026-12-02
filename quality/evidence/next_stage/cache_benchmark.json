@@ -1,0 +1,257 @@
+{
+  "schema": 1,
+  "frozen_rules_sha256": "b507e4032bf2afbd26ce010cd1643995cb47bca77b6461d103b77feea7c6d58a",
+  "input_unchanged": true,
+  "records": [
+    {
+      "kind": "yara",
+      "profile": "public",
+      "cache": false,
+      "rounds": 6,
+      "cold_ms": 1559.7380999970483,
+      "warm_p50_ms": 2746.4459000038914,
+      "warm_p95_ms": 2872.3506000023917,
+      "cpu_seconds": 13.96875,
+      "elapsed_seconds": 14.684965200001898,
+      "loads_per_second": 0.40858115210237095,
+      "memory_before": {
+        "rss": 26087424,
+        "process_lifetime_peak_rss": 26087424
+      },
+      "memory_after": {
+        "rss": 163307520,
+        "process_lifetime_peak_rss": 291336192
+      },
+      "identity_mismatch_rounds": [],
+      "failure_rate": 0.0,
+      "fingerprint": "c86b0a888539baf52243619e89bb366f64a7aa47d2caecef0e54359a107a6b2d",
+      "all_ms": [
+        1559.7380999970483,
+        2023.6181000000215,
+        2830.0425999987056,
+        2651.9501999937347,
+        2746.4459000038914,
+        2872.3506000023917
+      ]
+    },
+    {
+      "kind": "yara",
+      "profile": "public",
+      "cache": true,
+      "rounds": 6,
+      "cold_ms": 2489.1640999994706,
+      "warm_p50_ms": 185.01929999911226,
+      "warm_p95_ms": 187.32730000192532,
+      "cpu_seconds": 3.3125,
+      "elapsed_seconds": 3.395984300004784,
+      "loads_per_second": 1.7667926203285296,
+      "memory_before": {
+        "rss": 163307520,
+        "process_lifetime_peak_rss": 291336192
+      },
+      "memory_after": {
+        "rss": 66334720,
+        "process_lifetime_peak_rss": 314957824
+      },
+      "identity_mismatch_rounds": [],
+      "failure_rate": 0.0,
+      "fingerprint": "c86b0a888539baf52243619e89bb366f64a7aa47d2caecef0e54359a107a6b2d",
+      "all_ms": [
+        2489.1640999994706,
+        185.01929999911226,
+        187.32730000192532,
+        174.0464999966207,
+        175.04560000088532,
+        185.17209999845363
+      ]
+    },
+    {
+      "kind": "yara",
+      "profile": "report_candidates",
+      "cache": false,
+      "rounds": 6,
+      "cold_ms": 2791.6920999996364,
+      "warm_p50_ms": 2780.559300001187,
+      "warm_p95_ms": 2886.7452000049525,
+      "cpu_seconds": 15.53125,
+      "elapsed_seconds": 16.651735400002508,
+      "loads_per_second": 0.3603228045527973,
+      "memory_before": {
+        "rss": 66334720,
+        "process_lifetime_peak_rss": 314957824
+      },
+      "memory_after": {
+        "rss": 170377216,
+        "process_lifetime_peak_rss": 320876544
+      },
+      "identity_mismatch_rounds": [],
+      "failure_rate": 0.0,
+      "fingerprint": "bb6286c99b405989b5b041ec32efe43d1145b6b070956163cd63732045c5a32c",
+      "all_ms": [
+        2791.6920999996364,
+        2825.3495000026305,
+        2886.7452000049525,
+        2780.559300001187,
+        2738.7871999962954,
+        2628.419499997108
+      ]
+    },
+    {
+      "kind": "yara",
+      "profile": "report_candidates",
+      "cache": true,
+      "rounds": 6,
+      "cold_ms": 2864.5726999966428,
+      "warm_p50_ms": 284.36689999944065,
+      "warm_p95_ms": 292.77620000357274,
+      "cpu_seconds": 4.015625,
+      "elapsed_seconds": 4.287319600000046,
+      "loads_per_second": 1.3994757936870243,
+      "memory_before": {
+        "rss": 170377216,
+        "process_lifetime_peak_rss": 320876544
+      },
+      "memory_after": {
+        "rss": 69779456,
+        "process_lifetime_peak_rss": 320876544
+      },
+      "identity_mismatch_rounds": [],
+      "failure_rate": 0.0,
+      "fingerprint": "bb6286c99b405989b5b041ec32efe43d1145b6b070956163cd63732045c5a32c",
+      "all_ms": [
+        2864.5726999966428,
+        292.77620000357274,
+        285.6326999972225,
+        284.1740000003483,
+        275.582399997802,
+        284.36689999944065
+      ]
+    },
+    {
+      "kind": "sigma",
+      "profile": "public",
+      "cache": false,
+      "rounds": 6,
+      "cold_ms": 128.14829999842914,
+      "warm_p50_ms": 11.641299999610055,
+      "warm_p95_ms": 12.224899997818284,
+      "cpu_seconds": 0.171875,
+      "elapsed_seconds": 0.1854994000022998,
+      "loads_per_second": 32.34511809701601,
+      "memory_before": {
+        "rss": 69779456,
+        "process_lifetime_peak_rss": 320876544
+      },
+      "memory_after": {
+        "rss": 71680000,
+        "process_lifetime_peak_rss": 320876544
+      },
+      "identity_mismatch_rounds": [],
+      "failure_rate": 0.0,
+      "fingerprint": "288c0893a49b0316bf770d029e52eaa0bc94c5f8070e98e13b0ca24497c55797",
+      "all_ms": [
+        128.14829999842914,
+        12.224899997818284,
+        11.641299999610055,
+        10.55600000108825,
+        11.914200003957376,
+        10.854100000869948
+      ]
+    },
+    {
+      "kind": "sigma",
+      "profile": "public",
+      "cache": true,
+      "rounds": 6,
+      "cold_ms": 11.976399997365661,
+      "warm_p50_ms": 2.941499995358754,
+      "warm_p95_ms": 3.5703000030480325,
+      "cpu_seconds": 0.03125,
+      "elapsed_seconds": 0.027351299999281764,
+      "loads_per_second": 219.36800079548533,
+      "memory_before": {
+        "rss": 71680000,
+        "process_lifetime_peak_rss": 320876544
+      },
+      "memory_after": {
+        "rss": 71680000,
+        "process_lifetime_peak_rss": 320876544
+      },
+      "identity_mismatch_rounds": [],
+      "failure_rate": 0.0,
+      "fingerprint": "288c0893a49b0316bf770d029e52eaa0bc94c5f8070e98e13b0ca24497c55797",
+      "all_ms": [
+        11.976399997365661,
+        2.941499995358754,
+        3.0258999977377243,
+        3.5703000030480325,
+        2.885900001274422,
+        2.7624000067589805
+      ]
+    },
+    {
+      "kind": "sigma",
+      "profile": "report_candidates",
+      "cache": false,
+      "rounds": 6,
+      "cold_ms": 106.91020000376739,
+      "warm_p50_ms": 112.54200000257697,
+      "warm_p95_ms": 113.08840000128839,
+      "cpu_seconds": 0.65625,
+      "elapsed_seconds": 0.666258100005507,
+      "loads_per_second": 9.005519032264534,
+      "memory_before": {
+        "rss": 71680000,
+        "process_lifetime_peak_rss": 320876544
+      },
+      "memory_after": {
+        "rss": 71700480,
+        "process_lifetime_peak_rss": 320876544
+      },
+      "identity_mismatch_rounds": [],
+      "failure_rate": 0.0,
+      "fingerprint": "cf5951dc623cd78b6cc88b1fcb704d1a2e079d943d940bb26c745c83cb7d6af8",
+      "all_ms": [
+        106.91020000376739,
+        111.6556999986642,
+        112.54200000257697,
+        109.11330000089947,
+        113.08840000128839,
+        112.7418999967631
+      ]
+    },
+    {
+      "kind": "sigma",
+      "profile": "report_candidates",
+      "cache": true,
+      "rounds": 6,
+      "cold_ms": 113.31780000182334,
+      "warm_p50_ms": 25.044699999853037,
+      "warm_p95_ms": 26.40570000221487,
+      "cpu_seconds": 0.21875,
+      "elapsed_seconds": 0.23842759999388363,
+      "loads_per_second": 25.164871852729792,
+      "memory_before": {
+        "rss": 71700480,
+        "process_lifetime_peak_rss": 320876544
+      },
+      "memory_after": {
+        "rss": 71700480,
+        "process_lifetime_peak_rss": 320876544
+      },
+      "identity_mismatch_rounds": [],
+      "failure_rate": 0.0,
+      "fingerprint": "cf5951dc623cd78b6cc88b1fcb704d1a2e079d943d940bb26c745c83cb7d6af8",
+      "all_ms": [
+        113.31780000182334,
+        26.40570000221487,
+        25.044699999853037,
+        25.17440000519855,
+        24.7832999957609,
+        23.5097000040696
+      ]
+    }
+  ],
+  "default_enabled": false,
+  "interpretation": "Loader-only, same-process reuse. Disposable product workers still incur cold starts. No end-to-end throughput/recall claim; all regressions and memory retention remain visible."
+}

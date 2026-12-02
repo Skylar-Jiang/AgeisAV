@@ -1,0 +1,14 @@
+[
+  {
+    "repository": "https://github.com/Yara-Rules/rules",
+    "commit": "0f93570194a80d2f2032869055808b0ddcdfb360",
+    "archive_sha256": "dd9836eb3df65a2fcdb281f74b59e76f2402e99bf3ab6cb81dbaad2eccad484b",
+    "bytes": 1456542
+  },
+  {
+    "repository": "https://github.com/SigmaHQ/sigma",
+    "commit": "ddf1d4f87fd283513ac1dbf7e178c8a4064047df",
+    "archive_sha256": "4774ebc12bf874dd6e0b589e3fca55d5c7a42c9ff6741a56e1c8fcd451d661ab",
+    "bytes": 9555645
+  }
+]

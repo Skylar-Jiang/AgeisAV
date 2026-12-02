@@ -1,0 +1,27 @@
+title: 'BossDaMajor mrsmajor 组件文件创建'
+id: '1ebe8559-67cf-4d82-8894-5fddb8327972'
+status: 'experimental'
+description: '实验一 2.5：Program Files\mrsmajor 目录、Launcher.vbs、CPUUsage.vbs、reStart.vbs、Mrsmajor.exe 等组件。'
+author: '2412096'
+date: '2026-11-02'
+version: '1.0.0'
+logsource:
+  category: 'file_event'
+  product: 'windows'
+  service: 'sysmon'
+detection:
+  selection:
+    TargetFilename|startswith:
+      - 'C:\Program Files\mrsmajor\'
+      - 'C:\Program Files (x86)\mrsmajor\'
+  condition: 'selection'
+fields:
+  - 'Image'
+  - 'TargetFilename'
+  - 'ProcessGuid'
+  - 'User'
+falsepositives:
+  - '教学复现或同名组件；需结合样本哈希和进程树核对。'
+level: 'high'
+tags:
+  - 'malware.5bossdamajor'

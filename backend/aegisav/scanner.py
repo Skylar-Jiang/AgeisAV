@@ -101,7 +101,7 @@ class StaticScanner:
                 "fuzzy": engine_result(
                     "fuzzy", fuzzy["status"], engine_version=self.fuzzy_version, artifact_version=self.database_version,
                     elapsed_ms=round(fuzzy["elapsed_ms"], 6), evidence=fuzzy["evidence"], hashes=fuzzy["hashes"],
-                    risk_signal="suspicious" if fuzzy["evidence"] else None),
+                    risk_signal="suspicious" if fuzzy["evidence"] else None, **({"reason":fuzzy["reason"]} if "reason" in fuzzy else {})),
             }
             for name, engine in configured:
                 if engine is None:

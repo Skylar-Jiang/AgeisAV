@@ -1,0 +1,19 @@
+title: lab03_03_child
+id: 194d3496-3ed9-5ca1-9633-3f3e4b11a7df
+status: experimental
+description: Parent-child observation only; not proof of injection or keylogging.
+author: AegisAV course integration
+version: 1.0.0
+logsource:
+  category: process_creation
+  product: windows
+  service: sysmon
+detection:
+  selection:
+    Image|endswith: \system32\svchost.exe
+    ParentImage|endswith: \Lab03-03.exe
+  condition: selection
+falsepositives:
+- Authorized teaching replay or similar legitimate component; corroborate sample identity
+  and host/process evidence.
+level: medium

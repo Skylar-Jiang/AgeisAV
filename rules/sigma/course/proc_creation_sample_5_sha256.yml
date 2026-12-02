@@ -1,0 +1,27 @@
+title: 5-BossDaMajor 样本哈希进程创建
+id: 48b4e5eb-60fe-4be9-a4d4-c49db138b220
+status: experimental
+description: 实验一第二部分 2.5 的 Get-FileHash 截图，提取图 hash_paragraph_572.png。
+author: '2412096'
+date: '2026-11-02'
+version: 1.1.0
+logsource:
+  category: process_creation
+  product: windows
+  service: sysmon
+detection:
+  selection:
+    Hashes|re: (?i)(?:^|[,;])\s*SHA256=730A41A7656F606A22E9F0D68782612D6E00AB8CFE1260160B9E0B00BC2E442A(?=$|[,;])
+  condition: selection
+fields:
+- Image
+- CommandLine
+- ParentImage
+- Hashes
+- ProcessGuid
+- User
+falsepositives:
+- 相同样本的授权测试；命中表示该文件创建了进程，不等于后续行为全部发生。
+level: high
+tags:
+- malware.5bossdamajor

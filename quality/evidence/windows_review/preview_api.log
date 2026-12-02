@@ -1,0 +1,8 @@
+INVENTORY: 266 YARA; 18 known sample entries; VirusShare evidence 0
+inert-course-rule-fixture task_status=completed
+installed-notepad-control task_status=completed
+LARGE INERT: 41771008 bytes HTTP 200 (not real hrtg)
+SIGMA public: HTTP 201; rules=2; matches=0; report_status=incomplete
+SIGMA course: HTTP 201; rules=17; matches=15; report_status=incomplete
+SIGMA report_candidates: HTTP 201; rules=25; matches=15; report_status=incomplete
+PREVIEW_API_PASS

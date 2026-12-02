@@ -1,0 +1,25 @@
+{
+  "scope": "additive offline evidence audit only",
+  "reference_baseline": "ea66a72b13d1ebb40fb986e8d398dbdb9c80708f",
+  "latest_local_source_available": true,
+  "user_reported_previous_regression": {
+    "passed": 518,
+    "skipped": 2,
+    "independently_verified_here": "prior local logs plus byte-identical baseline snapshot"
+  },
+  "implementation": "implemented",
+  "synthetic_unit_tests": {
+    "passed": 15,
+    "failed": 0,
+    "evidence": "TEST_RESULTS.txt"
+  },
+  "real_sample_scans_this_increment": 0,
+  "real_log_scans_this_increment": 0,
+  "latest_local_integration": "implemented_and_tested",
+  "final_acceptance": false,
+  "current_backend_tests": {
+    "passed": 545,
+    "skipped": 2
+  },
+  "real_benign_files_scanned_this_stage": 10
+}

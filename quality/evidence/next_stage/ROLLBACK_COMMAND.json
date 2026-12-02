@@ -1,0 +1,17 @@
+{
+  "argv": [
+    "D:\\AgeisAV_Review_20261130\\.venv\\Scripts\\python.exe",
+    "-B",
+    "-m",
+    "pytest",
+    "backend/tests/test_api.py",
+    "backend/tests/test_behavior.py",
+    "backend/tests/test_clamav.py",
+    "backend/tests/test_ml_product.py",
+    "-q",
+    "--basetemp=D:\\AgeisAV_NextStage_20261130\\rollback_source_1796056338137628600\\pytest",
+    "--junitxml=D:\\AgeisAV_NextStage_20261130\\rollback_pytest.xml"
+  ],
+  "cwd": "D:\\AgeisAV_NextStage_20261130\\rollback_source_1796056338137628600\\AgeisAV",
+  "exit": 0
+}

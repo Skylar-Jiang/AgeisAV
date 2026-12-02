@@ -70,6 +70,9 @@ def hash_scan(data: bytes, database: HashDatabase, digest: str | None = None, ss
     found = database.by_sha.get(digest)
     exact_ms = (time.perf_counter() - exact_started) * 1000
     fuzzy_started = time.perf_counter()
+    if len(data) > 16*1024**2:
+        return {"sha256": digest, "exact": {"status": "matched" if found else "no_match", "evidence": [found] if found else [], "elapsed_ms": exact_ms},
+                "fuzzy": {"status":"unavailable", "evidence":[], "hashes":{"tlsh":None,"ssdeep":None}, "elapsed_ms":0.0, "reason":"fuzzy input exceeds verified 16 MiB budget"}}
     fuzzy = compute_fuzzy(data, ssdeep_hash)
     candidates = []
     for record in database.fuzzy_records:

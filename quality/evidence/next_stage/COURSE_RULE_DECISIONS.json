@@ -1,0 +1,86 @@
+{
+  "schema": 1,
+  "decisions": [
+    {
+      "sample": "Lab03-03.exe",
+      "target": "static_rule",
+      "status": "pending_original_disk_evidence",
+      "report_sha256": "3a1d300c056236431a8766122e552ee1573e0577630738ed816d8c2f35ba3636",
+      "anchors": [
+        "P194-P200",
+        "P225"
+      ],
+      "reason": "Report explicitly distinguishes disk image strings from modified svchost memory. Hook/window API strings are memory observations, not verified byte features of original Lab03-03.exe. No YARA fabricated from them."
+    },
+    {
+      "sample": "Lab03-04.exe",
+      "target": "static_rule",
+      "status": "pending_original_disk_evidence",
+      "report_sha256": "3a1d300c056236431a8766122e552ee1573e0577630738ed816d8c2f35ba3636",
+      "anchors": [
+        "P246-P262"
+      ],
+      "reason": "Observed cmd.exe /c del self-delete command supports a behavior signal, but does not prove the command bytes occur in the original disk file."
+    },
+    {
+      "sample": "2-hrtg",
+      "target": "non_hash_feature",
+      "status": "pending_specific_feature",
+      "reason": "Available sections show ordinary process, registry, mutex, GUI and network imports plus generic section layout; no sufficiently discriminative stable non-hash combination established. No broad malicious YARA added."
+    },
+    {
+      "sample": "Lab07-02.exe",
+      "target": "behavior_rule",
+      "status": "pending_sufficient_telemetry",
+      "report_sha256": "b5c143dfd63916062a2fe39d6e5554ebaea4e68bcc561d07deb5dbe4d28eab06",
+      "anchors": [
+        "P168-P199"
+      ],
+      "reason": "COM creation/navigation is described, but the URL alone and normal OLE/COM APIs do not establish maliciousness or a reliable Sysmon process command line. No fabricated process command line."
+    },
+    {
+      "sample": "Lab07-03.dll",
+      "target": "behavior_rule",
+      "status": "pending_identity_or_joint_behavior",
+      "report_sha256": "b5c143dfd63916062a2fe39d6e5554ebaea4e68bcc561d07deb5dbe4d28eab06",
+      "anchors": [
+        "P346-P405"
+      ],
+      "reason": "Do not assume its bytes equal Lab01-01.dll. Need its own validated hash or actual host/process/module/network evidence; no single IP/file-name verdict."
+    },
+    {
+      "sample": "Lab01-01.dll",
+      "target": "behavior_identity_rule",
+      "status": "implemented_and_harmless_tested",
+      "evidence": "quality/evidence/report_identities/66_image8.png",
+      "rule_id": "232cae0e-0eb4-5482-becd-06de8f65d349",
+      "reason": "Exact hash identity only. This is not family behavior coverage or fresh real sample validation."
+    },
+    {
+      "sample": "Lab01-02.exe",
+      "target": "behavior_identity_rule",
+      "status": "implemented_and_harmless_tested",
+      "evidence": "quality/evidence/report_identities/131_image31.png",
+      "rule_id": "4bca3c55-b5e7-55a0-9508-9a703b5e87e5",
+      "reason": "Exact hash identity only. This is not family behavior coverage or fresh real sample validation."
+    },
+    {
+      "sample": "Lab01-03.exe",
+      "target": "behavior_identity_rule",
+      "status": "implemented_and_harmless_tested",
+      "evidence": "quality/evidence/report_identities/174_image51.png",
+      "rule_id": "526d1539-5a1a-5ddc-8f09-245bf1fdeba2",
+      "reason": "Exact hash identity only. This is not family behavior coverage or fresh real sample validation."
+    },
+    {
+      "sample": "Lab01-04.exe",
+      "target": "behavior_identity_rule",
+      "status": "implemented_and_harmless_tested",
+      "evidence": "quality/evidence/report_identities/204_image64.png",
+      "rule_id": "9b027fef-5579-5356-b2b3-c3e942987fa2",
+      "reason": "Exact hash identity only. This is not family behavior coverage or fresh real sample validation."
+    }
+  ],
+  "real_course_scans_this_stage": 0,
+  "VM_connected": false
+}

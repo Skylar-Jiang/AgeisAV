@@ -1,0 +1,20 @@
+{
+  "schema": 1,
+  "canonical": "quality/RULE_ADMISSION.json",
+  "candidate_inventory": "quality/public_candidates/INVENTORY.json",
+  "public_candidates": {
+    "yara": 973,
+    "sigma": 40
+  },
+  "enabled_new_public_rules": 0,
+  "final_acceptance": false,
+  "per_rule_audit": "quality/evidence/compatibility/20261202/admission_audit.json",
+  "per_rule_audit_history": "quality/evidence/admission_review/admission_audit.json",
+  "source_count_correction": "quality/evidence/admission_review/local/COUNT_CORRECTION.json",
+  "compatibility_20261202": {
+    "evidence": "quality/evidence/compatibility/20261202/COMPATIBILITY.json",
+    "upstream_project_rules_retained": 12,
+    "quarantine_activations": 0
+  },
+  "per_rule_audit_before_compatibility": "quality/evidence/admission_review/local/admission_audit.json"
+}

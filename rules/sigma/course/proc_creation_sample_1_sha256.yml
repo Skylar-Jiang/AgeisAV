@@ -1,0 +1,27 @@
+title: 1-WannaCrypt0r 样本哈希进程创建
+id: 177acd85-2c6b-4b6e-9e67-262c2538df40
+status: experimental
+description: 实验一第二部分 2.1 的 Get-FileHash 截图，提取图 hash_paragraph_263.png。
+author: '2412096'
+date: '2026-11-02'
+version: 1.1.0
+logsource:
+  category: process_creation
+  product: windows
+  service: sysmon
+detection:
+  selection:
+    Hashes|re: (?i)(?:^|[,;])\s*SHA256=ED01EBFBC9EB5BBEA545AF4D01BF5F1071661840480439C6E5BABE8E080E41AA(?=$|[,;])
+  condition: selection
+fields:
+- Image
+- CommandLine
+- ParentImage
+- Hashes
+- ProcessGuid
+- User
+falsepositives:
+- 相同样本的授权测试；命中表示该文件创建了进程，不等于后续行为全部发生。
+level: high
+tags:
+- malware.1wannacrypt0r

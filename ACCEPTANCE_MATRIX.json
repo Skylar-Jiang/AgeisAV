@@ -1,0 +1,226 @@
+{
+  "schema": 1,
+  "date": "2026-12-01",
+  "final_acceptance": false,
+  "items": [
+    {
+      "id": "baseline_increment",
+      "implemented": true,
+      "harmless_function_tested": true,
+      "real_sample_verified": false,
+      "independently_evaluated": false,
+      "final_accepted": false,
+      "result": "Reviewed source SHA256 identical to prior 607-file delivery; incremental 15 unit tests pass; canonical backend audit and cohort producer adapted",
+      "remaining": []
+    },
+    {
+      "id": "course_coverage",
+      "implemented": "partial",
+      "harmless_function_tested": true,
+      "real_sample_verified": false,
+      "independently_evaluated": false,
+      "final_accepted": false,
+      "result": "4 screenshot-backed exact-identity Sigma rules; 29 total candidate-profile rules; image-load Event 7 supported; known roster 18 remains incomplete",
+      "remaining": [
+        "Lab03-03/04 disk features",
+        "hrtg discriminative non-hash feature",
+        "Lab07-02 and Lab07-03.dll behavior",
+        "full teacher roster and real files/logs"
+      ]
+    },
+    {
+      "id": "engines",
+      "implemented": "4_of_5_deployed",
+      "harmless_function_tested": true,
+      "real_sample_verified": "10 signed benign controls only",
+      "independently_evaluated": false,
+      "final_accepted": false,
+      "result": "ClamAV 1.5.5 / database 28197, official signature verified, FreshClam exit 0; harmless stream positive/negative controls pass; ML runtime health now checks actual dependencies/models",
+      "remaining": [
+        "frozen model registry and both model weights, features.py, warnings asset",
+        "pinned ML Python runtime",
+        "target-machine restart/deployment acceptance"
+      ]
+    },
+    {
+      "id": "public_rules",
+      "implemented": true,
+      "harmless_function_tested": "screening_partial",
+      "real_sample_verified": false,
+      "independently_evaluated": false,
+      "final_accepted": false,
+      "result": "973 source-verified YARA / 40 Sigma quarantined, fixed commits/licenses/digests; comments/literals and private/global helpers excluded from count; no automatic activation",
+      "remaining": [
+        "individual license/applicability review",
+        "Windows PE scope, shared dependencies and namespace conflicts",
+        "real positive and diverse benign confirmation controls",
+        "slow-rule isolation and performance",
+        "explicit approval before stable activation"
+      ],
+      "result_history_before_source_audit": "974 YARA / 40 Sigma quarantined, fixed commits/licenses/digests; private/global helpers excluded from count; no automatic activation"
+    },
+    {
+      "id": "evaluation",
+      "implemented": true,
+      "harmless_function_tested": true,
+      "real_sample_verified": "10 signed benign controls; 0 new malicious files",
+      "independently_evaluated": false,
+      "final_accepted": false,
+      "result": "Frozen bytes, record digests, identities, SHA dedup, labels/source/splits, engine/origin metrics, errors, per-file comparisons, authenticated import/persistence/JSON/CSV export",
+      "remaining": [
+        "1000 unique VirusShare target: 0",
+        "1000 diverse benign target: 10 narrow controls",
+        "independent labels and representative confirmation data"
+      ]
+    },
+    {
+      "id": "performance",
+      "implemented": "explicit_opt_in_cache",
+      "harmless_function_tested": true,
+      "real_sample_verified": false,
+      "independently_evaluated": false,
+      "final_accepted": false,
+      "result": "Content/version-bound in-process YARA/Sigma reuse; 6-round frozen-input loader comparison, CPU/RSS/P50/P95 and degradation preserved; default off",
+      "remaining": [
+        "controlled cold/hot end-to-end batches",
+        "representative sizes and formats",
+        "ML-enabled resource and recovery acceptance"
+      ]
+    },
+    {
+      "id": "gui",
+      "implemented": true,
+      "harmless_function_tested": true,
+      "real_sample_verified": "benign pilot records displayed",
+      "independently_evaluated": false,
+      "final_accepted": false,
+      "result": "Dark layout retained; actual backend evaluation, errors/abstentions, comparisons, exports, loader benchmark and candidate inventory rendered",
+      "remaining": [
+        "real malicious confirmation workflows and final user acceptance"
+      ]
+    },
+    {
+      "id": "engineering_regression",
+      "implemented": true,
+      "harmless_function_tested": true,
+      "real_sample_verified": false,
+      "independently_evaluated": false,
+      "final_accepted": false,
+      "result": "545 passed, 2 skipped, 1 warning in 62.38s (0:01:02); Next.js 16.4.6 typecheck/build pass; prior production dependency audit retained because lockfile unchanged",
+      "remaining": [
+        "portable/public release manifest review remains separate"
+      ]
+    },
+    {
+      "id": "submission",
+      "implemented": "candidate_documents",
+      "harmless_function_tested": false,
+      "real_sample_verified": false,
+      "independently_evaluated": false,
+      "final_accepted": false,
+      "result": "Source, patches, commands, acceptance matrix and handoff exported; no merge/push",
+      "remaining": [
+        "four members and actual roles",
+        "complete teacher scope",
+        "final report/manual with real evaluation evidence"
+      ]
+    }
+  ],
+  "offline_admission_review": {
+    "stage": "2026-12-01 Windows source-bound admission review",
+    "input_source_files_verified": 968,
+    "previous_local_source_files_verified": 958,
+    "input_unit_tests": 40,
+    "audit_unit_tests": 66,
+    "added_local_regression_tests": 26,
+    "focused_backend_tests": 191,
+    "warnings": 1,
+    "full_545_test_regression_rerun": false,
+    "environment": "Windows-11-10.0.26200-SP0; Python 3.12.10",
+    "new_real_malware_scans": 0,
+    "new_real_benign_scans": 0,
+    "new_real_logs_scanned": 0,
+    "public_yara_candidates_source_verified": 973,
+    "public_sigma_candidates": 40,
+    "new_public_rules_admitted": 0,
+    "final_acceptance": false,
+    "audit_evidence": "quality/evidence/admission_review/local/modified_tests_final.log",
+    "focused_evidence": "quality/evidence/admission_review/local/focused_pytest.log",
+    "coverage_evidence": "quality/evidence/admission_review/local/coverage_audit.json",
+    "admission_evidence": "quality/evidence/admission_review/local/admission_audit.json",
+    "correction": "quality/evidence/admission_review/local/COUNT_CORRECTION.json",
+    "history_note": "Input Linux40 and previous Windows545/2 are historical records, not this run. No current engine readiness assertion."
+  },
+  "offline_admission_review_history": {
+    "stage": "2026-12-01 offline admission and coverage audit",
+    "input_manifest_verified_files": 957,
+    "new_unit_tests_passed": 25,
+    "existing_audit_unit_tests_passed": 15,
+    "new_real_malware_scans": 0,
+    "new_real_benign_scans": 0,
+    "new_real_logs_scanned": 0,
+    "full_regression_rerun": false,
+    "new_public_rules_admitted": 0,
+    "evidence": "quality/evidence/admission_review/unit_tests.log",
+    "details": "quality/next_stage/ADMISSION_REVIEW.md",
+    "environment": "Linux-6.18.57-x86_64-with-glibc2.41; 3.13.5",
+    "final_acceptance": false
+  },
+  "compatibility_20261202": {
+    "date": "2026-12-02",
+    "branch": "codex/compat-upstream-20261202",
+    "upstream": "49fb037e35026583777ae8f654bf28a623e1d886",
+    "previous_upstream": "ea66a72b13d1ebb40fb986e8d398dbdb9c80708f",
+    "previous_source_sha256": "889dff5742ac016b4415ac864e50e4592619e792bdc487e8981dc9609766a057",
+    "full_backend": {
+      "passed": 590,
+      "skipped": 2,
+      "warnings": 1,
+      "elapsed_seconds": 57.45,
+      "exit": 0
+    },
+    "audit_unittest": {
+      "passed": 66,
+      "elapsed_seconds": 10.303,
+      "exit": 0
+    },
+    "upstream_baseline": {
+      "passed": 64,
+      "elapsed_seconds": 19.87,
+      "exit": 0
+    },
+    "frontend": {
+      "next": "16.4.6",
+      "typecheck_exit": 0,
+      "build_exit": 0,
+      "static_pages": 10,
+      "lock_changed_from_previous": false
+    },
+    "sigma_profiles": {
+      "public": 14,
+      "course": 29,
+      "report_candidates": 41
+    },
+    "sigma_public_provenance": {
+      "upstream_external": 2,
+      "upstream_project": 12
+    },
+    "yara_profiles": {
+      "public": 246,
+      "course": 256,
+      "report_candidates": 266
+    },
+    "new_real_sample_scans": 0,
+    "new_real_logs_scanned": 0,
+    "quarantine_candidates_activated": 0,
+    "merge_to_main": false,
+    "push": false,
+    "final_course_acceptance": false,
+    "conflict_files": [
+      "backend/aegisav/behavior.py",
+      "frontend/src/components/behavior-workspace.tsx",
+      "frontend/src/lib/behavior.ts"
+    ],
+    "first_regression_failure": "New DNS positive fixture used a non-matching Image. Corrected to the existing report-supported Lab03-01.exe image; assertions retained. First run 586 passed/1 failed/2 skipped. Final complete run 590 passed/2 skipped includes three additional API profile tests."
+  }
+}

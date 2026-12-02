@@ -1,0 +1,22 @@
+{
+  "argv": [
+    "D:\\AgeisAV_Review_20261130\\.venv\\Scripts\\python.exe",
+    "-B",
+    "-m",
+    "pytest",
+    "backend/tests/test_behavior.py",
+    "backend/tests/test_behavior_api.py",
+    "backend/tests/test_behavior_cli.py",
+    "backend/tests/test_behavior_coverage.py",
+    "backend/tests/test_course_sigma_demo.py",
+    "backend/tests/test_rule_cli.py",
+    "backend/tests/test_source_checkout.py",
+    "-q",
+    "--basetemp=D:\\AgeisAV_Compatibility_20261202\\pytest_baseline",
+    "--junitxml=D:\\AgeisAV_Compatibility_20261202\\baseline_pytest.xml"
+  ],
+  "cwd": "D:\\AgeisAV_Compatibility_20261202\\baseline",
+  "input": "fresh origin/main 49fb037, inert fixtures",
+  "output": "................................................................         [100%]\n============================== warnings summary ===============================\n..\\..\\AgeisAV_Review_20261130\\.venv\\Lib\\site-packages\\starlette\\testclient.py:45\n  D:\\AgeisAV_Review_20261130\\.venv\\Lib\\site-packages\\starlette\\testclient.py:45: DeprecationWarning: The anyio.abc.BlockingPortal alias is deprecated, use anyio.from_thread.BlockingPortal instead.\n    _PortalFactoryType = Callable[[], AbstractContextManager[anyio.abc.BlockingPortal]]\n\n-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html\n-- generated xml file: D:\\AgeisAV_Compatibility_20261202\\baseline_pytest.xml --\n64 passed, 1 warning in 19.87s\n",
+  "exit": 0
+}

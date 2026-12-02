@@ -1,0 +1,568 @@
+{
+  "schema": 1,
+  "baseline": "49fb037e35026583777ae8f654bf28a623e1d886",
+  "baseline_files_verified": 482,
+  "development_branch": "codex/compat-upstream-20261202",
+  "legacy_whole_tree_merged": false,
+  "platform": "Windows",
+  "python": "3.12.10",
+  "real_malware_files_scanned": 0,
+  "real_benign_files_scanned": 10,
+  "real_logs_scanned": 0,
+  "source_profiles": {
+    "yara": {
+      "public": 246,
+      "course": 256,
+      "report_candidates": 266
+    },
+    "sigma": {
+      "public": 14,
+      "course": 29,
+      "report_candidates": 41
+    }
+  },
+  "test_results": {
+    "full_pytest_passed": 590,
+    "skipped": 2,
+    "audit_unit_tests": 66,
+    "frontend_typecheck": "passed",
+    "frontend_build": "passed",
+    "yara_compile": "all three profiles compiled in backend regressions",
+    "final_acceptance": false
+  },
+  "items": [
+    {
+      "priority": "P0",
+      "id": "baseline",
+      "status": "verified",
+      "result": "482 SHA-256 identical; bundle HEAD ea66a72",
+      "implementation_or_evidence": "quality/handoff_reference/SOURCE_MANIFEST.json",
+      "gaps": [],
+      "real_validation": "not_run",
+      "final_acceptance": false
+    },
+    {
+      "priority": "P0",
+      "id": "yara_profiles",
+      "status": "compiled_locally",
+      "result": "246/256/266 compiled; stable assets unchanged this stage",
+      "implementation_or_evidence": "backend/aegisav/yara_engine.py; backend/tests/test_course_profiles_new.py; backend/tests/test_course_yara_profiles.py",
+      "gaps": [
+        "per-rule real sample confirmation"
+      ],
+      "real_validation": "not_run",
+      "final_acceptance": false
+    },
+    {
+      "priority": "P0",
+      "id": "sigma_course",
+      "status": "partial_with_explicit_gaps",
+      "result": "4 screenshot-backed exact-identity Sigma rules; 29 total candidate-profile rules; image-load Event 7 supported; known roster 18 remains incomplete",
+      "implementation_or_evidence": "backend/aegisav/behavior.py; quality/evidence/course_logic_final.log",
+      "gaps": [
+        "Lab03-03/04 disk features",
+        "hrtg discriminative non-hash feature",
+        "Lab07-02 and Lab07-03.dll behavior",
+        "full teacher roster and real files/logs"
+      ],
+      "real_validation": false,
+      "final_acceptance": false
+    },
+    {
+      "priority": "P0",
+      "id": "sigma_public_cli",
+      "status": "partial_with_explicit_gaps",
+      "result": "4 screenshot-backed exact-identity Sigma rules; 29 total candidate-profile rules; image-load Event 7 supported; known roster 18 remains incomplete",
+      "implementation_or_evidence": "quality/evidence/behavior_cli_retry.log; quality/evidence/public_cli_replay/summary.json",
+      "gaps": [
+        "Lab03-03/04 disk features",
+        "hrtg discriminative non-hash feature",
+        "Lab07-02 and Lab07-03.dll behavior",
+        "full teacher roster and real files/logs"
+      ],
+      "real_validation": false,
+      "final_acceptance": false
+    },
+    {
+      "priority": "P0",
+      "id": "sigma_report_candidates",
+      "status": "partial_with_explicit_gaps",
+      "result": "4 screenshot-backed exact-identity Sigma rules; 29 total candidate-profile rules; image-load Event 7 supported; known roster 18 remains incomplete",
+      "implementation_or_evidence": "backend/tests/test_course_profiles_new.py",
+      "gaps": [
+        "Lab03-03/04 disk features",
+        "hrtg discriminative non-hash feature",
+        "Lab07-02 and Lab07-03.dll behavior",
+        "full teacher roster and real files/logs"
+      ],
+      "real_validation": false,
+      "final_acceptance": false
+    },
+    {
+      "priority": "P0",
+      "id": "course_inventory",
+      "status": "partial_with_explicit_gaps",
+      "result": "4 screenshot-backed exact-identity Sigma rules; 29 total candidate-profile rules; image-load Event 7 supported; known roster 18 remains incomplete",
+      "implementation_or_evidence": "DETECTION_COVERAGE.json",
+      "gaps": [
+        "Lab03-03/04 disk features",
+        "hrtg discriminative non-hash feature",
+        "Lab07-02 and Lab07-03.dll behavior",
+        "full teacher roster and real files/logs"
+      ],
+      "real_validation": false,
+      "final_acceptance": false
+    },
+    {
+      "priority": "P0",
+      "id": "frontend",
+      "status": "implemented_tested",
+      "result": "Dark layout retained; actual backend evaluation, errors/abstentions, comparisons, exports, loader benchmark and candidate inventory rendered",
+      "implementation_or_evidence": "frontend/src/components/asset-status.tsx; frontend/src/components/behavior-workspace.tsx",
+      "gaps": [
+        "real malicious confirmation workflows and final user acceptance"
+      ],
+      "real_validation": "benign pilot records displayed",
+      "final_acceptance": false
+    },
+    {
+      "priority": "P0",
+      "id": "dependency_upgrade",
+      "status": "implemented_tested",
+      "result": "545 passed, 2 skipped, 1 warning in 62.38s (0:01:02); Next.js 16.4.6 typecheck/build pass; prior production dependency audit retained because lockfile unchanged",
+      "implementation_or_evidence": "quality/evidence/npm_update.log; quality/evidence/npm_audit.log",
+      "gaps": [
+        "portable/public release manifest review remains separate"
+      ],
+      "real_validation": false,
+      "final_acceptance": false
+    },
+    {
+      "priority": "P0",
+      "id": "evaluation",
+      "status": "implemented_tested",
+      "result": "Frozen bytes, record digests, identities, SHA dedup, labels/source/splits, engine/origin metrics, errors, per-file comparisons, authenticated import/persistence/JSON/CSV export",
+      "implementation_or_evidence": "quality/cohort_eval.py",
+      "gaps": [
+        "1000 unique VirusShare target: 0",
+        "1000 diverse benign target: 10 narrow controls",
+        "independent labels and representative confirmation data"
+      ],
+      "real_validation": "10 signed benign controls; 0 new malicious files",
+      "final_acceptance": false
+    },
+    {
+      "priority": "P0",
+      "id": "documentation",
+      "status": "partial_with_explicit_gaps",
+      "result": "Source, patches, commands, acceptance matrix and handoff exported; no merge/push",
+      "implementation_or_evidence": "quality/TECHNICAL_REPORT.md; quality/USER_GUIDE.md; quality/REPRODUCE.md",
+      "gaps": [
+        "four members and actual roles",
+        "complete teacher scope",
+        "final report/manual with real evaluation evidence"
+      ],
+      "real_validation": false,
+      "final_acceptance": false
+    },
+    {
+      "priority": "P1",
+      "id": "large_file",
+      "status": "budget_and_inert_API_tested",
+      "result": "Prior 41771008-byte harmless PE HTTP200 verified; limits unchanged this stage",
+      "implementation_or_evidence": "backend/aegisav/limits.py; backend/aegisav/api.py; backend/aegisav/scan_worker.py",
+      "gaps": [
+        "real hrtg original scan",
+        "ML-enabled peak memory/cancel/timeout acceptance"
+      ],
+      "real_validation": "not_run",
+      "final_acceptance": false
+    },
+    {
+      "priority": "P1",
+      "id": "rule_admission",
+      "status": "partial_with_explicit_gaps",
+      "result": "973 source-verified YARA / 40 Sigma quarantined, fixed commits/licenses/digests; comments/literals and private/global helpers excluded from count; no automatic activation",
+      "implementation_or_evidence": "quality/RULE_ADMISSION.json",
+      "gaps": [
+        "individual license/applicability review",
+        "Windows PE scope, shared dependencies and namespace conflicts",
+        "real positive and diverse benign confirmation controls",
+        "slow-rule isolation and performance",
+        "explicit approval before stable activation"
+      ],
+      "real_validation": false,
+      "final_acceptance": false,
+      "result_history_before_source_audit": "974 YARA / 40 Sigma quarantined, fixed commits/licenses/digests; private/global helpers excluded from count; no automatic activation"
+    },
+    {
+      "priority": "P1",
+      "id": "performance",
+      "status": "partial_with_explicit_gaps",
+      "result": "Content/version-bound in-process YARA/Sigma reuse; 6-round frozen-input loader comparison, CPU/RSS/P50/P95 and degradation preserved; default off",
+      "implementation_or_evidence": "quality/evidence/behavior_ab.json",
+      "gaps": [
+        "controlled cold/hot end-to-end batches",
+        "representative sizes and formats",
+        "ML-enabled resource and recovery acceptance"
+      ],
+      "real_validation": false,
+      "final_acceptance": false
+    },
+    {
+      "priority": "P1",
+      "id": "full_regression",
+      "status": "implemented_tested",
+      "result": "545 passed, 2 skipped, 1 warning in 62.38s (0:01:02); Next.js 16.4.6 typecheck/build pass; prior production dependency audit retained because lockfile unchanged",
+      "implementation_or_evidence": "quality/evidence/full_pytest.log",
+      "gaps": [
+        "portable/public release manifest review remains separate"
+      ],
+      "real_validation": false,
+      "final_acceptance": false
+    },
+    {
+      "priority": "P2",
+      "id": "other_formats",
+      "status": "deferred",
+      "result": "PE and offline Sysmon remain intended inputs",
+      "implementation_or_evidence": "MISSING_INPUTS.txt",
+      "gaps": [
+        "P0/P1 validation"
+      ],
+      "real_validation": "not_run",
+      "final_acceptance": false
+    }
+  ],
+  "local_review": "HOST_VALIDATION.json",
+  "final_course_acceptance": false,
+  "original_environment_test_results": {
+    "independent_logic_passed": 186,
+    "cli_passed": 4,
+    "full_pytest_collection_errors_at_attempt": 23,
+    "yara_compile": "not_run",
+    "frontend_build": "blocked",
+    "final_acceptance": false
+  },
+  "history_before_next_stage": {
+    "items": [
+      {
+        "priority": "P0",
+        "id": "baseline",
+        "status": "verified",
+        "result": "482 SHA-256 identical; bundle HEAD ea66a72",
+        "implementation_or_evidence": "quality/handoff_reference/SOURCE_MANIFEST.json",
+        "gaps": [],
+        "real_validation": "not_run",
+        "final_acceptance": false
+      },
+      {
+        "priority": "P0",
+        "id": "yara_profiles",
+        "status": "compiled_locally",
+        "result": "YARA-X compiled 246/256/266 on Windows; no real-sample accuracy claim",
+        "implementation_or_evidence": "backend/aegisav/yara_engine.py; backend/tests/test_course_profiles_new.py; backend/tests/test_course_yara_profiles.py",
+        "gaps": [
+          "per-rule real validation"
+        ],
+        "real_validation": "not_run",
+        "final_acceptance": false
+      },
+      {
+        "priority": "P0",
+        "id": "sigma_course",
+        "status": "synthetic_api_regression_passed",
+        "result": "Full regression passed; real worker API returns public/course/report_candidates profiles with 2/17/25 rules",
+        "implementation_or_evidence": "backend/aegisav/behavior.py; quality/evidence/course_logic_final.log",
+        "gaps": [
+          "authentic real logs and representative field coverage"
+        ],
+        "real_validation": "not_run",
+        "final_acceptance": false
+      },
+      {
+        "priority": "P0",
+        "id": "sigma_public_cli",
+        "status": "synthetic_api_regression_passed",
+        "result": "Full regression passed; real worker API returns public/course/report_candidates profiles with 2/17/25 rules",
+        "implementation_or_evidence": "quality/evidence/behavior_cli_retry.log; quality/evidence/public_cli_replay/summary.json",
+        "gaps": [
+          "authentic real logs and representative field coverage"
+        ],
+        "real_validation": "not_run",
+        "final_acceptance": false
+      },
+      {
+        "priority": "P0",
+        "id": "sigma_report_candidates",
+        "status": "synthetic_api_regression_passed",
+        "result": "Full regression passed; real worker API returns public/course/report_candidates profiles with 2/17/25 rules",
+        "implementation_or_evidence": "backend/tests/test_course_profiles_new.py",
+        "gaps": [
+          "authentic real logs and representative field coverage"
+        ],
+        "real_validation": "not_run",
+        "final_acceptance": false
+      },
+      {
+        "priority": "P0",
+        "id": "course_inventory",
+        "status": "partial",
+        "result": "18 known names; complete range unknown",
+        "implementation_or_evidence": "DETECTION_COVERAGE.json",
+        "gaps": [
+          "remaining Lab roster",
+          "sample bytes/logs",
+          "missing rules"
+        ],
+        "real_validation": "not_run",
+        "final_acceptance": false
+      },
+      {
+        "priority": "P0",
+        "id": "frontend",
+        "status": "built_and_previewed",
+        "result": "Typecheck and production export passed; dark dashboard, coverage login reload and filters verified",
+        "implementation_or_evidence": "frontend/src/components/asset-status.tsx; frontend/src/components/behavior-workspace.tsx",
+        "gaps": [
+          "target-machine and real-sample workflow acceptance"
+        ],
+        "real_validation": "not_run",
+        "final_acceptance": false
+      },
+      {
+        "priority": "P0",
+        "id": "dependency_upgrade",
+        "status": "verified_locally",
+        "result": "Next.js 16.4.6 via official npm; fresh ci, typecheck, build; official production audit total=0",
+        "implementation_or_evidence": "quality/evidence/npm_update.log; quality/evidence/npm_audit.log",
+        "gaps": [],
+        "real_validation": "not_run",
+        "final_acceptance": false
+      },
+      {
+        "priority": "P0",
+        "id": "evaluation",
+        "status": "implemented_unvalidated",
+        "result": "local cohort tool; no fresh samples",
+        "implementation_or_evidence": "quality/cohort_eval.py",
+        "gaps": [
+          "VirusShare, benign, labels, actual scan",
+          "directory import/near duplicate and full metrics verification"
+        ],
+        "real_validation": "not_run",
+        "final_acceptance": false
+      },
+      {
+        "priority": "P0",
+        "id": "documentation",
+        "status": "candidate",
+        "result": "editable technical report, manual, reproducibility",
+        "implementation_or_evidence": "quality/TECHNICAL_REPORT.md; quality/USER_GUIDE.md; quality/REPRODUCE.md",
+        "gaps": [
+          "member identities and real evidence",
+          "submission-format final versions"
+        ],
+        "real_validation": "not_run",
+        "final_acceptance": false
+      },
+      {
+        "priority": "P1",
+        "id": "large_file",
+        "status": "implemented_budget_tests_passed",
+        "result": "16/32 default; 48/64 candidate; fuzzy abstains beyond 16",
+        "implementation_or_evidence": "backend/aegisav/limits.py; backend/aegisav/api.py; backend/aegisav/scan_worker.py",
+        "gaps": [
+          "real 41,771,008-byte hrtg scan",
+          "end-to-end benign large fixture",
+          "memory/cancel/timeout"
+        ],
+        "real_validation": "not_run",
+        "final_acceptance": false
+      },
+      {
+        "priority": "P1",
+        "id": "rule_admission",
+        "status": "partial",
+        "result": "existing public 246 YARA, 2 Sigma; 0 fresh additions",
+        "implementation_or_evidence": "quality/RULE_ADMISSION.json",
+        "gaps": [
+          "new upstream provenance and admission"
+        ],
+        "real_validation": "not_run",
+        "final_acceptance": false
+      },
+      {
+        "priority": "P1",
+        "id": "performance",
+        "status": "synthetic_partial",
+        "result": "25 iterations per configuration; no overall speedup claim",
+        "implementation_or_evidence": "quality/evidence/behavior_ab.json",
+        "gaps": [
+          "end-to-end, CPU, memory, cold/hot, real files"
+        ],
+        "real_validation": "not_run",
+        "final_acceptance": false
+      },
+      {
+        "priority": "P1",
+        "id": "full_regression",
+        "status": "blocked",
+        "result": "23 collection errors before later YARA test addition; dependencies absent",
+        "implementation_or_evidence": "quality/evidence/full_pytest.log",
+        "gaps": [
+          "full regression on locked dependencies",
+          "release build"
+        ],
+        "real_validation": "not_run",
+        "final_acceptance": false
+      },
+      {
+        "priority": "P2",
+        "id": "other_formats",
+        "status": "deferred",
+        "result": "PE and offline Sysmon remain intended inputs",
+        "implementation_or_evidence": "MISSING_INPUTS.txt",
+        "gaps": [
+          "P0/P1 validation"
+        ],
+        "real_validation": "not_run",
+        "final_acceptance": false
+      }
+    ],
+    "test_results": {
+      "full_pytest_passed": 518,
+      "skipped": 2,
+      "windows_encoding_tests_passed": 170,
+      "yara_compile": "all_3_profiles_passed",
+      "frontend_build": "passed",
+      "production_audit_vulnerabilities": 0,
+      "final_acceptance": false
+    }
+  },
+  "current_stage": "2026-12-01 evidence/quality increment",
+  "acceptance_matrix": "ACCEPTANCE_MATRIX.json",
+  "previous_execution_environment": {
+    "platform": "Linux-6.18.57-x86_64-with-glibc2.41",
+    "python": "3.13.5 (main, Jul 15 2026, 20:25:40) [GCC 14.2.0]",
+    "branch": "codex/course-complete-on-latest"
+  },
+  "offline_admission_review": {
+    "stage": "2026-12-01 Windows source-bound admission review",
+    "input_source_files_verified": 968,
+    "previous_local_source_files_verified": 958,
+    "input_unit_tests": 40,
+    "audit_unit_tests": 66,
+    "added_local_regression_tests": 26,
+    "focused_backend_tests": 191,
+    "warnings": 1,
+    "full_545_test_regression_rerun": false,
+    "environment": "Windows-11-10.0.26200-SP0; Python 3.12.10",
+    "new_real_malware_scans": 0,
+    "new_real_benign_scans": 0,
+    "new_real_logs_scanned": 0,
+    "public_yara_candidates_source_verified": 973,
+    "public_sigma_candidates": 40,
+    "new_public_rules_admitted": 0,
+    "final_acceptance": false,
+    "audit_evidence": "quality/evidence/admission_review/local/modified_tests_final.log",
+    "focused_evidence": "quality/evidence/admission_review/local/focused_pytest.log",
+    "coverage_evidence": "quality/evidence/admission_review/local/coverage_audit.json",
+    "admission_evidence": "quality/evidence/admission_review/local/admission_audit.json",
+    "correction": "quality/evidence/admission_review/local/COUNT_CORRECTION.json",
+    "history_note": "Input Linux40 and previous Windows545/2 are historical records, not this run. No current engine readiness assertion."
+  },
+  "offline_admission_review_history": {
+    "stage": "2026-12-01 offline admission and coverage audit",
+    "input_manifest_verified_files": 957,
+    "new_unit_tests_passed": 25,
+    "existing_audit_unit_tests_passed": 15,
+    "new_real_malware_scans": 0,
+    "new_real_benign_scans": 0,
+    "new_real_logs_scanned": 0,
+    "full_regression_rerun": false,
+    "new_public_rules_admitted": 0,
+    "evidence": "quality/evidence/admission_review/unit_tests.log",
+    "details": "quality/next_stage/ADMISSION_REVIEW.md",
+    "environment": "Linux-6.18.57-x86_64-with-glibc2.41; 3.13.5",
+    "final_acceptance": false
+  },
+  "baseline_before_compatibility": "ea66a72b13d1ebb40fb986e8d398dbdb9c80708f",
+  "compatibility_20261202": {
+    "date": "2026-12-02",
+    "branch": "codex/compat-upstream-20261202",
+    "upstream": "49fb037e35026583777ae8f654bf28a623e1d886",
+    "previous_upstream": "ea66a72b13d1ebb40fb986e8d398dbdb9c80708f",
+    "previous_source_sha256": "889dff5742ac016b4415ac864e50e4592619e792bdc487e8981dc9609766a057",
+    "full_backend": {
+      "passed": 590,
+      "skipped": 2,
+      "warnings": 1,
+      "elapsed_seconds": 57.45,
+      "exit": 0
+    },
+    "audit_unittest": {
+      "passed": 66,
+      "elapsed_seconds": 10.303,
+      "exit": 0
+    },
+    "upstream_baseline": {
+      "passed": 64,
+      "elapsed_seconds": 19.87,
+      "exit": 0
+    },
+    "frontend": {
+      "next": "16.4.6",
+      "typecheck_exit": 0,
+      "build_exit": 0,
+      "static_pages": 10,
+      "lock_changed_from_previous": false
+    },
+    "sigma_profiles": {
+      "public": 14,
+      "course": 29,
+      "report_candidates": 41
+    },
+    "sigma_public_provenance": {
+      "upstream_external": 2,
+      "upstream_project": 12
+    },
+    "yara_profiles": {
+      "public": 246,
+      "course": 256,
+      "report_candidates": 266
+    },
+    "new_real_sample_scans": 0,
+    "new_real_logs_scanned": 0,
+    "quarantine_candidates_activated": 0,
+    "merge_to_main": false,
+    "push": false,
+    "final_course_acceptance": false,
+    "conflict_files": [
+      "backend/aegisav/behavior.py",
+      "frontend/src/components/behavior-workspace.tsx",
+      "frontend/src/lib/behavior.ts"
+    ],
+    "first_regression_failure": "New DNS positive fixture used a non-matching Image. Corrected to the existing report-supported Lab03-01.exe image; assertions retained. First run 586 passed/1 failed/2 skipped. Final complete run 590 passed/2 skipped includes three additional API profile tests."
+  },
+  "source_profiles_before_compatibility": {
+    "yara": {
+      "public": 246,
+      "course": 256,
+      "report_candidates": 266
+    },
+    "sigma": {
+      "public": 2,
+      "course": 17,
+      "report_candidates": 29
+    }
+  },
+  "test_results_before_compatibility": {
+    "full_pytest_passed": 545,
+    "skipped": 2,
+    "increment_unit_tests": 15,
+    "frontend_build": "passed",
+    "yara_compile": "previous 246/256/266 retained; unchanged source",
+    "final_acceptance": false
+  }
+}

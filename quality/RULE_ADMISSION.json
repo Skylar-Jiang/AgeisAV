@@ -1,0 +1,776 @@
+{
+  "schema": 1,
+  "public_yara_existing": 246,
+  "public_sigma_existing": 14,
+  "new_upstream_collected": {
+    "yara": 973,
+    "sigma": 40
+  },
+  "new_upstream_enabled": 0,
+  "new_detection_contribution": null,
+  "candidate_targets": {
+    "yara": [
+      500,
+      1000
+    ],
+    "sigma": [
+      30,
+      50
+    ]
+  },
+  "stages": [
+    "source_license_revision_digest",
+    "dedup",
+    "compile_or_semantics",
+    "positive_negative",
+    "benign_scan",
+    "performance",
+    "enable"
+  ],
+  "blocked": "New public candidates are collected and screened only; independent real positives, representative negative controls, scope/license review, and performance approval remain pending.",
+  "course_yara": [
+    {
+      "id": "PMA_Feature_Lab01_01_DLL",
+      "profile": "course",
+      "status": "declaration_metadata_checked",
+      "source": "course:pma_lab01_yara/rules/pma_lab01_optimized.yar",
+      "kind": "sample_feature"
+    },
+    {
+      "id": "PMA_Feature_Lab01_01_EXE",
+      "profile": "course",
+      "status": "declaration_metadata_checked",
+      "source": "course:pma_lab01_yara/rules/pma_lab01_optimized.yar",
+      "kind": "sample_feature"
+    },
+    {
+      "id": "PMA_Feature_Lab01_02_UPX",
+      "profile": "course",
+      "status": "declaration_metadata_checked",
+      "source": "course:pma_lab01_yara/rules/pma_lab01_optimized.yar",
+      "kind": "sample_feature"
+    },
+    {
+      "id": "PMA_Feature_Lab01_03_FSG",
+      "profile": "course",
+      "status": "declaration_metadata_checked",
+      "source": "course:pma_lab01_yara/rules/pma_lab01_optimized.yar",
+      "kind": "sample_feature"
+    },
+    {
+      "id": "PMA_Feature_Lab01_04",
+      "profile": "course",
+      "status": "declaration_metadata_checked",
+      "source": "course:pma_lab01_yara/rules/pma_lab01_optimized.yar",
+      "kind": "sample_feature"
+    },
+    {
+      "id": "Course_Identity_Extra1",
+      "profile": "course",
+      "status": "declaration_metadata_checked",
+      "source": "course:sigma_lab/evidence/hash_paragraph_263.png",
+      "kind": "exact_identity"
+    },
+    {
+      "id": "Course_Identity_Extra2",
+      "profile": "course",
+      "status": "declaration_metadata_checked",
+      "source": "course:sigma_lab/evidence/hash_paragraph_338.png",
+      "kind": "exact_identity"
+    },
+    {
+      "id": "Course_Identity_Extra3",
+      "profile": "course",
+      "status": "declaration_metadata_checked",
+      "source": "course:sigma_lab/evidence/hash_paragraph_410.png",
+      "kind": "exact_identity"
+    },
+    {
+      "id": "Course_Identity_Extra4",
+      "profile": "course",
+      "status": "declaration_metadata_checked",
+      "source": "course:sigma_lab/evidence/hash_paragraph_495.png",
+      "kind": "exact_identity"
+    },
+    {
+      "id": "Course_Identity_Extra5",
+      "profile": "course",
+      "status": "declaration_metadata_checked",
+      "source": "course:sigma_lab/evidence/hash_paragraph_572.png",
+      "kind": "exact_identity"
+    },
+    {
+      "id": "PMA_Feature_Lab03_01",
+      "profile": "report_candidates",
+      "status": "declaration_metadata_checked",
+      "source": "course:uploaded/lab3#pp.8–9, 16–19",
+      "kind": "sample_feature"
+    },
+    {
+      "id": "PMA_Feature_Lab03_02",
+      "profile": "report_candidates",
+      "status": "declaration_metadata_checked",
+      "source": "course:uploaded/lab3#pp.20, 23, 27–30",
+      "kind": "sample_feature"
+    },
+    {
+      "id": "PMA_Feature_Lab07_01",
+      "profile": "report_candidates",
+      "status": "declaration_metadata_checked",
+      "source": "course:uploaded/lab7#pp.12–24; Lab1 section 1.4",
+      "kind": "sample_feature"
+    },
+    {
+      "id": "PMA_Feature_Lab07_02",
+      "profile": "report_candidates",
+      "status": "declaration_metadata_checked",
+      "source": "course:uploaded/lab7#section 3.3; Lab1 section 1.5",
+      "kind": "sample_feature"
+    },
+    {
+      "id": "PMA_Feature_Lab07_03_EXE",
+      "profile": "report_candidates",
+      "status": "declaration_metadata_checked",
+      "source": "course:uploaded/lab7#section 3.4 Q1; Lab1 section 1.3",
+      "kind": "sample_feature"
+    },
+    {
+      "id": "PMA_Feature_Lab07_03_DLL",
+      "profile": "report_candidates",
+      "status": "declaration_metadata_checked",
+      "source": "course:uploaded/lab7#section 3.4 Q2–3",
+      "kind": "sample_feature"
+    },
+    {
+      "id": "Course_Feature_Extra1",
+      "profile": "report_candidates",
+      "status": "declaration_metadata_checked",
+      "source": "course:uploaded/lab1#section 2.1; Strings analysis",
+      "kind": "sample_feature"
+    },
+    {
+      "id": "Course_Feature_Extra3",
+      "profile": "report_candidates",
+      "status": "declaration_metadata_checked",
+      "source": "course:uploaded/lab1#section 2.3; Strings analysis",
+      "kind": "sample_feature"
+    },
+    {
+      "id": "Course_Feature_Extra4",
+      "profile": "report_candidates",
+      "status": "declaration_metadata_checked",
+      "source": "course:uploaded/lab1#section 2.4; Strings analysis",
+      "kind": "sample_feature"
+    },
+    {
+      "id": "Course_Feature_Extra5",
+      "profile": "report_candidates",
+      "status": "declaration_metadata_checked",
+      "source": "course:uploaded/lab1#section 2.5; Strings analysis",
+      "kind": "sample_feature"
+    }
+  ],
+  "course_sigma": [
+    {
+      "id": "177acd85-2c6b-4b6e-9e67-262c2538df40",
+      "profile": "course",
+      "status": "synthetic_validated",
+      "source": "course:rules/proc_creation_sample_1_sha256.yml"
+    },
+    {
+      "id": "86efdab4-d302-4559-a4a1-2f07de0ad1b3",
+      "profile": "course",
+      "status": "synthetic_validated",
+      "source": "course:rules/proc_creation_sample_2_sha256.yml"
+    },
+    {
+      "id": "441705d7-fde5-442e-889c-82ca8f4e9a5e",
+      "profile": "course",
+      "status": "synthetic_validated",
+      "source": "course:rules/proc_creation_sample_3_sha256.yml"
+    },
+    {
+      "id": "a606560a-2c07-4af7-a0e6-2bb67c57f58c",
+      "profile": "course",
+      "status": "synthetic_validated",
+      "source": "course:rules/proc_creation_sample_4_sha256.yml"
+    },
+    {
+      "id": "48b4e5eb-60fe-4be9-a4d4-c49db138b220",
+      "profile": "course",
+      "status": "synthetic_validated",
+      "source": "course:rules/proc_creation_sample_5_sha256.yml"
+    },
+    {
+      "id": "e3abfaf1-6d26-4b2a-97b4-b4b223c2032d",
+      "profile": "course",
+      "status": "synthetic_validated",
+      "source": "course:rules/file_event_wannacryptor_components.yml"
+    },
+    {
+      "id": "0b06abcd-383d-4ce0-927a-c2cdbb8a425f",
+      "profile": "course",
+      "status": "synthetic_validated",
+      "source": "course:rules/file_event_bug32_components.yml"
+    },
+    {
+      "id": "31889cd8-6603-4997-b81c-d70e1dd468fc",
+      "profile": "course",
+      "status": "synthetic_validated",
+      "source": "course:rules/registry_set_bug32_winlogon_shell.yml"
+    },
+    {
+      "id": "01a291aa-e155-4116-98f5-f3832a357634",
+      "profile": "course",
+      "status": "synthetic_validated",
+      "source": "course:rules/file_event_yhzll_syste2.yml"
+    },
+    {
+      "id": "aabd062d-4424-4617-9889-48ab9d343c7e",
+      "profile": "course",
+      "status": "synthetic_validated",
+      "source": "course:rules/registry_set_yhzll_syste2_run.yml"
+    },
+    {
+      "id": "1ebe8559-67cf-4d82-8894-5fddb8327972",
+      "profile": "course",
+      "status": "synthetic_validated",
+      "source": "course:rules/file_event_bossdamajor_components.yml"
+    },
+    {
+      "id": "52bc8c94-2d72-4f9f-a653-15588ed30913",
+      "profile": "course",
+      "status": "synthetic_validated",
+      "source": "course:rules/registry_set_bossdamajor_winlogon_shell.yml"
+    },
+    {
+      "id": "2d09b377-1f1f-4e2f-86f5-5f5d973a749c",
+      "profile": "course",
+      "status": "synthetic_validated",
+      "source": "course:rules/registry_set_shared_restrictive_policies.yml"
+    },
+    {
+      "id": "4e400e54-1f5e-4bd3-b923-fde1869e3fb6",
+      "profile": "course",
+      "status": "synthetic_validated",
+      "source": "course:rules/proc_creation_shared_forced_taskkill.yml"
+    },
+    {
+      "id": "ce56ac75-9f95-44ec-a916-8316c9291ac0",
+      "profile": "course",
+      "status": "synthetic_validated",
+      "source": "course:rules/proc_creation_bug32_bossdamajor_scripts.yml"
+    },
+    {
+      "id": "f1a7a004-bf28-5a50-94cd-497a09cfb163",
+      "profile": "report_candidates",
+      "status": "synthetic_selector_controls_passed",
+      "source": "course:uploaded/lab3#pp.16–19"
+    },
+    {
+      "id": "6276dd4f-aab6-55bb-bdbf-195c802ec42b",
+      "profile": "report_candidates",
+      "status": "synthetic_selector_controls_passed",
+      "source": "course:uploaded/lab3#pp.17–19"
+    },
+    {
+      "id": "332213c4-c730-5d0b-bd2f-101c5b1e5b30",
+      "profile": "report_candidates",
+      "status": "synthetic_selector_controls_passed",
+      "source": "course:uploaded/lab3#pp.27–29"
+    },
+    {
+      "id": "194d3496-3ed9-5ca1-9633-3f3e4b11a7df",
+      "profile": "report_candidates",
+      "status": "synthetic_selector_controls_passed",
+      "source": "course:uploaded/lab3#pp.33–40"
+    },
+    {
+      "id": "d7dcfbc5-7d50-528a-9bba-de8364b7f8ef",
+      "profile": "report_candidates",
+      "status": "synthetic_selector_controls_passed",
+      "source": "course:uploaded/lab3#pp.44–54"
+    },
+    {
+      "id": "3123137e-c17d-50f2-bc97-27edbed71118",
+      "profile": "report_candidates",
+      "status": "synthetic_selector_controls_passed",
+      "source": "course:uploaded/lab7#section 3.4 Q1, figures 83–86"
+    },
+    {
+      "id": "c99d5587-7b93-5847-8688-e9010a617df1",
+      "profile": "report_candidates",
+      "status": "synthetic_selector_controls_passed",
+      "source": "course:uploaded/lab7#pp.15–22"
+    },
+    {
+      "id": "55ba11ba-be76-51ac-b0c2-b884c73de50b",
+      "profile": "report_candidates",
+      "status": "synthetic_selector_controls_passed",
+      "source": "course:uploaded/lab3#p.19"
+    },
+    {
+      "id": "232cae0e-0eb4-5482-becd-06de8f65d349",
+      "profile": "report_candidates",
+      "status": "historical_screenshot_identity_synthetic_validated",
+      "source": "course:report_identities/66_image8.png",
+      "kind": "sample_identity"
+    },
+    {
+      "id": "4bca3c55-b5e7-55a0-9508-9a703b5e87e5",
+      "profile": "report_candidates",
+      "status": "historical_screenshot_identity_synthetic_validated",
+      "source": "course:report_identities/131_image31.png",
+      "kind": "sample_identity"
+    },
+    {
+      "id": "526d1539-5a1a-5ddc-8f09-245bf1fdeba2",
+      "profile": "report_candidates",
+      "status": "historical_screenshot_identity_synthetic_validated",
+      "source": "course:report_identities/174_image51.png",
+      "kind": "sample_identity"
+    },
+    {
+      "id": "9b027fef-5579-5356-b2b3-c3e942987fa2",
+      "profile": "report_candidates",
+      "status": "historical_screenshot_identity_synthetic_validated",
+      "source": "course:report_identities/204_image64.png",
+      "kind": "sample_identity"
+    }
+  ],
+  "previous_stage": {
+    "schema": 1,
+    "public_yara_existing": 246,
+    "public_sigma_existing": 2,
+    "new_upstream_collected": 0,
+    "new_upstream_enabled": 0,
+    "new_detection_contribution": null,
+    "candidate_targets": {
+      "yara": [
+        500,
+        1000
+      ],
+      "sigma": [
+        30,
+        50
+      ]
+    },
+    "stages": [
+      "source_license_revision_digest",
+      "dedup",
+      "compile_or_semantics",
+      "positive_negative",
+      "benign_scan",
+      "performance",
+      "enable"
+    ],
+    "blocked": "No external registry/source download available; no new corpus; original rules unchanged",
+    "course_yara": [
+      {
+        "id": "PMA_Feature_Lab01_01_DLL",
+        "profile": "course",
+        "status": "declaration_metadata_checked",
+        "source": "course:pma_lab01_yara/rules/pma_lab01_optimized.yar",
+        "kind": "sample_feature"
+      },
+      {
+        "id": "PMA_Feature_Lab01_01_EXE",
+        "profile": "course",
+        "status": "declaration_metadata_checked",
+        "source": "course:pma_lab01_yara/rules/pma_lab01_optimized.yar",
+        "kind": "sample_feature"
+      },
+      {
+        "id": "PMA_Feature_Lab01_02_UPX",
+        "profile": "course",
+        "status": "declaration_metadata_checked",
+        "source": "course:pma_lab01_yara/rules/pma_lab01_optimized.yar",
+        "kind": "sample_feature"
+      },
+      {
+        "id": "PMA_Feature_Lab01_03_FSG",
+        "profile": "course",
+        "status": "declaration_metadata_checked",
+        "source": "course:pma_lab01_yara/rules/pma_lab01_optimized.yar",
+        "kind": "sample_feature"
+      },
+      {
+        "id": "PMA_Feature_Lab01_04",
+        "profile": "course",
+        "status": "declaration_metadata_checked",
+        "source": "course:pma_lab01_yara/rules/pma_lab01_optimized.yar",
+        "kind": "sample_feature"
+      },
+      {
+        "id": "Course_Identity_Extra1",
+        "profile": "course",
+        "status": "declaration_metadata_checked",
+        "source": "course:sigma_lab/evidence/hash_paragraph_263.png",
+        "kind": "exact_identity"
+      },
+      {
+        "id": "Course_Identity_Extra2",
+        "profile": "course",
+        "status": "declaration_metadata_checked",
+        "source": "course:sigma_lab/evidence/hash_paragraph_338.png",
+        "kind": "exact_identity"
+      },
+      {
+        "id": "Course_Identity_Extra3",
+        "profile": "course",
+        "status": "declaration_metadata_checked",
+        "source": "course:sigma_lab/evidence/hash_paragraph_410.png",
+        "kind": "exact_identity"
+      },
+      {
+        "id": "Course_Identity_Extra4",
+        "profile": "course",
+        "status": "declaration_metadata_checked",
+        "source": "course:sigma_lab/evidence/hash_paragraph_495.png",
+        "kind": "exact_identity"
+      },
+      {
+        "id": "Course_Identity_Extra5",
+        "profile": "course",
+        "status": "declaration_metadata_checked",
+        "source": "course:sigma_lab/evidence/hash_paragraph_572.png",
+        "kind": "exact_identity"
+      },
+      {
+        "id": "PMA_Feature_Lab03_01",
+        "profile": "report_candidates",
+        "status": "declaration_metadata_checked",
+        "source": "course:uploaded/lab3#pp.8–9, 16–19",
+        "kind": "sample_feature"
+      },
+      {
+        "id": "PMA_Feature_Lab03_02",
+        "profile": "report_candidates",
+        "status": "declaration_metadata_checked",
+        "source": "course:uploaded/lab3#pp.20, 23, 27–30",
+        "kind": "sample_feature"
+      },
+      {
+        "id": "PMA_Feature_Lab07_01",
+        "profile": "report_candidates",
+        "status": "declaration_metadata_checked",
+        "source": "course:uploaded/lab7#pp.12–24; Lab1 section 1.4",
+        "kind": "sample_feature"
+      },
+      {
+        "id": "PMA_Feature_Lab07_02",
+        "profile": "report_candidates",
+        "status": "declaration_metadata_checked",
+        "source": "course:uploaded/lab7#section 3.3; Lab1 section 1.5",
+        "kind": "sample_feature"
+      },
+      {
+        "id": "PMA_Feature_Lab07_03_EXE",
+        "profile": "report_candidates",
+        "status": "declaration_metadata_checked",
+        "source": "course:uploaded/lab7#section 3.4 Q1; Lab1 section 1.3",
+        "kind": "sample_feature"
+      },
+      {
+        "id": "PMA_Feature_Lab07_03_DLL",
+        "profile": "report_candidates",
+        "status": "declaration_metadata_checked",
+        "source": "course:uploaded/lab7#section 3.4 Q2–3",
+        "kind": "sample_feature"
+      },
+      {
+        "id": "Course_Feature_Extra1",
+        "profile": "report_candidates",
+        "status": "declaration_metadata_checked",
+        "source": "course:uploaded/lab1#section 2.1; Strings analysis",
+        "kind": "sample_feature"
+      },
+      {
+        "id": "Course_Feature_Extra3",
+        "profile": "report_candidates",
+        "status": "declaration_metadata_checked",
+        "source": "course:uploaded/lab1#section 2.3; Strings analysis",
+        "kind": "sample_feature"
+      },
+      {
+        "id": "Course_Feature_Extra4",
+        "profile": "report_candidates",
+        "status": "declaration_metadata_checked",
+        "source": "course:uploaded/lab1#section 2.4; Strings analysis",
+        "kind": "sample_feature"
+      },
+      {
+        "id": "Course_Feature_Extra5",
+        "profile": "report_candidates",
+        "status": "declaration_metadata_checked",
+        "source": "course:uploaded/lab1#section 2.5; Strings analysis",
+        "kind": "sample_feature"
+      }
+    ],
+    "course_sigma": [
+      {
+        "id": "177acd85-2c6b-4b6e-9e67-262c2538df40",
+        "profile": "course",
+        "status": "synthetic_validated",
+        "source": "course:rules/proc_creation_sample_1_sha256.yml"
+      },
+      {
+        "id": "86efdab4-d302-4559-a4a1-2f07de0ad1b3",
+        "profile": "course",
+        "status": "synthetic_validated",
+        "source": "course:rules/proc_creation_sample_2_sha256.yml"
+      },
+      {
+        "id": "441705d7-fde5-442e-889c-82ca8f4e9a5e",
+        "profile": "course",
+        "status": "synthetic_validated",
+        "source": "course:rules/proc_creation_sample_3_sha256.yml"
+      },
+      {
+        "id": "a606560a-2c07-4af7-a0e6-2bb67c57f58c",
+        "profile": "course",
+        "status": "synthetic_validated",
+        "source": "course:rules/proc_creation_sample_4_sha256.yml"
+      },
+      {
+        "id": "48b4e5eb-60fe-4be9-a4d4-c49db138b220",
+        "profile": "course",
+        "status": "synthetic_validated",
+        "source": "course:rules/proc_creation_sample_5_sha256.yml"
+      },
+      {
+        "id": "e3abfaf1-6d26-4b2a-97b4-b4b223c2032d",
+        "profile": "course",
+        "status": "synthetic_validated",
+        "source": "course:rules/file_event_wannacryptor_components.yml"
+      },
+      {
+        "id": "0b06abcd-383d-4ce0-927a-c2cdbb8a425f",
+        "profile": "course",
+        "status": "synthetic_validated",
+        "source": "course:rules/file_event_bug32_components.yml"
+      },
+      {
+        "id": "31889cd8-6603-4997-b81c-d70e1dd468fc",
+        "profile": "course",
+        "status": "synthetic_validated",
+        "source": "course:rules/registry_set_bug32_winlogon_shell.yml"
+      },
+      {
+        "id": "01a291aa-e155-4116-98f5-f3832a357634",
+        "profile": "course",
+        "status": "synthetic_validated",
+        "source": "course:rules/file_event_yhzll_syste2.yml"
+      },
+      {
+        "id": "aabd062d-4424-4617-9889-48ab9d343c7e",
+        "profile": "course",
+        "status": "synthetic_validated",
+        "source": "course:rules/registry_set_yhzll_syste2_run.yml"
+      },
+      {
+        "id": "1ebe8559-67cf-4d82-8894-5fddb8327972",
+        "profile": "course",
+        "status": "synthetic_validated",
+        "source": "course:rules/file_event_bossdamajor_components.yml"
+      },
+      {
+        "id": "52bc8c94-2d72-4f9f-a653-15588ed30913",
+        "profile": "course",
+        "status": "synthetic_validated",
+        "source": "course:rules/registry_set_bossdamajor_winlogon_shell.yml"
+      },
+      {
+        "id": "2d09b377-1f1f-4e2f-86f5-5f5d973a749c",
+        "profile": "course",
+        "status": "synthetic_validated",
+        "source": "course:rules/registry_set_shared_restrictive_policies.yml"
+      },
+      {
+        "id": "4e400e54-1f5e-4bd3-b923-fde1869e3fb6",
+        "profile": "course",
+        "status": "synthetic_validated",
+        "source": "course:rules/proc_creation_shared_forced_taskkill.yml"
+      },
+      {
+        "id": "ce56ac75-9f95-44ec-a916-8316c9291ac0",
+        "profile": "course",
+        "status": "synthetic_validated",
+        "source": "course:rules/proc_creation_bug32_bossdamajor_scripts.yml"
+      },
+      {
+        "id": "f1a7a004-bf28-5a50-94cd-497a09cfb163",
+        "profile": "report_candidates",
+        "status": "synthetic_selector_controls_passed",
+        "source": "course:uploaded/lab3#pp.16–19"
+      },
+      {
+        "id": "6276dd4f-aab6-55bb-bdbf-195c802ec42b",
+        "profile": "report_candidates",
+        "status": "synthetic_selector_controls_passed",
+        "source": "course:uploaded/lab3#pp.17–19"
+      },
+      {
+        "id": "332213c4-c730-5d0b-bd2f-101c5b1e5b30",
+        "profile": "report_candidates",
+        "status": "synthetic_selector_controls_passed",
+        "source": "course:uploaded/lab3#pp.27–29"
+      },
+      {
+        "id": "194d3496-3ed9-5ca1-9633-3f3e4b11a7df",
+        "profile": "report_candidates",
+        "status": "synthetic_selector_controls_passed",
+        "source": "course:uploaded/lab3#pp.33–40"
+      },
+      {
+        "id": "d7dcfbc5-7d50-528a-9bba-de8364b7f8ef",
+        "profile": "report_candidates",
+        "status": "synthetic_selector_controls_passed",
+        "source": "course:uploaded/lab3#pp.44–54"
+      },
+      {
+        "id": "3123137e-c17d-50f2-bc97-27edbed71118",
+        "profile": "report_candidates",
+        "status": "synthetic_selector_controls_passed",
+        "source": "course:uploaded/lab7#section 3.4 Q1, figures 83–86"
+      },
+      {
+        "id": "c99d5587-7b93-5847-8688-e9010a617df1",
+        "profile": "report_candidates",
+        "status": "synthetic_selector_controls_passed",
+        "source": "course:uploaded/lab7#pp.15–22"
+      },
+      {
+        "id": "55ba11ba-be76-51ac-b0c2-b884c73de50b",
+        "profile": "report_candidates",
+        "status": "synthetic_selector_controls_passed",
+        "source": "course:uploaded/lab3#p.19"
+      }
+    ]
+  },
+  "current_screening": {
+    "rule_files": 278,
+    "screened_only_files": 268,
+    "not_admitted_files": 10,
+    "screened_detection_declarations": {
+      "yara": 879,
+      "sigma": 40
+    },
+    "negative_controls": "Installed Microsoft-signed notepad.exe and cmd.exe; no candidate hits observed; not a representative FPR study",
+    "positive_controls": "Synthetic literal/selector witnesses only, incomplete per-rule coverage; no real positive corpus"
+  },
+  "inventory": "quality/public_candidates/INVENTORY.json",
+  "screening": "quality/evidence/next_stage/public_screening.json",
+  "counting": "Source-verified declarations excluding comments/literals and private/global helpers; files != detection declarations",
+  "sigma_balance": {
+    "process_creation": 8,
+    "image_load": 8,
+    "file_event": 8,
+    "registry_set": 8,
+    "dns_query": 8
+  },
+  "default_activation": false,
+  "remaining": [
+    "individual license/applicability review",
+    "Windows PE scope, shared dependencies and namespace conflicts",
+    "real positive and diverse benign confirmation controls",
+    "slow-rule isolation and performance",
+    "explicit approval before stable activation"
+  ],
+  "per_rule_audit": "quality/evidence/compatibility/20261202/admission_audit.json",
+  "declaration_audit_summary": {
+    "sigma": {
+      "files": 40,
+      "declarations": 40,
+      "screened_files": 40,
+      "screened_declarations": 40,
+      "failed_files": 0,
+      "failed_declarations": 0,
+      "synthetic_positive_declarations": 24,
+      "narrow_negative_hit_declarations": 0,
+      "admitted": 0,
+      "blocker_counts": {
+        "individual_license_and_scope_review": 40,
+        "independent_real_positive_evidence": 40,
+        "representative_negative_evidence": 40,
+        "end_to_end_performance": 40,
+        "explicit_admission_approval": 40,
+        "no_synthetic_positive_observed": 16
+      }
+    },
+    "yara": {
+      "files": 238,
+      "declarations": 973,
+      "screened_files": 228,
+      "screened_declarations": 879,
+      "failed_files": 10,
+      "failed_declarations": 94,
+      "synthetic_positive_declarations": 305,
+      "narrow_negative_hit_declarations": 0,
+      "admitted": 0,
+      "blocker_counts": {
+        "individual_license_and_scope_review": 973,
+        "independent_real_positive_evidence": 973,
+        "representative_negative_evidence": 973,
+        "end_to_end_performance": 973,
+        "explicit_admission_approval": 973,
+        "no_synthetic_positive_observed": 574,
+        "screening_failure": 94
+      }
+    }
+  },
+  "per_rule_audit_history": "quality/evidence/admission_review/admission_audit.json",
+  "source_count_correction": "quality/evidence/admission_review/local/COUNT_CORRECTION.json",
+  "declaration_audit_summary_history": {
+    "sigma": {
+      "files": 40,
+      "declarations": 40,
+      "screened_files": 40,
+      "screened_declarations": 40,
+      "failed_files": 0,
+      "failed_declarations": 0,
+      "synthetic_positive_declarations": 24,
+      "narrow_negative_hit_declarations": 0,
+      "admitted": 0,
+      "blocker_counts": {
+        "individual_license_and_scope_review": 40,
+        "independent_real_positive_evidence": 40,
+        "representative_negative_evidence": 40,
+        "end_to_end_performance": 40,
+        "explicit_admission_approval": 40,
+        "no_synthetic_positive_observed": 16
+      }
+    },
+    "yara": {
+      "files": 238,
+      "declarations": 974,
+      "screened_files": 228,
+      "screened_declarations": 879,
+      "failed_files": 10,
+      "failed_declarations": 95,
+      "synthetic_positive_declarations": 305,
+      "narrow_negative_hit_declarations": 0,
+      "admitted": 0,
+      "blocker_counts": {
+        "individual_license_and_scope_review": 974,
+        "independent_real_positive_evidence": 974,
+        "representative_negative_evidence": 974,
+        "end_to_end_performance": 974,
+        "explicit_admission_approval": 974,
+        "no_synthetic_positive_observed": 574,
+        "screening_failure": 95
+      }
+    }
+  },
+  "new_upstream_collected_before_source_audit": {
+    "yara": 974,
+    "sigma": 40
+  },
+  "public_sigma_existing_before_compatibility": 2,
+  "public_sigma_provenance": {
+    "upstream_external": 2,
+    "upstream_project": 12
+  },
+  "upstream_compatibility": "Twelve upstream project rules retained from 49fb037; not admissions from the quarantined40. Course15 and report12 remain separate opt-in profiles. No new quarantine activation.",
+  "per_rule_audit_before_compatibility": "quality/evidence/admission_review/local/admission_audit.json"
+}

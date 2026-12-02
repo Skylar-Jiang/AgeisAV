@@ -1,0 +1,19 @@
+{
+  "events": [
+    {
+      "event_id": 1,
+      "provider": "Microsoft-Windows-Sysmon",
+      "computer": "synthetic.example.invalid",
+      "timestamp": "2026-10-19T00:00:07Z",
+      "record_id": "7",
+      "fields": {
+        "ProcessGuid": "{course-whoami}",
+        "ParentProcessGuid": "{00000000-0000-0000-0000-000000000001}",
+        "ProcessId": "42",
+        "Image": "C:\\Windows\\System32\\whoami.exe",
+        "CommandLine": "whoami /groups",
+        "OriginalFileName": "whoami.exe"
+      }
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+title: lab03_02_service
+id: 332213c4-c730-5d0b-bd2f-101c5b1e5b30
+status: experimental
+description: Historical path-based teaching signal; renaming changes applicability.
+author: AegisAV course integration
+version: 1.0.0
+logsource:
+  category: registry_set
+  product: windows
+  service: sysmon
+detection:
+  selection:
+    TargetObject|endswith: \Services\IPRIP\Parameters\ServiceDll
+    Details|endswith: \Lab03-02.dll
+  condition: selection
+falsepositives:
+- Authorized teaching replay or similar legitimate component; corroborate sample identity
+  and host/process evidence.
+level: medium

@@ -23,7 +23,7 @@ export function Home() {
       <ScanComposer className="span-8 composer-hero" title="开始分析" limits={inventory.data?.task_limits} cancellation={inventory.data?.task_limits.cancellation} onSubmitted={list.reload}/>
 
       <section className="card span-4" data-tint="violet">
-        <div className="card-head"><div><h2>引擎就绪</h2><p className="card-sub">以服务实际返回为准</p></div><DotNumber value={`${ready}/5`} size={26}/></div>
+        <div className="card-head"><div><h2>引擎就绪</h2><p className="card-sub">以服务实际返回为准</p></div><DotNumber value={inventory.data ? `${ready}/5` : '-'} size={26}/></div>
         {engines.map(engine => {
           const state = inventory.data?.engines.find(item => item.id === engine.id)?.status;
           return <div key={engine.id} className="insight"><strong>{engine.name}</strong><Chip tone={tone(state)}>{state ? statusText[state] ?? state : '待核验'}</Chip><p>{engine.kind}</p></div>;

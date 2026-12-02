@@ -1,0 +1,186 @@
+[
+  {
+    "rule_id": "PMA_Feature_Lab03_01",
+    "family": "PMA",
+    "feature_type": "Feature",
+    "description": "Report-derived feature combination; not verified against original bytes",
+    "author": "AegisAV course integration",
+    "source": "course:uploaded/lab3#pp.8–9, 16–19",
+    "version": "1.0.0",
+    "confidence": "unvalidated candidate",
+    "scope": "PE candidate; sample feature, not identity",
+    "rule_origin": "report_candidate",
+    "rule_kind": "sample_feature",
+    "sample": "Lab03-01.exe",
+    "samples": [
+      "Lab03-01.exe"
+    ],
+    "source_sha256": "4e8ad1b5df33afd1e3a2130e1190be92f4581847f26915ac44d39b0ae6f82fbb"
+  },
+  {
+    "rule_id": "PMA_Feature_Lab03_02",
+    "family": "PMA",
+    "feature_type": "Feature",
+    "description": "Report-derived feature combination; not verified against original bytes",
+    "author": "AegisAV course integration",
+    "source": "course:uploaded/lab3#pp.20, 23, 27–30",
+    "version": "1.0.0",
+    "confidence": "unvalidated candidate",
+    "scope": "DLL export-name strings + observed service marker; service marker presence in original file not established",
+    "rule_origin": "report_candidate",
+    "rule_kind": "sample_feature",
+    "sample": "Lab03-02.dll",
+    "samples": [
+      "Lab03-02.dll"
+    ],
+    "source_sha256": "4e8ad1b5df33afd1e3a2130e1190be92f4581847f26915ac44d39b0ae6f82fbb"
+  },
+  {
+    "rule_id": "PMA_Feature_Lab07_01",
+    "family": "PMA",
+    "feature_type": "Feature",
+    "description": "Report-derived feature combination; not verified against original bytes",
+    "author": "AegisAV course integration",
+    "source": "course:uploaded/lab7#pp.12–24; Lab1 section 1.4",
+    "version": "1.0.0",
+    "confidence": "unvalidated candidate",
+    "scope": "PE candidate; sample feature, not identity",
+    "rule_origin": "report_candidate",
+    "rule_kind": "sample_feature",
+    "sample": "Lab07-01.exe",
+    "samples": [
+      "Lab07-01.exe",
+      "Lab01-02.exe (unpacked)"
+    ],
+    "source_sha256": "b5c143dfd63916062a2fe39d6e5554ebaea4e68bcc561d07deb5dbe4d28eab06"
+  },
+  {
+    "rule_id": "PMA_Feature_Lab07_02",
+    "family": "PMA",
+    "feature_type": "Feature",
+    "description": "Report-derived feature combination; not verified against original bytes",
+    "author": "AegisAV course integration",
+    "source": "course:uploaded/lab7#section 3.3; Lab1 section 1.5",
+    "version": "1.0.0",
+    "confidence": "unvalidated candidate",
+    "scope": "PE COM candidate; full URL recorded in Lab1 unpacked sample; Lab07 report gives prefix only",
+    "rule_origin": "report_candidate",
+    "rule_kind": "sample_feature",
+    "sample": "Lab07-02.exe",
+    "samples": [
+      "Lab07-02.exe",
+      "Lab01-03.exe (unpacked)"
+    ],
+    "source_sha256": "b5c143dfd63916062a2fe39d6e5554ebaea4e68bcc561d07deb5dbe4d28eab06"
+  },
+  {
+    "rule_id": "PMA_Feature_Lab07_03_EXE",
+    "family": "PMA",
+    "feature_type": "Feature",
+    "description": "Report-derived feature combination; not verified against original bytes",
+    "author": "AegisAV course integration",
+    "source": "course:uploaded/lab7#section 3.4 Q1; Lab1 section 1.3",
+    "version": "1.0.0",
+    "confidence": "unvalidated candidate",
+    "scope": "Shared feature candidate; overlaps prior Lab01 signature; cannot distinguish identity",
+    "rule_origin": "report_candidate",
+    "rule_kind": "sample_feature",
+    "sample": "Lab07-03.exe",
+    "samples": [
+      "Lab07-03.exe",
+      "Lab01-01.exe"
+    ],
+    "source_sha256": "b5c143dfd63916062a2fe39d6e5554ebaea4e68bcc561d07deb5dbe4d28eab06"
+  },
+  {
+    "rule_id": "PMA_Feature_Lab07_03_DLL",
+    "family": "PMA",
+    "feature_type": "Feature",
+    "description": "Report-derived feature combination; not verified against original bytes",
+    "author": "AegisAV course integration",
+    "source": "course:uploaded/lab7#section 3.4 Q2–3",
+    "version": "1.0.0",
+    "confidence": "unvalidated candidate",
+    "scope": "Shared DLL feature candidate; overlaps prior Lab01 signature; cannot distinguish identity",
+    "rule_origin": "report_candidate",
+    "rule_kind": "sample_feature",
+    "sample": "Lab07-03.dll",
+    "samples": [
+      "Lab07-03.dll",
+      "Lab01-01.dll"
+    ],
+    "source_sha256": "b5c143dfd63916062a2fe39d6e5554ebaea4e68bcc561d07deb5dbe4d28eab06"
+  },
+  {
+    "rule_id": "Course_Feature_Extra1",
+    "family": "Course",
+    "feature_type": "Feature",
+    "description": "Report-derived feature combination; not verified against original bytes",
+    "author": "AegisAV course integration",
+    "source": "course:uploaded/lab1#section 2.1; Strings analysis",
+    "version": "1.0.0",
+    "confidence": "unvalidated candidate",
+    "scope": "PE candidate; sample feature, not identity",
+    "rule_origin": "report_candidate",
+    "rule_kind": "sample_feature",
+    "sample": "1-WannaCrypt0r",
+    "samples": [
+      "1-WannaCrypt0r"
+    ],
+    "source_sha256": "77e8e09c476955768f3682f71de25b28d092fb91e20fbb4f1cca6e6b9eb7f4e9"
+  },
+  {
+    "rule_id": "Course_Feature_Extra3",
+    "family": "Course",
+    "feature_type": "Feature",
+    "description": "Report-derived feature combination; not verified against original bytes",
+    "author": "AegisAV course integration",
+    "source": "course:uploaded/lab1#section 2.3; Strings analysis",
+    "version": "1.0.0",
+    "confidence": "unvalidated candidate",
+    "scope": "PE candidate; sample feature, not identity",
+    "rule_origin": "report_candidate",
+    "rule_kind": "sample_feature",
+    "sample": "3-BUG32",
+    "samples": [
+      "3-BUG32"
+    ],
+    "source_sha256": "77e8e09c476955768f3682f71de25b28d092fb91e20fbb4f1cca6e6b9eb7f4e9"
+  },
+  {
+    "rule_id": "Course_Feature_Extra4",
+    "family": "Course",
+    "feature_type": "Feature",
+    "description": "Report-derived feature combination; not verified against original bytes",
+    "author": "AegisAV course integration",
+    "source": "course:uploaded/lab1#section 2.4; Strings analysis",
+    "version": "1.0.0",
+    "confidence": "unvalidated candidate",
+    "scope": "PE candidate; sample feature, not identity",
+    "rule_origin": "report_candidate",
+    "rule_kind": "sample_feature",
+    "sample": "4-yhzll",
+    "samples": [
+      "4-yhzll"
+    ],
+    "source_sha256": "77e8e09c476955768f3682f71de25b28d092fb91e20fbb4f1cca6e6b9eb7f4e9"
+  },
+  {
+    "rule_id": "Course_Feature_Extra5",
+    "family": "Course",
+    "feature_type": "Feature",
+    "description": "Report-derived feature combination; not verified against original bytes",
+    "author": "AegisAV course integration",
+    "source": "course:uploaded/lab1#section 2.5; Strings analysis",
+    "version": "1.0.0",
+    "confidence": "unvalidated candidate",
+    "scope": "PE candidate; sample feature, not identity",
+    "rule_origin": "report_candidate",
+    "rule_kind": "sample_feature",
+    "sample": "5-BossDaMajor",
+    "samples": [
+      "5-BossDaMajor"
+    ],
+    "source_sha256": "77e8e09c476955768f3682f71de25b28d092fb91e20fbb4f1cca6e6b9eb7f4e9"
+  }
+]

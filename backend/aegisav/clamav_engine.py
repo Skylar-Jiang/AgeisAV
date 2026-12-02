@@ -17,6 +17,7 @@ class ClamAVEngine:
             raise ValueError("ClamAV TCP connection must stay on loopback")
 
     def probe(self) -> bool:
+        self.health_reason='clamd_loopback_unreachable'
         try:
             with socket.create_connection((self.host, self.port), timeout=0.2) as connection:
                 connection.settimeout(0.2)
@@ -30,10 +31,12 @@ class ClamAVEngine:
                 if not response.endswith(b"\0"):
                     return False
                 parts = bytes(response).rstrip(b"\0").decode("utf-8").split("/")
-                if not parts[0].startswith("ClamAV ") or len(parts) < 2:
+                if not parts[0].startswith("ClamAV ") or len(parts) < 2 or not parts[1].isdigit():
+                    self.health_reason='clamd_version_or_database_unverified'
                     return False
                 self.engine_version = parts[0]
                 self.artifact_version = parts[1]
+                self.health_reason=None
                 return True
         except (OSError, UnicodeError):
             return False

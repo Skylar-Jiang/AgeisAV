@@ -1,0 +1,33 @@
+title: 'WannaCrypt0r 特征组件文件创建'
+id: 'e3abfaf1-6d26-4b2a-97b4-b4b223c2032d'
+status: 'experimental'
+description: '检测已记录的 WannaCrypt0r 组件名被创建；不是加密完成、传播或家族唯一归因的证明。'
+author: '2412096'
+date: '2026-11-02'
+version: '1.0.0'
+logsource:
+  category: 'file_event'
+  product: 'windows'
+  service: 'sysmon'
+detection:
+  selection:
+    TargetFilename|endswith:
+      - '\b.wnry'
+      - '\c.wnry'
+      - '\r.wnry'
+      - '\t.wnry'
+      - '\u.wnry'
+      - '\tasksche.exe'
+      - '\taskdl.exe'
+      - '\taskse.exe'
+  condition: 'selection'
+fields:
+  - 'Image'
+  - 'TargetFilename'
+  - 'ProcessGuid'
+  - 'User'
+falsepositives:
+  - '教学复现或同名组件；需结合样本哈希和进程树核对。'
+level: 'high'
+tags:
+  - 'malware.1wannacrypt0r'

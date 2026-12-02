@@ -1,0 +1,680 @@
+{
+  "input_rows": 10,
+  "unique_verified_files": 10,
+  "status_counts": {
+    "completed": 10
+  },
+  "completed_unique_by_source": {
+    "benign": 10
+  },
+  "elapsed_seconds": 26.56199999999808,
+  "completed_files_per_second": 0.3764776748739072,
+  "p50_ms": 2359.0000000040163,
+  "p95_ms": 4311.999999998079,
+  "metrics": {
+    "product": {
+      "counts": {
+        "tp": 0,
+        "fp": 0,
+        "tn": 10,
+        "fn": 0,
+        "abstain_malicious": 0,
+        "abstain_benign": 0,
+        "unknown_label": 0
+      },
+      "evaluated_labelled": 10,
+      "total_labelled": 10,
+      "labelled_coverage": 1.0,
+      "precision": null,
+      "recall": null,
+      "f1": null,
+      "accuracy": 1.0,
+      "fpr": 0.0,
+      "fnr": null,
+      "fpr_zero_one_sided_95_upper": 0.2588655508930523,
+      "interval_assumption": "Independent representative binomial trials required; not certified by this audit",
+      "details": [],
+      "tp": 0,
+      "fp": 0,
+      "tn": 10,
+      "fn": 0,
+      "duplicate": 0,
+      "unknown": 0,
+      "abstained": 0,
+      "total_confirmation_rows": 10,
+      "completed_labelled": 10
+    },
+    "sha256": {
+      "counts": {
+        "tp": 0,
+        "fp": 0,
+        "tn": 10,
+        "fn": 0,
+        "abstain_malicious": 0,
+        "abstain_benign": 0,
+        "unknown_label": 0
+      },
+      "evaluated_labelled": 10,
+      "total_labelled": 10,
+      "labelled_coverage": 1.0,
+      "precision": null,
+      "recall": null,
+      "f1": null,
+      "accuracy": 1.0,
+      "fpr": 0.0,
+      "fnr": null,
+      "fpr_zero_one_sided_95_upper": 0.2588655508930523,
+      "interval_assumption": "Independent representative binomial trials required; not certified by this audit",
+      "details": [],
+      "tp": 0,
+      "fp": 0,
+      "tn": 10,
+      "fn": 0,
+      "duplicate": 0,
+      "unknown": 0,
+      "abstained": 0,
+      "total_confirmation_rows": 10,
+      "completed_labelled": 10
+    },
+    "fuzzy": {
+      "counts": {
+        "tp": 0,
+        "fp": 0,
+        "tn": 10,
+        "fn": 0,
+        "abstain_malicious": 0,
+        "abstain_benign": 0,
+        "unknown_label": 0
+      },
+      "evaluated_labelled": 10,
+      "total_labelled": 10,
+      "labelled_coverage": 1.0,
+      "precision": null,
+      "recall": null,
+      "f1": null,
+      "accuracy": 1.0,
+      "fpr": 0.0,
+      "fnr": null,
+      "fpr_zero_one_sided_95_upper": 0.2588655508930523,
+      "interval_assumption": "Independent representative binomial trials required; not certified by this audit",
+      "details": [],
+      "tp": 0,
+      "fp": 0,
+      "tn": 10,
+      "fn": 0,
+      "duplicate": 0,
+      "unknown": 0,
+      "abstained": 0,
+      "total_confirmation_rows": 10,
+      "completed_labelled": 10
+    },
+    "yara_x": {
+      "counts": {
+        "tp": 0,
+        "fp": 0,
+        "tn": 10,
+        "fn": 0,
+        "abstain_malicious": 0,
+        "abstain_benign": 0,
+        "unknown_label": 0
+      },
+      "evaluated_labelled": 10,
+      "total_labelled": 10,
+      "labelled_coverage": 1.0,
+      "precision": null,
+      "recall": null,
+      "f1": null,
+      "accuracy": 1.0,
+      "fpr": 0.0,
+      "fnr": null,
+      "fpr_zero_one_sided_95_upper": 0.2588655508930523,
+      "interval_assumption": "Independent representative binomial trials required; not certified by this audit",
+      "details": [],
+      "tp": 0,
+      "fp": 0,
+      "tn": 10,
+      "fn": 0,
+      "duplicate": 0,
+      "unknown": 0,
+      "abstained": 0,
+      "total_confirmation_rows": 10,
+      "completed_labelled": 10
+    },
+    "course_yara": {
+      "counts": {
+        "tp": 0,
+        "fp": 0,
+        "tn": 0,
+        "fn": 0,
+        "abstain_malicious": 0,
+        "abstain_benign": 10,
+        "unknown_label": 0
+      },
+      "evaluated_labelled": 0,
+      "total_labelled": 10,
+      "labelled_coverage": 0.0,
+      "precision": null,
+      "recall": null,
+      "f1": null,
+      "accuracy": null,
+      "fpr": null,
+      "fnr": null,
+      "fpr_zero_one_sided_95_upper": null,
+      "interval_assumption": "Independent representative binomial trials required; not certified by this audit",
+      "details": [
+        {
+          "sha256": "2d0b3948c1edc5c6a1d1f3e3658613252cfbbfa1b98b46cb7cc8e5bf2efb158f",
+          "id": "notepad.exe",
+          "label": "benign",
+          "outcome": "abstain_benign",
+          "status": "completed",
+          "error": null,
+          "engine_status": {
+            "sha256": "no_match",
+            "fuzzy": "no_match",
+            "yara_x": "no_match",
+            "clamav": "no_match",
+            "lightgbm": "unavailable"
+          },
+          "evidence": {
+            "lightgbm": [
+              "model_registry_unavailable"
+            ]
+          }
+        },
+        {
+          "sha256": "23240ef9f8b0a9a324110b1c2331de31dc1b0e08f5359cb707e51a939af56cd3",
+          "id": "whoami.exe",
+          "label": "benign",
+          "outcome": "abstain_benign",
+          "status": "completed",
+          "error": null,
+          "engine_status": {
+            "sha256": "no_match",
+            "fuzzy": "no_match",
+            "yara_x": "no_match",
+            "clamav": "no_match",
+            "lightgbm": "unavailable"
+          },
+          "evidence": {
+            "lightgbm": [
+              "model_registry_unavailable"
+            ]
+          }
+        },
+        {
+          "sha256": "ccd79a7568ea9240ccd6fe124807b9d3e4dbc3a4cf92954299ac3029f4a91d02",
+          "id": "cmd.exe",
+          "label": "benign",
+          "outcome": "abstain_benign",
+          "status": "completed",
+          "error": null,
+          "engine_status": {
+            "sha256": "no_match",
+            "fuzzy": "no_match",
+            "yara_x": "no_match",
+            "clamav": "no_match",
+            "lightgbm": "unavailable"
+          },
+          "evidence": {
+            "lightgbm": [
+              "model_registry_unavailable"
+            ]
+          }
+        },
+        {
+          "sha256": "e4224d18c3c96826e6f4240893fac02c8a1ff335ce92614fc8744369594dd468",
+          "id": "ping.exe",
+          "label": "benign",
+          "outcome": "abstain_benign",
+          "status": "completed",
+          "error": null,
+          "engine_status": {
+            "sha256": "no_match",
+            "fuzzy": "no_match",
+            "yara_x": "no_match",
+            "clamav": "no_match",
+            "lightgbm": "unavailable"
+          },
+          "evidence": {
+            "lightgbm": [
+              "model_registry_unavailable"
+            ]
+          }
+        },
+        {
+          "sha256": "f51fab8041e5023d7290b540a2106f051ef0bd2bc3443c9daf318628b560fa29",
+          "id": "where.exe",
+          "label": "benign",
+          "outcome": "abstain_benign",
+          "status": "completed",
+          "error": null,
+          "engine_status": {
+            "sha256": "no_match",
+            "fuzzy": "no_match",
+            "yara_x": "no_match",
+            "clamav": "no_match",
+            "lightgbm": "unavailable"
+          },
+          "evidence": {
+            "lightgbm": [
+              "model_registry_unavailable"
+            ]
+          }
+        },
+        {
+          "sha256": "ef37663b44ac66920c6f33694deea01acb78ae3f3012884819373fa04c3eb5f0",
+          "id": "reg.exe",
+          "label": "benign",
+          "outcome": "abstain_benign",
+          "status": "completed",
+          "error": null,
+          "engine_status": {
+            "sha256": "no_match",
+            "fuzzy": "no_match",
+            "yara_x": "no_match",
+            "clamav": "no_match",
+            "lightgbm": "unavailable"
+          },
+          "evidence": {
+            "lightgbm": [
+              "model_registry_unavailable"
+            ]
+          }
+        },
+        {
+          "sha256": "867816f8a714a87f5f573ebbe3a526931fbe787cc03b4ec7ac8a970c9d8c0264",
+          "id": "findstr.exe",
+          "label": "benign",
+          "outcome": "abstain_benign",
+          "status": "completed",
+          "error": null,
+          "engine_status": {
+            "sha256": "no_match",
+            "fuzzy": "no_match",
+            "yara_x": "no_match",
+            "clamav": "no_match",
+            "lightgbm": "unavailable"
+          },
+          "evidence": {
+            "lightgbm": [
+              "model_registry_unavailable"
+            ]
+          }
+        },
+        {
+          "sha256": "106490870753d87d0c5a1b4fe83045a06518d415ec595bd1d0c30fe3ed4149c1",
+          "id": "timeout.exe",
+          "label": "benign",
+          "outcome": "abstain_benign",
+          "status": "completed",
+          "error": null,
+          "engine_status": {
+            "sha256": "no_match",
+            "fuzzy": "no_match",
+            "yara_x": "no_match",
+            "clamav": "no_match",
+            "lightgbm": "unavailable"
+          },
+          "evidence": {
+            "lightgbm": [
+              "model_registry_unavailable"
+            ]
+          }
+        },
+        {
+          "sha256": "eca88a1b3c034553da5ccc25ae81fbe3ffbf5a9cb8dd0390bece47326f132164",
+          "id": "wevtutil.exe",
+          "label": "benign",
+          "outcome": "abstain_benign",
+          "status": "completed",
+          "error": null,
+          "engine_status": {
+            "sha256": "no_match",
+            "fuzzy": "no_match",
+            "yara_x": "no_match",
+            "clamav": "no_match",
+            "lightgbm": "unavailable"
+          },
+          "evidence": {
+            "lightgbm": [
+              "model_registry_unavailable"
+            ]
+          }
+        },
+        {
+          "sha256": "541bb72a4a204df42b38eb74196d7c49b690480b02f23fce07bcb52d52501cfb",
+          "id": "certutil.exe",
+          "label": "benign",
+          "outcome": "abstain_benign",
+          "status": "completed",
+          "error": null,
+          "engine_status": {
+            "sha256": "no_match",
+            "fuzzy": "no_match",
+            "yara_x": "no_match",
+            "clamav": "no_match",
+            "lightgbm": "unavailable"
+          },
+          "evidence": {
+            "lightgbm": [
+              "model_registry_unavailable"
+            ]
+          }
+        }
+      ],
+      "tp": 0,
+      "fp": 0,
+      "tn": 0,
+      "fn": 0,
+      "duplicate": 0,
+      "unknown": 0,
+      "abstained": 10,
+      "total_confirmation_rows": 10,
+      "completed_labelled": 0
+    },
+    "public_yara": {
+      "counts": {
+        "tp": 0,
+        "fp": 0,
+        "tn": 10,
+        "fn": 0,
+        "abstain_malicious": 0,
+        "abstain_benign": 0,
+        "unknown_label": 0
+      },
+      "evaluated_labelled": 10,
+      "total_labelled": 10,
+      "labelled_coverage": 1.0,
+      "precision": null,
+      "recall": null,
+      "f1": null,
+      "accuracy": 1.0,
+      "fpr": 0.0,
+      "fnr": null,
+      "fpr_zero_one_sided_95_upper": 0.2588655508930523,
+      "interval_assumption": "Independent representative binomial trials required; not certified by this audit",
+      "details": [],
+      "tp": 0,
+      "fp": 0,
+      "tn": 10,
+      "fn": 0,
+      "duplicate": 0,
+      "unknown": 0,
+      "abstained": 0,
+      "total_confirmation_rows": 10,
+      "completed_labelled": 10
+    },
+    "clamav": {
+      "counts": {
+        "tp": 0,
+        "fp": 0,
+        "tn": 10,
+        "fn": 0,
+        "abstain_malicious": 0,
+        "abstain_benign": 0,
+        "unknown_label": 0
+      },
+      "evaluated_labelled": 10,
+      "total_labelled": 10,
+      "labelled_coverage": 1.0,
+      "precision": null,
+      "recall": null,
+      "f1": null,
+      "accuracy": 1.0,
+      "fpr": 0.0,
+      "fnr": null,
+      "fpr_zero_one_sided_95_upper": 0.2588655508930523,
+      "interval_assumption": "Independent representative binomial trials required; not certified by this audit",
+      "details": [],
+      "tp": 0,
+      "fp": 0,
+      "tn": 10,
+      "fn": 0,
+      "duplicate": 0,
+      "unknown": 0,
+      "abstained": 0,
+      "total_confirmation_rows": 10,
+      "completed_labelled": 10
+    },
+    "lightgbm": {
+      "counts": {
+        "tp": 0,
+        "fp": 0,
+        "tn": 0,
+        "fn": 0,
+        "abstain_malicious": 0,
+        "abstain_benign": 10,
+        "unknown_label": 0
+      },
+      "evaluated_labelled": 0,
+      "total_labelled": 10,
+      "labelled_coverage": 0.0,
+      "precision": null,
+      "recall": null,
+      "f1": null,
+      "accuracy": null,
+      "fpr": null,
+      "fnr": null,
+      "fpr_zero_one_sided_95_upper": null,
+      "interval_assumption": "Independent representative binomial trials required; not certified by this audit",
+      "details": [
+        {
+          "sha256": "2d0b3948c1edc5c6a1d1f3e3658613252cfbbfa1b98b46cb7cc8e5bf2efb158f",
+          "id": "notepad.exe",
+          "label": "benign",
+          "outcome": "abstain_benign",
+          "status": "completed",
+          "error": null,
+          "engine_status": {
+            "sha256": "no_match",
+            "fuzzy": "no_match",
+            "yara_x": "no_match",
+            "clamav": "no_match",
+            "lightgbm": "unavailable"
+          },
+          "evidence": {
+            "lightgbm": [
+              "model_registry_unavailable"
+            ]
+          }
+        },
+        {
+          "sha256": "23240ef9f8b0a9a324110b1c2331de31dc1b0e08f5359cb707e51a939af56cd3",
+          "id": "whoami.exe",
+          "label": "benign",
+          "outcome": "abstain_benign",
+          "status": "completed",
+          "error": null,
+          "engine_status": {
+            "sha256": "no_match",
+            "fuzzy": "no_match",
+            "yara_x": "no_match",
+            "clamav": "no_match",
+            "lightgbm": "unavailable"
+          },
+          "evidence": {
+            "lightgbm": [
+              "model_registry_unavailable"
+            ]
+          }
+        },
+        {
+          "sha256": "ccd79a7568ea9240ccd6fe124807b9d3e4dbc3a4cf92954299ac3029f4a91d02",
+          "id": "cmd.exe",
+          "label": "benign",
+          "outcome": "abstain_benign",
+          "status": "completed",
+          "error": null,
+          "engine_status": {
+            "sha256": "no_match",
+            "fuzzy": "no_match",
+            "yara_x": "no_match",
+            "clamav": "no_match",
+            "lightgbm": "unavailable"
+          },
+          "evidence": {
+            "lightgbm": [
+              "model_registry_unavailable"
+            ]
+          }
+        },
+        {
+          "sha256": "e4224d18c3c96826e6f4240893fac02c8a1ff335ce92614fc8744369594dd468",
+          "id": "ping.exe",
+          "label": "benign",
+          "outcome": "abstain_benign",
+          "status": "completed",
+          "error": null,
+          "engine_status": {
+            "sha256": "no_match",
+            "fuzzy": "no_match",
+            "yara_x": "no_match",
+            "clamav": "no_match",
+            "lightgbm": "unavailable"
+          },
+          "evidence": {
+            "lightgbm": [
+              "model_registry_unavailable"
+            ]
+          }
+        },
+        {
+          "sha256": "f51fab8041e5023d7290b540a2106f051ef0bd2bc3443c9daf318628b560fa29",
+          "id": "where.exe",
+          "label": "benign",
+          "outcome": "abstain_benign",
+          "status": "completed",
+          "error": null,
+          "engine_status": {
+            "sha256": "no_match",
+            "fuzzy": "no_match",
+            "yara_x": "no_match",
+            "clamav": "no_match",
+            "lightgbm": "unavailable"
+          },
+          "evidence": {
+            "lightgbm": [
+              "model_registry_unavailable"
+            ]
+          }
+        },
+        {
+          "sha256": "ef37663b44ac66920c6f33694deea01acb78ae3f3012884819373fa04c3eb5f0",
+          "id": "reg.exe",
+          "label": "benign",
+          "outcome": "abstain_benign",
+          "status": "completed",
+          "error": null,
+          "engine_status": {
+            "sha256": "no_match",
+            "fuzzy": "no_match",
+            "yara_x": "no_match",
+            "clamav": "no_match",
+            "lightgbm": "unavailable"
+          },
+          "evidence": {
+            "lightgbm": [
+              "model_registry_unavailable"
+            ]
+          }
+        },
+        {
+          "sha256": "867816f8a714a87f5f573ebbe3a526931fbe787cc03b4ec7ac8a970c9d8c0264",
+          "id": "findstr.exe",
+          "label": "benign",
+          "outcome": "abstain_benign",
+          "status": "completed",
+          "error": null,
+          "engine_status": {
+            "sha256": "no_match",
+            "fuzzy": "no_match",
+            "yara_x": "no_match",
+            "clamav": "no_match",
+            "lightgbm": "unavailable"
+          },
+          "evidence": {
+            "lightgbm": [
+              "model_registry_unavailable"
+            ]
+          }
+        },
+        {
+          "sha256": "106490870753d87d0c5a1b4fe83045a06518d415ec595bd1d0c30fe3ed4149c1",
+          "id": "timeout.exe",
+          "label": "benign",
+          "outcome": "abstain_benign",
+          "status": "completed",
+          "error": null,
+          "engine_status": {
+            "sha256": "no_match",
+            "fuzzy": "no_match",
+            "yara_x": "no_match",
+            "clamav": "no_match",
+            "lightgbm": "unavailable"
+          },
+          "evidence": {
+            "lightgbm": [
+              "model_registry_unavailable"
+            ]
+          }
+        },
+        {
+          "sha256": "eca88a1b3c034553da5ccc25ae81fbe3ffbf5a9cb8dd0390bece47326f132164",
+          "id": "wevtutil.exe",
+          "label": "benign",
+          "outcome": "abstain_benign",
+          "status": "completed",
+          "error": null,
+          "engine_status": {
+            "sha256": "no_match",
+            "fuzzy": "no_match",
+            "yara_x": "no_match",
+            "clamav": "no_match",
+            "lightgbm": "unavailable"
+          },
+          "evidence": {
+            "lightgbm": [
+              "model_registry_unavailable"
+            ]
+          }
+        },
+        {
+          "sha256": "541bb72a4a204df42b38eb74196d7c49b690480b02f23fce07bcb52d52501cfb",
+          "id": "certutil.exe",
+          "label": "benign",
+          "outcome": "abstain_benign",
+          "status": "completed",
+          "error": null,
+          "engine_status": {
+            "sha256": "no_match",
+            "fuzzy": "no_match",
+            "yara_x": "no_match",
+            "clamav": "no_match",
+            "lightgbm": "unavailable"
+          },
+          "evidence": {
+            "lightgbm": [
+              "model_registry_unavailable"
+            ]
+          }
+        }
+      ],
+      "tp": 0,
+      "fp": 0,
+      "tn": 0,
+      "fn": 0,
+      "duplicate": 0,
+      "unknown": 0,
+      "abstained": 10,
+      "total_confirmation_rows": 10,
+      "completed_labelled": 0
+    }
+  },
+  "audit": {
+    "path": "audit.json",
+    "manifest_sha256": "200815dd2f8f4d4a551c2a0de13299a318cf0a858cef5d7e490b1cddb7ac750f",
+    "integrity_verified": true,
+    "provenance_attested": false
+  }
+}

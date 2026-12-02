@@ -1,0 +1,26 @@
+................F.......................                                 [100%]
+================================== FAILURES ===================================
+_______________ test_api_auth_import_export_csv_and_persistence _______________
+
+tmp_path = WindowsPath('D:/AgeisAV_NextStage_20261130/pytest_targeted/test_api_auth_import_export_cs0')
+
+    def test_api_auth_import_export_csv_and_persistence(tmp_path):
+        token='fixture-access-token'*3
+        client=TestClient(create_app(StaticScanner(HashDatabase.from_records([])),access_token=token,evaluation_dir=tmp_path/'private'),base_url='http://localhost:3417')
+>       assert client.get('/v1/evaluations').status_code==401
+E       AssertionError: assert 403 == 401
+E        +  where 403 = <Response [403 Forbidden]>.status_code
+E        +    where <Response [403 Forbidden]> = get('/v1/evaluations')
+E        +      where get = <starlette.testclient.TestClient object at 0x0000025BAECCBF50>.get
+
+backend\tests\test_evidence_pipeline.py:96: AssertionError
+============================== warnings summary ===============================
+..\..\AgeisAV_Review_20261130\.venv\Lib\site-packages\starlette\testclient.py:45
+  D:\AgeisAV_Review_20261130\.venv\Lib\site-packages\starlette\testclient.py:45: DeprecationWarning: The anyio.abc.BlockingPortal alias is deprecated, use anyio.from_thread.BlockingPortal instead.
+    _PortalFactoryType = Callable[[], AbstractContextManager[anyio.abc.BlockingPortal]]
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+---- generated xml file: D:\AgeisAV_NextStage_20261130\pytest_targeted.xml ----
+=========================== short test summary info ===========================
+FAILED backend/tests/test_evidence_pipeline.py::test_api_auth_import_export_csv_and_persistence
+1 failed, 39 passed, 1 warning in 12.23s

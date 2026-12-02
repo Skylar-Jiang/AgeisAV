@@ -4,6 +4,8 @@ import { bytesText, engines, msText, RuntimeStatistics as Statistics, statusText
 import { useApi } from '@/lib/use-api';
 import { AccessGate, Chip, ErrorBar, Shell } from './shell';
 import { DotNumber } from './dot-number';
+import { EvaluationPanel } from './evaluation-panel';
+import { QualityBenchPanel } from './quality-bench-panel';
 
 export function RuntimeStatistics() {
   const resource = useApi<Statistics>('/v1/statistics');
@@ -33,7 +35,8 @@ export function RuntimeStatistics() {
       <section className="card span-6"><div className="card-head"><h2>任务状态</h2></div><dl className="meta">{Object.entries(data.task_statuses).map(([status, count]) => <div key={status}><dt>{statusText[status] ?? status}</dt><dd className="mono">{count}</dd></div>)}</dl>{!data.task_count && <p className="card-sub">尚无任务。</p>}</section>
       <section className="card span-6"><div className="card-head"><h2>文件状态</h2></div><dl className="meta">{Object.entries(data.file_statuses).map(([status, count]) => <div key={status}><dt>{statusText[status] ?? status}</dt><dd className="mono">{count}</dd></div>)}</dl><p className="notice">失败、中断、取消与超时单独保留，不算作阴性。</p></section>
 
-      <section className="card span-12" data-tint="amber"><div className="card-head"><h2>独立检测评测</h2></div><p className="card-sub">{data.accuracy.reason}。准确率、误报率等正式指标需要在隔离 VM 中用经审定标签的样本集单独评测，再写入技术报告；运行记录不能替代。</p></section>
+      <EvaluationPanel/>
+      <QualityBenchPanel/>
       <p className="notice span-12">统计生成于 {new Date(data.generated_at).toLocaleString('zh-CN')} · {data.persistent ? 'SQLite 正式任务记录' : '仅当前内存记录'}</p>
     </div>}
   </Shell>;

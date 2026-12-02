@@ -7,6 +7,7 @@ from .scanner import StaticScanner
 from .yara_engine import load_yara_engine
 from .ml_engine import MLEngine
 from .native_ssdeep import select_backend
+from .course_profiles import extra_dirs
 
 ROOT = Path(__file__).resolve().parents[2]
 
@@ -15,7 +16,7 @@ def build_scanner() -> StaticScanner:
     rule_dir = ROOT / "rules" / "yara"
     yara_engine = None
     if any(rule_dir.glob("*.yar")):
-        yara_engine = load_yara_engine(rule_dir, rule_dir / "metadata.json")
+        yara_engine = load_yara_engine(rule_dir, rule_dir / "metadata.json", extra_dirs=extra_dirs(rule_dir))
     clamav = ClamAVEngine()
     local_ml_python = ROOT / '.venv-ml' / ('Scripts/python.exe' if os.name == 'nt' else 'bin/python')
     return StaticScanner(

@@ -1,0 +1,25 @@
+title: 'BUG32 目录组件文件创建'
+id: '0b06abcd-383d-4ce0-927a-c2cdbb8a425f'
+status: 'experimental'
+description: '实验一 2.3：C:\bug32\runner.vbs、whitescr.png、bx.cur、icon.ico。'
+author: '2412096'
+date: '2026-11-02'
+version: '1.0.0'
+logsource:
+  category: 'file_event'
+  product: 'windows'
+  service: 'sysmon'
+detection:
+  selection:
+    TargetFilename|startswith: 'C:\bug32\'
+  condition: 'selection'
+fields:
+  - 'Image'
+  - 'TargetFilename'
+  - 'ProcessGuid'
+  - 'User'
+falsepositives:
+  - '教学复现或同名组件；需结合样本哈希和进程树核对。'
+level: 'high'
+tags:
+  - 'malware.3bug32'

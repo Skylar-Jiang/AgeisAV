@@ -1,0 +1,16 @@
+gpg: keyblock resource '/d/Documents/ChatGPT/善意代码/D:\\AgeisAV_NextStage_20261130\\runtime\\clamav-1.5.5\\gnupg/pubring.kbx': No such file or directory
+gpg: key 707F0DB480836771: 1 signature not checked due to a missing key
+gpg: no writable keyring found: Not found
+gpg: error reading 'D:\\AgeisAV_NextStage_20261130\\runtime\\clamav-1.5.5\\cisco-talos.gpg': General error
+gpg: import from 'D:\\AgeisAV_NextStage_20261130\\runtime\\clamav-1.5.5\\cisco-talos.gpg' failed: General error
+gpg: Total number processed: 0
+[GNUPG:] ERROR add_keyblock_resource 33587281
+[GNUPG:] NEWSIG
+[GNUPG:] ERROR keydb_search 33554445
+[GNUPG:] ERRSIG 707F0DB480836771 1 2 00 1794943947 9 -
+[GNUPG:] NO_PUBKEY 707F0DB480836771
+[GNUPG:] FAILURE gpg-exit 33554433
+gpg: keyblock resource '/d/Documents/ChatGPT/善意代码/D:\\AgeisAV_NextStage_20261130\\runtime\\clamav-1.5.5\\gnupg/pubring.kbx': No such file or directory
+gpg: Signature made Wed Nov 18 03:32:27 2026    
+gpg:                using RSA key 707F0DB480836771
+gpg: Can't check signature: No public key

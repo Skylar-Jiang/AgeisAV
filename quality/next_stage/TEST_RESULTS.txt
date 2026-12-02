@@ -1,0 +1,20 @@
+test_compare (test_evidence_audit.AuditTests.test_compare) ... ok
+test_counts (test_evidence_audit.AuditTests.test_counts) ... ok
+test_duplicate (test_evidence_audit.AuditTests.test_duplicate) ... ok
+test_empty (test_evidence_audit.AuditTests.test_empty) ... ok
+test_failed_duplicate (test_evidence_audit.AuditTests.test_failed_duplicate) ... ok
+test_missing (test_evidence_audit.AuditTests.test_missing) ... ok
+test_negative_time (test_evidence_audit.AuditTests.test_negative_time) ... ok
+test_repeated_id (test_evidence_audit.AuditTests.test_repeated_id) ... ok
+test_source_leakage (test_evidence_audit.AuditTests.test_source_leakage) ... ok
+test_split_leakage (test_evidence_audit.AuditTests.test_split_leakage) ... ok
+test_tampered_label (test_evidence_audit.AuditTests.test_tampered_label) ... ok
+test_tampered_manifest (test_evidence_audit.AuditTests.test_tampered_manifest) ... ok
+test_tampered_report (test_evidence_audit.AuditTests.test_tampered_report) ... ok
+test_yara_origin (test_evidence_audit.AuditTests.test_yara_origin) ... ok
+test_zero_fpr_interval (test_evidence_audit.AuditTests.test_zero_fpr_interval) ... ok
+
+----------------------------------------------------------------------
+Ran 15 tests in 0.019s
+
+OK

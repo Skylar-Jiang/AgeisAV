@@ -1,0 +1,130 @@
+{
+  "schema": 1,
+  "parser_version": "sysmon-offline-v1",
+  "status": "incomplete",
+  "rule_profile": "public",
+  "source": {
+    "sha256": "516ce9c5bea0379673ae08e3ed5e28b5630819f156b602820a7080ad8788ba1b",
+    "size_bytes": 503,
+    "format": "sysmon_json_v1"
+  },
+  "static_policy_modified": false,
+  "events": [
+    {
+      "id": "e0",
+      "input_index": 0,
+      "event_id": 1,
+      "record_id": "2",
+      "provider": "Microsoft-Windows-Sysmon",
+      "computer": "synthetic.example.invalid",
+      "timestamp": "2026-10-19T00:00:02.000000+00:00",
+      "timestamp_raw": "2026-10-19T00:00:02Z",
+      "fields": {
+        "ProcessGuid": "{00000000-0000-0000-0000-000000000002}",
+        "ParentProcessGuid": "{00000000-0000-0000-0000-000000000001}",
+        "ProcessId": "41",
+        "Image": "C:\\Windows\\System32\\certutil.exe",
+        "OriginalFileName": "CertUtil.exe"
+      },
+      "kind": "process_create",
+      "missing_fields": [
+        "CommandLine"
+      ],
+      "process_id": "p0"
+    }
+  ],
+  "processes": [
+    {
+      "id": "p0",
+      "computer": "synthetic.example.invalid",
+      "guid": "{00000000-0000-0000-0000-000000000002}",
+      "pid": "41",
+      "image": "C:\\Windows\\System32\\certutil.exe",
+      "start": "2026-10-19T00:00:02.000000+00:00",
+      "end": null,
+      "parent_id": null,
+      "event_ids": [
+        "e0"
+      ],
+      "creation_event": "e0",
+      "hashes": ""
+    }
+  ],
+  "matches": [],
+  "rules": [
+    {
+      "rule_id": "19b08b1c-861d-4e75-a1ef-ea0c1baf202b",
+      "title": "Suspicious Download Via Certutil.EXE",
+      "level": "medium",
+      "author": "Florian Roth (Nextron Systems), Jonhnathan Ribeiro, oscd.community, Nasreddine Bencherchali (Nextron Systems)",
+      "source": "https://github.com/SigmaHQ/sigma/blob/b7920ed31356fb7f6a9275b34737d8604c65bac3/rules/windows/process_creation/proc_creation_win_certutil_download.yml",
+      "license": "DRL-1.1",
+      "asset_version": "sigma-offline-v1",
+      "asset_sha256": "1262c65c22592b28f2c63906462f07f9c0d95e8fa065405505d18979a5f278af",
+      "rule_origin": "public",
+      "rule_kind": "upstream_behavior",
+      "status": "field_incompatible",
+      "event_statuses": {
+        "field_incompatible": 1
+      },
+      "reason": null,
+      "event_ids": []
+    },
+    {
+      "rule_id": "bd8b828d-0dca-48e1-8a63-8a58ecf2644f",
+      "title": "Group Membership Reconnaissance Via Whoami.EXE",
+      "level": "medium",
+      "author": "Nasreddine Bencherchali (Nextron Systems)",
+      "source": "https://github.com/SigmaHQ/sigma/blob/b7920ed31356fb7f6a9275b34737d8604c65bac3/rules/windows/process_creation/proc_creation_win_whoami_groups_discovery.yml",
+      "license": "DRL-1.1",
+      "asset_version": "sigma-offline-v1",
+      "asset_sha256": "9811f214ced5d77bc91b9ba4656513fd488a4c98e25f058fd43c3b86cb190cc1",
+      "rule_origin": "public",
+      "rule_kind": "upstream_behavior",
+      "status": "no_match",
+      "event_statuses": {
+        "no_match": 1
+      },
+      "reason": null,
+      "event_ids": []
+    }
+  ],
+  "rules_error": null,
+  "parse_errors": [],
+  "coverage": {
+    "input_events": 1,
+    "parsed_events": 1,
+    "sysmon_events": 1,
+    "observed_event_ids": [
+      1
+    ],
+    "unsupported_event_ids": [],
+    "unobserved_event_ids": [
+      3,
+      5,
+      11,
+      12,
+      13,
+      14,
+      22,
+      23,
+      26,
+      255
+    ],
+    "missing_field_events": 1,
+    "sensor_configuration_known": false,
+    "completeness_proven": false
+  },
+  "limits": {
+    "max_bytes": 4194304,
+    "max_events": 1000,
+    "normalized_evidence_bytes": 786432
+  },
+  "correlation_policy": "host-guid-time-v1; pid fallback only inside unique explicit closed lifetime",
+  "interpretation": "Rule matches are reviewable behavior signals, not proof of malware; missing events do not prove safety",
+  "static_link": {
+    "status": "not_linked",
+    "reason": "CLI did not select a static API report",
+    "authenticity_verified": false
+  }
+}

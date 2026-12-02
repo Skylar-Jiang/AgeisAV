@@ -1,0 +1,2 @@
+BALANCED yara 974 {'filename_hint_only': 974}
+BALANCED sigma 40 {'file_event': 8, 'process_creation': 8, 'dns_query': 8, 'image_load': 8, 'registry_set': 8}

@@ -1,0 +1,30 @@
+title: 'BossDaMajor Winlogon Shell 持久化'
+id: '52bc8c94-2d72-4f9f-a653-15588ed30913'
+status: 'experimental'
+description: '实验一 2.5：Winlogon Shell 中的 wscript.exe 与 mrsmajor\Launcher.vbs。'
+author: '2412096'
+date: '2026-11-02'
+version: '1.0.0'
+logsource:
+  category: 'registry_set'
+  product: 'windows'
+  service: 'sysmon'
+detection:
+  selection:
+    TargetObject|endswith: '\Microsoft\Windows NT\CurrentVersion\Winlogon\Shell'
+    Details|contains|all:
+      - 'wscript.exe'
+      - '\mrsmajor\Launcher.vbs'
+  condition: 'selection'
+fields:
+  - 'Image'
+  - 'TargetObject'
+  - 'Details'
+  - 'ProcessGuid'
+  - 'User'
+falsepositives:
+  - '教学复现或同名组件；需结合样本哈希和进程树核对。'
+level: 'high'
+tags:
+  - 'attack.persistence'
+  - 'attack.t1547.004'

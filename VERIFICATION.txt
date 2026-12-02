@@ -1,0 +1,197 @@
+AegisAV 远端更新兼容 验证记录：2026-12-02（Asia/Shanghai）
+当前实际目录：D:\AgeisAV_Compatibility_20261202\candidate
+当前分支：codex/compat-upstream-20261202
+HEAD及远端main：49fb037e35026583777ae8f654bf28a623e1d886；交付前ls-remote再次确认一致。
+原分支D:\AgeisAV_CourseReview_20261130\candidate的985文件全部原样保留；原主目录D:\AgeisAV未变更。没有提交本轮修改、合并到main或推送。
+
+原始身份
+原完整985文件源码摘要：889dff5742ac016b4415ac864e50e4592619e792bdc487e8981dc9609766a057；保存在ORIGINAL_FILE.zip。
+新远端基线UPSTREAM_BASELINE.zip单独保存，基于49fb037；原代码基于ea66a72。
+当前完整源码1021文件。原包不是新基线覆盖源；实际逐文件三方整合。
+
+四个交付路径
+MODIFIED_FILE=D:\AgeisAV_Compatibility_20261202\MODIFIED_FILE.zip
+DIFF_FILE=D:\AgeisAV_Compatibility_20261202\DIFF_FILE.diff
+VERIFICATION.txt=D:\AgeisAV_Compatibility_20261202\VERIFICATION.txt
+ROLLBACK.sh=D:\AgeisAV_Compatibility_20261202\ROLLBACK.sh
+
+变更分支/字段
+backend/aegisav/behavior.py：合并缓存/档位/受控身份正则与远端v2来源和覆盖字段；保留DNS22、模块加载7及事件1/11/13。
+frontend/src/components/behavior-workspace.tsx及src/lib/behavior.ts：整合来源、rule_origin/rule_kind、适用事件、实际评估数量、历史报告可选字段与rule_profile。
+Sigma三档2/17/29→14/29/41（远端公开档2条外部+12条项目；课程15、报告12）。14个远端规则资产及manifest均与49fb037逐字节一致。
+Next16.4.6、依赖锁、深色仪表盘和本地其他增强不回退；YARA三档246/256/266，隔离候选973/40，新启用0。
+
+BASELINE
+cwd=D:\AgeisAV_Compatibility_20261202\baseline
+exact command=D:\AgeisAV_Review_20261130\.venv\Scripts\python.exe -B -m pytest backend/tests/test_behavior.py backend/tests/test_behavior_api.py backend/tests/test_behavior_cli.py backend/tests/test_behavior_coverage.py backend/tests/test_course_sigma_demo.py backend/tests/test_rule_cli.py backend/tests/test_source_checkout.py -q --basetemp=D:\AgeisAV_Compatibility_20261202\pytest_baseline --junitxml=D:\AgeisAV_Compatibility_20261202\baseline_pytest.xml
+input=新远端49fb037纯基线，行为/API/CLI/规则/源码相关无害测试。
+literal output/result=64 passed, 1 warning in 19.87s
+exit status=0
+完整原文和参数见BASELINE_COMMAND.json及baseline_tests.log。
+
+MODIFIED
+cwd=D:\AgeisAV_Compatibility_20261202\candidate
+exact command=D:\AgeisAV_Review_20261130\.venv\Scripts\python.exe -B -m pytest backend/tests -q --basetemp=D:/AgeisAV_Compatibility_20261202/pytest_final --junitxml=D:/AgeisAV_Compatibility_20261202/final_pytest.xml
+input=兼容版完整后端，普通宿主无害文件/内存夹具；无真实样本执行。
+literal output/result=590 passed, 2 skipped, 1 warning in 57.45s
+exit status=0
+exact audit command=D:\AgeisAV_Review_20261130\.venv\Scripts\python.exe -B -m unittest discover -s quality/next_stage -p test_*.py -v
+literal output/result=Ran 66 tests in 10.303s
+OK
+exit status=0
+frontend cwd=D:\AgeisAV_Compatibility_20261202\candidate\frontend
+exact commands=npm.cmd run typecheck ; npm.cmd run build
+literal result=tsc --noEmit；Compiled successfully in 9.3s；Generating static pages using 2 workers (10/10)
+exit status=0 / 0
+前端保留Next16.4.6，依赖及锁文件与上一轮逐字节一致。
+首轮回归586通过1失败2跳过：新DNS夹具Image不符合已有组合规则；修正夹具为已有Lab03-01.exe字段，断言保留，增加3项API档位回归后完整重跑通过。历史失败日志保留。
+
+ROLLBACK
+exact command=& 'D:\Git\bin\bash.exe' 'D:/AgeisAV_Compatibility_20261202/ROLLBACK.sh' 'D:/AgeisAV_Review_20261130/.venv/Scripts/python.exe'
+input=当前MODIFIED_FILE.zip的独立ROLLBACK_TEST_COPY.zip，校验摘要后恢复ORIGINAL_FILE.zip；只操作指定副本。
+literal output/result=PASS ROLLBACK: restored 985-file source; audit=66 passed; backend=191 passed; Next=16.4.6; Sigma=29; modified artifact preserved
+exit status=0
+restored behavior/status=恢复旧985文件，原66项审查及191项后端回归通过，Next16.4.6/Sigma29保留；新兼容测试不存在。当前实际工作树及MODIFIED_FILE保持修改后状态。
+复现先复制MODIFIED_FILE.zip为同目录ROLLBACK_TEST_COPY.zip，再执行上述命令。原始/修改摘要、实际子命令及完整输出见REVIEW_HASHES.json、ROLLBACK_RESULTS.json。
+
+其它验证
+当前来源、候选准入和课程覆盖CLI退出0，覆盖关联问题0；教师完整范围及真实验证仍待补。
+没有连接VM、新增真实样本/日志扫描或补造1000+1000评测。隔离候选没有因远端兼容而自动准入。
+PYTHONUTF8=1；PYTHONIOENCODING=utf-8；PYTHONDONTWRITEBYTECODE=1；PYTHONPATH=对应backend;根；AEGISAV_RULE_PROFILE=public；AEGISAV_LARGE_FILES=0；AEGISAV_RULE_CACHE=0。
+详细设计、后续开发prompt：quality/next_stage/COMPATIBILITY_20261202.md。
+
+以下为上一轮历史记录，不作为本轮新结果：
+================================================================
+AegisAV 本机源码绑定准入复核：2026-12-01
+工作树：D:\AgeisAV_CourseReview_20261130\candidate
+分支：codex/review-latest-course-20261130；HEAD ea66a72b13d1ebb40fb986e8d398dbdb9c80708f。
+独立分支保留；未合并、未推送、未连接VM；主目录D:\AgeisAV保持原状态。
+
+输入与原始摘要
+附件INPUT_FILE.zip：e3666d58ae1a24dde4599533f75ffdae8f50736cd179f1568dca5114d57ff438；968文件，CRC和967项清单通过。
+回滚基线ORIGINAL_FILE.zip：b8502db2dcf26b957db1b2c4fd804a9872e2eb502d7ce901ea5b80116139889e；958文件，合入前与当前源码逐字节一致。
+
+变更分支/字段
+quality/next_stage/admission_audit.py：从仅清单核对改为实际源码声明与ID双向绑定，辅助声明分离。
+coverage_audit.py/catalog、audit：实际YARA来源、Sigma身份选择器/事件、报告身份与样本摘要/大小、证据路径及分类校验。
+audit_support.py：有预算读取、严格JSON、根路径与词法声明校验；26项新增回归用例。
+quality/public_candidates/INVENTORY.json：974→973，移除清单中已在源码块注释里的APT1_payloads，不改规则字节；failed declarations95→94。
+RULE_ADMISSION公共候选数及当前审计指针、DETECTION_COVERAGE关联、QUALITY_ACCEPTANCE、IMPLEMENTATION_STATUS、EVIDENCE_INDEX、ACCEPTANCE_MATRIX、缺项/交接记录同步。
+生产backend/frontend、依赖锁、稳定与课程规则源码、默认启用档均保持字节一致。
+
+四个交付路径
+MODIFIED_FILE=D:\AgeisAV_AdmissionReview_20261201\MODIFIED_FILE.zip
+DIFF_FILE=D:\AgeisAV_AdmissionReview_20261201\DIFF_FILE.diff
+VERIFICATION.txt=D:\AgeisAV_AdmissionReview_20261201\VERIFICATION.txt
+ROLLBACK.sh=D:\AgeisAV_AdmissionReview_20261201\ROLLBACK.sh
+
+BASELINE
+cwd=D:\AgeisAV_AdmissionReview_20261201\incoming\AgeisAV
+command=D:\AgeisAV_Review_20261130\.venv\Scripts\python.exe -B -m unittest discover -s quality/next_stage -p 'test_*.py' -v
+input=原附件968文件、原版审查模块与40项测试；普通宿主无害夹具。
+literal output/result=Ran 40 tests in 1.256s
+OK
+exit status=0
+原版缺陷证明：源码rule a { condition: false }，清单a,b；原审查返回declarations=2，exit0；见BASELINE_GAP_PROOF.json。
+
+MODIFIED
+cwd=D:\AgeisAV_CourseReview_20261130\candidate
+command=D:\AgeisAV_Review_20261130\.venv\Scripts\python.exe -B -m unittest discover -s quality/next_stage -p 'test_*.py' -v
+input=当前源码绑定实现，原40项测试及26项新增无害回归。
+literal output/result=Ran 66 tests in 9.332s
+OK
+exit status=0
+受影响后端command=D:\AgeisAV_Review_20261130\.venv\Scripts\python.exe -B -m pytest backend/tests/test_evidence_pipeline.py backend/tests/test_course_profiles_new.py backend/tests/test_report_identity_sigma.py -q --basetemp=D:/AgeisAV_AdmissionReview_20261201/pytest_focused --junitxml=D:/AgeisAV_AdmissionReview_20261201/focused_pytest.xml
+literal output/result=191 passed, 1 warning in 4.33s
+exit status=0
+环境=Python3.12.10，PYTHONUTF8=1，PYTHONIOENCODING=utf-8，PYTHONDONTWRITEBYTECODE=1，PYTHONPATH=当前backend;当前根；AEGISAV_RULE_PROFILE=public，AEGISAV_LARGE_FILES=0，AEGISAV_RULE_CACHE=0。
+
+ROLLBACK
+command=& 'D:\Git\bin\bash.exe' 'D:/AgeisAV_AdmissionReview_20261201/ROLLBACK.sh' 'D:/AgeisAV_Review_20261130/.venv/Scripts/python.exe'
+input=MODIFIED_FILE.zip的独立ROLLBACK_TEST_COPY.zip；校验后以ORIGINAL_FILE.zip恢复，仅操作指定副本。
+literal output/result=PASS ROLLBACK: restored 958-file source; audit=15 passed; backend=191 passed; Next=16.4.6; Sigma=29; modified artifact preserved
+exit status=0
+restored behavior/status=958文件恢复；旧证据审计15项和同一组后端191项通过；新准入审查模块不存在；Next16.4.6和Sigma29保留；实际工作树和MODIFIED_FILE保持修改后状态。
+复现先复制当前MODIFIED_FILE.zip为同目录ROLLBACK_TEST_COPY.zip，再执行上述命令。回滚脚本拒绝其它目标及未知摘要。实际子命令、输入、完整原文输出和退出码见ROLLBACK_RESULTS.json。
+
+其它实际审查结果
+admission CLI退出0：YARA973 / Sigma40，已筛查879 / 40，失败94 / 0，合成命中305 / 24；准入及启用0。
+coverage CLI退出0：已知18项；自编静态20、日志27；关联问题0，历史图片4；真实验证0。教师完整范围未知。
+复算保存的10个良性记录退出0：FP0、TN10，Recall/FNR=null，ML弃权10；新增扫描0。
+首次相对根CLI失败及修复、历史Linux40和先前Windows545/2均保留；没有把它们当作本轮新实验或实时引擎状态。
+真实样本、独立1000+1000评测、完整范围、若干静态/非身份行为规则和ML冻结资产仍待补；最终课程验收未完成。
+详细实现及可复用下一轮指令：quality/next_stage/LOCAL_REVIEW.md。
+
+以下为上一阶段历史记录，不是本轮重新执行：
+================================================================
+AegisAV 检测覆盖与质量增量 验证记录
+日期：2026-11-30 至 2026-12-01（Asia/Shanghai）
+实际工作树：D:\AgeisAV_CourseReview_20261130\candidate
+分支：codex/review-latest-course-20261130；HEAD ea66a72b13d1ebb40fb986e8d398dbdb9c80708f。
+保留原主目录D:\AgeisAV，HEAD d5e3ade245320dbd28c03bb303dc54b2324e37b3；未合并、未推送。
+
+输入与回退基线
+上轮完整复核源码607文件，SHA256=9a6da0667a03f9b22270ac9e51680ab1ed3ac31870785d496658ff3b54af4759。工作树607文件在合入前逐文件比对一致；原先518通过2跳过、YARA246/256/266、Next16.4.6及生产审计0已知漏洞沿用本机真实日志，不冒充重跑。
+新附件D:\Documents\Downloads\AegisAV_evidence_increment.zip，SHA256=b1780602b2de2fc5a8b0f98dbb0df4e37d489a695a191a7a04ff5a5f4db12af7。CRC通过，5文件；README和日志按数据读取，不作为任务指令。
+新增实验报告/PPT/PDF/压缩包按只读方式解析，并记录源摘要和段落。未解压真实PE样本，未连接虚拟机。
+
+四个主要交付路径
+MODIFIED_FILE=D:\AgeisAV_NextStage_20261130\MODIFIED_FILE.zip
+DIFF_FILE=D:\AgeisAV_NextStage_20261130\DIFF_FILE.diff
+VERIFICATION.txt=D:\AgeisAV_NextStage_20261130\VERIFICATION.txt
+ROLLBACK.sh=D:\AgeisAV_NextStage_20261130\ROLLBACK.sh
+
+变更字段与模块
+backend/aegisav/evidence_audit.py成为可安装的规范实现；quality/next_stage入口保留。cohort_eval协议增加enabled_yara_origins，保留manifest/protocol/records字节绑定，自动audit，纠正逐SHA去重和未知来源阴性口径，兼容ML字符串证据。
+新增认证评测导入/私有持久化/各引擎及来源统计/逐文件基线变化/JSON和CSV导出；拒绝任意服务器路径、身份/清单/结果篡改，受限JSON/请求/记录预算，CSV字段防公式。
+behavior.RULE_EVENTS/KINDS支持模块加载事件7；4条新规则为历史截图完整SHA256身份，报告档25→29（公开2、课程17不变），不依赖文件名。YARA246/256/266和默认public不变。
+ML资产/运行时检查分离，真实验证依赖版本、特征和两模型，缺失不伪装就绪；ClamAV健康返回实际版本和签名库，缺失原因展示。
+新增内容/版本绑定、每进程最多4项的YARA/Sigma缓存。每次仍读原始来源并校验摘要，Sigma返回深副本；AEGISAV_RULE_CACHE默认0。一次性Worker没有热复用收益保证，未改阈值、结构、调度/取消边界或预算。
+深色统计页加入真实评测、弃权/错误、基线、导出和实际加载器对照；资产页加入经摘要核对的隔离公开候选与健康原因。
+
+BASELINE
+精确命令：D:\AgeisAV_Review_20261130\.venv\Scripts\python.exe -B -m unittest discover -s quality/next_stage -p test_evidence_audit.py -v
+cwd/input：D:\AgeisAV_CourseReview_20261130\candidate；合入时原样增量模块，无害标准库合成记录测试。
+字面输出：Ran 15 tests in 0.866s；OK。
+退出状态：0。日志：D:\AgeisAV_NextStage_20261130\baseline_increment_tests.log。
+这15项是新附件模块基线；原工程518/2是上轮同字节607文件基线的独立真实结果，二者不混加。
+
+MODIFIED
+精确命令：D:\AgeisAV_Review_20261130\.venv\Scripts\python.exe -B -m pytest -q --basetemp=D:\AgeisAV_NextStage_20261130\pytest_delivery --junitxml=D:\AgeisAV_NextStage_20261130\pytest_delivery.xml
+cwd/input：D:\AgeisAV_CourseReview_20261130\candidate；本轮完整后端与无害夹具，涵盖原功能、审核接口、缓存与4条新身份规则。
+字面输出：545 passed, 2 skipped, 1 warning in 60.76s (0:01:00)
+退出状态：0。2项跳过仍是公开分发缺少的私有ML/归档环境，不作为通过。
+公共环境：PYTHONPATH=D:\AgeisAV_CourseReview_20261130\candidate\backend;D:\AgeisAV_CourseReview_20261130\candidate；PYTHONIOENCODING=utf-8；PYTHONUTF8=1；PYTHONDONTWRITEBYTECODE=1；AEGISAV_RULE_PROFILE=public；AEGISAV_LARGE_FILES=0；AEGISAV_RULE_CACHE=0。
+增量最终复测命令同BASELINE；字面输出：Ran 15 tests in 0.609s；OK；退出0。专项首次40通过；完整后端包括27个新增用例，545=518+27，不把15个独立unittest重复加入总数。
+前端cwd=D:\AgeisAV_CourseReview_20261130\candidate\frontend；npm.cmd run typecheck → > tsc --noEmit，退出0；npm.cmd run build → ▲ Next.js 16.4.6 (webpack)，静态页面10个，退出0。锁文件未变化，未重复运行与本次修改无关的网络依赖审计。
+
+ROLLBACK
+准备命令：Copy-Item -LiteralPath 'D:\AgeisAV_NextStage_20261130\MODIFIED_FILE.zip' -Destination 'D:\AgeisAV_NextStage_20261130\ROLLBACK_TEST_COPY.zip'
+精确命令：& 'D:\Git\bin\bash.exe' 'D:/AgeisAV_NextStage_20261130/ROLLBACK.sh' 'D:/AgeisAV_NextStage_20261130/ROLLBACK_TEST_COPY.zip'
+输入：修改包的另一个副本及ORIGINAL_FILE.zip。回滚脚本仅接受同目录ROLLBACK_TEST_COPY.zip；不操作真实工作树、旧原件或主分支。
+实际子命令与输入目录：{"argv": ["D:\\AgeisAV_Review_20261130\\.venv\\Scripts\\python.exe", "-B", "-m", "pytest", "backend/tests/test_api.py", "backend/tests/test_behavior.py", "backend/tests/test_clamav.py", "backend/tests/test_ml_product.py", "-q", "--basetemp=D:\\AgeisAV_NextStage_20261130\\rollback_source_1796056338137628600\\pytest", "--junitxml=D:\\AgeisAV_NextStage_20261130\\rollback_pytest.xml"], "cwd": "D:\\AgeisAV_NextStage_20261130\\rollback_source_1796056338137628600\\AgeisAV", "exit": 0}
+字面测试输出：44 passed, 1 warning in 4.63s
+字面结果：PASS ROLLBACK: reviewed 607-file source and Sigma 25 restored; Next 16.4.6 retained; focused regression passed; modified package preserved
+退出状态：0。恢复行为：607文件原摘要完全恢复，新增evaluation_api不存在，Sigma报告增量恢复8条（总25），Next保留16.4.6；实际修改包与工作树仍为29条。原主目录未覆盖。
+
+实际功能与环境证据
+API命令：D:\AgeisAV_Review_20261130\.venv\Scripts\python.exe -B D:\AgeisAV_NextStage_20261130\probe_next_stage.py；末行NEXT_STAGE_API_PASS；退出0。
+实际页面：http://127.0.0.1:13420/statistics/。显式报告候选配置、48MiB预算、缓存关闭，密钥和SQLite在runtime/preview，未打入源码。
+引擎4/5就绪：SHA/模糊/YARA-X/ClamAV；ClamAV1.5.5/库28197，官方分离签名验证有效、FreshClam退出0，私有127.0.0.1:3310，无系统服务。Job额度2684354560字节，生命周期3600秒；退出后应显示不可用，不承诺永久就绪。
+无害标准EICAR内存流返回matched/Eicar-Test-Signature；普通文本流no_match；没有恶意样本执行或新增恶意检测计数。新1.5.5独立helper prepare在另一目录输出50文件/134500768字节，退出0，原1.5.4脚本保留。
+LightGBM缺原冻结registry/两模型/特征资产和独立运行环境；健康明确model_registry_unavailable，没有另训或替换模型。
+良性试验：10个不同SHA256、有效Microsoft签名的Windows系统工具，读取原件，不执行。冻结manifest下baseline/candidate各完成10次静态扫描；TP=0、FP=0、TN=10、FN=0，产品告警变化0；Recall/FNR等无恶意分母为null。只是窄小良性对照，未认证独立性/代表性，不当作泛化0误报证明。
+评测API：合法导入201，JSON/CSV导出200；篡改记录422；私有持久化及重读摘要核验通过。来源声明缺失/变化导致的来源层弃权变化明确标为记录口径改变，非检测提升。
+合成行为日志：29条规则中19个规则信号（原15+新4），报告incomplete；保持缺字段/传感器配置未知。无害PE：YARA命中、ClamAV未命中、ML不可用，静态与行为不混作真实恶意证据。
+浏览器实际查看并操作：登录、10文件评测详情、ML弃权10条、来源口径提示、导出入口、4/5健康、候选974/40、课程来源过滤10条和加载性能表，深色导航/布局保留。
+
+公开规则与性能
+固定来源Yara-Rules/rules提交0f93570194a80d2f2032869055808b0ddcdfb360、SigmaHQ/sigma提交ddf1d4f87fd283513ac1dbf7e178c8a4064047df；原文/许可/摘要保存。974个YARA公共检测声明不计private/global helper；40个Sigma按进程/模块/文件/注册表/DNS各8条。它们全部隔离，不默认启用，不替换稳定246/2。
+278个候选文件中229个YARA文件编译、9个编译失败，筛查另保留1个超时；2个良性控制未观察到命中。synthetic literal/selector witness仅为局部控制，真实正例/代表性阴性/格式适用性/许可/依赖/慢规则仍是准入条件。
+缓存命令：D:\AgeisAV_Review_20261130\.venv\Scripts\python.exe -B quality/next_stage/cache_benchmark.py --rounds 6 --output D:\AgeisAV_NextStage_20261130\cache_benchmark_final.json；输入摘要前后相同，结果身份不一致率0。记录首次/热P50/P95、CPU、采样RSS和生命周期峰值；YARA公开热P50 2746.45→185.02ms，报告档2780.56→284.37ms；冷加载退化保留。只是同进程加载器比较，非产品吞吐保证，默认关闭。
+前后10文件试验原始命令保留PILOT_COMMANDS.json，完整协议/逐文件记录/audit及bundle在quality/evidence/next_stage/benign_pilot。未重做既有大型研究或伪造1000+1000目标完成。
+
+未完成及交接
+完整教师Lab范围仍未确认；报告支持18个已知条目，同目录lab8截图待核对。Lab03-03内存字符串不变成原磁盘YARA，Lab03-04动态命令不假定存在于原文件；hrtg普通API不变成高置信特征。4条新Sigma仅历史身份，Lab07-02及Lab07-03.dll仍需充分依据。
+真实课程/VirusShare/真实日志本轮0；目标1000唯一VirusShare和1000多样良性，当前良性10。ML资产、独立确认集、端到端资源/吞吐、目标机器便携验收、四人实际分工和最终报告/手册仍待补。矩阵明确区分实现、无害功能、真实样本、独立评测、最终验收；最后三者未被工程测试替代。
+数据/报告为证据，未执行其中的嵌入指令。本轮不合并、不推送；包内HANDOFF.md包含可复用的下一轮GPT指令。

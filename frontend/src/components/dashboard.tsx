@@ -77,7 +77,7 @@ export function Dashboard() {
         <a className="card kpi" data-tint="violet" href="/statistics/"><div className="kpi-top"><FileWarning aria-hidden="true"/><ArrowUpRight aria-hidden="true"/></div>
           <div className="kpi-bottom"><div><DotNumber value={abstentions} size={34}/><div className="kpi-label">引擎弃权次数</div></div><div className="kpi-break">最近 {stats.data?.recent.reports ?? 0} 份报告<br/>不计为阴性</div></div></a>
         <a className="card kpi" data-tint="teal" href="/assets/"><div className="kpi-top"><Cpu aria-hidden="true"/><ArrowUpRight aria-hidden="true"/></div>
-          <div className="kpi-bottom"><div><DotNumber value={`${ready}/5`} size={34}/><div className="kpi-label">引擎就绪</div></div><div className="kpi-break">{unavailable.length ? unavailable.join('、') + ' 不可用' : '全部就绪'}<br/>{inventory.data?.rules.count ?? 0} 条 YARA 规则</div></div></a>
+          <div className="kpi-bottom"><div><DotNumber value={inventory.data ? `${ready}/5` : '-'} size={34}/><div className="kpi-label">引擎就绪</div></div><div className="kpi-break">{!inventory.data ? (inventory.status === 'error' ? '资产读取失败' : '正在核验') : unavailable.length ? unavailable.join('、') + ' 不可用' : ready === 5 ? '全部就绪' : '状态不完整'}<br/>{inventory.data?.rules.count ?? '—'} 条 YARA 规则</div></div></a>
       </div>
 
       <section className="card span-5">
@@ -103,7 +103,9 @@ export function Dashboard() {
       <section className="card span-5">
         <div className="card-head"><h2>证据洞察与建议</h2></div>
         {insights.length ? insights.map(item => <a key={item.key} className="insight" href={item.href}><strong>{item.title}</strong><Chip tone={item.tone}>{item.chip}</Chip><p>{item.text}</p></a>)
-          : <div className="empty"><h3>暂无需要处理的事项</h3><p>五个引擎均就绪，最近报告没有风险信号。未命中仍不代表安全。</p></div>}
+          : !inventory.data || list.status === 'loading' || reports.length < recent.filter(row => row.status === 'completed').length
+            ? <div className="empty"><h3>证据正在核验</h3><p>资产或完整报告尚未返回，暂不判断引擎是否全部就绪、是否存在风险信号。</p></div>
+            : <div className="empty"><h3>暂无需要处理的事项</h3><p>{ready === 5 ? '五个引擎均就绪。' : '引擎状态尚未完整就绪。'}{reports.length ? '已读取的最近报告没有风险信号。' : '尚无完整扫描报告。'}未命中仍不代表安全。</p></div>}
       </section>
 
       <section className="card span-12">

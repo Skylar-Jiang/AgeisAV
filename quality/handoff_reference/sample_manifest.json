@@ -1,0 +1,32 @@
+[
+  {
+    "name": "1-WannaCrypt0r",
+    "sha256": "ED01EBFBC9EB5BBEA545AF4D01BF5F1071661840480439C6E5BABE8E080E41AA",
+    "report_section": "2.1",
+    "hash_evidence": "evidence/hash_paragraph_263.png"
+  },
+  {
+    "name": "2-hrtg",
+    "sha256": "E1764F7ADA1025AB76BC1AEDAF15388BCCAD85DC3A9BBDBF49CEB0A58C6C76C7",
+    "report_section": "2.2",
+    "hash_evidence": "evidence/hash_paragraph_338.png"
+  },
+  {
+    "name": "3-BUG32",
+    "sha256": "817A695E53A1D6E24F2C701751B4D18468F20698F30FADA420DFBA6E21A09797",
+    "report_section": "2.3",
+    "hash_evidence": "evidence/hash_paragraph_410.png"
+  },
+  {
+    "name": "4-yhzll",
+    "sha256": "131B141ACB1C4B1EB1B1654D7166FEEEF9DBA521CEE4216ABD2D9AD48370797B",
+    "report_section": "2.4",
+    "hash_evidence": "evidence/hash_paragraph_495.png"
+  },
+  {
+    "name": "5-BossDaMajor",
+    "sha256": "730A41A7656F606A22E9F0D68782612D6E00AB8CFE1260160B9E0B00BC2E442A",
+    "report_section": "2.5",
+    "hash_evidence": "evidence/hash_paragraph_572.png"
+  }
+]

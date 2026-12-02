@@ -2552,5 +2552,11 @@
     "private_identity_catalog_read": false,
     "checks": "Refreshed staged blob SHA256/size for all tracked public files. Changed blobs checked for common credential/private-key patterns, personal local paths and binary/sample payloads; none found. Only public parent history is included. No exact secret-value or private-identity catalogue comparison performed.",
     "validation": "59 focused backend tests passed; frontend typecheck and build passed. Existing Next.js security advisory remains; no dependency upgrade or real malware evaluation performed."
+  },
+  "local_compatibility_note": {
+    "upstream_tree_revision": "49fb037e35026583777ae8f654bf28a623e1d886",
+    "historical_manifest_retained": true,
+    "current_complete_tree_manifest": "DELIVERY_MANIFEST.json",
+    "meaning": "Existing files describe the upstream public snapshot, not all local course/quality increments. No public release or upload performed."
   }
 }

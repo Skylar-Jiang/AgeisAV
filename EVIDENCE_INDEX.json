@@ -1,0 +1,770 @@
+{
+  "schema": 1,
+  "source": "current environment; public_cli_replay and synthetic fixture outputs are not real malware logs",
+  "files": [
+    {
+      "path": "quality/evidence/behavior_ab.json",
+      "bytes": 3886,
+      "sha256": "3d71df96e5f78dcf288fb1046a4034a19d270045072fb02049cde2761de060ae",
+      "command": "PYTHONPATH=backend python quality/behavior_ab.py"
+    },
+    {
+      "path": "quality/evidence/behavior_baseline.log",
+      "bytes": 99,
+      "sha256": "78bab5f9b6415dfa73573a0379a7b3c95c9bc9c67acdeb7f6838f12facfa8ea0",
+      "command": null
+    },
+    {
+      "path": "quality/evidence/behavior_cli.log",
+      "bytes": 51,
+      "sha256": "5c6ed7a901912aab30223323b05048d61f94c291542f304733ecda9cc99e5c02",
+      "command": null
+    },
+    {
+      "path": "quality/evidence/behavior_cli_retry.exit",
+      "bytes": 2,
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+      "command": null
+    },
+    {
+      "path": "quality/evidence/behavior_cli_retry.log",
+      "bytes": 99,
+      "sha256": "aa943011311e1e216625cd1342888c4f0f67cb28cb579fc11774e787dcc75a7f",
+      "command": "non-root PYTHONPATH=backend python -m pytest -q backend/tests/test_behavior_cli.py backend/tests/test_course_sigma_demo.py"
+    },
+    {
+      "path": "quality/evidence/course_logic.log",
+      "bytes": 260,
+      "sha256": "ee22bd976e4230043e6e667e99abacb1ede80b844c3abc810d83440ebf58d407",
+      "command": null
+    },
+    {
+      "path": "quality/evidence/course_logic_final.exit",
+      "bytes": 2,
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+      "command": null
+    },
+    {
+      "path": "quality/evidence/course_logic_final.log",
+      "bytes": 260,
+      "sha256": "088c3a470c3a5c5c3d8dc9dc9a32c9e231b0531c48516b8885b7d1ba0c7f834c",
+      "command": "PYTHONPATH=backend python -m pytest -q backend/tests/test_behavior.py backend/tests/test_course_profiles_new.py"
+    },
+    {
+      "path": "quality/evidence/frontend_build.exit",
+      "bytes": 4,
+      "sha256": "743c7850cccfba5e53a9002663ec1ddd1079315a98bdbfdde10e6044f56abefe",
+      "command": null
+    },
+    {
+      "path": "quality/evidence/frontend_build.log",
+      "bytes": 79,
+      "sha256": "ecc36399b602a2c869431930ff1ec5d96f6efdd9c5141cabf92e51457b64f156",
+      "command": "npm run build"
+    },
+    {
+      "path": "quality/evidence/frontend_typecheck.exit",
+      "bytes": 2,
+      "sha256": "53c234e5e8472b6ac51c1ae1cab3fe06fad053beb8ebfd8977b010655bfdd3c3",
+      "command": null
+    },
+    {
+      "path": "quality/evidence/frontend_typecheck.log",
+      "bytes": 212612,
+      "sha256": "87045913446c2d18b84db999ff331bb9d261bfbb2359110f1f016587fe976aef",
+      "command": "npm run typecheck"
+    },
+    {
+      "path": "quality/evidence/full_pytest.exit",
+      "bytes": 2,
+      "sha256": "53c234e5e8472b6ac51c1ae1cab3fe06fad053beb8ebfd8977b010655bfdd3c3",
+      "command": null
+    },
+    {
+      "path": "quality/evidence/full_pytest.log",
+      "bytes": 18465,
+      "sha256": "25f9e3fc60f22fdc3ef8eeda981f1e365bceb6f4f2961528b4ceec53162b4478",
+      "command": "PYTHONPATH=backend python -m pytest -q"
+    },
+    {
+      "path": "quality/evidence/npm_audit.exit",
+      "bytes": 2,
+      "sha256": "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865",
+      "command": null
+    },
+    {
+      "path": "quality/evidence/npm_audit.log",
+      "bytes": 495,
+      "sha256": "0eca7d643fceb71d1ab63a654ae760163156a0e9918ed936a121cb8d63e135b6",
+      "command": "npm audit --json --registry=https://registry.npmjs.org"
+    },
+    {
+      "path": "quality/evidence/npm_update.log",
+      "bytes": 303,
+      "sha256": "726f22eb93cdf99a0f483fbc512fd981885ecf0df756b3fb3c425bcfb038bfdf",
+      "command": "npm install --package-lock-only --ignore-scripts --save-exact next@16.4.6 --registry=https://registry.npmjs.org"
+    },
+    {
+      "path": "quality/evidence/pip_install.log",
+      "bytes": 419,
+      "sha256": "da17709a11b5574cd73c459c678b96e30c77a3b4657599aa071d3d5cf8bca492",
+      "command": null
+    },
+    {
+      "path": "quality/evidence/public_cli_replay/benign_controls.json",
+      "bytes": 1068,
+      "sha256": "74a30369fee47c4cc20664335daf103f855955862a4110486d2bc34a8f59f9fd",
+      "command": null
+    },
+    {
+      "path": "quality/evidence/public_cli_replay/benign_controls.report.json",
+      "bytes": 5059,
+      "sha256": "7b280a4abb6741cf52393e4dec4c8159447dc0f41b00f88ef106c4378d3bc2e6",
+      "command": null
+    },
+    {
+      "path": "quality/evidence/public_cli_replay/certutil_download.json",
+      "bytes": 582,
+      "sha256": "5be86cdd54389ce98f463c496e7606a19270ec859d2a99fae7e77d2bc3baa64e",
+      "command": null
+    },
+    {
+      "path": "quality/evidence/public_cli_replay/certutil_download.report.json",
+      "bytes": 4862,
+      "sha256": "2cf1ffd7201de49a7a531be6e1ea0fd53f733f412618588ab7efe695a23d5e86",
+      "command": null
+    },
+    {
+      "path": "quality/evidence/public_cli_replay/chain.json",
+      "bytes": 3259,
+      "sha256": "95eae86f8bd470d721edb8422543795df1b576d7c08a14cbe04f8a9743a9a34c",
+      "command": null
+    },
+    {
+      "path": "quality/evidence/public_cli_replay/chain.report.json",
+      "bytes": 10544,
+      "sha256": "83cc6682cc2c15a00c7142c1a09551c1b3897b78d2455302405b49f618b727d0",
+      "command": null
+    },
+    {
+      "path": "quality/evidence/public_cli_replay/missing_command.json",
+      "bytes": 503,
+      "sha256": "516ce9c5bea0379673ae08e3ed5e28b5630819f156b602820a7080ad8788ba1b",
+      "command": null
+    },
+    {
+      "path": "quality/evidence/public_cli_replay/missing_command.report.json",
+      "bytes": 3988,
+      "sha256": "a7ac8a2cfd810cb3535c80adabb75b88a8d944d256d7ad52af34e7c83417debf",
+      "command": null
+    },
+    {
+      "path": "quality/evidence/public_cli_replay/no_process_create.json",
+      "bytes": 350,
+      "sha256": "618d3b746165a0c8437157daadecbd8c1eebb720187b94c04d46282359c178bd",
+      "command": null
+    },
+    {
+      "path": "quality/evidence/public_cli_replay/no_process_create.report.json",
+      "bytes": 3331,
+      "sha256": "7a58dda029941bda55bb38ad4a6b8b83ec628d398eb2c9e9c26481c3e4c2e0c4",
+      "command": null
+    },
+    {
+      "path": "quality/evidence/public_cli_replay/sensor_error.json",
+      "bytes": 287,
+      "sha256": "11321d09379b4015f53adde39010a8abfa720184dfabc1df4372a1e83d98d708",
+      "command": null
+    },
+    {
+      "path": "quality/evidence/public_cli_replay/sensor_error.report.json",
+      "bytes": 3275,
+      "sha256": "bcf7326f353adea75fd1f5e974b2ce2701a012c0a4289071ddf9b3788f418546",
+      "command": null
+    },
+    {
+      "path": "quality/evidence/public_cli_replay/summary.json",
+      "bytes": 4875,
+      "sha256": "691810ddd115dd0b44bd6c769da1186a31c62b5535be19f66c779790f5169e46",
+      "command": null
+    },
+    {
+      "path": "quality/evidence/public_cli_replay/unsupported_event.json",
+      "bytes": 285,
+      "sha256": "e21203be83cf287d5a43455b2260334d28f3c92307b326db88f211aa5305c927",
+      "command": null
+    },
+    {
+      "path": "quality/evidence/public_cli_replay/unsupported_event.report.json",
+      "bytes": 3294,
+      "sha256": "24a49c0989757cf1e825d8ec3e7cce4fd599accb1f3694940e83601c243fe98a",
+      "command": null
+    },
+    {
+      "path": "quality/evidence/public_cli_replay/whoami_groups.json",
+      "bytes": 517,
+      "sha256": "4e6e320e9347f73cb4b2be255da810d264bed08ccd1b9f0aa80dc1f748f99839",
+      "command": null
+    },
+    {
+      "path": "quality/evidence/public_cli_replay/whoami_groups.report.json",
+      "bytes": 4720,
+      "sha256": "bf570f9ad1d7acbcf28bc385c8370c857cbbf3e86069af4aaacff3d2c7f1da9a",
+      "command": null
+    },
+    {
+      "path": "quality/evidence/windows_review/API_SMOKE_SUMMARY.json",
+      "bytes": 2157,
+      "sha256": "42807e04b84f0b98af52c63c624fd82cd42e490a4706f307a0735113ed97c67d",
+      "command": "See HOST_VALIDATION.json and external VERIFICATION.txt for commands and environment",
+      "kind": "local engineering validation, not real malware accuracy"
+    },
+    {
+      "path": "quality/evidence/windows_review/audit_modified.log",
+      "bytes": 362,
+      "sha256": "1abb611008559d4119b6c1d5da165f2ba8f611b4f636f624e8d55c053a3fda44",
+      "command": "See HOST_VALIDATION.json and external VERIFICATION.txt for commands and environment",
+      "kind": "local engineering validation, not real malware accuracy"
+    },
+    {
+      "path": "quality/evidence/windows_review/build_modified.log",
+      "bytes": 897,
+      "sha256": "22c3ae277c0d47cf3f3966d1bc0fb91de43ea7593241f728abeb8784312f2871",
+      "command": "See HOST_VALIDATION.json and external VERIFICATION.txt for commands and environment",
+      "kind": "local engineering validation, not real malware accuracy"
+    },
+    {
+      "path": "quality/evidence/windows_review/npm_ci_modified.log",
+      "bytes": 28,
+      "sha256": "5c4b2c173477971c4332e0f27f7a1f32dd0afe7c274eb394d07d61dd2a30b059",
+      "command": "See HOST_VALIDATION.json and external VERIFICATION.txt for commands and environment",
+      "kind": "local engineering validation, not real malware accuracy"
+    },
+    {
+      "path": "quality/evidence/windows_review/preview_api.log",
+      "bytes": 464,
+      "sha256": "5f2cb6811dc931275f1b4437f922128b51a8184d88d52fcb27c7094639ef3ca1",
+      "command": "See HOST_VALIDATION.json and external VERIFICATION.txt for commands and environment",
+      "kind": "local engineering validation, not real malware accuracy"
+    },
+    {
+      "path": "quality/evidence/windows_review/pytest_modified.log",
+      "bytes": 1298,
+      "sha256": "a33f9e01e0510b71ff798bfd411ae34f2e01bb47ccaaee43b7218f02a78ce65c",
+      "command": "See HOST_VALIDATION.json and external VERIFICATION.txt for commands and environment",
+      "kind": "local engineering validation, not real malware accuracy"
+    },
+    {
+      "path": "quality/evidence/windows_review/pytest_public.log",
+      "bytes": 1298,
+      "sha256": "efb052c183a308721d513c1052cd69670e72d907a6e8c25f8104f2b6e1309722",
+      "command": "See HOST_VALIDATION.json and external VERIFICATION.txt for commands and environment",
+      "kind": "local engineering validation, not real malware accuracy"
+    },
+    {
+      "path": "quality/evidence/windows_review/pytest_windows_encoding.log",
+      "bytes": 350,
+      "sha256": "254843a60f6d816b2bc77ebb54af321ea72272faa895f3be903ad8783263fff7",
+      "command": "See HOST_VALIDATION.json and external VERIFICATION.txt for commands and environment",
+      "kind": "local engineering validation, not real malware accuracy"
+    },
+    {
+      "path": "quality/evidence/windows_review/typecheck_modified.log",
+      "bytes": 52,
+      "sha256": "f64e9dc2f9890562632170a52c9076a36f4159a4a80bc8617101ecaec4dfc7ad",
+      "command": "See HOST_VALIDATION.json and external VERIFICATION.txt for commands and environment",
+      "kind": "local engineering validation, not real malware accuracy"
+    },
+    {
+      "path": "quality/evidence/windows_review/yara_course.log",
+      "bytes": 76,
+      "sha256": "981fcd57fd7356b9355e77da407b6e3e522ec34900d2186732f88b229504bcc1",
+      "command": "See HOST_VALIDATION.json and external VERIFICATION.txt for commands and environment",
+      "kind": "local engineering validation, not real malware accuracy"
+    },
+    {
+      "path": "quality/evidence/windows_review/yara_public.log",
+      "bytes": 76,
+      "sha256": "ecfa198fd5ec1bb29f1e7268bb03d0931f91437d699b51c00bd5c8a8f79ad5d6",
+      "command": "See HOST_VALIDATION.json and external VERIFICATION.txt for commands and environment",
+      "kind": "local engineering validation, not real malware accuracy"
+    },
+    {
+      "path": "quality/evidence/windows_review/yara_report_candidates.log",
+      "bytes": 76,
+      "sha256": "766c78fd7e12c10129732409af7669da025206b3780ca7d1718893a75b5481cb",
+      "command": "See HOST_VALIDATION.json and external VERIFICATION.txt for commands and environment",
+      "kind": "local engineering validation, not real malware accuracy"
+    },
+    {
+      "path": "quality/evidence/next_stage/api_results.json",
+      "bytes": 268092,
+      "sha256": "3c035ab1dc84b04f8b98d589f4d50a3cf8a67b3029e7cb6cdd251f3ab316a2e6",
+      "command": "See VERIFICATION.txt / next_stage/HANDOFF.md",
+      "kind": "actual engineering and narrow benign evidence, not independent malware accuracy"
+    },
+    {
+      "path": "quality/evidence/next_stage/audit_adapter_tests.log",
+      "bytes": 1249,
+      "sha256": "1befbfc158e9f29341bbbf61c17846f20f01e1258ae7acd40a018867242412b9",
+      "command": "See VERIFICATION.txt / next_stage/HANDOFF.md",
+      "kind": "actual engineering and narrow benign evidence, not independent malware accuracy"
+    },
+    {
+      "path": "quality/evidence/next_stage/baseline_increment_tests.log",
+      "bytes": 1249,
+      "sha256": "a0f806ef089c748b81e2578315275e100f73a9f4bbce876e945cc3a13d252669",
+      "command": "See VERIFICATION.txt / next_stage/HANDOFF.md",
+      "kind": "actual engineering and narrow benign evidence, not independent malware accuracy"
+    },
+    {
+      "path": "quality/evidence/next_stage/benign_pilot/audit.json",
+      "bytes": 63790,
+      "sha256": "3ce231c8577cce27e4efb1f65b1bed2dcc00d839be5e6c46a1a774dc1e18de5b",
+      "command": "See VERIFICATION.txt / next_stage/HANDOFF.md",
+      "kind": "actual engineering and narrow benign evidence, not independent malware accuracy"
+    },
+    {
+      "path": "quality/evidence/next_stage/benign_pilot/baseline/files.jsonl",
+      "bytes": 22999,
+      "sha256": "241bed07c9dedd70b62e8ebae2edac06ede7092157465e20c541e52138528bfc",
+      "command": "See VERIFICATION.txt / next_stage/HANDOFF.md",
+      "kind": "actual engineering and narrow benign evidence, not independent malware accuracy"
+    },
+    {
+      "path": "quality/evidence/next_stage/benign_pilot/baseline/protocol.json",
+      "bytes": 40101,
+      "sha256": "9ebe275e21f66e19d4feacdedf647d47461e459ba0608ee84df6571e4e4e7e44",
+      "command": "See VERIFICATION.txt / next_stage/HANDOFF.md",
+      "kind": "actual engineering and narrow benign evidence, not independent malware accuracy"
+    },
+    {
+      "path": "quality/evidence/next_stage/benign_pilot/baseline/summary.json",
+      "bytes": 3634,
+      "sha256": "146b19a0d1ed129622986bf453d027f9408f7f7f6d8bf3050de4d0a791331294",
+      "command": "See VERIFICATION.txt / next_stage/HANDOFF.md",
+      "kind": "actual engineering and narrow benign evidence, not independent malware accuracy"
+    },
+    {
+      "path": "quality/evidence/next_stage/benign_pilot/bundle.json",
+      "bytes": 217885,
+      "sha256": "02e341955c34da0f2a9a3085ba983116604634e8abee6d9dbd2dc9e43cccd104",
+      "command": "See VERIFICATION.txt / next_stage/HANDOFF.md",
+      "kind": "actual engineering and narrow benign evidence, not independent malware accuracy"
+    },
+    {
+      "path": "quality/evidence/next_stage/benign_pilot/candidate/files.jsonl",
+      "bytes": 23360,
+      "sha256": "eea6563692ec9c87b813f28242ab35b02483637d89e47ff1d40b4bdd86d2d9b2",
+      "command": "See VERIFICATION.txt / next_stage/HANDOFF.md",
+      "kind": "actual engineering and narrow benign evidence, not independent malware accuracy"
+    },
+    {
+      "path": "quality/evidence/next_stage/benign_pilot/candidate/protocol.json",
+      "bytes": 40179,
+      "sha256": "a10fe71f8c8c3843ed571a2b6d4e398335b540ed68e444babde5ca036dca9dbf",
+      "command": "See VERIFICATION.txt / next_stage/HANDOFF.md",
+      "kind": "actual engineering and narrow benign evidence, not independent malware accuracy"
+    },
+    {
+      "path": "quality/evidence/next_stage/benign_pilot/candidate/summary.json",
+      "bytes": 19644,
+      "sha256": "0cfe80bb6e2be4b271cc14561bef9c6a2c1bf0dcc4ccdf1c0b5a2b10dd8325fc",
+      "command": "See VERIFICATION.txt / next_stage/HANDOFF.md",
+      "kind": "actual engineering and narrow benign evidence, not independent malware accuracy"
+    },
+    {
+      "path": "quality/evidence/next_stage/benign_pilot/manifest.json",
+      "bytes": 5941,
+      "sha256": "200815dd2f8f4d4a551c2a0de13299a318cf0a858cef5d7e490b1cddb7ac750f",
+      "command": "See VERIFICATION.txt / next_stage/HANDOFF.md",
+      "kind": "actual engineering and narrow benign evidence, not independent malware accuracy"
+    },
+    {
+      "path": "quality/evidence/next_stage/build_delivery.log",
+      "bytes": 927,
+      "sha256": "0930258966be541ef44d1411808c8bb89ea09ec9b50270b067c9ebe609d10a04",
+      "command": "See VERIFICATION.txt / next_stage/HANDOFF.md",
+      "kind": "actual engineering and narrow benign evidence, not independent malware accuracy"
+    },
+    {
+      "path": "quality/evidence/next_stage/cache_benchmark.json",
+      "bytes": 7876,
+      "sha256": "0d42b5fcdbc4ac7bb36b11fcad5aa7daa1ac3ccf2137e88568d323f6bd9b60d1",
+      "command": "See VERIFICATION.txt / next_stage/HANDOFF.md",
+      "kind": "actual engineering and narrow benign evidence, not independent malware accuracy"
+    },
+    {
+      "path": "quality/evidence/next_stage/cache_benchmark.log",
+      "bytes": 1382,
+      "sha256": "1255253c20de50d16debc5ead82a18dd25df9c549ff0d5fed21712db96adb4d6",
+      "command": "See VERIFICATION.txt / next_stage/HANDOFF.md",
+      "kind": "actual engineering and narrow benign evidence, not independent malware accuracy"
+    },
+    {
+      "path": "quality/evidence/next_stage/cache_benchmark_final.log",
+      "bytes": 49,
+      "sha256": "b3242ca6f8c515988e20202693f617bb3e372dd1b0296225c783436005b67c82",
+      "command": "See VERIFICATION.txt / next_stage/HANDOFF.md",
+      "kind": "actual engineering and narrow benign evidence, not independent malware accuracy"
+    },
+    {
+      "path": "quality/evidence/next_stage/clamav_controls.json",
+      "bytes": 617,
+      "sha256": "bb2f54ee5f8030e93314c2508cea672b08fb9f03fcdf4bb3fb0fcceececc0193",
+      "command": "See VERIFICATION.txt / next_stage/HANDOFF.md",
+      "kind": "actual engineering and narrow benign evidence, not independent malware accuracy"
+    },
+    {
+      "path": "quality/evidence/next_stage/clamav_helper_prepare.log",
+      "bytes": 132,
+      "sha256": "932e0112a12f2b1f0bc9bfccc5cbe5f756b8de57a5461678f3e26621b6a80387",
+      "command": "See VERIFICATION.txt / next_stage/HANDOFF.md",
+      "kind": "actual engineering and narrow benign evidence, not independent malware accuracy"
+    },
+    {
+      "path": "quality/evidence/next_stage/clamav_ready.json",
+      "bytes": 448,
+      "sha256": "e0f3f2877d4c376e277b2a8861b0faef2c22626ea5cfe981c5ea7124f1933342",
+      "command": "See VERIFICATION.txt / next_stage/HANDOFF.md",
+      "kind": "actual engineering and narrow benign evidence, not independent malware accuracy"
+    },
+    {
+      "path": "quality/evidence/next_stage/clamav_setup.json",
+      "bytes": 1270,
+      "sha256": "576726de17467c7e61862740546b432cfd34d90c3b3ed470c58e787283ef7ddf",
+      "command": "See VERIFICATION.txt / next_stage/HANDOFF.md",
+      "kind": "actual engineering and narrow benign evidence, not independent malware accuracy"
+    },
+    {
+      "path": "quality/evidence/next_stage/COURSE_RULE_DECISIONS.json",
+      "bytes": 3826,
+      "sha256": "9da9a482a601eb4acebe80a4f8aef38787827b2d08fd36e401152264962e40a5",
+      "command": "See VERIFICATION.txt / next_stage/HANDOFF.md",
+      "kind": "actual engineering and narrow benign evidence, not independent malware accuracy"
+    },
+    {
+      "path": "quality/evidence/next_stage/failures/cache_benchmark.log",
+      "bytes": 1382,
+      "sha256": "1255253c20de50d16debc5ead82a18dd25df9c549ff0d5fed21712db96adb4d6",
+      "command": "See VERIFICATION.txt / next_stage/HANDOFF.md",
+      "kind": "actual engineering and narrow benign evidence, not independent malware accuracy"
+    },
+    {
+      "path": "quality/evidence/next_stage/failures/clamav_setup.log",
+      "bytes": 330,
+      "sha256": "02a49afa66873a38ad36710803fe3fbb4ef4c69840a9e8769ec9779f85d63c1c",
+      "command": "See VERIFICATION.txt / next_stage/HANDOFF.md",
+      "kind": "actual engineering and narrow benign evidence, not independent malware accuracy"
+    },
+    {
+      "path": "quality/evidence/next_stage/failures/gpg-initial-path-failure.log",
+      "bytes": 1049,
+      "sha256": "ff59a3b76600a1749736befb016292ab3856a351cddf76c2d8717846442a74bb",
+      "command": "See VERIFICATION.txt / next_stage/HANDOFF.md",
+      "kind": "actual engineering and narrow benign evidence, not independent malware accuracy"
+    },
+    {
+      "path": "quality/evidence/next_stage/failures/pytest_targeted.log",
+      "bytes": 1858,
+      "sha256": "314131dc3f500a80bc063f4631f32b5347710307c0c8e0d3af755f439d1db9ea",
+      "command": "See VERIFICATION.txt / next_stage/HANDOFF.md",
+      "kind": "actual engineering and narrow benign evidence, not independent malware accuracy"
+    },
+    {
+      "path": "quality/evidence/next_stage/increment_delivery_tests.log",
+      "bytes": 1249,
+      "sha256": "ec85514427381d721d1fd3df1a9694625673a615bc2cfb97e52977894878fcdb",
+      "command": "See VERIFICATION.txt / next_stage/HANDOFF.md",
+      "kind": "actual engineering and narrow benign evidence, not independent malware accuracy"
+    },
+    {
+      "path": "quality/evidence/next_stage/PILOT_COMMANDS.json",
+      "bytes": 1053,
+      "sha256": "a3721b75cb7135baa9801c418488f3e1988914dd2f98c21dfa9a310d86e08566",
+      "command": "See VERIFICATION.txt / next_stage/HANDOFF.md",
+      "kind": "actual engineering and narrow benign evidence, not independent malware accuracy"
+    },
+    {
+      "path": "quality/evidence/next_stage/preview_api.log",
+      "bytes": 314,
+      "sha256": "37e174e2fdf9fb4e2a4ee80826dfcbc7e88b2a15df6488988cf97d2a30d55efc",
+      "command": "See VERIFICATION.txt / next_stage/HANDOFF.md",
+      "kind": "actual engineering and narrow benign evidence, not independent malware accuracy"
+    },
+    {
+      "path": "quality/evidence/next_stage/public_balance.log",
+      "bytes": 159,
+      "sha256": "b47fcdd3146921c48d360ef576cb2a36e635631c42494a79e23500c4ff4598e8",
+      "command": "See VERIFICATION.txt / next_stage/HANDOFF.md",
+      "kind": "actual engineering and narrow benign evidence, not independent malware accuracy"
+    },
+    {
+      "path": "quality/evidence/next_stage/public_screening.json",
+      "bytes": 263511,
+      "sha256": "345aebf2de65a24e9002f76ed58f1f17503685941f6044eb65020b7b617b9c68",
+      "command": "See VERIFICATION.txt / next_stage/HANDOFF.md",
+      "kind": "actual engineering and narrow benign evidence, not independent malware accuracy"
+    },
+    {
+      "path": "quality/evidence/next_stage/public_screening_final.log",
+      "bytes": 63,
+      "sha256": "416d058048b067a35ef134414560a0d901f991ab23655b9d1035795045684614",
+      "command": "See VERIFICATION.txt / next_stage/HANDOFF.md",
+      "kind": "actual engineering and narrow benign evidence, not independent malware accuracy"
+    },
+    {
+      "path": "quality/evidence/next_stage/pytest_delivery.log",
+      "bytes": 1308,
+      "sha256": "216126519d413e017773fece1f5eebbcd25b3397a1d5ffca0204998b0452e16a",
+      "command": "See VERIFICATION.txt / next_stage/HANDOFF.md",
+      "kind": "actual engineering and narrow benign evidence, not independent malware accuracy"
+    },
+    {
+      "path": "quality/evidence/next_stage/pytest_final.log",
+      "bytes": 1308,
+      "sha256": "a379b42dbcb68ba03155cb28d9fa3e87c013f42d3e43a45dc5f130e30cc0a37f",
+      "command": "See VERIFICATION.txt / next_stage/HANDOFF.md",
+      "kind": "actual engineering and narrow benign evidence, not independent malware accuracy"
+    },
+    {
+      "path": "quality/evidence/next_stage/pytest_full.log",
+      "bytes": 1308,
+      "sha256": "01a4c62dfdbc67a2b8290dba980c50c9a393cbe5149b8e2ea9c1a19c95d601c1",
+      "command": "See VERIFICATION.txt / next_stage/HANDOFF.md",
+      "kind": "actual engineering and narrow benign evidence, not independent malware accuracy"
+    },
+    {
+      "path": "quality/evidence/next_stage/pytest_targeted_retry.log",
+      "bytes": 719,
+      "sha256": "842f9e3763e47a987155ac4610ca82946e55f34e25253a960f696ca4706b42cb",
+      "command": "See VERIFICATION.txt / next_stage/HANDOFF.md",
+      "kind": "actual engineering and narrow benign evidence, not independent malware accuracy"
+    },
+    {
+      "path": "quality/evidence/next_stage/ROLLBACK_COMMAND.json",
+      "bytes": 554,
+      "sha256": "5ca539f8a171448d56d902363bca8e013de44eded4c085531a6c8de80548be37",
+      "command": "See VERIFICATION.txt / next_stage/HANDOFF.md",
+      "kind": "actual engineering and narrow benign evidence, not independent malware accuracy"
+    },
+    {
+      "path": "quality/evidence/next_stage/rollback_pytest.log",
+      "bytes": 721,
+      "sha256": "9a43d17556b9f0e94f8903f20884f9c56a3d3d04fab3fed9fe64cacddd68cd31",
+      "command": "See VERIFICATION.txt / next_stage/HANDOFF.md",
+      "kind": "actual engineering and narrow benign evidence, not independent malware accuracy"
+    },
+    {
+      "path": "quality/evidence/next_stage/typecheck_delivery.log",
+      "bytes": 56,
+      "sha256": "1048f3a32d0135a54380ea1a5e2e615c4ba85f39167c0f8ae6f32798db127b98",
+      "command": "See VERIFICATION.txt / next_stage/HANDOFF.md",
+      "kind": "actual engineering and narrow benign evidence, not independent malware accuracy"
+    },
+    {
+      "path": "quality/evidence/admission_review/admission_audit.json",
+      "bytes": 794055,
+      "sha256": "584599249dbfa8b4b06f37364242ff3c973fafd6c6f2e24edb4cd619159aaf8f",
+      "command": "See quality/next_stage/ADMISSION_REVIEW.md; offline review of historical records, not new scans"
+    },
+    {
+      "path": "quality/evidence/admission_review/benign_pilot_reaudit.json",
+      "bytes": 61805,
+      "sha256": "ac19f0821b861245bb5c115265eaaef2acb17907fbecebe062f5abf2fdc9c0f0",
+      "command": "See quality/next_stage/ADMISSION_REVIEW.md; offline review of historical records, not new scans"
+    },
+    {
+      "path": "quality/evidence/admission_review/benign_pilot_reaudit.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "command": "See quality/next_stage/ADMISSION_REVIEW.md; offline review of historical records, not new scans"
+    },
+    {
+      "path": "quality/evidence/admission_review/coverage_audit.json",
+      "bytes": 32529,
+      "sha256": "cd8f72a786ba1685146ca9c7cfecef9bf891831adeceb2329e324bb0e10f7737",
+      "command": "See quality/next_stage/ADMISSION_REVIEW.md; offline review of historical records, not new scans"
+    },
+    {
+      "path": "quality/evidence/admission_review/unit_tests.log",
+      "bytes": 3733,
+      "sha256": "de36db0667edd12fff902ee52a327a7540c718552011c3b504e225be20ccd250",
+      "command": "See quality/next_stage/ADMISSION_REVIEW.md; offline review of historical records, not new scans"
+    },
+    {
+      "path": "quality/evidence/admission_review/local/admission_audit.json",
+      "bytes": 827482,
+      "sha256": "f120152a5d28d78a9a5f720654d324e67b12d4d6d8044eee2334d82070a4536a",
+      "command": "See quality/next_stage/LOCAL_REVIEW.md; local offline review, not new sample scans"
+    },
+    {
+      "path": "quality/evidence/admission_review/local/admission_cli.log",
+      "bytes": 1001,
+      "sha256": "ed661c5962f55959b0fc58808cb2e7833a208c93fe112a7e4197a83cd16094d9",
+      "command": "See quality/next_stage/LOCAL_REVIEW.md; local offline review, not new sample scans"
+    },
+    {
+      "path": "quality/evidence/admission_review/local/BASELINE_GAP_PROOF.json",
+      "bytes": 244,
+      "sha256": "d0bc782bc1ea18839b52f43b8fdee539bfe800c1dea08d4081679bd34a783b56",
+      "command": "See quality/next_stage/LOCAL_REVIEW.md; local offline review, not new sample scans"
+    },
+    {
+      "path": "quality/evidence/admission_review/local/baseline_tests.log",
+      "bytes": 3778,
+      "sha256": "ad93e8a0e31dedec27b293a33c553d0c6556285766c098e8c1a62173d76ef7cc",
+      "command": "See quality/next_stage/LOCAL_REVIEW.md; local offline review, not new sample scans"
+    },
+    {
+      "path": "quality/evidence/admission_review/local/benign_pilot_reaudit.json",
+      "bytes": 63790,
+      "sha256": "3ce231c8577cce27e4efb1f65b1bed2dcc00d839be5e6c46a1a774dc1e18de5b",
+      "command": "See quality/next_stage/LOCAL_REVIEW.md; local offline review, not new sample scans"
+    },
+    {
+      "path": "quality/evidence/admission_review/local/benign_reaudit.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "command": "See quality/next_stage/LOCAL_REVIEW.md; local offline review, not new sample scans"
+    },
+    {
+      "path": "quality/evidence/admission_review/local/COUNT_CORRECTION.json",
+      "bytes": 783,
+      "sha256": "061f38a8cc363c9ce79b0737bd88a33075533b3f821a195768d2b2f9a8cb7070",
+      "command": "See quality/next_stage/LOCAL_REVIEW.md; local offline review, not new sample scans"
+    },
+    {
+      "path": "quality/evidence/admission_review/local/coverage_audit.json",
+      "bytes": 36983,
+      "sha256": "b0e37e688d5e4450cb78482309652d34f4f19062c72fc2240ab6965fdd45e1c9",
+      "command": "See quality/next_stage/LOCAL_REVIEW.md; local offline review, not new sample scans"
+    },
+    {
+      "path": "quality/evidence/admission_review/local/coverage_cli.log",
+      "bytes": 1412,
+      "sha256": "9b7ebb84a63bc50bd631ed3faa8c033d5bd57350b30410103ae28f135c9eae5d",
+      "command": "See quality/next_stage/LOCAL_REVIEW.md; local offline review, not new sample scans"
+    },
+    {
+      "path": "quality/evidence/admission_review/local/coverage_cli_final.log",
+      "bytes": 611,
+      "sha256": "20038088067b2b4aa8b9527e8231c06438c520daa192bdff45b96ecf227a0fb2",
+      "command": "See quality/next_stage/LOCAL_REVIEW.md; local offline review, not new sample scans"
+    },
+    {
+      "path": "quality/evidence/admission_review/local/focused_pytest.log",
+      "bytes": 881,
+      "sha256": "3090490339b8e067ee23a54c83fc98373185b1b4d2a575a237848c7e57841539",
+      "command": "See quality/next_stage/LOCAL_REVIEW.md; local offline review, not new sample scans"
+    },
+    {
+      "path": "quality/evidence/admission_review/local/focused_pytest.xml",
+      "bytes": 25692,
+      "sha256": "34815435757cf7ee63fe642a0917c55951b3884c1d5f79ecb97c514af2eb2e57",
+      "command": "See quality/next_stage/LOCAL_REVIEW.md; local offline review, not new sample scans"
+    },
+    {
+      "path": "quality/evidence/admission_review/local/LOCAL_REVIEW.json",
+      "bytes": 1221,
+      "sha256": "5fd0ed373ce425591bf811e99a24b4c40133a656df6857c15daf824614d04bce",
+      "command": "See quality/next_stage/LOCAL_REVIEW.md; local offline review, not new sample scans"
+    },
+    {
+      "path": "quality/evidence/admission_review/local/modified_tests_final.log",
+      "bytes": 6914,
+      "sha256": "3c0b4cc032e8984bad7a10eda86c396dbd114d793a2d2504c75c8955f95dd41d",
+      "command": "See quality/next_stage/LOCAL_REVIEW.md; local offline review, not new sample scans"
+    },
+    {
+      "path": "quality/evidence/compatibility/20261202/admission_audit.json",
+      "bytes": 827482,
+      "sha256": "f120152a5d28d78a9a5f720654d324e67b12d4d6d8044eee2334d82070a4536a",
+      "command": "See quality/next_stage/COMPATIBILITY_20261202.md; offline fixtures only"
+    },
+    {
+      "path": "quality/evidence/compatibility/20261202/admission_cli.log",
+      "bytes": 1001,
+      "sha256": "ed661c5962f55959b0fc58808cb2e7833a208c93fe112a7e4197a83cd16094d9",
+      "command": "See quality/next_stage/COMPATIBILITY_20261202.md; offline fixtures only"
+    },
+    {
+      "path": "quality/evidence/compatibility/20261202/audit_tests.log",
+      "bytes": 6915,
+      "sha256": "61dfac9ac7ac1c1211f0c9751a134018a25fc41205099d795184c7f28226dc89",
+      "command": "See quality/next_stage/COMPATIBILITY_20261202.md; offline fixtures only"
+    },
+    {
+      "path": "quality/evidence/compatibility/20261202/BASELINE_COMMAND.json",
+      "bytes": 1467,
+      "sha256": "004f7a098c0a1e688ebe2947b0cd3d1b3c3d6d0cfdfadcc11b7c6f76ea8d7800",
+      "command": "See quality/next_stage/COMPATIBILITY_20261202.md; offline fixtures only"
+    },
+    {
+      "path": "quality/evidence/compatibility/20261202/baseline_tests.log",
+      "bytes": 719,
+      "sha256": "394b3a5ede111dbeff08f45c447591dcfe8dfaf2d197d3bf19b2cd061762c60e",
+      "command": "See quality/next_stage/COMPATIBILITY_20261202.md; offline fixtures only"
+    },
+    {
+      "path": "quality/evidence/compatibility/20261202/COMPATIBILITY.json",
+      "bytes": 1711,
+      "sha256": "3a78f0195ce12fe8f27a08ea3dc2b47337a50bc88993c7f6f44c789c588e9064",
+      "command": "See quality/next_stage/COMPATIBILITY_20261202.md; offline fixtures only"
+    },
+    {
+      "path": "quality/evidence/compatibility/20261202/coverage_audit.json",
+      "bytes": 36983,
+      "sha256": "b0e37e688d5e4450cb78482309652d34f4f19062c72fc2240ab6965fdd45e1c9",
+      "command": "See quality/next_stage/COMPATIBILITY_20261202.md; offline fixtures only"
+    },
+    {
+      "path": "quality/evidence/compatibility/20261202/coverage_cli.log",
+      "bytes": 611,
+      "sha256": "20038088067b2b4aa8b9527e8231c06438c520daa192bdff45b96ecf227a0fb2",
+      "command": "See quality/next_stage/COMPATIBILITY_20261202.md; offline fixtures only"
+    },
+    {
+      "path": "quality/evidence/compatibility/20261202/final_pytest.xml",
+      "bytes": 86276,
+      "sha256": "57ccb60bd4420bbde6afc45169ca572aea795449e76a867f42fe36f934660dad",
+      "command": "See quality/next_stage/COMPATIBILITY_20261202.md; offline fixtures only"
+    },
+    {
+      "path": "quality/evidence/compatibility/20261202/final_tests.log",
+      "bytes": 1379,
+      "sha256": "cccb05539144a550eed646a45322c1db640a314b6da35231245699b401c9fcbd",
+      "command": "See quality/next_stage/COMPATIBILITY_20261202.md; offline fixtures only"
+    },
+    {
+      "path": "quality/evidence/compatibility/20261202/frontend_build.log",
+      "bytes": 1256,
+      "sha256": "a33f844608e2da1eed927bf615b47c4e4b8ebb2114a03b92e7c47251570a212b",
+      "command": "See quality/next_stage/COMPATIBILITY_20261202.md; offline fixtures only"
+    },
+    {
+      "path": "quality/evidence/compatibility/20261202/frontend_typecheck.log",
+      "bytes": 56,
+      "sha256": "1048f3a32d0135a54380ea1a5e2e615c4ba85f39167c0f8ae6f32798db127b98",
+      "command": "See quality/next_stage/COMPATIBILITY_20261202.md; offline fixtures only"
+    },
+    {
+      "path": "quality/evidence/compatibility/20261202/MERGE_REPORT.json",
+      "bytes": 34882,
+      "sha256": "107e596b610a02c6d4d7ddd759078e0d2c29e86c0090ab2e8bc2df777e51d838",
+      "command": "See quality/next_stage/COMPATIBILITY_20261202.md; offline fixtures only"
+    },
+    {
+      "path": "quality/evidence/compatibility/20261202/modified_pytest.xml",
+      "bytes": 88001,
+      "sha256": "1a8d81faaa5d1f01f0e3f66036acfd802001cbb98eb594be6a6c6e02df736d79",
+      "command": "See quality/next_stage/COMPATIBILITY_20261202.md; offline fixtures only"
+    },
+    {
+      "path": "quality/evidence/compatibility/20261202/modified_tests.log",
+      "bytes": 3332,
+      "sha256": "67929f7715ae30afc87ef6aff86a044178f40e27ea28fa755cf2a0779932810f",
+      "command": "See quality/next_stage/COMPATIBILITY_20261202.md; offline fixtures only"
+    }
+  ]
+}

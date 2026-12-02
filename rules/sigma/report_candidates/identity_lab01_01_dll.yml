@@ -1,0 +1,19 @@
+title: Lab01-01.dll 报告指纹对应的模块加载
+id: 232cae0e-0eb4-5482-becd-06de8f65d349
+status: experimental
+description: Exact SHA256 identity from a supplied historical report screenshot; not
+  fresh original-byte verification, not generalized behavior/family detection. Renaming
+  does not affect the selector.
+author: AegisAV course integration
+logsource:
+  product: windows
+  service: sysmon
+  category: image_load
+detection:
+  selection:
+    Hashes|re: (?i)(?:^|[,;])\s*SHA256=f50e42c8dfaab649bde0398867e930b86c2a599e8db83b8260393082268f2dba(?=$|[,;])
+  condition: selection
+falsepositives:
+- Authorized course replay; telemetry authenticity and original sample identity still
+  require verification.
+level: medium

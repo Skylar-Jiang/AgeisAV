@@ -1,5 +1,6 @@
 """Bounded offline Sysmon evidence. Log text is data, never executable input."""
 from collections import Counter
+from .course_profiles import extra_dirs, profile
 from datetime import datetime, timezone
 import fnmatch
 import hashlib
@@ -7,18 +8,31 @@ import json
 from pathlib import Path
 import re
 import xml.etree.ElementTree as ET
+import copy
+from . import rule_cache
 
 MAX_BYTES = 4*1024**2
 MAX_EVENTS = 1000
 RULE_ROOT = Path(__file__).resolve().parents[2]/'rules/sigma'
-KINDS = {1:'process_create', 3:'network', 5:'process_end', 11:'file', 12:'registry',
+RULE_EVENTS = {'process_creation': 1, 'image_load': 7, 'file_event': 11, 'registry_set': 13, 'dns_query': 22}
+
+def event_for_rule(rule):
+    source = rule.get('logsource', {})
+    if not isinstance(source,dict):
+        return None
+    if source.get('product') != 'windows' or source.get('service', 'sysmon') != 'sysmon' or set(source) - {'product','category','service'}:
+        return None
+    category=source.get('category')
+    return RULE_EVENTS.get(category) if isinstance(category,str) else None
+
+KINDS = {1:'process_create', 3:'network', 5:'process_end', 7:'image_load', 11:'file', 12:'registry',
          13:'registry', 14:'registry', 22:'dns', 23:'file', 26:'file', 255:'sensor_error'}
 REQUIRED = {1:['ProcessGuid','ProcessId','Image','CommandLine'], 3:['ProcessGuid','ProcessId','DestinationIp'],
-            5:['ProcessGuid','ProcessId'], 11:['ProcessGuid','TargetFilename'],
+            5:['ProcessGuid','ProcessId'], 7:['ProcessGuid','Image','ImageLoaded','Hashes'], 11:['ProcessGuid','TargetFilename'],
             12:['ProcessGuid','TargetObject'], 13:['ProcessGuid','TargetObject'],
             14:['ProcessGuid','TargetObject'], 22:['ProcessGuid','QueryName'],
             23:['ProcessGuid','TargetFilename'], 26:['ProcessGuid','TargetFilename']}
-SIGMA_EVENT_IDS = {'process_creation': (1,), 'registry_set': (13,), 'file_event': (11,)}
+SIGMA_EVENT_IDS = {category: (identity,) for category, identity in RULE_EVENTS.items()}
 
 
 def timestamp(value):
@@ -31,11 +45,18 @@ def timestamp(value):
         return None
 
 
-def load_rules(root=RULE_ROOT):
+def load_rules(root=RULE_ROOT, rule_profile="public"):
+    rules = [r for directory in (root, *extra_dirs(root, rule_profile)) for r in _load_directory(directory)]
+    ids = [r["id"] for r in rules]
+    if len(ids) != len(set(ids)):
+        raise ValueError("Duplicate Sigma rule ID")
+    return rules
+
+def _load_directory(root):
     import yaml
     try:
         manifest = json.loads((root/'manifest.json').read_bytes())
-        rules = []
+        assets=[]
         for row in manifest['rules']:
             path = root/row['file']
             if path.parent != root or path.suffix != '.yml':
@@ -43,14 +64,23 @@ def load_rules(root=RULE_ROOT):
             data = path.read_bytes()
             if hashlib.sha256(data).hexdigest() != row['sha256']:
                 raise ValueError('Rule asset integrity failed')
+            assets.append((row,data))
+        use_cache=rule_cache.enabled()
+        key=(str(root.resolve()),hashlib.sha256(json.dumps(manifest,sort_keys=True).encode()).hexdigest())
+        cached=rule_cache.get(rule_cache.SIGMA,key) if use_cache else None
+        if cached is not None:return copy.deepcopy(cached)
+        rules = []
+        for row,data in assets:
             rule = yaml.safe_load(data)
             rule.update(source=row['source'], asset_version=manifest['version'],
                         asset_sha256=row['sha256'], license=row.get('license', manifest['license']),
-                        origin=row.get('origin', 'upstream'),
+                        origin=row.get('origin', 'upstream' if root.name=='sigma' else 'course'),
+                        rule_origin=root.name if root.name!='sigma' else 'public', rule_kind=row.get('kind','project_behavior' if row.get('origin')=='project' else 'upstream_behavior'),
                         validation=row.get('validation', 'not_validated_on_course_samples'))
             rules.append(rule)
         if not rules:
             raise ValueError('Rule assets empty')
+        if use_cache:rule_cache.put(rule_cache.SIGMA,key,copy.deepcopy(rules))
         return rules
     except (OSError, KeyError, ValueError, yaml.YAMLError) as error:
         raise ValueError('Sigma assets unavailable or invalid') from error
@@ -78,6 +108,9 @@ def pattern(value):
     return out
 
 
+# Only the reviewed, bounded course expression is supported; arbitrary regex remains rejected.
+COURSE_TASKKILL_PATTERN = '(?i)\\s/f\\s+(?:.*\\s)?/im\\s+"?(?:explorer|taskmgr|regedit|notepad|chrome|firefox|msedge)\\.exe(?:"|\\s|$)|\\s/im\\s+"?(?:explorer|taskmgr|regedit|notepad|chrome|firefox|msedge)\\.exe"?\\s+(?:.*\\s)?/f(?:\\s|$)'
+
 def selector(node, fields):
     if isinstance(node, list) and node:
         return combine([selector(row, fields) for row in node], 'any')
@@ -86,6 +119,20 @@ def selector(node, fields):
     answers = []
     for key, raw in node.items():
         field, *mods = key.split('|')
+        if field == 'Hashes' and mods == ['re'] and isinstance(raw,str):
+            # Admit only the fixed SHA256 token grammar, not arbitrary regex.
+            prefix=r'(?i)(?:^|[,;])\s*SHA256='
+            suffix=r'(?=$|[,;])'
+            if raw.startswith(prefix) and raw.endswith(suffix):
+                digest=raw[len(prefix):-len(suffix)]
+                if re.fullmatch(r'[A-Fa-f0-9]{64}',digest):
+                    actual=fields.get(field)
+                    tokens={t.strip().casefold() for t in re.split('[,;]',actual)} if actual is not None else set()
+                    answers.append(None if actual is None else ('sha256='+digest.casefold()) in tokens)
+                    continue
+        if field == 'CommandLine' and mods == ['re'] and raw == COURSE_TASKKILL_PATTERN:
+            answers.append(None if field not in fields else bool(re.search(COURSE_TASKKILL_PATTERN, fields[field])))
+            continue
         if any(m not in ('contains','startswith','endswith','all') for m in mods) or len(set(mods)) != len(mods):
             raise ValueError('Unsupported Sigma modifier')
         operators = [m for m in mods if m != 'all']
@@ -152,13 +199,10 @@ def condition(expression, selections):
 
 
 def rule_event_ids(rule):
-    source = rule.get('logsource')
-    if not isinstance(source, dict) or set(source) != {'category', 'product'} or source['product'] != 'windows':
+    identity=event_for_rule(rule)
+    if identity is None:
         raise ValueError('Unsupported logsource')
-    category = source['category']
-    if not isinstance(category, str) or category not in SIGMA_EVENT_IDS:
-        raise ValueError('Unsupported logsource')
-    return SIGMA_EVENT_IDS[category]
+    return (identity,)
 
 
 def evaluate_rule(rule, event):
@@ -265,7 +309,8 @@ def correlate(events):
     return nodes
 
 
-def analyze(data, rules=None):
+def analyze(data, rules=None, rule_profile="public"):
+    selected_profile = profile(rule_profile)
     rows, source_format = parse(data)
     events=[]; errors=[]; normalized_bytes=0
     for index,row in enumerate(rows):
@@ -301,7 +346,7 @@ def analyze(data, rules=None):
     processes=correlate(sysmon)
     matches=[]; results=[]
     try:
-        rules=load_rules() if rules is None else rules
+        rules=load_rules(rule_profile=selected_profile) if rules is None else rules
         rules_error=None
     except ValueError as error:
         rules=[]; rules_error=str(error)
@@ -324,7 +369,7 @@ def analyze(data, rules=None):
                'field_incompatible' if statuses['field_incompatible'] else 'no_match' if compatible else 'not_observed')
         result=dict(rule_id=rule['id'], title=rule['title'], level=rule.get('level'), author=rule.get('author'),
             source=rule.get('source'), license=rule.get('license'), asset_version=rule.get('asset_version'),
-            asset_sha256=rule.get('asset_sha256'), status=state, event_statuses=dict(statuses),
+            asset_sha256=rule.get('asset_sha256'), rule_origin=rule.get('rule_origin','public'), rule_kind=rule.get('rule_kind'), status=state, event_statuses=dict(statuses),
             reason=validation.get('reason'), event_ids=ids,
             origin=rule.get('origin'), rule_status=rule.get('status'), validation=rule.get('validation'),
             description=rule.get('description'), tags=rule.get('tags', []),
@@ -337,7 +382,7 @@ def analyze(data, rules=None):
                     any(r['status'] in ('unsupported','field_incompatible') for r in results))
     evaluated_ids=sorted({identity for r in results if r['status'] != 'unsupported' for identity in r['applicable_event_ids']})
     status='unavailable' if rules_error else 'incomplete' if incomplete else 'matched' if matches else 'no_match' if set(observed)&set(evaluated_ids) else 'not_observed'
-    return dict(schema=1, parser_version='sysmon-offline-v2', status=status,
+    return dict(schema=1, parser_version='sysmon-offline-v2', status=status, rule_profile=selected_profile,
         source=dict(sha256=hashlib.sha256(data).hexdigest(), size_bytes=len(data), format=source_format),
         static_policy_modified=False, events=events, processes=processes, matches=matches, rules=results,
         rules_error=rules_error, parse_errors=errors,

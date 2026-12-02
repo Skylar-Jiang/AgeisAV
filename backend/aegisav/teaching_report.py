@@ -9,14 +9,15 @@ import re
 from .pe import validate_pe
 
 ENGINES = ('sha256', 'fuzzy', 'yara_x', 'clamav', 'lightgbm')
-LIMIT = 16 * 1024**2
+from .limits import file_limit
+LIMIT = file_limit()
 
 
 def pe_details(data):
     """Only call for untrusted PE inside the existing disposable scan worker."""
     import pefile
     if len(data) > LIMIT:
-        raise ValueError('Teaching static parser retains product16MiB limit')
+        raise ValueError('Teaching static parser exceeds configured file budget')
     validate_pe(data)
     with pefile.PE(data=data, fast_load=True) as pe:
         pe.parse_data_directories(directories=[1, 0])

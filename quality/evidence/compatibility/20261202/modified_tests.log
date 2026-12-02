@@ -1,0 +1,37 @@
+........................................................................ [ 12%]
+........................................................................ [ 24%]
+........................................................................ [ 36%]
+........................................................................ [ 48%]
+........................................................................ [ 61%]
+....s................................................................... [ 73%]
+........................................................................ [ 85%]
+.............................................F.......................... [ 97%]
+............                                                             [100%]
+================================== FAILURES ===================================
+_______________ test_report_identity_and_dns_survive_v2_routing _______________
+
+    def test_report_identity_and_dns_survive_v2_routing():
+        rules=load_rules(rule_profile='report_candidates')
+        identity=next(r for r in rules if r['id']=='232cae0e-0eb4-5482-becd-06de8f65d349')
+        dns=next(r for r in rules if r['title']=='lab03_01_dns')
+        sha='f50e42c8dfaab649bde0398867e930b86c2a599e8db83b8260393082268f2dba'
+        events=[dict(event_id=7,fields={'Hashes':'SHA256='+sha}),
+                dict(event_id=22,fields={'Image':'fixture.exe','QueryName':'www.practicalmalwareanalysis.com'})]
+        for row in events:
+            row.update(provider='Microsoft-Windows-Sysmon',computer='synthetic.invalid',timestamp='2026-12-02T00:00:00Z')
+        report=analyze(json.dumps({'events':events}).encode(),rule_profile='report_candidates')
+        matched={r['rule_id']:r for r in report['matches']}
+>       assert identity['id'] in matched and dns['id'] in matched
+E       AssertionError: assert ('232cae0e-0eb4-5482-becd-06de8f65d349' in {'232cae0e-0eb4-5482-becd-06de8f65d349': {'applicable_event_ids': [7], 'asset_sha256': '71297ded72d5fe229b5d5aeb914eed...6c9eaad1031b2778798b2d555277', 'asset_version': 'report-candidate-1.1.0', 'author': 'AegisAV course integration', ...}} and '55ba11ba-be76-51ac-b0c2-b884c73de50b' in {'232cae0e-0eb4-5482-becd-06de8f65d349': {'applicable_event_ids': [7], 'asset_sha256': '71297ded72d5fe229b5d5aeb914eed...6c9eaad1031b2778798b2d555277', 'asset_version': 'report-candidate-1.1.0', 'author': 'AegisAV course integration', ...}})
+
+backend\tests\test_upstream_compatibility.py:46: AssertionError
+============================== warnings summary ===============================
+..\..\AgeisAV_Review_20261130\.venv\Lib\site-packages\starlette\testclient.py:45
+  D:\AgeisAV_Review_20261130\.venv\Lib\site-packages\starlette\testclient.py:45: DeprecationWarning: The anyio.abc.BlockingPortal alias is deprecated, use anyio.from_thread.BlockingPortal instead.
+    _PortalFactoryType = Callable[[], AbstractContextManager[anyio.abc.BlockingPortal]]
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+-- generated xml file: D:\AgeisAV_Compatibility_20261202\modified_pytest.xml --
+=========================== short test summary info ===========================
+FAILED backend/tests/test_upstream_compatibility.py::test_report_identity_and_dns_survive_v2_routing
+1 failed, 586 passed, 2 skipped, 1 warning in 72.27s (0:01:12)

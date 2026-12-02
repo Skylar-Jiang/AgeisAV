@@ -1,0 +1,27 @@
+title: 'yhzll Syste2 文件创建'
+id: '01a291aa-e155-4116-98f5-f3832a357634'
+status: 'experimental'
+description: '实验一 2.4：C:\Windows\System32\Syste2.exe；另覆盖 32 位文件系统重定向后的 SysWOW64。'
+author: '2412096'
+date: '2026-11-02'
+version: '1.0.0'
+logsource:
+  category: 'file_event'
+  product: 'windows'
+  service: 'sysmon'
+detection:
+  selection:
+    TargetFilename|endswith:
+      - '\Windows\System32\Syste2.exe'
+      - '\Windows\SysWOW64\Syste2.exe'
+  condition: 'selection'
+fields:
+  - 'Image'
+  - 'TargetFilename'
+  - 'ProcessGuid'
+  - 'User'
+falsepositives:
+  - '教学复现或同名组件；需结合样本哈希和进程树核对。'
+level: 'high'
+tags:
+  - 'malware.4yhzll'

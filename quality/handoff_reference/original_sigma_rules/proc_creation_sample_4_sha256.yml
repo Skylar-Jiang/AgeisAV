@@ -1,0 +1,27 @@
+title: '4-yhzll 样本哈希进程创建'
+id: 'a606560a-2c07-4af7-a0e6-2bb67c57f58c'
+status: 'experimental'
+description: '实验一第二部分 2.4 的 Get-FileHash 截图，提取图 hash_paragraph_495.png。'
+author: '2412096'
+date: '2026-11-02'
+version: '1.0.0'
+logsource:
+  category: 'process_creation'
+  product: 'windows'
+  service: 'sysmon'
+detection:
+  selection:
+    Hashes|contains: 'SHA256=131B141ACB1C4B1EB1B1654D7166FEEEF9DBA521CEE4216ABD2D9AD48370797B'
+  condition: 'selection'
+fields:
+  - 'Image'
+  - 'CommandLine'
+  - 'ParentImage'
+  - 'Hashes'
+  - 'ProcessGuid'
+  - 'User'
+falsepositives:
+  - '相同样本的授权测试；命中表示该文件创建了进程，不等于后续行为全部发生。'
+level: 'high'
+tags:
+  - 'malware.4yhzll'

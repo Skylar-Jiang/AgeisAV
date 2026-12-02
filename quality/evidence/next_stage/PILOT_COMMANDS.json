@@ -1,0 +1,40 @@
+[
+  {
+    "name": "baseline",
+    "command": [
+      "D:\\AgeisAV_Review_20261130\\.venv\\Scripts\\python.exe",
+      "-B",
+      "-m",
+      "quality.cohort_eval",
+      "--manifest",
+      "D:\\AgeisAV_NextStage_20261130\\benign_pilot_manifest.json",
+      "--source-root",
+      "C:/Windows/System32",
+      "--output",
+      "D:\\AgeisAV_NextStage_20261130\\pilot_baseline",
+      "--benign-only"
+    ],
+    "cwd": "D:\\AgeisAV_NextStage_20261130\\baseline",
+    "exit": 0,
+    "input_count": 10
+  },
+  {
+    "name": "candidate",
+    "command": [
+      "D:\\AgeisAV_Review_20261130\\.venv\\Scripts\\python.exe",
+      "-B",
+      "-m",
+      "quality.cohort_eval",
+      "--manifest",
+      "D:\\AgeisAV_NextStage_20261130\\benign_pilot_manifest.json",
+      "--source-root",
+      "C:/Windows/System32",
+      "--output",
+      "D:\\AgeisAV_NextStage_20261130\\pilot_candidate",
+      "--benign-only"
+    ],
+    "cwd": "D:\\AgeisAV_CourseReview_20261130\\candidate",
+    "exit": 0,
+    "input_count": 10
+  }
+]

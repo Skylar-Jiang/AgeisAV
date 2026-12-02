@@ -77,6 +77,10 @@ class MLEngine:
         self.slots = threading.BoundedSemaphore(2)
         self.manifest = None
         self.ready = False
+        self.engine_version = 'LightGBM/4.6.0 EMBER2024/v3'
+        self.health_reason = 'model_registry_unavailable'
+        self._runtime_health = None
+        self._health_lock = threading.Lock()
         self.artifact_version = 'unconfigured:' + profile
         try:
             raw = (self.root / 'registry.json').read_bytes()
@@ -86,8 +90,9 @@ class MLEngine:
             self.verify_assets()
             self.artifact_version = hashlib.sha256(raw).hexdigest() + ':' + profile
             self.ready = True
-        except (OSError, ValueError, KeyError, TypeError):
-            pass
+            self.health_reason = None
+        except (OSError, ValueError, KeyError, TypeError) as error:
+            self.health_reason = 'model_registry_unavailable' if isinstance(error,FileNotFoundError) else 'model_registry_or_assets_invalid'
 
     def verify_assets(self):
         manifest = self.manifest
@@ -115,14 +120,33 @@ class MLEngine:
             if not entry['version'] or not entry['threshold_source']:
                 raise ValueError('Missing model provenance')
 
+    def assets_probe(self):
+        if not self.ready:return False
+        try:
+            self.verify_assets()
+            digest=hashlib.sha256((self.root/'registry.json').read_bytes()).hexdigest()
+            return self.artifact_version==digest+':'+self.profile
+        except Exception:return False
+
     def probe(self):
         if not self.ready:
             return False
         try:
-            self.verify_assets()
-            digest = hashlib.sha256((self.root / 'registry.json').read_bytes()).hexdigest()
-            return self.artifact_version == digest + ':' + self.profile
+            if not self.assets_probe():
+                self.health_reason='model_registry_or_assets_changed';return False
+            now=time.monotonic()
+            # Process-local, short-lived deployment check; asset hashes are still checked above every time.
+            with self._health_lock:
+                if self._runtime_health is None or now-self._runtime_health[0]>30:
+                    command=[self.python_executable,str(Path(__file__).with_name('ml_worker.py')),str(self.root),self.profile,self.artifact_version,'--health']
+                    env=dict(os.environ,OMP_NUM_THREADS='1',OPENBLAS_NUM_THREADS='1',PYTHONPATH=str(Path(__file__).resolve().parents[1]))
+                    result=run_worker(command,b'',min(self.timeout_seconds,15),env)
+                    good=result.returncode==0 and json.loads(result.stdout).get('status')=='ready'
+                    self._runtime_health=(now,good)
+            self.health_reason=None if self._runtime_health[1] else 'ml_runtime_or_model_load_unavailable'
+            return self._runtime_health[1]
         except Exception:
+            self.health_reason='ml_runtime_or_asset_probe_failed'
             return False
 
     def _result(self, status, started, reason, **fields):

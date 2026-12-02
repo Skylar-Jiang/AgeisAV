@@ -1,0 +1,19 @@
+title: Lab01-02.exe 报告指纹对应的进程创建
+id: 4bca3c55-b5e7-55a0-9508-9a703b5e87e5
+status: experimental
+description: Exact SHA256 identity from a supplied historical report screenshot; not
+  fresh original-byte verification, not generalized behavior/family detection. Renaming
+  does not affect the selector.
+author: AegisAV course integration
+logsource:
+  product: windows
+  service: sysmon
+  category: process_creation
+detection:
+  selection:
+    Hashes|re: (?i)(?:^|[,;])\s*SHA256=c876a332d7dd8da331cb8eee7ab7bf32752834d4b2b54eaa362674a2a48f64a6(?=$|[,;])
+  condition: selection
+falsepositives:
+- Authorized course replay; telemetry authenticity and original sample identity still
+  require verification.
+level: medium

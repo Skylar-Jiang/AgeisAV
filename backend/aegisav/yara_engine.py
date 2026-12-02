@@ -8,6 +8,7 @@ from importlib.metadata import version
 from pathlib import Path
 
 import yara_x
+from . import rule_cache
 
 
 YARA_VERSION = version("yara-x")
@@ -35,6 +36,8 @@ class YaraEngine:
                     "rule_id": rule.identifier,
                     "version": self.metadata[rule.identifier]["version"],
                     "source": self.metadata[rule.identifier]["source"],
+                    "rule_origin": self.metadata[rule.identifier].get("rule_origin", "public"),
+                    "rule_kind": self.metadata[rule.identifier].get("rule_kind", "upstream_feature"),
                     "matches": [
                         {"pattern": pattern.identifier, "offset": match.offset, "length": match.length}
                         for pattern in rule.patterns for match in pattern.matches
@@ -54,13 +57,19 @@ class YaraEngine:
 
 
 def load_yara_engine(rule_dir: Path, metadata_file: Path, timeout_seconds: int = 2,
-                     *, compiled_file: Path | None = None, compiled_sha256: str | None = None) -> YaraEngine:
+                     *, compiled_file: Path | None = None, compiled_sha256: str | None = None, extra_dirs=()) -> YaraEngine:
     if (compiled_file is None) != (compiled_sha256 is None):
         raise ValueError("Compiled file and trusted digest must be provided together")
     files = sorted(rule_dir.glob("*.yar"))
     metadata = json.loads(metadata_file.read_text(encoding="utf-8"))
     if not files or not isinstance(metadata, list):
         raise ValueError("Rules and metadata list are required")
+    for directory in extra_dirs:
+        files.extend(sorted(directory.glob("*.yar")))
+        extra = json.loads((directory / "metadata.json").read_text(encoding="utf-8"))
+        if not isinstance(extra, list):
+            raise ValueError("Extra rule metadata must be a list")
+        metadata.extend(extra)
     by_id = {}
     for item in metadata:
         if not isinstance(item, dict) or not REQUIRED <= item.keys():
@@ -78,10 +87,18 @@ def load_yara_engine(rule_dir: Path, metadata_file: Path, timeout_seconds: int =
     if set(names) != set(by_id):
         raise ValueError("Rule IDs and metadata do not match")
     source = "\n".join(sources)
+    if extra_dirs:
+        imports = sorted(set(re.findall(r'(?m)^\s*import "[^"\n]+"[ \t]*$', source)))
+        source = "\n".join(imports) + "\n" + re.sub(r'(?m)^\s*import "[^"\n]+"[ \t]*$', "", source)
     digest = hashlib.sha256((source + json.dumps(metadata, sort_keys=True)).encode()).hexdigest()
     if compiled_file is None:
         try:
-            compiled = yara_x.compile(source)
+            use_cache=rule_cache.enabled()
+            key=(YARA_VERSION,digest)
+            compiled=rule_cache.get(rule_cache.YARA,key) if use_cache else None
+            if compiled is None:
+                compiled = yara_x.compile(source)
+                if use_cache:rule_cache.put(rule_cache.YARA,key,compiled)
         except yara_x.CompileError as exc:
             raise ValueError(f"Invalid YARA-X syntax: {exc}") from exc
     else:

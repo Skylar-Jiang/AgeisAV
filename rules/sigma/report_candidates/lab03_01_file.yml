@@ -1,0 +1,19 @@
+title: lab03_01_file
+id: f1a7a004-bf28-5a50-94cd-497a09cfb163
+status: experimental
+description: Reported file write; Sysmon creation only, not equivalent to all Procmon
+  writes.
+author: AegisAV course integration
+version: 1.0.0
+logsource:
+  category: file_event
+  product: windows
+  service: sysmon
+detection:
+  selection:
+    TargetFilename|endswith: \Windows\System32\vmx32to64.exe
+  condition: selection
+falsepositives:
+- Authorized teaching replay or similar legitimate component; corroborate sample identity
+  and host/process evidence.
+level: medium

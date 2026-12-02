@@ -1,0 +1,29 @@
+{
+  "version": "1.5.5",
+  "source": "https://www.clamav.net/downloads",
+  "stage": "update_attempt_finished",
+  "system_service_installed": false,
+  "VM_accessed": false,
+  "archive_sha256": "90169f5e551010bfbd0208b50d9b2fa8988ef396cccbd46b0cc8cae03e22a4a4",
+  "signature_verified": true,
+  "gpg_status": "[GNUPG:] NEWSIG\n[GNUPG:] KEY_CONSIDERED 5BADCA2665EF59DCF8A23D8B707F0DB480836771 0\n[GNUPG:] SIG_ID bZ9EAWBlL9jT2m81egCpy2HEl2U 2026-11-17 1794943947\n[GNUPG:] GOODSIG 707F0DB480836771 Talos (Talos, Cisco Systems Inc.) <research@sourcefire.com>\n[GNUPG:] VALIDSIG 5BADCA2665EF59DCF8A23D8B707F0DB480836771 2026-11-17 1794943947 0 4 0 1 2 00 5BADCA2665EF59DCF8A23D8B707F0DB480836771\n[GNUPG:] TRUST_UNDEFINED 0 pgp\n",
+  "runtime_version": "",
+  "freshclam_exit": 0,
+  "database_files": [
+    {
+      "file": "bytecode.cvd",
+      "bytes": 281702,
+      "sha256": "6d4aa01f219e988060fc419f495d07f27e0cdf1a2cccc065971da922c76f7ffb"
+    },
+    {
+      "file": "daily.cvd",
+      "bytes": 23445922,
+      "sha256": "10cace362f256252e103cf9f32ad2733fb6bdd8aaaa5ea3ae8d9a341c8a771a8"
+    },
+    {
+      "file": "main.cvd",
+      "bytes": 89072577,
+      "sha256": "0b2182d229f46981ec8f535382222f7c9dfdd656b250ad47988b910a8d302365"
+    }
+  ]
+}

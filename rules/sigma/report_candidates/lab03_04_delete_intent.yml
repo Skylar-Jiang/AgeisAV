@@ -1,0 +1,23 @@
+title: lab03_04_delete_intent
+id: d7dcfbc5-7d50-528a-9bba-de8364b7f8ef
+status: experimental
+description: Command intent only, not proof of file deletion.
+author: AegisAV course integration
+version: 1.0.0
+logsource:
+  category: process_creation
+  product: windows
+  service: sysmon
+detection:
+  selection:
+    Image|endswith: \cmd.exe
+    ParentImage|endswith: \Lab03-04.exe
+    CommandLine|contains|all:
+    - /c del
+    - Lab03-04.exe
+    - NUL
+  condition: selection
+falsepositives:
+- Authorized teaching replay or similar legitimate component; corroborate sample identity
+  and host/process evidence.
+level: medium

@@ -1,0 +1,346 @@
+
+==================================== ERRORS ====================================
+____________ ERROR collecting backend/tests/test_acquisition_v2.py _____________
+ImportError while importing test module '/mnt/data/AgeisAV_latest_work/backend/tests/test_acquisition_v2.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/usr/lib/python3.13/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+backend/tests/test_acquisition_v2.py:5: in <module>
+    from test_collection_boundary import encrypted
+backend/tests/test_collection_boundary.py:5: in <module>
+    import pyzipper
+E   ModuleNotFoundError: No module named 'pyzipper'
+__________________ ERROR collecting backend/tests/test_api.py __________________
+ImportError while importing test module '/mnt/data/AgeisAV_latest_work/backend/tests/test_api.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/usr/lib/python3.13/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+backend/tests/test_api.py:8: in <module>
+    from aegisav.api import create_app
+backend/aegisav/api.py:15: in <module>
+    from .scanner import StaticScanner
+backend/aegisav/scanner.py:10: in <module>
+    from .hashes import HashDatabase, hash_scan
+backend/aegisav/hashes.py:7: in <module>
+    import ppdeep
+E   ModuleNotFoundError: No module named 'ppdeep'
+____________ ERROR collecting backend/tests/test_archive_summary.py ____________
+ImportError while importing test module '/mnt/data/AgeisAV_latest_work/backend/tests/test_archive_summary.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/usr/lib/python3.13/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+backend/tests/test_archive_summary.py:3: in <module>
+    from experiments.summarize_static_archive import summarize
+experiments/summarize_static_archive.py:10: in <module>
+    from experiments.evaluate_stage1 import aggregate_engine_metrics
+experiments/evaluate_stage1.py:10: in <module>
+    from aegisav.pe import validate_pe
+backend/aegisav/pe.py:1: in <module>
+    import pefile
+E   ModuleNotFoundError: No module named 'pefile'
+_____________ ERROR collecting backend/tests/test_behavior_api.py ______________
+ImportError while importing test module '/mnt/data/AgeisAV_latest_work/backend/tests/test_behavior_api.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/usr/lib/python3.13/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+backend/tests/test_behavior_api.py:8: in <module>
+    from aegisav.api import create_app
+backend/aegisav/api.py:15: in <module>
+    from .scanner import StaticScanner
+backend/aegisav/scanner.py:10: in <module>
+    from .hashes import HashDatabase, hash_scan
+backend/aegisav/hashes.py:7: in <module>
+    import ppdeep
+E   ModuleNotFoundError: No module named 'ppdeep'
+___________ ERROR collecting backend/tests/test_benign_expansion.py ____________
+ImportError while importing test module '/mnt/data/AgeisAV_latest_work/backend/tests/test_benign_expansion.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/usr/lib/python3.13/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+backend/tests/test_benign_expansion.py:10: in <module>
+    spec.loader.exec_module(collector)
+experiments/collect_benign_expansion.py:11: in <module>
+    import pefile
+E   ModuleNotFoundError: No module named 'pefile'
+__________ ERROR collecting backend/tests/test_bundled_yara_rules.py ___________
+ImportError while importing test module '/mnt/data/AgeisAV_latest_work/backend/tests/test_bundled_yara_rules.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/usr/lib/python3.13/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+backend/tests/test_bundled_yara_rules.py:5: in <module>
+    from aegisav.yara_engine import load_yara_engine
+backend/aegisav/yara_engine.py:10: in <module>
+    import yara_x
+E   ModuleNotFoundError: No module named 'yara_x'
+__________ ERROR collecting backend/tests/test_collection_boundary.py __________
+ImportError while importing test module '/mnt/data/AgeisAV_latest_work/backend/tests/test_collection_boundary.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/usr/lib/python3.13/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+backend/tests/test_collection_boundary.py:5: in <module>
+    import pyzipper
+E   ModuleNotFoundError: No module named 'pyzipper'
+____________ ERROR collecting backend/tests/test_engine_overlap.py _____________
+ImportError while importing test module '/mnt/data/AgeisAV_latest_work/backend/tests/test_engine_overlap.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/usr/lib/python3.13/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+backend/tests/test_engine_overlap.py:7: in <module>
+    from aegisav.hashes import HashDatabase
+backend/aegisav/hashes.py:7: in <module>
+    import ppdeep
+E   ModuleNotFoundError: No module named 'ppdeep'
+______________ ERROR collecting backend/tests/test_entrypoints.py ______________
+ImportError while importing test module '/mnt/data/AgeisAV_latest_work/backend/tests/test_entrypoints.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/usr/lib/python3.13/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+backend/tests/test_entrypoints.py:1: in <module>
+    from aegisav.main import app
+backend/aegisav/main.py:5: in <module>
+    from .api import create_app
+backend/aegisav/api.py:15: in <module>
+    from .scanner import StaticScanner
+backend/aegisav/scanner.py:10: in <module>
+    from .hashes import HashDatabase, hash_scan
+backend/aegisav/hashes.py:7: in <module>
+    import ppdeep
+E   ModuleNotFoundError: No module named 'ppdeep'
+______________ ERROR collecting backend/tests/test_evaluation.py _______________
+ImportError while importing test module '/mnt/data/AgeisAV_latest_work/backend/tests/test_evaluation.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/usr/lib/python3.13/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+backend/tests/test_evaluation.py:6: in <module>
+    from aegisav.hashes import HashDatabase
+backend/aegisav/hashes.py:7: in <module>
+    import ppdeep
+E   ModuleNotFoundError: No module named 'ppdeep'
+________________ ERROR collecting backend/tests/test_hashes.py _________________
+ImportError while importing test module '/mnt/data/AgeisAV_latest_work/backend/tests/test_hashes.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/usr/lib/python3.13/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+backend/tests/test_hashes.py:6: in <module>
+    from aegisav.hashes import HashDatabase, compute_fuzzy, hash_scan
+backend/aegisav/hashes.py:7: in <module>
+    import ppdeep
+E   ModuleNotFoundError: No module named 'ppdeep'
+_____________ ERROR collecting backend/tests/test_local_access.py ______________
+ImportError while importing test module '/mnt/data/AgeisAV_latest_work/backend/tests/test_local_access.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/usr/lib/python3.13/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+backend/tests/test_local_access.py:3: in <module>
+    from aegisav.api import create_app
+backend/aegisav/api.py:15: in <module>
+    from .scanner import StaticScanner
+backend/aegisav/scanner.py:10: in <module>
+    from .hashes import HashDatabase, hash_scan
+backend/aegisav/hashes.py:7: in <module>
+    import ppdeep
+E   ModuleNotFoundError: No module named 'ppdeep'
+______________ ERROR collecting backend/tests/test_ml_product.py _______________
+ImportError while importing test module '/mnt/data/AgeisAV_latest_work/backend/tests/test_ml_product.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/usr/lib/python3.13/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+backend/tests/test_ml_product.py:34: in <module>
+    from aegisav.api import create_app
+backend/aegisav/api.py:15: in <module>
+    from .scanner import StaticScanner
+backend/aegisav/scanner.py:10: in <module>
+    from .hashes import HashDatabase, hash_scan
+backend/aegisav/hashes.py:7: in <module>
+    import ppdeep
+E   ModuleNotFoundError: No module named 'ppdeep'
+________ ERROR collecting backend/tests/test_optimization_comparison.py ________
+ImportError while importing test module '/mnt/data/AgeisAV_latest_work/backend/tests/test_optimization_comparison.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/usr/lib/python3.13/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+backend/tests/test_optimization_comparison.py:8: in <module>
+    from experiments.compare_scan_latency import normalized
+experiments/compare_scan_latency.py:20: in <module>
+    from aegisav.pe import validate_pe
+backend/aegisav/pe.py:1: in <module>
+    import pefile
+E   ModuleNotFoundError: No module named 'pefile'
+__________ ERROR collecting backend/tests/test_product_statistics.py ___________
+ImportError while importing test module '/mnt/data/AgeisAV_latest_work/backend/tests/test_product_statistics.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/usr/lib/python3.13/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+backend/tests/test_product_statistics.py:3: in <module>
+    from aegisav.api import create_app
+backend/aegisav/api.py:15: in <module>
+    from .scanner import StaticScanner
+backend/aegisav/scanner.py:10: in <module>
+    from .hashes import HashDatabase, hash_scan
+backend/aegisav/hashes.py:7: in <module>
+    import ppdeep
+E   ModuleNotFoundError: No module named 'ppdeep'
+_____________ ERROR collecting backend/tests/test_reviewed_yara.py _____________
+ImportError while importing test module '/mnt/data/AgeisAV_latest_work/backend/tests/test_reviewed_yara.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/usr/lib/python3.13/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+backend/tests/test_reviewed_yara.py:4: in <module>
+    from experiments.build_reviewed_yara import transform_source
+experiments/build_reviewed_yara.py:14: in <module>
+    import yara_x
+E   ModuleNotFoundError: No module named 'yara_x'
+_______________ ERROR collecting backend/tests/test_rule_cli.py ________________
+ImportError while importing test module '/mnt/data/AgeisAV_latest_work/backend/tests/test_rule_cli.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/usr/lib/python3.13/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+backend/tests/test_rule_cli.py:3: in <module>
+    from aegisav.rules_cli import main
+backend/aegisav/rules_cli.py:7: in <module>
+    from .yara_engine import load_yara_engine
+backend/aegisav/yara_engine.py:10: in <module>
+    import yara_x
+E   ModuleNotFoundError: No module named 'yara_x'
+______________ ERROR collecting backend/tests/test_scan_tasks.py _______________
+ImportError while importing test module '/mnt/data/AgeisAV_latest_work/backend/tests/test_scan_tasks.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/usr/lib/python3.13/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+backend/tests/test_scan_tasks.py:5: in <module>
+    from aegisav.api import create_app
+backend/aegisav/api.py:15: in <module>
+    from .scanner import StaticScanner
+backend/aegisav/scanner.py:10: in <module>
+    from .hashes import HashDatabase, hash_scan
+backend/aegisav/hashes.py:7: in <module>
+    import ppdeep
+E   ModuleNotFoundError: No module named 'ppdeep'
+________________ ERROR collecting backend/tests/test_scanner.py ________________
+ImportError while importing test module '/mnt/data/AgeisAV_latest_work/backend/tests/test_scanner.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/usr/lib/python3.13/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+backend/tests/test_scanner.py:5: in <module>
+    from aegisav.hashes import HashDatabase, compute_fuzzy
+backend/aegisav/hashes.py:7: in <module>
+    import ppdeep
+E   ModuleNotFoundError: No module named 'ppdeep'
+___________ ERROR collecting backend/tests/test_task_durable_api.py ____________
+ImportError while importing test module '/mnt/data/AgeisAV_latest_work/backend/tests/test_task_durable_api.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/usr/lib/python3.13/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+backend/tests/test_task_durable_api.py:5: in <module>
+    from aegisav.api import create_app
+backend/aegisav/api.py:15: in <module>
+    from .scanner import StaticScanner
+backend/aegisav/scanner.py:10: in <module>
+    from .hashes import HashDatabase, hash_scan
+backend/aegisav/hashes.py:7: in <module>
+    import ppdeep
+E   ModuleNotFoundError: No module named 'ppdeep'
+____________ ERROR collecting backend/tests/test_teaching_report.py ____________
+ImportError while importing test module '/mnt/data/AgeisAV_latest_work/backend/tests/test_teaching_report.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/usr/lib/python3.13/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+backend/tests/test_teaching_report.py:6: in <module>
+    from aegisav.teaching_report import pe_details, export_workbook, attach_scan
+backend/aegisav/teaching_report.py:9: in <module>
+    from .pe import validate_pe
+backend/aegisav/pe.py:1: in <module>
+    import pefile
+E   ModuleNotFoundError: No module named 'pefile'
+______________ ERROR collecting backend/tests/test_yara_bundle.py ______________
+ImportError while importing test module '/mnt/data/AgeisAV_latest_work/backend/tests/test_yara_bundle.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/usr/lib/python3.13/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+backend/tests/test_yara_bundle.py:10: in <module>
+    from aegisav.yara_engine import load_yara_engine
+backend/aegisav/yara_engine.py:10: in <module>
+    import yara_x
+E   ModuleNotFoundError: No module named 'yara_x'
+______________ ERROR collecting backend/tests/test_yara_rules.py _______________
+ImportError while importing test module '/mnt/data/AgeisAV_latest_work/backend/tests/test_yara_rules.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/usr/lib/python3.13/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+backend/tests/test_yara_rules.py:5: in <module>
+    from aegisav.yara_engine import load_yara_engine
+backend/aegisav/yara_engine.py:10: in <module>
+    import yara_x
+E   ModuleNotFoundError: No module named 'yara_x'
+=========================== short test summary info ============================
+ERROR backend/tests/test_acquisition_v2.py
+ERROR backend/tests/test_api.py
+ERROR backend/tests/test_archive_summary.py
+ERROR backend/tests/test_behavior_api.py
+ERROR backend/tests/test_benign_expansion.py
+ERROR backend/tests/test_bundled_yara_rules.py
+ERROR backend/tests/test_collection_boundary.py
+ERROR backend/tests/test_engine_overlap.py
+ERROR backend/tests/test_entrypoints.py
+ERROR backend/tests/test_evaluation.py
+ERROR backend/tests/test_hashes.py
+ERROR backend/tests/test_local_access.py
+ERROR backend/tests/test_ml_product.py
+ERROR backend/tests/test_optimization_comparison.py
+ERROR backend/tests/test_product_statistics.py
+ERROR backend/tests/test_reviewed_yara.py
+ERROR backend/tests/test_rule_cli.py
+ERROR backend/tests/test_scan_tasks.py
+ERROR backend/tests/test_scanner.py
+ERROR backend/tests/test_task_durable_api.py
+ERROR backend/tests/test_teaching_report.py
+ERROR backend/tests/test_yara_bundle.py
+ERROR backend/tests/test_yara_rules.py
+!!!!!!!!!!!!!!!!!!! Interrupted: 23 errors during collection !!!!!!!!!!!!!!!!!!!
+23 errors in 1.52s

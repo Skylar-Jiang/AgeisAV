@@ -5,12 +5,14 @@ import json
 from pathlib import Path
 
 from .yara_engine import load_yara_engine
+from .course_profiles import PROFILES, extra_dirs
 
 
 def main(argv=None) -> int:
     parser = argparse.ArgumentParser()
     parser.add_argument("--rules", type=Path, required=True)
     parser.add_argument("--metadata", type=Path, required=True)
+    parser.add_argument("--profile", choices=PROFILES, default="public")
     args = parser.parse_args(argv)
     try:
         if not args.rules.is_dir():
@@ -18,7 +20,7 @@ def main(argv=None) -> int:
         if not any(args.rules.glob("*.yar")) and json.loads(args.metadata.read_text(encoding="utf-8")) == []:
             print(json.dumps({"valid": True, "rule_count": 0, "artifact_version": None}))
             return 0
-        engine = load_yara_engine(args.rules, args.metadata)
+        engine = load_yara_engine(args.rules, args.metadata, extra_dirs=extra_dirs(args.rules, args.profile))
     except (OSError, ValueError) as exc:
         print(json.dumps({"valid": False, "error": str(exc)}))
         return 1

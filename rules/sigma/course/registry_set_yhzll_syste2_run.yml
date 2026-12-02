@@ -1,0 +1,31 @@
+title: 'yhzll Syste2 Run 启动项写入'
+id: 'aabd062d-4424-4617-9889-48ab9d343c7e'
+status: 'experimental'
+description: '实验一 2.4：CurrentVersion\Run\Syste2.exe 及组件路径。'
+author: '2412096'
+date: '2026-11-02'
+version: '1.0.0'
+logsource:
+  category: 'registry_set'
+  product: 'windows'
+  service: 'sysmon'
+detection:
+  selection_key:
+    TargetObject|contains: '\Microsoft\Windows\CurrentVersion\Run\'
+  selection_name:
+    TargetObject|endswith: '\Run\Syste2.exe'
+  selection_data:
+    Details|contains: '\Syste2.exe'
+  condition: 'selection_key and (selection_name or selection_data)'
+fields:
+  - 'Image'
+  - 'TargetObject'
+  - 'Details'
+  - 'ProcessGuid'
+  - 'User'
+falsepositives:
+  - '教学复现或同名组件；需结合样本哈希和进程树核对。'
+level: 'high'
+tags:
+  - 'attack.persistence'
+  - 'attack.t1547.001'

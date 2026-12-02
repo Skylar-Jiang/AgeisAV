@@ -28,6 +28,7 @@ def app_sources(root):
     root=Path(root)
     yield from sorted((root/'backend/aegisav').glob('*.py'))
     if (root/'rules/hashes.json').is_file(): yield root/'rules/hashes.json'
+    if (root/'DETECTION_COVERAGE.json').is_file(): yield root/'DETECTION_COVERAGE.json'
     for folder in ('yara','sigma'):
         yield from sorted(p for p in (root/'rules'/folder).rglob('*') if p.is_file() and p.suffix in {'.json','.yar','.yml','.txt','.md'})
 

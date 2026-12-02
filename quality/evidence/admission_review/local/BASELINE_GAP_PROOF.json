@@ -1,0 +1,10 @@
+{
+  "issue": "metadata-only declaration accepted despite missing source declaration",
+  "literal_source": "rule a { condition: false }",
+  "declared_ids": [
+    "a",
+    "b"
+  ],
+  "baseline_reported_count": 2,
+  "baseline_exit": 0
+}

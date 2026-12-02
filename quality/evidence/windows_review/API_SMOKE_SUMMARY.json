@@ -1,0 +1,82 @@
+{
+  "synthetic_detection_only": true,
+  "api_checks": {
+    "loaded_yara": 266,
+    "known_course_entries": 18,
+    "invalid_PE_http": 422,
+    "large_inert_PE_bytes": 41771008,
+    "large_inert_PE_http": 200,
+    "large_fuzzy_status": "unavailable",
+    "sigma_profiles": {
+      "public": {
+        "http": 201,
+        "rules": 2,
+        "matches": 0,
+        "status": "incomplete"
+      },
+      "course": {
+        "http": 201,
+        "rules": 17,
+        "matches": 15,
+        "status": "incomplete"
+      },
+      "report_candidates": {
+        "http": 201,
+        "rules": 25,
+        "matches": 15,
+        "status": "incomplete"
+      }
+    },
+    "invalid_profile_http": 422
+  },
+  "cases": [
+    {
+      "name": "inert-course-rule-fixture",
+      "size": 16384,
+      "sha256": "b443e10384a7c5d29bb8d0da5c83c28f431b507ec62fc7a250661a4142b26b01",
+      "verdict": "suspicious",
+      "engine_statuses": {
+        "sha256": "no_match",
+        "fuzzy": "no_match",
+        "clamav": "unavailable",
+        "yara_x": "matched",
+        "lightgbm": "unavailable"
+      },
+      "YARA_evidence": [
+        {
+          "rule_id": "PMA_Feature_Lab01_01_EXE",
+          "version": "1.1.0",
+          "source": "course:pma_lab01_yara/rules/pma_lab01_optimized.yar",
+          "rule_origin": "course",
+          "rule_kind": "sample_feature",
+          "matches": [
+            {
+              "pattern": "$warning",
+              "offset": 1024,
+              "length": 38
+            },
+            {
+              "pattern": "$fake_path",
+              "offset": 1063,
+              "length": 32
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "installed-notepad-control",
+      "size": 360448,
+      "sha256": "2d0b3948c1edc5c6a1d1f3e3658613252cfbbfa1b98b46cb7cc8e5bf2efb158f",
+      "verdict": "undetermined",
+      "engine_statuses": {
+        "sha256": "no_match",
+        "fuzzy": "no_match",
+        "clamav": "unavailable",
+        "yara_x": "no_match",
+        "lightgbm": "unavailable"
+      },
+      "YARA_evidence": []
+    }
+  ]
+}

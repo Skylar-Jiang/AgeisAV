@@ -1,0 +1,271 @@
+{
+  "schema": 2,
+  "review_date": "2026-12-01",
+  "baseline": "49fb037e35026583777ae8f654bf28a623e1d886",
+  "branch": "codex/review-latest-course-20261130",
+  "previous_stage": {
+    "schema": 1,
+    "review_date": "2026-11-30",
+    "timezone": "Asia/Shanghai",
+    "baseline": "ea66a72b13d1ebb40fb986e8d398dbdb9c80708f",
+    "input_archive_sha256": "126cc1bc9383d7bed0c8f340de3ee586c6fe946c5fa729e14251bb17fae301d0",
+    "branch": "codex/review-latest-course-20261130",
+    "platform": "Windows; Python 3.12.10; Node 24.14.0; npm 11.9.0",
+    "original_candidate_tests": {
+      "passed": 518,
+      "skipped": 2,
+      "exit_code": 0,
+      "literal": "518 passed, 2 skipped, 1 warning in 55.48s"
+    },
+    "modified_candidate_tests": {
+      "passed": 518,
+      "skipped": 2,
+      "exit_code": 0,
+      "literal": "518 passed, 2 skipped, 1 warning in 51.83s"
+    },
+    "windows_non_utf8_test_run": {
+      "passed": 170,
+      "exit_code": 0,
+      "literal": "170 passed in 6.53s"
+    },
+    "skip_reasons": [
+      "private optional ML feature/memory environment absent",
+      "private archive evidence excluded from public source"
+    ],
+    "next_version": "16.4.6",
+    "production_audit_known_vulnerabilities": 0,
+    "frontend_validation": [
+      {
+        "name": "typecheck_modified",
+        "command": [
+          "C:\\Program Files\\nodejs\\npm.cmd",
+          "run",
+          "typecheck"
+        ],
+        "cwd": "D:\\AgeisAV_CourseReview_20261130\\candidate\\frontend",
+        "exit_code": 0,
+        "seconds": 1.05
+      },
+      {
+        "name": "build_modified",
+        "command": [
+          "C:\\Program Files\\nodejs\\npm.cmd",
+          "run",
+          "build"
+        ],
+        "cwd": "D:\\AgeisAV_CourseReview_20261130\\candidate\\frontend",
+        "exit_code": 0,
+        "seconds": 28.96
+      },
+      {
+        "name": "audit_modified",
+        "command": [
+          "C:\\Program Files\\nodejs\\npm.cmd",
+          "audit",
+          "--omit=dev",
+          "--registry=https://registry.npmjs.org",
+          "--json",
+          "--fetch-retries=0",
+          "--fetch-timeout=25000"
+        ],
+        "cwd": "D:\\AgeisAV_CourseReview_20261130\\candidate\\frontend",
+        "exit_code": 0,
+        "seconds": 3.4
+      }
+    ],
+    "compiled_yara_profiles": {
+      "public": {
+        "valid": true,
+        "rule_count": 246,
+        "artifact_version": "c86b0a888539baf5"
+      },
+      "course": {
+        "valid": true,
+        "rule_count": 256,
+        "artifact_version": "3b7e80da505b893d"
+      },
+      "report_candidates": {
+        "valid": true,
+        "rule_count": 266,
+        "artifact_version": "bb6286c99b405989"
+      }
+    },
+    "api_checks": {
+      "loaded_yara": 266,
+      "known_course_entries": 18,
+      "invalid_PE_http": 422,
+      "large_inert_PE_bytes": 41771008,
+      "large_inert_PE_http": 200,
+      "large_fuzzy_status": "unavailable",
+      "sigma_profiles": {
+        "public": {
+          "http": 201,
+          "rules": 2,
+          "matches": 0,
+          "status": "incomplete"
+        },
+        "course": {
+          "http": 201,
+          "rules": 17,
+          "matches": 15,
+          "status": "incomplete"
+        },
+        "report_candidates": {
+          "http": 201,
+          "rules": 25,
+          "matches": 15,
+          "status": "incomplete"
+        }
+      },
+      "invalid_profile_http": 422
+    },
+    "ui_verified": [
+      "dark dashboard retained",
+      "direct assets-page login reloads course coverage",
+      "10 course YARA source filter",
+      "behavior profile control",
+      "course provenance shown as text",
+      "actual local report detail"
+    ],
+    "local_fixes": [
+      {
+        "file": "frontend/package.json; frontend/package-lock.json",
+        "field": "dependencies.next",
+        "before": "16.4.0",
+        "after": "16.4.6",
+        "validation": "official registry install, fresh npm ci, typecheck, build, production npm audit"
+      },
+      {
+        "file": "frontend/src/components/asset-status.tsx",
+        "field": "AccessGate.onConnected",
+        "fix": "Reload inventory AND course coverage after direct assets-page login"
+      },
+      {
+        "file": "frontend/src/components/behavior-workspace.tsx",
+        "field": "rule.source",
+        "fix": "Only http(s) provenance becomes a source hyperlink; course provenance remains text, not a misleading SigmaHQ link"
+      },
+      {
+        "file": "frontend/src/components/dashboard.tsx",
+        "field": "insights empty state",
+        "fix": "Do not claim all engines ready or no risk while inventory/full reports are pending"
+      },
+      {
+        "file": "backend/tests/test_course_profiles_new.py; backend/tests/test_course_yara_profiles.py",
+        "field": "Path.read_text encoding",
+        "fix": "Explicit UTF-8 for Windows codepage portability; 170 tests passed with -X utf8=0"
+      }
+    ],
+    "real_course_samples_scanned_this_review": 0,
+    "real_VirusShare_samples_scanned": 0,
+    "formal_benign_cohort_files_scanned": 0,
+    "single_installed_notepad_smoke_control": 1,
+    "accuracy_metrics": null,
+    "accuracy_reason": "No labelled representative real evaluation cohort; synthetic assertions and one smoke control are not accuracy evidence",
+    "final_course_acceptance": false,
+    "merged": false,
+    "pushed": false,
+    "remaining": [
+      "complete teacher Lab roster and per-sample static/behavior gaps",
+      "real course files and authentic logs with identities",
+      "real VirusShare and diverse benign confirmation evaluation",
+      "public rule expansion and individual admission evidence",
+      "ClamAV sidecar and ML asset deployment",
+      "performance/target-machine portable validation",
+      "four real member roles and final technical report/manual"
+    ]
+  },
+  "current_stage": {
+    "backend_tests": "545 passed, 2 skipped, 1 warning in 62.38s (0:01:02)",
+    "next_version": "16.4.6",
+    "frontend_typecheck_exit": 0,
+    "frontend_build_exit": 0,
+    "rule_counts": {
+      "YARA": [
+        246,
+        256,
+        266
+      ],
+      "Sigma": [
+        2,
+        17,
+        29
+      ]
+    },
+    "ready_engines": 4,
+    "clamav": "1.5.5/database 28197, private bounded sidecar",
+    "ML": "missing frozen assets; no replacement model",
+    "new_public_candidates": {
+      "YARA": 974,
+      "Sigma": 40
+    },
+    "new_public_rules_enabled": 0,
+    "benign_controls": 10,
+    "malware_files": 0,
+    "real_logs": 0,
+    "VM_connected": false,
+    "merged": false,
+    "pushed": false,
+    "final_acceptance": false
+  },
+  "evidence": "quality/evidence/next_stage",
+  "matrix": "ACCEPTANCE_MATRIX.json",
+  "baseline_before_compatibility": "ea66a72b13d1ebb40fb986e8d398dbdb9c80708f",
+  "compatibility_20261202": {
+    "date": "2026-12-02",
+    "branch": "codex/compat-upstream-20261202",
+    "upstream": "49fb037e35026583777ae8f654bf28a623e1d886",
+    "previous_upstream": "ea66a72b13d1ebb40fb986e8d398dbdb9c80708f",
+    "previous_source_sha256": "889dff5742ac016b4415ac864e50e4592619e792bdc487e8981dc9609766a057",
+    "full_backend": {
+      "passed": 590,
+      "skipped": 2,
+      "warnings": 1,
+      "elapsed_seconds": 57.45,
+      "exit": 0
+    },
+    "audit_unittest": {
+      "passed": 66,
+      "elapsed_seconds": 10.303,
+      "exit": 0
+    },
+    "upstream_baseline": {
+      "passed": 64,
+      "elapsed_seconds": 19.87,
+      "exit": 0
+    },
+    "frontend": {
+      "next": "16.4.6",
+      "typecheck_exit": 0,
+      "build_exit": 0,
+      "static_pages": 10,
+      "lock_changed_from_previous": false
+    },
+    "sigma_profiles": {
+      "public": 14,
+      "course": 29,
+      "report_candidates": 41
+    },
+    "sigma_public_provenance": {
+      "upstream_external": 2,
+      "upstream_project": 12
+    },
+    "yara_profiles": {
+      "public": 246,
+      "course": 256,
+      "report_candidates": 266
+    },
+    "new_real_sample_scans": 0,
+    "new_real_logs_scanned": 0,
+    "quarantine_candidates_activated": 0,
+    "merge_to_main": false,
+    "push": false,
+    "final_course_acceptance": false,
+    "conflict_files": [
+      "backend/aegisav/behavior.py",
+      "frontend/src/components/behavior-workspace.tsx",
+      "frontend/src/lib/behavior.ts"
+    ],
+    "first_regression_failure": "New DNS positive fixture used a non-matching Image. Corrected to the existing report-supported Lab03-01.exe image; assertions retained. First run 586 passed/1 failed/2 skipped. Final complete run 590 passed/2 skipped includes three additional API profile tests."
+  }
+}

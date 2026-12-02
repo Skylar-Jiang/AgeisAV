@@ -1,4 +1,6 @@
 import base64
+import json
+from pathlib import Path
 import binascii
 import asyncio
 import sqlite3
@@ -16,11 +18,16 @@ from .scanner import StaticScanner
 from .tasks import ScanTasks, IdempotencyConflict, ACTIVE
 from .local_access import LocalAccess, COOKIE, SESSION_SECONDS
 from .behavior_api import BehaviorAPI
+from .evaluation_api import EvaluationStore, router_for
+from .engine_health import inventory as health_inventory
+from collections import Counter
 
+
+from .limits import file_limit, task_limit, request_limit, large_mode
 
 MAX_FILES = 20
-MAX_TASK_BYTES = 32*1024**2
-MAX_REQUEST_BYTES = 45*1024**2  # Base64 of MAX_TASK_BYTES plus JSON framing.
+MAX_TASK_BYTES = task_limit()
+MAX_REQUEST_BYTES = request_limit()  # Base64 of MAX_TASK_BYTES plus JSON framing.
 
 
 class BatchRequest(BaseModel):
@@ -37,15 +44,16 @@ class TaskRequest(BaseModel):
     files: list[TaskFile] = Field(min_length=1,max_length=MAX_FILES)
 
 
-def create_app(scanner: StaticScanner, max_file_bytes: int = 16 * 1024 * 1024, release_id=None,
+def create_app(scanner: StaticScanner, max_file_bytes: int = file_limit(), release_id=None,
                access_token=None, frontend_dir=None, db_path=None, runner=None,
-               file_timeout=120, task_timeout=600, behavior_runner=None) -> FastAPI:
+               file_timeout=120, task_timeout=600, behavior_runner=None, evaluation_dir=None) -> FastAPI:
     def manager(path=None):
         return ScanTasks(scanner, db_path=path, runner=runner, file_timeout=file_timeout,
                          task_timeout=task_timeout, service_release=release_id)
     tasks=manager()
     behavior=BehaviorAPI(lambda:tasks,runner=behavior_runner)
-    uploads=BoundedSemaphore(2)
+    evaluation=EvaluationStore(evaluation_dir or (Path(db_path).parent/'evaluations' if db_path else None))
+    uploads=BoundedSemaphore(1 if large_mode() else 2)
     @asynccontextmanager
     async def lifespan(app):
         nonlocal tasks
@@ -96,6 +104,7 @@ def create_app(scanner: StaticScanner, max_file_bytes: int = 16 * 1024 * 1024, r
     app = FastAPI(title="AegisAV Static Scan API",lifespan=lifespan)
     app.state.tasks=tasks
     app.include_router(behavior.router)
+    app.include_router(router_for(evaluation))
 
     @app.exception_handler(sqlite3.Error)
     async def database_failure(request, error):
@@ -157,26 +166,57 @@ def create_app(scanner: StaticScanner, max_file_bytes: int = 16 * 1024 * 1024, r
             except OverflowError as error:
                 raise HTTPException(429,str(error),headers={'Retry-After':'5'}) from error
 
+    @app.get('/v1/course-coverage')
+    def course_coverage():
+        path=Path(__file__).resolve().parents[2]/'DETECTION_COVERAGE.json'
+        try:
+            report=json.loads(path.read_text(encoding='utf-8'))
+        except (OSError,ValueError) as error:
+            raise HTTPException(503,'Course inventory unavailable') from error
+        active=getattr(getattr(scanner,'yara_engine',None),'metadata',{})
+        for sample in report['samples']:
+            for rule in sample['static_rules']:
+                rule['loaded']=rule['id'] in active
+        return report
+
+    @app.get('/v1/rule-admission')
+    def candidate_inventory():
+        root=Path(__file__).resolve().parents[2]
+        try:
+            path=root/'quality/public_candidates/INVENTORY.json'
+            with path.open('rb') as stream:raw=stream.read(2*1024**2+1)
+            if len(raw)>2*1024**2:raise ValueError('inventory budget')
+            obj=json.loads(raw);rows=obj['candidates'];valid=[]
+            for row in rows:
+                source=root/row['path']
+                if not source.resolve().is_relative_to(root/'quality/public_candidates'):raise ValueError('candidate path')
+                if __import__('hashlib').sha256(source.read_bytes()).hexdigest()!=row['sha256']:raise ValueError('candidate digest')
+                valid.append(row)
+            return {'enabled':False,'counts':{kind:sum(r['rule_count'] for r in valid if r['kind']==kind) for kind in ('yara','sigma')},
+                    'stages':dict(Counter(r['stage'] for r in valid)),'sources':obj['sources'],'entries':valid[:20],
+                    'note':'Quarantined public candidates, not loaded by the stable rule profiles; admission and real validation remain separate.'}
+        except (OSError,ValueError,KeyError,TypeError):raise HTTPException(503,'Candidate inventory unavailable or integrity check failed')
+
+    @app.get('/v1/quality-benchmarks')
+    def quality_benchmarks():
+        path=Path(__file__).resolve().parents[2]/'quality/evidence/next_stage/cache_benchmark.json'
+        try:
+            with path.open('rb') as stream:raw=stream.read(1024**2+1)
+            if len(raw)>1024**2:raise ValueError('benchmark budget')
+            obj=json.loads(raw)
+            if not obj.get('input_unchanged'):raise ValueError('input changed')
+            return {'available':True,**obj}
+        except (OSError,ValueError):return {'available':False,'records':[],'reason':'No validated frozen-input loader comparison available'}
+
     @app.get('/v1/engines')
     def engine_inventory():
         model = getattr(scanner, 'ml_engine', None)
-        engines=[]
-        for name,engine in [('sha256',getattr(scanner,'database',None)),('fuzzy',getattr(scanner,'database',None)),
-                            ('yara_x',getattr(scanner,'yara_engine',None)),('clamav',getattr(scanner,'clamav_engine',None)),('lightgbm',model)]:
-            ready=engine is not None
-            if ready and hasattr(engine,'probe'):
-                try:
-                    ready=engine.probe()
-                except Exception:
-                    ready=False
-            engines.append({'id':name,'status':'ready' if ready else 'unavailable',
-                            'artifact_version':getattr(scanner,'database_version',None) if name in ('sha256','fuzzy') else getattr(engine,'artifact_version',None),
-                            'engine_version':getattr(engine,'engine_version',None)})
+        engines=health_inventory(scanner)
         manifest=getattr(model,'manifest',None) or {}
         profile=manifest.get('models',{}).get('general' if getattr(model,'profile',None)=='general' else 'win64',{})
         metadata=getattr(getattr(scanner,'yara_engine',None),'metadata',{})
         return {'service_release': release_id, 'fusion_policy': 'evidence-or-v1','engines':engines,
-                'rules':{'count':len(metadata),'entries':[{key:row.get(key) for key in ('rule_id','version','source','scope','confidence')} for row in metadata.values()]},
+                'rules':{'count':len(metadata),'entries':[{key:row.get(key) for key in ('rule_id','version','source','scope','confidence','rule_origin','rule_kind')} for row in metadata.values()]},
                 'hash_reference_count':len(getattr(getattr(scanner,'database',None),'records',[])),
                 'task_limits':{'max_file_bytes':max_file_bytes,'max_files':MAX_FILES,'max_task_bytes':MAX_TASK_BYTES,
                                'max_pending':tasks.max_pending,'max_reserved_bytes':tasks.max_bytes,'workers':1,'persistent':tasks.persistent,
@@ -192,7 +232,7 @@ def create_app(scanner: StaticScanner, max_file_bytes: int = 16 * 1024 * 1024, r
                        'win64':'win64' if getattr(model,'profile',None)=='win64_low_fpr' else 'general',
                        'unsupported':'abstain'},
             'feature_dim':manifest.get('feature_dim'),'feature_implementation':manifest.get('feature_implementation'),
-            'assets_valid': model.probe() if hasattr(model, 'probe') else None,
+            'assets_valid': model.assets_probe() if hasattr(model, 'assets_probe') else model.probe() if hasattr(model, 'probe') else None,
             'runtime_check': 'performed_in_bounded_inference_worker', 'deployment_fpr_guaranteed': False}}
 
     async def queued_reports(files):

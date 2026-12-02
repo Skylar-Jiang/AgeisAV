@@ -1,0 +1,5 @@
+INVENTORY_PASS engines=4/5 YARA=266 public_candidates=974/40
+EVALUATION_API_PASS TN=10 FP=0 product_changes=0 tamper=422 exports=200
+SIGMA_API_PASS rules=29 including four new exact identities; report remains incomplete
+STATIC_API_PASS inert PE YARA=matched ClamAV=no_match ML=unavailable
+NEXT_STAGE_API_PASS

@@ -1,0 +1,27 @@
+title: 3-BUG32 样本哈希进程创建
+id: 441705d7-fde5-442e-889c-82ca8f4e9a5e
+status: experimental
+description: 实验一第二部分 2.3 的 Get-FileHash 截图，提取图 hash_paragraph_410.png。
+author: '2412096'
+date: '2026-11-02'
+version: 1.1.0
+logsource:
+  category: process_creation
+  product: windows
+  service: sysmon
+detection:
+  selection:
+    Hashes|re: (?i)(?:^|[,;])\s*SHA256=817A695E53A1D6E24F2C701751B4D18468F20698F30FADA420DFBA6E21A09797(?=$|[,;])
+  condition: selection
+fields:
+- Image
+- CommandLine
+- ParentImage
+- Hashes
+- ProcessGuid
+- User
+falsepositives:
+- 相同样本的授权测试；命中表示该文件创建了进程，不等于后续行为全部发生。
+level: high
+tags:
+- malware.3bug32

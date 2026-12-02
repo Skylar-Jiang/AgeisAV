@@ -1,0 +1,979 @@
+[
+  {
+    "id": "177acd85-2c6b-4b6e-9e67-262c2538df40",
+    "title": "1-WannaCrypt0r 样本哈希进程创建",
+    "true_positive": [
+      {
+        "Channel": "Microsoft-Windows-Sysmon/Operational",
+        "EventID": 1,
+        "Image": "C:\\SigmaLab\\samples\\renamed.exe",
+        "Hashes": "SHA256=ED01EBFBC9EB5BBEA545AF4D01BF5F1071661840480439C6E5BABE8E080E41AA"
+      },
+      {
+        "Channel": "Microsoft-Windows-Sysmon/Operational",
+        "EventID": 1,
+        "Image": "C:\\Temp\\x.exe",
+        "Hashes": "MD5=00000000000000000000000000000000,SHA256=ED01EBFBC9EB5BBEA545AF4D01BF5F1071661840480439C6E5BABE8E080E41AA,IMPHASH=11111111111111111111111111111111"
+      },
+      {
+        "Channel": "Microsoft-Windows-Sysmon/Operational",
+        "EventID": 1,
+        "Image": "c:\\sigmalab\\samples\\renamed.exe",
+        "Hashes": "sha256=ed01ebfbc9eb5bbea545af4d01bf5f1071661840480439c6e5babe8e080e41aa"
+      }
+    ],
+    "true_negative": [
+      {
+        "Channel": "Microsoft-Windows-Sysmon/Operational",
+        "EventID": 1,
+        "Image": "C:\\SigmaLab\\samples\\1-WannaCrypt0r.exe",
+        "Hashes": "SHA256=0000000000000000000000000000000000000000000000000000000000000000"
+      },
+      {
+        "Channel": "Microsoft-Windows-Sysmon/Operational",
+        "EventID": 1,
+        "Image": "C:\\Temp\\x.exe",
+        "Hashes": "ED01EBFBC9EB5BBEA545AF4D01BF5F1071661840480439C6E5BABE8E080E41AA"
+      },
+      {
+        "Channel": "Microsoft-Windows-Sysmon/Operational",
+        "EventID": 1,
+        "Image": "C:\\Temp\\x.exe",
+        "Hashes": "SHA256=ED01EBFBC9EB5BBEA545AF4D01BF5F1071661840480439C6E5BABE8E080E41A0"
+      },
+      {
+        "Channel": "Security",
+        "EventID": 1,
+        "Image": "C:\\SigmaLab\\samples\\renamed.exe",
+        "Hashes": "SHA256=ED01EBFBC9EB5BBEA545AF4D01BF5F1071661840480439C6E5BABE8E080E41AA"
+      },
+      {
+        "Channel": "Microsoft-Windows-Sysmon/Operational",
+        "EventID": 999,
+        "Image": "C:\\SigmaLab\\samples\\renamed.exe",
+        "Hashes": "SHA256=ED01EBFBC9EB5BBEA545AF4D01BF5F1071661840480439C6E5BABE8E080E41AA"
+      },
+      {
+        "Channel": "Microsoft-Windows-Sysmon/Operational",
+        "EventID": 1
+      }
+    ]
+  },
+  {
+    "id": "86efdab4-d302-4559-a4a1-2f07de0ad1b3",
+    "title": "2-hrtg 样本哈希进程创建",
+    "true_positive": [
+      {
+        "Channel": "Microsoft-Windows-Sysmon/Operational",
+        "EventID": 1,
+        "Image": "C:\\SigmaLab\\samples\\renamed.exe",
+        "Hashes": "SHA256=E1764F7ADA1025AB76BC1AEDAF15388BCCAD85DC3A9BBDBF49CEB0A58C6C76C7"
+      },
+      {
+        "Channel": "Microsoft-Windows-Sysmon/Operational",
+        "EventID": 1,
+        "Image": "C:\\Temp\\x.exe",
+        "Hashes": "MD5=00000000000000000000000000000000,SHA256=E1764F7ADA1025AB76BC1AEDAF15388BCCAD85DC3A9BBDBF49CEB0A58C6C76C7,IMPHASH=11111111111111111111111111111111"
+      },
+      {
+        "Channel": "Microsoft-Windows-Sysmon/Operational",
+        "EventID": 1,
+        "Image": "c:\\sigmalab\\samples\\renamed.exe",
+        "Hashes": "sha256=e1764f7ada1025ab76bc1aedaf15388bccad85dc3a9bbdbf49ceb0a58c6c76c7"
+      }
+    ],
+    "true_negative": [
+      {
+        "Channel": "Microsoft-Windows-Sysmon/Operational",
+        "EventID": 1,
+        "Image": "C:\\SigmaLab\\samples\\2-hrtg.exe",
+        "Hashes": "SHA256=0000000000000000000000000000000000000000000000000000000000000000"
+      },
+      {
+        "Channel": "Microsoft-Windows-Sysmon/Operational",
+        "EventID": 1,
+        "Image": "C:\\Temp\\x.exe",
+        "Hashes": "E1764F7ADA1025AB76BC1AEDAF15388BCCAD85DC3A9BBDBF49CEB0A58C6C76C7"
+      },
+      {
+        "Channel": "Microsoft-Windows-Sysmon/Operational",
+        "EventID": 1,
+        "Image": "C:\\Temp\\x.exe",
+        "Hashes": "SHA256=E1764F7ADA1025AB76BC1AEDAF15388BCCAD85DC3A9BBDBF49CEB0A58C6C76C0"
+      },
+      {
+        "Channel": "Security",
+        "EventID": 1,
+        "Image": "C:\\SigmaLab\\samples\\renamed.exe",
+        "Hashes": "SHA256=E1764F7ADA1025AB76BC1AEDAF15388BCCAD85DC3A9BBDBF49CEB0A58C6C76C7"
+      },
+      {
+        "Channel": "Microsoft-Windows-Sysmon/Operational",
+        "EventID": 999,
+        "Image": "C:\\SigmaLab\\samples\\renamed.exe",
+        "Hashes": "SHA256=E1764F7ADA1025AB76BC1AEDAF15388BCCAD85DC3A9BBDBF49CEB0A58C6C76C7"
+      },
+      {
+        "Channel": "Microsoft-Windows-Sysmon/Operational",
+        "EventID": 1
+      }
+    ]
+  },
+  {
+    "id": "441705d7-fde5-442e-889c-82ca8f4e9a5e",
+    "title": "3-BUG32 样本哈希进程创建",
+    "true_positive": [
+      {
+        "Channel": "Microsoft-Windows-Sysmon/Operational",
+        "EventID": 1,
+        "Image": "C:\\SigmaLab\\samples\\renamed.exe",
+        "Hashes": "SHA256=817A695E53A1D6E24F2C701751B4D18468F20698F30FADA420DFBA6E21A09797"
+      },
+      {
+        "Channel": "Microsoft-Windows-Sysmon/Operational",
+        "EventID": 1,
+        "Image": "C:\\Temp\\x.exe",
+        "Hashes": "MD5=00000000000000000000000000000000,SHA256=817A695E53A1D6E24F2C701751B4D18468F20698F30FADA420DFBA6E21A09797,IMPHASH=11111111111111111111111111111111"
+      },
+      {
+        "Channel": "Microsoft-Windows-Sysmon/Operational",
+        "EventID": 1,
+        "Image": "c:\\sigmalab\\samples\\renamed.exe",
+        "Hashes": "sha256=817a695e53a1d6e24f2c701751b4d18468f20698f30fada420dfba6e21a09797"
+      }
+    ],
+    "true_negative": [
+      {
+        "Channel": "Microsoft-Windows-Sysmon/Operational",
+        "EventID": 1,
+        "Image": "C:\\SigmaLab\\samples\\3-BUG32.exe",
+        "Hashes": "SHA256=0000000000000000000000000000000000000000000000000000000000000000"
+      },
+      {
+        "Channel": "Microsoft-Windows-Sysmon/Operational",
+        "EventID": 1,
+        "Image": "C:\\Temp\\x.exe",
+        "Hashes": "817A695E53A1D6E24F2C701751B4D18468F20698F30FADA420DFBA6E21A09797"
+      },
+      {
+        "Channel": "Microsoft-Windows-Sysmon/Operational",
+        "EventID": 1,
+        "Image": "C:\\Temp\\x.exe",
+        "Hashes": "SHA256=817A695E53A1D6E24F2C701751B4D18468F20698F30FADA420DFBA6E21A09790"
+      },
+      {
+        "Channel": "Security",
+        "EventID": 1,
+        "Image": "C:\\SigmaLab\\samples\\renamed.exe",
+        "Hashes": "SHA256=817A695E53A1D6E24F2C701751B4D18468F20698F30FADA420DFBA6E21A09797"
+      },
+      {
+        "Channel": "Microsoft-Windows-Sysmon/Operational",
+        "EventID": 999,
+        "Image": "C:\\SigmaLab\\samples\\renamed.exe",
+        "Hashes": "SHA256=817A695E53A1D6E24F2C701751B4D18468F20698F30FADA420DFBA6E21A09797"
+      },
+      {
+        "Channel": "Microsoft-Windows-Sysmon/Operational",
+        "EventID": 1
+      }
+    ]
+  },
+  {
+    "id": "a606560a-2c07-4af7-a0e6-2bb67c57f58c",
+    "title": "4-yhzll 样本哈希进程创建",
+    "true_positive": [
+      {
+        "Channel": "Microsoft-Windows-Sysmon/Operational",
+        "EventID": 1,
+        "Image": "C:\\SigmaLab\\samples\\renamed.exe",
+        "Hashes": "SHA256=131B141ACB1C4B1EB1B1654D7166FEEEF9DBA521CEE4216ABD2D9AD48370797B"
+      },
+      {
+        "Channel": "Microsoft-Windows-Sysmon/Operational",
+        "EventID": 1,
+        "Image": "C:\\Temp\\x.exe",
+        "Hashes": "MD5=00000000000000000000000000000000,SHA256=131B141ACB1C4B1EB1B1654D7166FEEEF9DBA521CEE4216ABD2D9AD48370797B,IMPHASH=11111111111111111111111111111111"
+      },
+      {
+        "Channel": "Microsoft-Windows-Sysmon/Operational",
+        "EventID": 1,
+        "Image": "c:\\sigmalab\\samples\\renamed.exe",
+        "Hashes": "sha256=131b141acb1c4b1eb1b1654d7166feeef9dba521cee4216abd2d9ad48370797b"
+      }
+    ],
+    "true_negative": [
+      {
+        "Channel": "Microsoft-Windows-Sysmon/Operational",
+        "EventID": 1,
+        "Image": "C:\\SigmaLab\\samples\\4-yhzll.exe",
+        "Hashes": "SHA256=0000000000000000000000000000000000000000000000000000000000000000"
+      },
+      {
+        "Channel": "Microsoft-Windows-Sysmon/Operational",
+        "EventID": 1,
+        "Image": "C:\\Temp\\x.exe",
+        "Hashes": "131B141ACB1C4B1EB1B1654D7166FEEEF9DBA521CEE4216ABD2D9AD48370797B"
+      },
+      {
+        "Channel": "Microsoft-Windows-Sysmon/Operational",
+        "EventID": 1,
+        "Image": "C:\\Temp\\x.exe",
+        "Hashes": "SHA256=131B141ACB1C4B1EB1B1654D7166FEEEF9DBA521CEE4216ABD2D9AD483707970"
+      },
+      {
+        "Channel": "Security",
+        "EventID": 1,
+        "Image": "C:\\SigmaLab\\samples\\renamed.exe",
+        "Hashes": "SHA256=131B141ACB1C4B1EB1B1654D7166FEEEF9DBA521CEE4216ABD2D9AD48370797B"
+      },
+      {
+        "Channel": "Microsoft-Windows-Sysmon/Operational",
+        "EventID": 999,
+        "Image": "C:\\SigmaLab\\samples\\renamed.exe",
+        "Hashes": "SHA256=131B141ACB1C4B1EB1B1654D7166FEEEF9DBA521CEE4216ABD2D9AD48370797B"
+      },
+      {
+        "Channel": "Microsoft-Windows-Sysmon/Operational",
+        "EventID": 1
+      }
+    ]
+  },
+  {
+    "id": "48b4e5eb-60fe-4be9-a4d4-c49db138b220",
+    "title": "5-BossDaMajor 样本哈希进程创建",
+    "true_positive": [
+      {
+        "Channel": "Microsoft-Windows-Sysmon/Operational",
+        "EventID": 1,
+        "Image": "C:\\SigmaLab\\samples\\renamed.exe",
+        "Hashes": "SHA256=730A41A7656F606A22E9F0D68782612D6E00AB8CFE1260160B9E0B00BC2E442A"
+      },
+      {
+        "Channel": "Microsoft-Windows-Sysmon/Operational",
+        "EventID": 1,
+        "Image": "C:\\Temp\\x.exe",
+        "Hashes": "MD5=00000000000000000000000000000000,SHA256=730A41A7656F606A22E9F0D68782612D6E00AB8CFE1260160B9E0B00BC2E442A,IMPHASH=11111111111111111111111111111111"
+      },
+      {
+        "Channel": "Microsoft-Windows-Sysmon/Operational",
+        "EventID": 1,
+        "Image": "c:\\sigmalab\\samples\\renamed.exe",
+        "Hashes": "sha256=730a41a7656f606a22e9f0d68782612d6e00ab8cfe1260160b9e0b00bc2e442a"
+      }
+    ],
+    "true_negative": [
+      {
+        "Channel": "Microsoft-Windows-Sysmon/Operational",
+        "EventID": 1,
+        "Image": "C:\\SigmaLab\\samples\\5-BossDaMajor.exe",
+        "Hashes": "SHA256=0000000000000000000000000000000000000000000000000000000000000000"
+      },
+      {
+        "Channel": "Microsoft-Windows-Sysmon/Operational",
+        "EventID": 1,
+        "Image": "C:\\Temp\\x.exe",
+        "Hashes": "730A41A7656F606A22E9F0D68782612D6E00AB8CFE1260160B9E0B00BC2E442A"
+      },
+      {
+        "Channel": "Microsoft-Windows-Sysmon/Operational",
+        "EventID": 1,
+        "Image": "C:\\Temp\\x.exe",
+        "Hashes": "SHA256=730A41A7656F606A22E9F0D68782612D6E00AB8CFE1260160B9E0B00BC2E4420"
+      },
+      {
+        "Channel": "Security",
+        "EventID": 1,
+        "Image": "C:\\SigmaLab\\samples\\renamed.exe",
+        "Hashes": "SHA256=730A41A7656F606A22E9F0D68782612D6E00AB8CFE1260160B9E0B00BC2E442A"
+      },
+      {
+        "Channel": "Microsoft-Windows-Sysmon/Operational",
+        "EventID": 999,
+        "Image": "C:\\SigmaLab\\samples\\renamed.exe",
+        "Hashes": "SHA256=730A41A7656F606A22E9F0D68782612D6E00AB8CFE1260160B9E0B00BC2E442A"
+      },
+      {
+        "Channel": "Microsoft-Windows-Sysmon/Operational",
+        "EventID": 1
+      }
+    ]
+  },
+  {
+    "id": "e3abfaf1-6d26-4b2a-97b4-b4b223c2032d",
+    "title": "WannaCrypt0r 特征组件文件创建",
+    "true_positive": [
+      {
+        "Channel": "Microsoft-Windows-Sysmon/Operational",
+        "EventID": 11,
+        "TargetFilename": "C:\\Lab\\b.wnry"
+      },
+      {
+        "Channel": "Microsoft-Windows-Sysmon/Operational",
+        "EventID": 11,
+        "TargetFilename": "C:\\Lab\\c.wnry"
+      },
+      {
+        "Channel": "Microsoft-Windows-Sysmon/Operational",
+        "EventID": 11,
+        "TargetFilename": "C:\\Lab\\r.wnry"
+      },
+      {
+        "Channel": "Microsoft-Windows-Sysmon/Operational",
+        "EventID": 11,
+        "TargetFilename": "C:\\Lab\\t.wnry"
+      },
+      {
+        "Channel": "Microsoft-Windows-Sysmon/Operational",
+        "EventID": 11,
+        "TargetFilename": "C:\\Lab\\u.wnry"
+      },
+      {
+        "Channel": "Microsoft-Windows-Sysmon/Operational",
+        "EventID": 11,
+        "TargetFilename": "C:\\Lab\\tasksche.exe"
+      },
+      {
+        "Channel": "Microsoft-Windows-Sysmon/Operational",
+        "EventID": 11,
+        "TargetFilename": "C:\\Lab\\taskdl.exe"
+      },
+      {
+        "Channel": "Microsoft-Windows-Sysmon/Operational",
+        "EventID": 11,
+        "TargetFilename": "C:\\Lab\\taskse.exe"
+      },
+      {
+        "Channel": "Microsoft-Windows-Sysmon/Operational",
+        "EventID": 11,
+        "TargetFilename": "c:\\lab\\b.wnry"
+      }
+    ],
+    "true_negative": [
+      {
+        "Channel": "Microsoft-Windows-Sysmon/Operational",
+        "EventID": 11,
+        "TargetFilename": "C:\\Lab\\report.wnry"
+      },
+      {
+        "Channel": "Microsoft-Windows-Sysmon/Operational",
+        "EventID": 11,
+        "TargetFilename": "C:\\Lab\\not_tasksche.exe"
+      },
+      {
+        "Channel": "Microsoft-Windows-Sysmon/Operational",
+        "EventID": 11,
+        "TargetFilename": "C:\\Lab\\b.wnry.txt"
+      },
+      {
+        "Channel": "Security",
+        "EventID": 11,
+        "TargetFilename": "C:\\Lab\\b.wnry"
+      },
+      {
+        "Channel": "Microsoft-Windows-Sysmon/Operational",
+        "EventID": 999,
+        "TargetFilename": "C:\\Lab\\b.wnry"
+      },
+      {
+        "Channel": "Microsoft-Windows-Sysmon/Operational",
+        "EventID": 11
+      }
+    ]
+  },
+  {
+    "id": "0b06abcd-383d-4ce0-927a-c2cdbb8a425f",
+    "title": "BUG32 目录组件文件创建",
+    "true_positive": [
+      {
+        "Channel": "Microsoft-Windows-Sysmon/Operational",
+        "EventID": 11,
+        "TargetFilename": "C:\\bug32\\runner.vbs"
+      },
+      {
+        "Channel": "Microsoft-Windows-Sysmon/Operational",
+        "EventID": 11,
+        "TargetFilename": "C:\\bug32\\whitescr.png"
+      },
+      {
+        "Channel": "Microsoft-Windows-Sysmon/Operational",
+        "EventID": 11,
+        "TargetFilename": "C:\\bug32\\bx.cur"
+      },
+      {
+        "Channel": "Microsoft-Windows-Sysmon/Operational",
+        "EventID": 11,
+        "TargetFilename": "C:\\bug32\\icon.ico"
+      },
+      {
+        "Channel": "Microsoft-Windows-Sysmon/Operational",
+        "EventID": 11,
+        "TargetFilename": "c:\\bug32\\runner.vbs"
+      }
+    ],
+    "true_negative": [
+      {
+        "Channel": "Microsoft-Windows-Sysmon/Operational",
+        "EventID": 11,
+        "TargetFilename": "C:\\bug320\\runner.vbs"
+      },
+      {
+        "Channel": "Microsoft-Windows-Sysmon/Operational",
+        "EventID": 11,
+        "TargetFilename": "C:\\Temp\\bug32.txt"
+      },
+      {
+        "Channel": "Security",
+        "EventID": 11,
+        "TargetFilename": "C:\\bug32\\runner.vbs"
+      },
+      {
+        "Channel": "Microsoft-Windows-Sysmon/Operational",
+        "EventID": 999,
+        "TargetFilename": "C:\\bug32\\runner.vbs"
+      },
+      {
+        "Channel": "Microsoft-Windows-Sysmon/Operational",
+        "EventID": 11
+      }
+    ]
+  },
+  {
+    "id": "31889cd8-6603-4997-b81c-d70e1dd468fc",
+    "title": "BUG32 Winlogon Shell 脚本持久化",
+    "true_positive": [
+      {
+        "Channel": "Microsoft-Windows-Sysmon/Operational",
+        "EventID": 13,
+        "TargetObject": "HKLM\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Winlogon\\Shell",
+        "Details": "explorer.exe, wscript.exe \"C:\\bug32\\runner.vbs\""
+      },
+      {
+        "Channel": "Microsoft-Windows-Sysmon/Operational",
+        "EventID": 13,
+        "TargetObject": "HKU\\S-1-5-21-100\\Software\\Microsoft\\Windows NT\\CurrentVersion\\Winlogon\\Shell",
+        "Details": "wscript.exe C:\\bug32\\runner.vbs"
+      },
+      {
+        "Channel": "Microsoft-Windows-Sysmon/Operational",
+        "EventID": 13,
+        "TargetObject": "hklm\\software\\microsoft\\windows nt\\currentversion\\winlogon\\shell",
+        "Details": "explorer.exe, wscript.exe \"c:\\bug32\\runner.vbs\""
+      }
+    ],
+    "true_negative": [
+      {
+        "Channel": "Microsoft-Windows-Sysmon/Operational",
+        "EventID": 13,
+        "TargetObject": "HKLM\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Winlogon\\Shell",
+        "Details": "explorer.exe"
+      },
+      {
+        "Channel": "Microsoft-Windows-Sysmon/Operational",
+        "EventID": 13,
+        "TargetObject": "HKLM\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Winlogon\\Shell",
+        "Details": "wscript.exe C:\\Temp\\runner.vbs"
+      },
+      {
+        "Channel": "Security",
+        "EventID": 13,
+        "TargetObject": "HKLM\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Winlogon\\Shell",
+        "Details": "explorer.exe, wscript.exe \"C:\\bug32\\runner.vbs\""
+      },
+      {
+        "Channel": "Microsoft-Windows-Sysmon/Operational",
+        "EventID": 999,
+        "TargetObject": "HKLM\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Winlogon\\Shell",
+        "Details": "explorer.exe, wscript.exe \"C:\\bug32\\runner.vbs\""
+      },
+      {
+        "Channel": "Microsoft-Windows-Sysmon/Operational",
+        "EventID": 13
+      }
+    ]
+  },
+  {
+    "id": "01a291aa-e155-4116-98f5-f3832a357634",
+    "title": "yhzll Syste2 文件创建",
+    "true_positive": [
+      {
+        "Channel": "Microsoft-Windows-Sysmon/Operational",
+        "EventID": 11,
+        "TargetFilename": "C:\\Windows\\System32\\Syste2.exe"
+      },
+      {
+        "Channel": "Microsoft-Windows-Sysmon/Operational",
+        "EventID": 11,
+        "TargetFilename": "C:\\Windows\\SysWOW64\\Syste2.exe"
+      },
+      {
+        "Channel": "Microsoft-Windows-Sysmon/Operational",
+        "EventID": 11,
+        "TargetFilename": "c:\\windows\\system32\\syste2.exe"
+      }
+    ],
+    "true_negative": [
+      {
+        "Channel": "Microsoft-Windows-Sysmon/Operational",
+        "EventID": 11,
+        "TargetFilename": "C:\\Temp\\Syste2.exe"
+      },
+      {
+        "Channel": "Microsoft-Windows-Sysmon/Operational",
+        "EventID": 11,
+        "TargetFilename": "C:\\Windows\\System32\\Syste2.exe.txt"
+      },
+      {
+        "Channel": "Security",
+        "EventID": 11,
+        "TargetFilename": "C:\\Windows\\System32\\Syste2.exe"
+      },
+      {
+        "Channel": "Microsoft-Windows-Sysmon/Operational",
+        "EventID": 999,
+        "TargetFilename": "C:\\Windows\\System32\\Syste2.exe"
+      },
+      {
+        "Channel": "Microsoft-Windows-Sysmon/Operational",
+        "EventID": 11
+      }
+    ]
+  },
+  {
+    "id": "aabd062d-4424-4617-9889-48ab9d343c7e",
+    "title": "yhzll Syste2 Run 启动项写入",
+    "true_positive": [
+      {
+        "Channel": "Microsoft-Windows-Sysmon/Operational",
+        "EventID": 13,
+        "TargetObject": "HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Run\\Syste2.exe",
+        "Details": "C:\\Windows\\System32\\Syste2.exe"
+      },
+      {
+        "Channel": "Microsoft-Windows-Sysmon/Operational",
+        "EventID": 13,
+        "TargetObject": "HKLM\\Software\\WOW6432Node\\Microsoft\\Windows\\CurrentVersion\\Run\\Updater",
+        "Details": "\"C:\\Windows\\SysWOW64\\Syste2.exe\""
+      },
+      {
+        "Channel": "Microsoft-Windows-Sysmon/Operational",
+        "EventID": 13,
+        "TargetObject": "hkcu\\software\\microsoft\\windows\\currentversion\\run\\syste2.exe",
+        "Details": "c:\\windows\\system32\\syste2.exe"
+      }
+    ],
+    "true_negative": [
+      {
+        "Channel": "Microsoft-Windows-Sysmon/Operational",
+        "EventID": 13,
+        "TargetObject": "HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Run\\Updater",
+        "Details": "C:\\Tools\\update.exe"
+      },
+      {
+        "Channel": "Microsoft-Windows-Sysmon/Operational",
+        "EventID": 13,
+        "TargetObject": "HKCU\\Software\\Example\\Syste2.exe",
+        "Details": "C:\\Windows\\System32\\Syste2.exe"
+      },
+      {
+        "Channel": "Security",
+        "EventID": 13,
+        "TargetObject": "HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Run\\Syste2.exe",
+        "Details": "C:\\Windows\\System32\\Syste2.exe"
+      },
+      {
+        "Channel": "Microsoft-Windows-Sysmon/Operational",
+        "EventID": 999,
+        "TargetObject": "HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Run\\Syste2.exe",
+        "Details": "C:\\Windows\\System32\\Syste2.exe"
+      },
+      {
+        "Channel": "Microsoft-Windows-Sysmon/Operational",
+        "EventID": 13
+      }
+    ]
+  },
+  {
+    "id": "1ebe8559-67cf-4d82-8894-5fddb8327972",
+    "title": "BossDaMajor mrsmajor 组件文件创建",
+    "true_positive": [
+      {
+        "Channel": "Microsoft-Windows-Sysmon/Operational",
+        "EventID": 11,
+        "TargetFilename": "C:\\Program Files\\mrsmajor\\Launcher.vbs"
+      },
+      {
+        "Channel": "Microsoft-Windows-Sysmon/Operational",
+        "EventID": 11,
+        "TargetFilename": "C:\\Program Files\\mrsmajor\\CPUUsage.vbs"
+      },
+      {
+        "Channel": "Microsoft-Windows-Sysmon/Operational",
+        "EventID": 11,
+        "TargetFilename": "C:\\Program Files\\mrsmajor\\reStart.vbs"
+      },
+      {
+        "Channel": "Microsoft-Windows-Sysmon/Operational",
+        "EventID": 11,
+        "TargetFilename": "C:\\Program Files\\mrsmajor\\Mrsmajor.exe"
+      },
+      {
+        "Channel": "Microsoft-Windows-Sysmon/Operational",
+        "EventID": 11,
+        "TargetFilename": "C:\\Program Files\\mrsmajor\\mrsmajoruserinterface.exe"
+      },
+      {
+        "Channel": "Microsoft-Windows-Sysmon/Operational",
+        "EventID": 11,
+        "TargetFilename": "C:\\Program Files\\mrsmajor\\creepysound.mp3"
+      },
+      {
+        "Channel": "Microsoft-Windows-Sysmon/Operational",
+        "EventID": 11,
+        "TargetFilename": "C:\\Program Files\\mrsmajor\\f11.mp4"
+      },
+      {
+        "Channel": "Microsoft-Windows-Sysmon/Operational",
+        "EventID": 11,
+        "TargetFilename": "C:\\Program Files (x86)\\mrsmajor\\Launcher.vbs"
+      },
+      {
+        "Channel": "Microsoft-Windows-Sysmon/Operational",
+        "EventID": 11,
+        "TargetFilename": "c:\\program files\\mrsmajor\\launcher.vbs"
+      }
+    ],
+    "true_negative": [
+      {
+        "Channel": "Microsoft-Windows-Sysmon/Operational",
+        "EventID": 11,
+        "TargetFilename": "C:\\Program Files\\mrsmajor2\\Launcher.vbs"
+      },
+      {
+        "Channel": "Microsoft-Windows-Sysmon/Operational",
+        "EventID": 11,
+        "TargetFilename": "C:\\Temp\\mrsmajor.txt"
+      },
+      {
+        "Channel": "Security",
+        "EventID": 11,
+        "TargetFilename": "C:\\Program Files\\mrsmajor\\Launcher.vbs"
+      },
+      {
+        "Channel": "Microsoft-Windows-Sysmon/Operational",
+        "EventID": 999,
+        "TargetFilename": "C:\\Program Files\\mrsmajor\\Launcher.vbs"
+      },
+      {
+        "Channel": "Microsoft-Windows-Sysmon/Operational",
+        "EventID": 11
+      }
+    ]
+  },
+  {
+    "id": "52bc8c94-2d72-4f9f-a653-15588ed30913",
+    "title": "BossDaMajor Winlogon Shell 持久化",
+    "true_positive": [
+      {
+        "Channel": "Microsoft-Windows-Sysmon/Operational",
+        "EventID": 13,
+        "TargetObject": "HKLM\\Software\\Microsoft\\Windows NT\\CurrentVersion\\Winlogon\\Shell",
+        "Details": "explorer.exe, wscript.exe \"C:\\Program Files\\mrsmajor\\Launcher.vbs\""
+      },
+      {
+        "Channel": "Microsoft-Windows-Sysmon/Operational",
+        "EventID": 13,
+        "TargetObject": "HKLM\\Software\\Microsoft\\Windows NT\\CurrentVersion\\Winlogon\\Shell",
+        "Details": "explorer.exe, wscript.exe \"C:\\Program Files (x86)\\mrsmajor\\Launcher.vbs\""
+      },
+      {
+        "Channel": "Microsoft-Windows-Sysmon/Operational",
+        "EventID": 13,
+        "TargetObject": "hklm\\software\\microsoft\\windows nt\\currentversion\\winlogon\\shell",
+        "Details": "explorer.exe, wscript.exe \"c:\\program files\\mrsmajor\\launcher.vbs\""
+      }
+    ],
+    "true_negative": [
+      {
+        "Channel": "Microsoft-Windows-Sysmon/Operational",
+        "EventID": 13,
+        "TargetObject": "HKLM\\Software\\Microsoft\\Windows NT\\CurrentVersion\\Winlogon\\Shell",
+        "Details": "explorer.exe"
+      },
+      {
+        "Channel": "Microsoft-Windows-Sysmon/Operational",
+        "EventID": 13,
+        "TargetObject": "HKLM\\Software\\Microsoft\\Windows NT\\CurrentVersion\\Winlogon\\Shell",
+        "Details": "wscript.exe \"C:\\Temp\\Launcher.vbs\""
+      },
+      {
+        "Channel": "Security",
+        "EventID": 13,
+        "TargetObject": "HKLM\\Software\\Microsoft\\Windows NT\\CurrentVersion\\Winlogon\\Shell",
+        "Details": "explorer.exe, wscript.exe \"C:\\Program Files\\mrsmajor\\Launcher.vbs\""
+      },
+      {
+        "Channel": "Microsoft-Windows-Sysmon/Operational",
+        "EventID": 999,
+        "TargetObject": "HKLM\\Software\\Microsoft\\Windows NT\\CurrentVersion\\Winlogon\\Shell",
+        "Details": "explorer.exe, wscript.exe \"C:\\Program Files\\mrsmajor\\Launcher.vbs\""
+      },
+      {
+        "Channel": "Microsoft-Windows-Sysmon/Operational",
+        "EventID": 13
+      }
+    ]
+  },
+  {
+    "id": "2d09b377-1f1f-4e2f-86f5-5f5d973a749c",
+    "title": "BUG32 与 BossDaMajor 系统策略写入",
+    "true_positive": [
+      {
+        "Channel": "Microsoft-Windows-Sysmon/Operational",
+        "EventID": 13,
+        "TargetObject": "HKU\\S-1-5-21-100\\Software\\Microsoft\\Windows\\CurrentVersion\\Policies\\System\\DisableTaskMgr",
+        "Details": "DWORD (0x00000001)"
+      },
+      {
+        "Channel": "Microsoft-Windows-Sysmon/Operational",
+        "EventID": 13,
+        "TargetObject": "HKU\\S-1-5-21-100\\Software\\Microsoft\\Windows\\CurrentVersion\\Policies\\System\\DisableRegistryTools",
+        "Details": "DWORD (0x00000001)"
+      },
+      {
+        "Channel": "Microsoft-Windows-Sysmon/Operational",
+        "EventID": 13,
+        "TargetObject": "HKU\\S-1-5-21-100\\Software\\Policies\\Microsoft\\Windows\\System\\DisableCMD",
+        "Details": "DWORD (0x00000001)"
+      },
+      {
+        "Channel": "Microsoft-Windows-Sysmon/Operational",
+        "EventID": 13,
+        "TargetObject": "HKU\\S-1-5-21-100\\Software\\Microsoft\\Windows\\CurrentVersion\\Policies\\Explorer\\NoWinKeys",
+        "Details": "DWORD (0x00000001)"
+      },
+      {
+        "Channel": "Microsoft-Windows-Sysmon/Operational",
+        "EventID": 13,
+        "TargetObject": "HKU\\S-1-5-21-100\\Software\\Policies\\Microsoft\\Windows Defender\\DisableAntiSpyware",
+        "Details": "DWORD (0x00000001)"
+      },
+      {
+        "Channel": "Microsoft-Windows-Sysmon/Operational",
+        "EventID": 13,
+        "TargetObject": "HKCU\\Software\\Policies\\Microsoft\\Windows\\System\\DisableCMD",
+        "Details": "DWORD (0x00000002)"
+      },
+      {
+        "Channel": "Microsoft-Windows-Sysmon/Operational",
+        "EventID": 13,
+        "TargetObject": "HKLM\\Software\\Microsoft\\Windows\\CurrentVersion\\Policies\\System\\ConsentPromptBehaviorAdmin",
+        "Details": "DWORD (0x00000000)"
+      },
+      {
+        "Channel": "Microsoft-Windows-Sysmon/Operational",
+        "EventID": 13,
+        "TargetObject": "hku\\s-1-5-21-100\\software\\microsoft\\windows\\currentversion\\policies\\system\\disabletaskmgr",
+        "Details": "dword (0x00000001)"
+      }
+    ],
+    "true_negative": [
+      {
+        "Channel": "Microsoft-Windows-Sysmon/Operational",
+        "EventID": 13,
+        "TargetObject": "HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Policies\\System\\DisableTaskMgr",
+        "Details": "DWORD (0x00000000)"
+      },
+      {
+        "Channel": "Microsoft-Windows-Sysmon/Operational",
+        "EventID": 13,
+        "TargetObject": "HKLM\\Software\\Microsoft\\Windows\\CurrentVersion\\Policies\\System\\ConsentPromptBehaviorAdmin",
+        "Details": "DWORD (0x00000005)"
+      },
+      {
+        "Channel": "Microsoft-Windows-Sysmon/Operational",
+        "EventID": 13,
+        "TargetObject": "HKCU\\Software\\Example\\DisableTaskMgr",
+        "Details": "DWORD (0x00000001)"
+      },
+      {
+        "Channel": "Security",
+        "EventID": 13,
+        "TargetObject": "HKU\\S-1-5-21-100\\Software\\Microsoft\\Windows\\CurrentVersion\\Policies\\System\\DisableTaskMgr",
+        "Details": "DWORD (0x00000001)"
+      },
+      {
+        "Channel": "Microsoft-Windows-Sysmon/Operational",
+        "EventID": 999,
+        "TargetObject": "HKU\\S-1-5-21-100\\Software\\Microsoft\\Windows\\CurrentVersion\\Policies\\System\\DisableTaskMgr",
+        "Details": "DWORD (0x00000001)"
+      },
+      {
+        "Channel": "Microsoft-Windows-Sysmon/Operational",
+        "EventID": 13
+      }
+    ]
+  },
+  {
+    "id": "4e400e54-1f5e-4bd3-b923-fde1869e3fb6",
+    "title": "样本相关 taskkill 强制终止命令",
+    "true_positive": [
+      {
+        "Channel": "Microsoft-Windows-Sysmon/Operational",
+        "EventID": 1,
+        "Image": "C:\\Windows\\System32\\taskkill.exe",
+        "CommandLine": "taskkill /f /im explorer.exe"
+      },
+      {
+        "Channel": "Microsoft-Windows-Sysmon/Operational",
+        "EventID": 1,
+        "Image": "C:\\Windows\\System32\\taskkill.exe",
+        "CommandLine": "taskkill /f /im taskmgr.exe"
+      },
+      {
+        "Channel": "Microsoft-Windows-Sysmon/Operational",
+        "EventID": 1,
+        "Image": "C:\\Windows\\System32\\taskkill.exe",
+        "CommandLine": "taskkill /f /im regedit.exe"
+      },
+      {
+        "Channel": "Microsoft-Windows-Sysmon/Operational",
+        "EventID": 1,
+        "Image": "C:\\Windows\\System32\\taskkill.exe",
+        "CommandLine": "taskkill /f /im notepad.exe"
+      },
+      {
+        "Channel": "Microsoft-Windows-Sysmon/Operational",
+        "EventID": 1,
+        "Image": "C:\\Windows\\System32\\taskkill.exe",
+        "CommandLine": "taskkill /f /im chrome.exe"
+      },
+      {
+        "Channel": "Microsoft-Windows-Sysmon/Operational",
+        "EventID": 1,
+        "Image": "C:\\Windows\\System32\\taskkill.exe",
+        "CommandLine": "taskkill /f /im firefox.exe"
+      },
+      {
+        "Channel": "Microsoft-Windows-Sysmon/Operational",
+        "EventID": 1,
+        "Image": "C:\\Windows\\System32\\taskkill.exe",
+        "CommandLine": "taskkill /f /im msedge.exe"
+      },
+      {
+        "Channel": "Microsoft-Windows-Sysmon/Operational",
+        "EventID": 1,
+        "Image": "C:\\Windows\\System32\\taskkill.exe",
+        "CommandLine": "taskkill /im \"notepad.exe\" /f"
+      },
+      {
+        "Channel": "Microsoft-Windows-Sysmon/Operational",
+        "EventID": 1,
+        "Image": "c:\\windows\\system32\\taskkill.exe",
+        "CommandLine": "taskkill /f /im explorer.exe"
+      }
+    ],
+    "true_negative": [
+      {
+        "Channel": "Microsoft-Windows-Sysmon/Operational",
+        "EventID": 1,
+        "Image": "C:\\Windows\\System32\\taskkill.exe",
+        "CommandLine": "taskkill /im notepad.exe"
+      },
+      {
+        "Channel": "Microsoft-Windows-Sysmon/Operational",
+        "EventID": 1,
+        "Image": "C:\\Windows\\System32\\cmd.exe",
+        "CommandLine": "echo taskkill /f /im taskmgr.exe"
+      },
+      {
+        "Channel": "Microsoft-Windows-Sysmon/Operational",
+        "EventID": 1,
+        "Image": "C:\\Windows\\System32\\taskkill.exe",
+        "CommandLine": "taskkill /f /im notepad.exe.bak"
+      },
+      {
+        "Channel": "Security",
+        "EventID": 1,
+        "Image": "C:\\Windows\\System32\\taskkill.exe",
+        "CommandLine": "taskkill /f /im explorer.exe"
+      },
+      {
+        "Channel": "Microsoft-Windows-Sysmon/Operational",
+        "EventID": 999,
+        "Image": "C:\\Windows\\System32\\taskkill.exe",
+        "CommandLine": "taskkill /f /im explorer.exe"
+      },
+      {
+        "Channel": "Microsoft-Windows-Sysmon/Operational",
+        "EventID": 1
+      }
+    ]
+  },
+  {
+    "id": "ce56ac75-9f95-44ec-a916-8316c9291ac0",
+    "title": "BUG32 与 BossDaMajor 组件脚本执行",
+    "true_positive": [
+      {
+        "Channel": "Microsoft-Windows-Sysmon/Operational",
+        "EventID": 1,
+        "Image": "C:\\Windows\\System32\\wscript.exe",
+        "CommandLine": "wscript.exe \"C:\\bug32\\runner.vbs\""
+      },
+      {
+        "Channel": "Microsoft-Windows-Sysmon/Operational",
+        "EventID": 1,
+        "Image": "C:\\Windows\\SysWOW64\\cscript.exe",
+        "CommandLine": "cscript.exe \"C:\\Program Files\\mrsmajor\\Launcher.vbs\""
+      },
+      {
+        "Channel": "Microsoft-Windows-Sysmon/Operational",
+        "EventID": 1,
+        "Image": "C:\\Windows\\SysWOW64\\cscript.exe",
+        "CommandLine": "cscript.exe \"C:\\Program Files\\mrsmajor\\CPUUsage.vbs\""
+      },
+      {
+        "Channel": "Microsoft-Windows-Sysmon/Operational",
+        "EventID": 1,
+        "Image": "C:\\Windows\\SysWOW64\\cscript.exe",
+        "CommandLine": "cscript.exe \"C:\\Program Files\\mrsmajor\\reStart.vbs\""
+      },
+      {
+        "Channel": "Microsoft-Windows-Sysmon/Operational",
+        "EventID": 1,
+        "Image": "c:\\windows\\system32\\wscript.exe",
+        "CommandLine": "wscript.exe \"c:\\bug32\\runner.vbs\""
+      }
+    ],
+    "true_negative": [
+      {
+        "Channel": "Microsoft-Windows-Sysmon/Operational",
+        "EventID": 1,
+        "Image": "C:\\Windows\\System32\\wscript.exe",
+        "CommandLine": "wscript.exe C:\\Temp\\runner.vbs"
+      },
+      {
+        "Channel": "Microsoft-Windows-Sysmon/Operational",
+        "EventID": 1,
+        "Image": "C:\\Windows\\System32\\notepad.exe",
+        "CommandLine": "notepad.exe \"C:\\bug32\\runner.vbs\""
+      },
+      {
+        "Channel": "Security",
+        "EventID": 1,
+        "Image": "C:\\Windows\\System32\\wscript.exe",
+        "CommandLine": "wscript.exe \"C:\\bug32\\runner.vbs\""
+      },
+      {
+        "Channel": "Microsoft-Windows-Sysmon/Operational",
+        "EventID": 999,
+        "Image": "C:\\Windows\\System32\\wscript.exe",
+        "CommandLine": "wscript.exe \"C:\\bug32\\runner.vbs\""
+      },
+      {
+        "Channel": "Microsoft-Windows-Sysmon/Operational",
+        "EventID": 1
+      }
+    ]
+  }
+]

@@ -1,0 +1,51 @@
+{
+  "schema": 1,
+  "archive_sha256": "77e8e09c476955768f3682f71de25b28d092fb91e20fbb4f1cca6e6b9eb7f4e9",
+  "method": "Manually read full SHA256 from report screenshots; no online submission, sample extraction or execution. Hashes are historical identities pending original byte verification.",
+  "identities": [
+    {
+      "sample": "Lab01-01.dll",
+      "sha256": "f50e42c8dfaab649bde0398867e930b86c2a599e8db83b8260393082268f2dba",
+      "reported_size_bytes": 163840,
+      "rule_id": "232cae0e-0eb4-5482-becd-06de8f65d349",
+      "sysmon_event": 7,
+      "image_path": "quality/evidence/report_identities/66_image8.png",
+      "image_sha256": "2caa42dd5040c1f819f19230c194761bccf923dd16644d5868ca0a9d5dfef0a0",
+      "original_bytes_verified_this_stage": false,
+      "real_telemetry_verified_this_stage": false
+    },
+    {
+      "sample": "Lab01-02.exe",
+      "sha256": "c876a332d7dd8da331cb8eee7ab7bf32752834d4b2b54eaa362674a2a48f64a6",
+      "reported_size_bytes": 3072,
+      "rule_id": "4bca3c55-b5e7-55a0-9508-9a703b5e87e5",
+      "sysmon_event": 1,
+      "image_path": "quality/evidence/report_identities/131_image31.png",
+      "image_sha256": "6e9dd058627624905c4b3e88fb74a9d8c769bc7cf1444879f59fd491331efa37",
+      "original_bytes_verified_this_stage": false,
+      "real_telemetry_verified_this_stage": false
+    },
+    {
+      "sample": "Lab01-03.exe",
+      "sha256": "7983a582939924c70e3da2da80fd3352ebc90de7b8c4c427d484ff4f050f0aec",
+      "reported_size_bytes": 4752,
+      "rule_id": "526d1539-5a1a-5ddc-8f09-245bf1fdeba2",
+      "sysmon_event": 1,
+      "image_path": "quality/evidence/report_identities/174_image51.png",
+      "image_sha256": "ced052a68b9b915a2662872388bbccc6a5175d313687d96589ad2c44bdcc4a2e",
+      "original_bytes_verified_this_stage": false,
+      "real_telemetry_verified_this_stage": false
+    },
+    {
+      "sample": "Lab01-04.exe",
+      "sha256": "0fa1498340fca6c562cfa389ad3e93395f44c72fd128d7ba08579a69aaf3b126",
+      "reported_size_bytes": 36864,
+      "rule_id": "9b027fef-5579-5356-b2b3-c3e942987fa2",
+      "sysmon_event": 1,
+      "image_path": "quality/evidence/report_identities/204_image64.png",
+      "image_sha256": "d82829d6db0e1ef7eee34fd322b43c2758884f7c6e5e3c91a897541ad630b60f",
+      "original_bytes_verified_this_stage": false,
+      "real_telemetry_verified_this_stage": false
+    }
+  ]
+}

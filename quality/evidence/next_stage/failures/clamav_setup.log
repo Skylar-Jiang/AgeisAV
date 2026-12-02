@@ -1,0 +1,9 @@
+{
+  "version": "1.5.5",
+  "source": "https://www.clamav.net/downloads",
+  "stage": "incomplete",
+  "system_service_installed": false,
+  "VM_accessed": false,
+  "archive_sha256": "90169f5e551010bfbd0208b50d9b2fa8988ef396cccbd46b0cc8cae03e22a4a4",
+  "error": "ValueError: Official detached signature verification failed"
+}

@@ -1,4 +1,18 @@
+## 2026-12-02 兼容远端49fb037
+
+当前开发基线已更新到49fb037，保留先前全部课程与质量增量。解决行为引擎/页面/类型3处冲突，保留缓存、档位、来源类型及新增v2覆盖字段。Sigma三档14/29/41；后端590通过2跳过，审查66通过；Next16.4.6类型检查及构建通过。尚未提交/推送或合并主线。详见 `quality/next_stage/COMPATIBILITY_20261202.md`。
+
+## 2026-12-01 本机准入复核补充
+
+新增审查包已按增量合入独立分支。源码绑定修复及验证见 `quality/next_stage/LOCAL_REVIEW.md`。当前候选 YARA **973**（历史974误计一条注释声明）、Sigma40；新增启用0。Windows专项66通过，后端受影响回归191通过。原界面、引擎、规则源码、依赖与默认启用档不变；历史545/2不是本轮重跑。
+
 # AegisAV
+
+## 当前开发候选 2026年12月1日
+
+证据质量增量已接入。完整回归545通过、2跳过；YARA为246/256/266，Sigma为2/17/29（新增4条报告截图身份，非泛化行为特征）。ClamAV1.5.5/库28197已在本机私有回环组件中就绪，当前4/5引擎可用，ML仍缺原冻结资产。公开隔离候选974 YARA与40 Sigma未默认启用；10个微软签名工具只是窄小良性对照，真实课程/VirusShare/真实日志本轮未新扫。
+
+当前验收入口：[矩阵](ACCEPTANCE_MATRIX.json)、[本轮验证](VERIFICATION.txt)、[继续开发交接](quality/next_stage/HANDOFF.md)。历史记录保留，旧环境阻塞描述不代替当前状态；最终验收仍未通过。本轮不合并、不推送。
 
 面向课程实验和研究的 **Windows PE 多引擎静态检测与离线行为证据平台**。
 程序名为 AegisAV，GitHub 仓库名为 [Skylar-Jiang/AgeisAV](https://github.com/Skylar-Jiang/AgeisAV)。
@@ -183,3 +197,10 @@ npm --prefix frontend run typecheck
 
 更多入口：[用户手册与限制](docs/USER_GUIDE.md) · [系统设计](docs/SYSTEM_DESIGN.md) · [文档索引](docs/README.md)。
 第三方许可按各自文件保留；AegisAV 自身尚未指定统一开源许可证，不把所有内容默认标为 MIT，模型再分发需另行确认授权。
+
+## 课程质量增量候选（ea66a72）
+本包不是正式发布。见 `QUALITY_ACCEPTANCE.json`、`DETECTION_COVERAGE.json`、`MISSING_INPUTS.txt` 和 `quality/REPRODUCE.md`；静态默认 public，课程候选需显式配置。2026-11-30 本机已补成 Next.js 16.4.6 更新与锁文件、完整后端 518 通过 / 2 跳过、三档 YARA 编译、前端类型检查与生产构建；官方生产依赖审计已知漏洞总数为 0。详见 `HOST_VALIDATION.json`。真实课程样本/日志、VirusShare 与正式良性评测、公开规则扩容和最终报告仍待验收；这仍是候选，不是全要求完成版。
+
+
+## 2026-12-01 offline admission review
+New declaration-level quarantine audit and course coverage audit; 25 new tests + 15 existing evidence-audit tests passed. No scanner/rules/GUI changes, new sample scans or activation. See quality/next_stage/ADMISSION_REVIEW.md and quality/evidence/admission_review/. Historical Windows full regression retained, not rerun here.

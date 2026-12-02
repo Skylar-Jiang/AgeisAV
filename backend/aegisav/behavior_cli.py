@@ -8,6 +8,7 @@ from threading import Event
 import time
 
 from .behavior import MAX_BYTES
+from .course_profiles import PROFILES
 from .scan_process import ProcessScanner
 from .tasks import ScanStopped
 
@@ -16,6 +17,7 @@ def main():
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument('input',type=Path)
     parser.add_argument('--output',type=Path,required=True,help='New private report path outside source checkout')
+    parser.add_argument("--profile", choices=PROFILES, default="public")
     args=parser.parse_args()
     root=Path(__file__).resolve().parents[2]
     output=args.output.resolve()
@@ -23,7 +25,7 @@ def main():
     try:
         with args.input.open('rb') as stream: data=stream.read(MAX_BYTES+1)
         if len(data)>MAX_BYTES: raise ValueError('Behavior log exceeds 4 MiB')
-        runner=ProcessScanner([sys.executable,'-B','-m','aegisav.behavior_worker'],memory_bytes=256*1024**2)
+        runner=ProcessScanner([sys.executable,'-B','-m','aegisav.behavior_worker',args.profile],memory_bytes=256*1024**2)
         report=runner.scan(data,Event(),time.monotonic()+20)
         report['static_link']=dict(status='not_linked',reason='CLI did not select a static API report',authenticity_verified=False)
         output.parent.mkdir(parents=True,exist_ok=True,mode=0o700)

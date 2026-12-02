@@ -19,6 +19,7 @@ export function BehaviorWorkspace() {
   const task = parameters.get('task') ?? '', fileIndex = Number(parameters.get('file') ?? 0);
   const list = useApi<{ reports: BehaviorSummary[]; persistent: boolean }>('/v1/behavior');
   const detail = useApi<BehaviorReport>(/^[a-f0-9]{32}$/.test(identity) ? `/v1/behavior/${identity}` : null);
+  const [profile, setProfile] = useState('public');
   const [selected, setSelected] = useState<File | null>(null);
   const [busy, setBusy] = useState(false), [error, setError] = useState('');
   const errorRef = useRef<HTMLParagraphElement>(null);
@@ -32,7 +33,7 @@ export function BehaviorWorkspace() {
     }
     setBusy(true);
     try {
-      const report = await api<BehaviorReport>('/v1/behavior' + linkQuery, { method: 'POST', headers: { 'Content-Type': 'application/octet-stream' }, body: selected });
+      const report = await api<BehaviorReport>('/v1/behavior' + linkQuery + (linkQuery ? '&' : '?') + 'profile=' + profile, { method: 'POST', headers: { 'Content-Type': 'application/octet-stream' }, body: selected });
       router.push('/behavior/?report=' + report.id); list.reload();
     } catch (failure) {
       setError(failure instanceof Error ? failure.message : '导入失败，未获得分析结论。');
@@ -42,7 +43,7 @@ export function BehaviorWorkspace() {
   return <Shell view="behavior" title="行为证据" subtitle="导入 Windows Sysmon 记录，查看 Sigma 规则信号与进程链。离线回放，不执行任何程序。"><section className="product-section behavior-workspace">
     <form className="behavior-import product-panel" onSubmit={submit} aria-busy={busy}>
       <div><h2><Upload aria-hidden="true"/>导入行为日志</h2><p id="behavior-help">UTF-8 XML 或标准化 JSON · 最多 4 MB / 1,000 个事件。EVTX 请先在可信工具中导出 XML。日志可能包含命令行、用户名与路径，仅在本机分析。</p>{linkQuery && <p>本次尝试关联选定的静态报告；只接受进程创建事件中的精确 SHA-256，不根据文件名推断。</p>}</div>
-      <div className="behavior-upload-controls"><label htmlFor="behavior-file">Sysmon 日志文件</label><input id="behavior-file" type="file" name="behavior-file" accept=".xml,.json" aria-describedby="behavior-help behavior-error" aria-invalid={Boolean(error)} disabled={busy} onChange={event => { setSelected(event.target.files?.[0] ?? null); setError(''); }}/><Button disabled={busy || !selected} type="submit">{busy ? '正在受限进程中分析…' : '分析日志'}</Button></div>
+      <div className="behavior-upload-controls"><label htmlFor="rule-profile">规则配置</label><select id="rule-profile" value={profile} disabled={busy} onChange={event => setProfile(event.target.value)}><option value="public">公开规则</option><option value="course">课程候选</option><option value="report_candidates">含报告候选（未验收）</option></select><label htmlFor="behavior-file">Sysmon 日志文件</label><input id="behavior-file" type="file" name="behavior-file" accept=".xml,.json" aria-describedby="behavior-help behavior-error" aria-invalid={Boolean(error)} disabled={busy} onChange={event => { setSelected(event.target.files?.[0] ?? null); setError(''); }}/><Button disabled={busy || !selected} type="submit">{busy ? '正在受限进程中分析…' : '分析日志'}</Button></div>
       <p id="behavior-error" ref={errorRef} tabIndex={-1} role="alert">{error}</p>
       <p className="report-limits">原始文件不持久保存；规范化证据和命令行会写入本地私有报告库。单次解析限时 20 秒、内存 256 MB。服务中断时需重新导入。</p>
     </form>
@@ -61,8 +62,8 @@ function BehaviorEvidence({ report }: { report: BehaviorReport }) {
   }
   return <article className="behavior-evidence" aria-label="行为分析报告"><div className="region-heading"><div><h2>行为证据</h2><p>{behaviorStatus[report.status] ?? report.status} · {report.elapsed_ms.toFixed(1)} ms</p></div><Button variant="outline" onClick={download}><Download aria-hidden="true"/>导出行为 JSON</Button></div>
     <p className="report-limits">规则信号需要复核，不能证明恶意性。未命中、字段缺失与未采集事件均不能证明安全；静态阈值和融合策略未改变。</p>
-    <section className="product-panel" aria-label="检测覆盖"><h2>本次检测覆盖</h2><p>已加载 {report.rules.length} 条规则 · 项目自编 {report.rules.filter(rule => rule.origin === 'project').length} 条 · 命中 {report.matches.length} 条。{report.status === 'incomplete' && report.matches.length > 0 ? '证据虽不完整，以下命中信号仍需复核。' : ''}</p><p>参与规则检测的事件：{report.coverage.rule_event_ids?.join(', ') ?? '旧报告未记录'}；未观察到的规则适用事件：{report.coverage.unobserved_rule_event_ids?.join(', ') || (report.coverage.unobserved_rule_event_ids ? '无' : '旧报告未记录')}。</p><p className="report-limits">当前源码规则覆盖进程创建、注册表值设置和文件创建。网络与 DNS 等事件仅作时间线证据。自编规则为实验状态，尚待课程样本真实日志验证。</p></section>
-    <dl className="product-metadata behavior-metadata"><div><dt>日志 SHA-256</dt><dd><code>{report.source.sha256}</code></dd></div><div><dt>解析器 / 格式</dt><dd>{report.parser_version} / {report.source.format}</dd></div><div><dt>输入 / 解析 / Sysmon</dt><dd>{report.coverage.input_events} / {report.coverage.parsed_events} / {report.coverage.sysmon_events} 个事件 · {bytesText(report.source.size_bytes)}</dd></div><div><dt>事件覆盖</dt><dd>{report.coverage.observed_event_ids.join(', ') || '未观察到'}</dd></div><div><dt>未观察到的支持事件</dt><dd>{report.coverage.unobserved_event_ids.join(', ') || '无'}；未验证传感器配置和日志完整性</dd></div><div><dt>不支持的事件 / 缺字段</dt><dd>{report.coverage.unsupported_event_ids.join(', ') || '无'} / {report.coverage.missing_field_events} 个事件</dd></div></dl>
+    <section className="product-panel" aria-label="检测覆盖"><h2>本次检测覆盖</h2><p>已加载 {report.rules.length} 条规则 · 项目自编 {report.rules.filter(rule => rule.origin === 'project').length} 条 · 命中 {report.matches.length} 条。{report.status === 'incomplete' && report.matches.length > 0 ? '证据虽不完整，以下命中信号仍需复核。' : ''}</p><p>参与规则检测的事件：{report.coverage.rule_event_ids?.join(', ') ?? '旧报告未记录'}；未观察到的规则适用事件：{report.coverage.unobserved_rule_event_ids?.join(', ') || (report.coverage.unobserved_rule_event_ids ? '无' : '旧报告未记录')}。</p><p className="report-limits">实际适用事件以上述后端结果为准；课程和报告档还支持模块加载与 DNS 规则。规则为行为线索或精确身份线索，未观察不代表安全，真实日志验证仍按证据状态区分。</p></section>
+    <dl className="product-metadata behavior-metadata"><div><dt>日志 SHA-256</dt><dd><code>{report.source.sha256}</code></dd></div><div><dt>解析器 / 格式</dt><dd>{report.parser_version} / {report.source.format} / {report.rule_profile ?? "历史未记录"}</dd></div><div><dt>输入 / 解析 / Sysmon</dt><dd>{report.coverage.input_events} / {report.coverage.parsed_events} / {report.coverage.sysmon_events} 个事件 · {bytesText(report.source.size_bytes)}</dd></div><div><dt>事件覆盖</dt><dd>{report.coverage.observed_event_ids.join(', ') || '未观察到'}</dd></div><div><dt>未观察到的支持事件</dt><dd>{report.coverage.unobserved_event_ids.join(', ') || '无'}；未验证传感器配置和日志完整性</dd></div><div><dt>不支持的事件 / 缺字段</dt><dd>{report.coverage.unsupported_event_ids.join(', ') || '无'} / {report.coverage.missing_field_events} 个事件</dd></div></dl>
     <section className="product-panel"><h2>与静态报告的关联</h2><p>{behaviorStatus[report.static_link.status]}。{report.static_link.status === 'log_claimed_sha256' ? '只验证导入日志声明的哈希相同；未验证日志真实性，也不把行为归结为该文件已被执行。' : '未找到可核验的精确哈希关联，不按相同名称自动归因。'}</p>{report.static_link.task_id && <a className="text-action" href={`/report/?task=${report.static_link.task_id}&file=${report.static_link.file_index}`}>查看关联的静态报告</a>}</section>
     {report.parse_errors.length > 0 && <section className="product-panel" role="alert"><h2>部分事件解析失败</h2><ul>{report.parse_errors.map(row => <li key={row.index}>输入序号 {row.index}：{row.reason}</li>)}</ul></section>}
     <section className="product-panel"><h2>Sigma 规则与适用范围</h2>{report.rules_error && <p role="alert">{report.rules_error}，没有行为检测结论。</p>}<div className="rule-list">{report.rules.map(rule => <RuleEvidence key={rule.rule_id} rule={rule} show={show}/>)}</div></section>
@@ -72,7 +73,7 @@ function BehaviorEvidence({ report }: { report: BehaviorReport }) {
 }
 
 function RuleEvidence({ rule, show }: { rule: BehaviorRule; show: (id: string) => void }) {
-  const origin = rule.origin === 'project' ? '项目自编' : rule.origin === 'upstream' ? '上游公开规则' : '旧报告未记录';
+  const origin = rule.rule_origin === 'course' ? '课程自编' : rule.rule_origin === 'report_candidates' ? '报告候选' : rule.origin === 'project' ? '项目通用自编' : rule.origin === 'upstream' ? '上游公开规则' : '旧报告未记录';
   return <details open={rule.event_ids.length > 0}>
     <summary><strong>{rule.title}</strong><span>{behaviorStatus[rule.status] ?? rule.status}</span></summary>
     {rule.description && <p>{rule.description}</p>}
@@ -80,13 +81,13 @@ function RuleEvidence({ rule, show }: { rule: BehaviorRule; show: (id: string) =
       <div><dt>来源类型 / 规则状态</dt><dd>{origin} / {rule.rule_status ?? '旧报告未记录'}</dd></div>
       <div><dt>严重程度 / 资产版本</dt><dd>{rule.level} / {rule.asset_version}</dd></div>
       <div><dt>适用事件 / 本次评估</dt><dd>{rule.applicable_event_ids?.join(', ') ?? '旧报告未记录'} / {rule.evaluated_events ?? '未知'} 个事件</dd></div>
-      <div><dt>规则 ID</dt><dd>{rule.rule_id}</dd></div>
+      <div><dt>规则档位 / 类型</dt><dd>{rule.rule_origin ?? "历史未记录"} / {rule.rule_kind ?? "历史未记录"}</dd></div><div><dt>规则 ID</dt><dd>{rule.rule_id}</dd></div>
       <div><dt>作者</dt><dd>{rule.author}</dd></div>
       <div><dt>来源 / 许可</dt><dd>{/^https:\/\//.test(rule.source ?? '') ? <a href={rule.source} target="_blank" rel="noopener noreferrer">查看规则来源</a> : <code>{rule.source}</code>} / {rule.license}</dd></div>
       <div><dt>资产 SHA-256</dt><dd><code>{rule.asset_sha256}</code></dd></div>
       {Boolean(rule.tags?.length) && <div><dt>技术标签</dt><dd>{rule.tags?.join(' · ')}</dd></div>}
     </dl>
-    {rule.validation && <p className="report-limits">验证范围：合成日志功能验证；课程样本真实日志验证待完成。</p>}
+    {rule.validation && <p className="report-limits">验证记录：{rule.validation}；真实日志验证以对应证据为准。</p>}
     {Boolean(rule.falsepositives?.length) && <p>可能误报：{rule.falsepositives?.join('；')}</p>}
     {rule.reason && <p>{rule.reason}</p>}
     <div className="product-actions">{rule.event_ids.map(id => <Button variant="outline" key={id} onClick={() => show(id)}>查看证据 {id}</Button>)}</div>

@@ -1,7 +1,7 @@
 'use client';
 import { useRef, useState } from 'react';
 import { ArrowRight, UploadCloud, X } from 'lucide-react';
-import { api, encodeFiles, Inventory, reportHref, ScanTask, statusText, terminal } from '@/lib/api';
+import { api, bytesText, encodeFiles, Inventory, reportHref, ScanTask, statusText, terminal } from '@/lib/api';
 import { useApi } from '@/lib/use-api';
 
 export function ScanComposer({ limits, cancellation, onSubmitted, onClose, className = 'span-12', title = '新建扫描' }: { limits?: Inventory['task_limits']; cancellation?: string; onSubmitted: () => void; onClose?: () => void; className?: string; title?: string }) {
@@ -21,7 +21,7 @@ export function ScanComposer({ limits, cancellation, onSubmitted, onClose, class
   function choose(files: File[]) {
     submissionKey.current = null;
     if (files.length > maxFiles || files.some(file => file.size > maxFile) || files.reduce((sum, file) => sum + file.size, 0) > maxTask) {
-      setSelected([]); setFailure(`文件超出预算：最多 ${maxFiles} 个、单文件 16 MiB、总计 32 MiB。`);
+      setSelected([]); setFailure(`文件超出预算：最多 ${maxFiles} 个、单文件 ${bytesText(maxFile)}、总计 ${bytesText(maxTask)}。`);
     } else { setSelected(files); setFailure(''); }
     if (picker.current) picker.current.value = '';
   }

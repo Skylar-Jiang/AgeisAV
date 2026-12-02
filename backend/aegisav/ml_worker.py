@@ -11,7 +11,7 @@ import sys
 import time
 
 
-def infer(root, profile, artifact, data):
+def infer(root, profile, artifact, data, health=False):
     from aegisav.ml_engine import MLEngine, pe_scope
     registry = MLEngine(root, profile=profile)
     if not registry.ready or registry.artifact_version != artifact:
@@ -26,7 +26,7 @@ def infer(root, profile, artifact, data):
                 raise ImportError('Unvalidated feature runtime')
     except Exception:
         return {'status': 'unavailable', 'reason': 'ml_dependency_version_unavailable'}
-    scope = pe_scope(data)
+    scope = 'win32' if health else pe_scope(data)
     selected = 'win64' if profile == 'win64_low_fpr' and scope == 'win64' else 'general'
     entry = registry.manifest['models'][selected]
     try:
@@ -39,6 +39,10 @@ def infer(root, profile, artifact, data):
         model = lgb.Booster(model_file=str(root / entry['file']))
         if extractor.dim != 2568 or model.num_feature() != 2568:
             raise ValueError('Feature dimension mismatch')
+        if health:
+            other=lgb.Booster(model_file=str(root/registry.manifest['models']['win64']['file']))
+            if other.num_feature()!=2568:raise ValueError('Win64 model feature dimension mismatch')
+            return {'status':'ready','reason':'assets_feature_runtime_and_models_verified','feature_dim':2568}
         started = time.perf_counter()
         vector = extractor.feature_vector(data)
         feature_ms = (time.perf_counter() - started) * 1000
@@ -74,7 +78,7 @@ def main():
         result = {'status': 'error', 'reason': 'input_size_limit'}
     else:
         with open(os.devnull, 'w') as sink, contextlib.redirect_stdout(sink), contextlib.redirect_stderr(sink):
-            result = infer(root, profile, artifact, data)
+            result = infer(root, profile, artifact, data,health='--health' in sys.argv[4:])
     sys.stdout.write(json.dumps(result, allow_nan=False))
 
 

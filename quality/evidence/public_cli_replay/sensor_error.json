@@ -1,0 +1,14 @@
+{
+  "events": [
+    {
+      "event_id": 255,
+      "provider": "Microsoft-Windows-Sysmon",
+      "computer": "synthetic.example.invalid",
+      "timestamp": "2026-10-19T00:00:08Z",
+      "record_id": "8",
+      "fields": {
+        "Error": "Synthetic sensor failure"
+      }
+    }
+  ]
+}

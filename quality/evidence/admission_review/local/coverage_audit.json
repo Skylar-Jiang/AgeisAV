@@ -1,0 +1,1055 @@
+{
+  "schema": 1,
+  "teacher_scope_complete": false,
+  "new_scans": 0,
+  "known_samples": 18,
+  "static_rule_catalog": 20,
+  "behavior_rule_catalog": 27,
+  "static_associated_unique": 20,
+  "behavior_associated_unique": 27,
+  "static_missing": [
+    "Lab03-03.exe",
+    "Lab03-04.exe"
+  ],
+  "nonidentity_static_missing": [
+    "Lab03-03.exe",
+    "Lab03-04.exe",
+    "2-hrtg"
+  ],
+  "behavior_missing": [
+    "Lab07-02.exe",
+    "Lab07-03.dll"
+  ],
+  "nonidentity_behavior_missing": [
+    "Lab01-01.dll",
+    "Lab01-02.exe",
+    "Lab01-03.exe",
+    "Lab01-04.exe",
+    "Lab07-02.exe",
+    "Lab07-03.dll",
+    "2-hrtg"
+  ],
+  "real_verified_samples": 0,
+  "historical_identity_images_verified": 4,
+  "issues": [],
+  "rows": [
+    {
+      "sample": "Lab01-01.exe",
+      "static_rule_count": 2,
+      "static_feature_count": 2,
+      "behavior_rule_count": 1,
+      "behavior_nonidentity_count": 1,
+      "rules": {
+        "static_rules": [
+          {
+            "id": "PMA_Feature_Lab01_01_EXE",
+            "profile": "course",
+            "kind": "sample_feature",
+            "source": "course:pma_lab01_yara/rules/pma_lab01_optimized.yar",
+            "samples": [
+              "Lab01-01.exe"
+            ],
+            "file": "rules/yara/course/lab01.yar",
+            "sha256": "137cefbb3b2f1d74c90cf9fe0f04ac5e9fb282f6e74b6651ddcf34a9f92821e8"
+          },
+          {
+            "id": "PMA_Feature_Lab07_03_EXE",
+            "profile": "report_candidates",
+            "kind": "sample_feature",
+            "source": "course:uploaded/lab7#section 3.4 Q1; Lab1 section 1.3",
+            "samples": [
+              "Lab07-03.exe",
+              "Lab01-01.exe"
+            ],
+            "file": "rules/yara/report_candidates/report_features.yar",
+            "sha256": "d5f56bf1a74abdb6c4ed7841941413217587879a50cde97d03048441d4b301bf"
+          }
+        ],
+        "behavior_rules": [
+          {
+            "id": "3123137e-c17d-50f2-bc97-27edbed71118",
+            "profile": "report_candidates",
+            "kind": "behavior_candidate",
+            "source": "course:uploaded/lab7#section 3.4 Q1, figures 83–86",
+            "samples": [
+              "Lab07-03.exe",
+              "Lab01-01.exe"
+            ],
+            "category": "file_event",
+            "file": "rules/sigma/report_candidates/lab07_03_file.yml",
+            "sha256": "0cdf618806a8485c62f05cff428f3f3ff5829cf186e725444af4cdff770bc1be",
+            "evidence_level": null
+          }
+        ]
+      },
+      "real_verified": false,
+      "gaps": [
+        "original file and verified identity",
+        "real log",
+        "new scan"
+      ]
+    },
+    {
+      "sample": "Lab01-01.dll",
+      "static_rule_count": 2,
+      "static_feature_count": 2,
+      "behavior_rule_count": 1,
+      "behavior_nonidentity_count": 0,
+      "rules": {
+        "static_rules": [
+          {
+            "id": "PMA_Feature_Lab01_01_DLL",
+            "profile": "course",
+            "kind": "sample_feature",
+            "source": "course:pma_lab01_yara/rules/pma_lab01_optimized.yar",
+            "samples": [
+              "Lab01-01.dll"
+            ],
+            "file": "rules/yara/course/lab01.yar",
+            "sha256": "137cefbb3b2f1d74c90cf9fe0f04ac5e9fb282f6e74b6651ddcf34a9f92821e8"
+          },
+          {
+            "id": "PMA_Feature_Lab07_03_DLL",
+            "profile": "report_candidates",
+            "kind": "sample_feature",
+            "source": "course:uploaded/lab7#section 3.4 Q2–3",
+            "samples": [
+              "Lab07-03.dll",
+              "Lab01-01.dll"
+            ],
+            "file": "rules/yara/report_candidates/report_features.yar",
+            "sha256": "d5f56bf1a74abdb6c4ed7841941413217587879a50cde97d03048441d4b301bf"
+          }
+        ],
+        "behavior_rules": [
+          {
+            "id": "232cae0e-0eb4-5482-becd-06de8f65d349",
+            "profile": "report_candidates",
+            "kind": "sample_identity",
+            "source": "course:report_identities/66_image8.png",
+            "samples": [
+              "Lab01-01.dll"
+            ],
+            "category": "image_load",
+            "file": "rules/sigma/report_candidates/identity_lab01_01_dll.yml",
+            "sha256": "71297ded72d5fe229b5d5aeb914eed313dee6c9eaad1031b2778798b2d555277",
+            "evidence_level": "historical_screenshot_identity"
+          }
+        ]
+      },
+      "real_verified": false,
+      "gaps": [
+        "original file and verified identity",
+        "real log",
+        "new scan"
+      ]
+    },
+    {
+      "sample": "Lab01-02.exe",
+      "static_rule_count": 1,
+      "static_feature_count": 1,
+      "behavior_rule_count": 1,
+      "behavior_nonidentity_count": 0,
+      "rules": {
+        "static_rules": [
+          {
+            "id": "PMA_Feature_Lab01_02_UPX",
+            "profile": "course",
+            "kind": "sample_feature",
+            "source": "course:pma_lab01_yara/rules/pma_lab01_optimized.yar",
+            "samples": [
+              "Lab01-02.exe"
+            ],
+            "file": "rules/yara/course/lab01.yar",
+            "sha256": "137cefbb3b2f1d74c90cf9fe0f04ac5e9fb282f6e74b6651ddcf34a9f92821e8"
+          }
+        ],
+        "behavior_rules": [
+          {
+            "id": "4bca3c55-b5e7-55a0-9508-9a703b5e87e5",
+            "profile": "report_candidates",
+            "kind": "sample_identity",
+            "source": "course:report_identities/131_image31.png",
+            "samples": [
+              "Lab01-02.exe"
+            ],
+            "category": "process_creation",
+            "file": "rules/sigma/report_candidates/identity_lab01_02_exe.yml",
+            "sha256": "572c2e6a91cd038dd76d73b2eba0026f71baeba1da9239fef1438662ab0f6f81",
+            "evidence_level": "historical_screenshot_identity"
+          }
+        ]
+      },
+      "real_verified": false,
+      "gaps": [
+        "original file and verified identity",
+        "real log",
+        "new scan"
+      ]
+    },
+    {
+      "sample": "Lab01-03.exe",
+      "static_rule_count": 1,
+      "static_feature_count": 1,
+      "behavior_rule_count": 1,
+      "behavior_nonidentity_count": 0,
+      "rules": {
+        "static_rules": [
+          {
+            "id": "PMA_Feature_Lab01_03_FSG",
+            "profile": "course",
+            "kind": "sample_feature",
+            "source": "course:pma_lab01_yara/rules/pma_lab01_optimized.yar",
+            "samples": [
+              "Lab01-03.exe"
+            ],
+            "file": "rules/yara/course/lab01.yar",
+            "sha256": "137cefbb3b2f1d74c90cf9fe0f04ac5e9fb282f6e74b6651ddcf34a9f92821e8"
+          }
+        ],
+        "behavior_rules": [
+          {
+            "id": "526d1539-5a1a-5ddc-8f09-245bf1fdeba2",
+            "profile": "report_candidates",
+            "kind": "sample_identity",
+            "source": "course:report_identities/174_image51.png",
+            "samples": [
+              "Lab01-03.exe"
+            ],
+            "category": "process_creation",
+            "file": "rules/sigma/report_candidates/identity_lab01_03_exe.yml",
+            "sha256": "6aab13ff1456e90678bf2b24fa77068dedb651293a38a9094dd71e7f21d15683",
+            "evidence_level": "historical_screenshot_identity"
+          }
+        ]
+      },
+      "real_verified": false,
+      "gaps": [
+        "original file and verified identity",
+        "real log",
+        "new scan"
+      ]
+    },
+    {
+      "sample": "Lab01-04.exe",
+      "static_rule_count": 1,
+      "static_feature_count": 1,
+      "behavior_rule_count": 1,
+      "behavior_nonidentity_count": 0,
+      "rules": {
+        "static_rules": [
+          {
+            "id": "PMA_Feature_Lab01_04",
+            "profile": "course",
+            "kind": "sample_feature",
+            "source": "course:pma_lab01_yara/rules/pma_lab01_optimized.yar",
+            "samples": [
+              "Lab01-04.exe"
+            ],
+            "file": "rules/yara/course/lab01.yar",
+            "sha256": "137cefbb3b2f1d74c90cf9fe0f04ac5e9fb282f6e74b6651ddcf34a9f92821e8"
+          }
+        ],
+        "behavior_rules": [
+          {
+            "id": "9b027fef-5579-5356-b2b3-c3e942987fa2",
+            "profile": "report_candidates",
+            "kind": "sample_identity",
+            "source": "course:report_identities/204_image64.png",
+            "samples": [
+              "Lab01-04.exe"
+            ],
+            "category": "process_creation",
+            "file": "rules/sigma/report_candidates/identity_lab01_04_exe.yml",
+            "sha256": "dec9d8fb52d5fd3ada37256d6cae43bc688f28b3bd4f3577fd5d331e90fcd37b",
+            "evidence_level": "historical_screenshot_identity"
+          }
+        ]
+      },
+      "real_verified": false,
+      "gaps": [
+        "original file and verified identity",
+        "real log",
+        "new scan"
+      ]
+    },
+    {
+      "sample": "Lab03-01.exe",
+      "static_rule_count": 1,
+      "static_feature_count": 1,
+      "behavior_rule_count": 3,
+      "behavior_nonidentity_count": 3,
+      "rules": {
+        "static_rules": [
+          {
+            "id": "PMA_Feature_Lab03_01",
+            "profile": "report_candidates",
+            "kind": "sample_feature",
+            "source": "course:uploaded/lab3#pp.8–9, 16–19",
+            "samples": [
+              "Lab03-01.exe"
+            ],
+            "file": "rules/yara/report_candidates/report_features.yar",
+            "sha256": "d5f56bf1a74abdb6c4ed7841941413217587879a50cde97d03048441d4b301bf"
+          }
+        ],
+        "behavior_rules": [
+          {
+            "id": "f1a7a004-bf28-5a50-94cd-497a09cfb163",
+            "profile": "report_candidates",
+            "kind": "behavior_candidate",
+            "source": "course:uploaded/lab3#pp.16–19",
+            "samples": [
+              "Lab03-01.exe"
+            ],
+            "category": "file_event",
+            "file": "rules/sigma/report_candidates/lab03_01_file.yml",
+            "sha256": "a19460afc004c49a166b2bebe0a3ef908c1f3df13574e4be327a1814deff8d71",
+            "evidence_level": null
+          },
+          {
+            "id": "6276dd4f-aab6-55bb-bdbf-195c802ec42b",
+            "profile": "report_candidates",
+            "kind": "behavior_candidate",
+            "source": "course:uploaded/lab3#pp.17–19",
+            "samples": [
+              "Lab03-01.exe"
+            ],
+            "category": "registry_set",
+            "file": "rules/sigma/report_candidates/lab03_01_run.yml",
+            "sha256": "dcc442ab02291e0e4a66aaedd69bbb449c3e73a5b004e1b658c696449ce70f70",
+            "evidence_level": null
+          },
+          {
+            "id": "55ba11ba-be76-51ac-b0c2-b884c73de50b",
+            "profile": "report_candidates",
+            "kind": "behavior_candidate",
+            "source": "course:uploaded/lab3#p.19",
+            "samples": [
+              "Lab03-01.exe"
+            ],
+            "category": "dns_query",
+            "file": "rules/sigma/report_candidates/lab03_01_dns.yml",
+            "sha256": "cf7bbd091eceb18a5cfe6dcdc05e301927e687da405075c7dd46e4cb46cc977a",
+            "evidence_level": null
+          }
+        ]
+      },
+      "real_verified": false,
+      "gaps": [
+        "original file and verified identity",
+        "real log",
+        "new scan"
+      ]
+    },
+    {
+      "sample": "Lab03-02.dll",
+      "static_rule_count": 1,
+      "static_feature_count": 1,
+      "behavior_rule_count": 1,
+      "behavior_nonidentity_count": 1,
+      "rules": {
+        "static_rules": [
+          {
+            "id": "PMA_Feature_Lab03_02",
+            "profile": "report_candidates",
+            "kind": "sample_feature",
+            "source": "course:uploaded/lab3#pp.20, 23, 27–30",
+            "samples": [
+              "Lab03-02.dll"
+            ],
+            "file": "rules/yara/report_candidates/report_features.yar",
+            "sha256": "d5f56bf1a74abdb6c4ed7841941413217587879a50cde97d03048441d4b301bf"
+          }
+        ],
+        "behavior_rules": [
+          {
+            "id": "332213c4-c730-5d0b-bd2f-101c5b1e5b30",
+            "profile": "report_candidates",
+            "kind": "behavior_candidate",
+            "source": "course:uploaded/lab3#pp.27–29",
+            "samples": [
+              "Lab03-02.dll"
+            ],
+            "category": "registry_set",
+            "file": "rules/sigma/report_candidates/lab03_02_service.yml",
+            "sha256": "ba0e62082aeda9b5573cbf9b46ff5c84715be6e9fec7fa7020195f9e554b688a",
+            "evidence_level": null
+          }
+        ]
+      },
+      "real_verified": false,
+      "gaps": [
+        "original file and verified identity",
+        "real log",
+        "new scan"
+      ]
+    },
+    {
+      "sample": "Lab03-03.exe",
+      "static_rule_count": 0,
+      "static_feature_count": 0,
+      "behavior_rule_count": 1,
+      "behavior_nonidentity_count": 1,
+      "rules": {
+        "static_rules": [],
+        "behavior_rules": [
+          {
+            "id": "194d3496-3ed9-5ca1-9633-3f3e4b11a7df",
+            "profile": "report_candidates",
+            "kind": "behavior_candidate",
+            "source": "course:uploaded/lab3#pp.33–40",
+            "samples": [
+              "Lab03-03.exe"
+            ],
+            "category": "process_creation",
+            "file": "rules/sigma/report_candidates/lab03_03_child.yml",
+            "sha256": "557bb50d166653493dd25b5750a701f34e79478c7a7b7ea58ae0f8e80cf13869",
+            "evidence_level": null
+          }
+        ]
+      },
+      "real_verified": false,
+      "gaps": [
+        "original file and verified identity",
+        "real log",
+        "new scan",
+        "static feature rule"
+      ]
+    },
+    {
+      "sample": "Lab03-04.exe",
+      "static_rule_count": 0,
+      "static_feature_count": 0,
+      "behavior_rule_count": 1,
+      "behavior_nonidentity_count": 1,
+      "rules": {
+        "static_rules": [],
+        "behavior_rules": [
+          {
+            "id": "d7dcfbc5-7d50-528a-9bba-de8364b7f8ef",
+            "profile": "report_candidates",
+            "kind": "behavior_candidate",
+            "source": "course:uploaded/lab3#pp.44–54",
+            "samples": [
+              "Lab03-04.exe"
+            ],
+            "category": "process_creation",
+            "file": "rules/sigma/report_candidates/lab03_04_delete_intent.yml",
+            "sha256": "c2bac32504f1db2aac90e2594ed8acfadfb4b085f40c70ce88b3501361c0e1f6",
+            "evidence_level": null
+          }
+        ]
+      },
+      "real_verified": false,
+      "gaps": [
+        "original file and verified identity",
+        "real log",
+        "new scan",
+        "static feature rule"
+      ]
+    },
+    {
+      "sample": "Lab07-01.exe",
+      "static_rule_count": 1,
+      "static_feature_count": 1,
+      "behavior_rule_count": 1,
+      "behavior_nonidentity_count": 1,
+      "rules": {
+        "static_rules": [
+          {
+            "id": "PMA_Feature_Lab07_01",
+            "profile": "report_candidates",
+            "kind": "sample_feature",
+            "source": "course:uploaded/lab7#pp.12–24; Lab1 section 1.4",
+            "samples": [
+              "Lab07-01.exe",
+              "Lab01-02.exe (unpacked)"
+            ],
+            "file": "rules/yara/report_candidates/report_features.yar",
+            "sha256": "d5f56bf1a74abdb6c4ed7841941413217587879a50cde97d03048441d4b301bf"
+          }
+        ],
+        "behavior_rules": [
+          {
+            "id": "c99d5587-7b93-5847-8688-e9010a617df1",
+            "profile": "report_candidates",
+            "kind": "behavior_candidate",
+            "source": "course:uploaded/lab7#pp.15–22",
+            "samples": [
+              "Lab07-01.exe"
+            ],
+            "category": "registry_set",
+            "file": "rules/sigma/report_candidates/lab07_01_service.yml",
+            "sha256": "45000a049638cfc1e7d56747d9269090a8ca5c1bc8fcf6cd7d8deecf8eb7f1a6",
+            "evidence_level": null
+          }
+        ]
+      },
+      "real_verified": false,
+      "gaps": [
+        "original file and verified identity",
+        "real log",
+        "new scan"
+      ]
+    },
+    {
+      "sample": "Lab07-02.exe",
+      "static_rule_count": 1,
+      "static_feature_count": 1,
+      "behavior_rule_count": 0,
+      "behavior_nonidentity_count": 0,
+      "rules": {
+        "static_rules": [
+          {
+            "id": "PMA_Feature_Lab07_02",
+            "profile": "report_candidates",
+            "kind": "sample_feature",
+            "source": "course:uploaded/lab7#section 3.3; Lab1 section 1.5",
+            "samples": [
+              "Lab07-02.exe",
+              "Lab01-03.exe (unpacked)"
+            ],
+            "file": "rules/yara/report_candidates/report_features.yar",
+            "sha256": "d5f56bf1a74abdb6c4ed7841941413217587879a50cde97d03048441d4b301bf"
+          }
+        ],
+        "behavior_rules": []
+      },
+      "real_verified": false,
+      "gaps": [
+        "original file and verified identity",
+        "real log",
+        "new scan",
+        "behavior rule"
+      ]
+    },
+    {
+      "sample": "Lab07-03.exe",
+      "static_rule_count": 1,
+      "static_feature_count": 1,
+      "behavior_rule_count": 1,
+      "behavior_nonidentity_count": 1,
+      "rules": {
+        "static_rules": [
+          {
+            "id": "PMA_Feature_Lab07_03_EXE",
+            "profile": "report_candidates",
+            "kind": "sample_feature",
+            "source": "course:uploaded/lab7#section 3.4 Q1; Lab1 section 1.3",
+            "samples": [
+              "Lab07-03.exe",
+              "Lab01-01.exe"
+            ],
+            "file": "rules/yara/report_candidates/report_features.yar",
+            "sha256": "d5f56bf1a74abdb6c4ed7841941413217587879a50cde97d03048441d4b301bf"
+          }
+        ],
+        "behavior_rules": [
+          {
+            "id": "3123137e-c17d-50f2-bc97-27edbed71118",
+            "profile": "report_candidates",
+            "kind": "behavior_candidate",
+            "source": "course:uploaded/lab7#section 3.4 Q1, figures 83–86",
+            "samples": [
+              "Lab07-03.exe",
+              "Lab01-01.exe"
+            ],
+            "category": "file_event",
+            "file": "rules/sigma/report_candidates/lab07_03_file.yml",
+            "sha256": "0cdf618806a8485c62f05cff428f3f3ff5829cf186e725444af4cdff770bc1be",
+            "evidence_level": null
+          }
+        ]
+      },
+      "real_verified": false,
+      "gaps": [
+        "original file and verified identity",
+        "real log",
+        "new scan"
+      ]
+    },
+    {
+      "sample": "Lab07-03.dll",
+      "static_rule_count": 1,
+      "static_feature_count": 1,
+      "behavior_rule_count": 0,
+      "behavior_nonidentity_count": 0,
+      "rules": {
+        "static_rules": [
+          {
+            "id": "PMA_Feature_Lab07_03_DLL",
+            "profile": "report_candidates",
+            "kind": "sample_feature",
+            "source": "course:uploaded/lab7#section 3.4 Q2–3",
+            "samples": [
+              "Lab07-03.dll",
+              "Lab01-01.dll"
+            ],
+            "file": "rules/yara/report_candidates/report_features.yar",
+            "sha256": "d5f56bf1a74abdb6c4ed7841941413217587879a50cde97d03048441d4b301bf"
+          }
+        ],
+        "behavior_rules": []
+      },
+      "real_verified": false,
+      "gaps": [
+        "original file and verified identity",
+        "real log",
+        "new scan",
+        "behavior rule"
+      ]
+    },
+    {
+      "sample": "1-WannaCrypt0r",
+      "static_rule_count": 2,
+      "static_feature_count": 1,
+      "behavior_rule_count": 2,
+      "behavior_nonidentity_count": 1,
+      "rules": {
+        "static_rules": [
+          {
+            "id": "Course_Identity_Extra1",
+            "profile": "course",
+            "kind": "exact_identity",
+            "source": "course:sigma_lab/evidence/hash_paragraph_263.png",
+            "samples": [
+              "1-WannaCrypt0r"
+            ],
+            "file": "rules/yara/course/extra_identity.yar",
+            "sha256": "a1c3e74b0a241008bc9365e2215865e7fa08ceede299a0ac0d13a39968fb5f7e"
+          },
+          {
+            "id": "Course_Feature_Extra1",
+            "profile": "report_candidates",
+            "kind": "sample_feature",
+            "source": "course:uploaded/lab1#section 2.1; Strings analysis",
+            "samples": [
+              "1-WannaCrypt0r"
+            ],
+            "file": "rules/yara/report_candidates/report_features.yar",
+            "sha256": "d5f56bf1a74abdb6c4ed7841941413217587879a50cde97d03048441d4b301bf"
+          }
+        ],
+        "behavior_rules": [
+          {
+            "id": "177acd85-2c6b-4b6e-9e67-262c2538df40",
+            "profile": "course",
+            "kind": "hash",
+            "source": "course:rules/proc_creation_sample_1_sha256.yml",
+            "samples": [
+              "1-WannaCrypt0r"
+            ],
+            "category": "process_creation",
+            "file": "rules/sigma/course/proc_creation_sample_1_sha256.yml",
+            "sha256": "51ef1ff7e89eda37c8eea27663bfc2ce7a983d143b10b30e109f2f5fd2309ca5",
+            "evidence_level": null
+          },
+          {
+            "id": "e3abfaf1-6d26-4b2a-97b4-b4b223c2032d",
+            "profile": "course",
+            "kind": "behavior",
+            "source": "course:rules/file_event_wannacryptor_components.yml",
+            "samples": [
+              "1-WannaCrypt0r"
+            ],
+            "category": "file_event",
+            "file": "rules/sigma/course/file_event_wannacryptor_components.yml",
+            "sha256": "a1e6d56cfbfac53e589bda14127b0aa5aa91e02a0fe53b7ff66f8dfcda81ba3c",
+            "evidence_level": null
+          }
+        ]
+      },
+      "real_verified": false,
+      "gaps": [
+        "original file and verified identity",
+        "real log",
+        "new scan"
+      ]
+    },
+    {
+      "sample": "2-hrtg",
+      "static_rule_count": 1,
+      "static_feature_count": 0,
+      "behavior_rule_count": 1,
+      "behavior_nonidentity_count": 0,
+      "rules": {
+        "static_rules": [
+          {
+            "id": "Course_Identity_Extra2",
+            "profile": "course",
+            "kind": "exact_identity",
+            "source": "course:sigma_lab/evidence/hash_paragraph_338.png",
+            "samples": [
+              "2-hrtg"
+            ],
+            "file": "rules/yara/course/extra_identity.yar",
+            "sha256": "a1c3e74b0a241008bc9365e2215865e7fa08ceede299a0ac0d13a39968fb5f7e"
+          }
+        ],
+        "behavior_rules": [
+          {
+            "id": "86efdab4-d302-4559-a4a1-2f07de0ad1b3",
+            "profile": "course",
+            "kind": "hash",
+            "source": "course:rules/proc_creation_sample_2_sha256.yml",
+            "samples": [
+              "2-hrtg"
+            ],
+            "category": "process_creation",
+            "file": "rules/sigma/course/proc_creation_sample_2_sha256.yml",
+            "sha256": "3342f3f582b39ff5ac91fc6983c8ddcea7c10583449ff41d5593186254ec1b32",
+            "evidence_level": null
+          }
+        ]
+      },
+      "real_verified": false,
+      "gaps": [
+        "original file and verified identity",
+        "real log",
+        "new scan"
+      ]
+    },
+    {
+      "sample": "3-BUG32",
+      "static_rule_count": 2,
+      "static_feature_count": 1,
+      "behavior_rule_count": 6,
+      "behavior_nonidentity_count": 5,
+      "rules": {
+        "static_rules": [
+          {
+            "id": "Course_Identity_Extra3",
+            "profile": "course",
+            "kind": "exact_identity",
+            "source": "course:sigma_lab/evidence/hash_paragraph_410.png",
+            "samples": [
+              "3-BUG32"
+            ],
+            "file": "rules/yara/course/extra_identity.yar",
+            "sha256": "a1c3e74b0a241008bc9365e2215865e7fa08ceede299a0ac0d13a39968fb5f7e"
+          },
+          {
+            "id": "Course_Feature_Extra3",
+            "profile": "report_candidates",
+            "kind": "sample_feature",
+            "source": "course:uploaded/lab1#section 2.3; Strings analysis",
+            "samples": [
+              "3-BUG32"
+            ],
+            "file": "rules/yara/report_candidates/report_features.yar",
+            "sha256": "d5f56bf1a74abdb6c4ed7841941413217587879a50cde97d03048441d4b301bf"
+          }
+        ],
+        "behavior_rules": [
+          {
+            "id": "441705d7-fde5-442e-889c-82ca8f4e9a5e",
+            "profile": "course",
+            "kind": "hash",
+            "source": "course:rules/proc_creation_sample_3_sha256.yml",
+            "samples": [
+              "3-BUG32"
+            ],
+            "category": "process_creation",
+            "file": "rules/sigma/course/proc_creation_sample_3_sha256.yml",
+            "sha256": "1865f96ce0acd519e2316b76681dbd381b7efc5c1681b2c597895d73ed17db82",
+            "evidence_level": null
+          },
+          {
+            "id": "0b06abcd-383d-4ce0-927a-c2cdbb8a425f",
+            "profile": "course",
+            "kind": "behavior",
+            "source": "course:rules/file_event_bug32_components.yml",
+            "samples": [
+              "3-BUG32"
+            ],
+            "category": "file_event",
+            "file": "rules/sigma/course/file_event_bug32_components.yml",
+            "sha256": "32d64d03df6dbdac31fe1265a5009d185e8f7f34195ace1c37d9c9d8e652a05d",
+            "evidence_level": null
+          },
+          {
+            "id": "31889cd8-6603-4997-b81c-d70e1dd468fc",
+            "profile": "course",
+            "kind": "behavior",
+            "source": "course:rules/registry_set_bug32_winlogon_shell.yml",
+            "samples": [
+              "3-BUG32"
+            ],
+            "category": "registry_set",
+            "file": "rules/sigma/course/registry_set_bug32_winlogon_shell.yml",
+            "sha256": "11b20bfe15b44297074b9e9c03d650c4038571b42a569e361d7227f81195672a",
+            "evidence_level": null
+          },
+          {
+            "id": "2d09b377-1f1f-4e2f-86f5-5f5d973a749c",
+            "profile": "course",
+            "kind": "shared_behavior",
+            "source": "course:rules/registry_set_shared_restrictive_policies.yml",
+            "samples": [
+              "3-BUG32",
+              "5-BossDaMajor"
+            ],
+            "category": "registry_set",
+            "file": "rules/sigma/course/registry_set_shared_restrictive_policies.yml",
+            "sha256": "1c910a2871c9b906e055bca0367ea8f2233a28e0289102715ca3db37c01238b7",
+            "evidence_level": null
+          },
+          {
+            "id": "4e400e54-1f5e-4bd3-b923-fde1869e3fb6",
+            "profile": "course",
+            "kind": "shared_behavior",
+            "source": "course:rules/proc_creation_shared_forced_taskkill.yml",
+            "samples": [
+              "3-BUG32",
+              "4-yhzll",
+              "5-BossDaMajor"
+            ],
+            "category": "process_creation",
+            "file": "rules/sigma/course/proc_creation_shared_forced_taskkill.yml",
+            "sha256": "4b865f8ce76ea38995e6df51a2717c26f361b24fed9103b3a9fa1a69ec5d8dff",
+            "evidence_level": null
+          },
+          {
+            "id": "ce56ac75-9f95-44ec-a916-8316c9291ac0",
+            "profile": "course",
+            "kind": "behavior",
+            "source": "course:rules/proc_creation_bug32_bossdamajor_scripts.yml",
+            "samples": [
+              "3-BUG32",
+              "5-BossDaMajor"
+            ],
+            "category": "process_creation",
+            "file": "rules/sigma/course/proc_creation_bug32_bossdamajor_scripts.yml",
+            "sha256": "7bae501440f6dc543d13366c26d7bd05c555bc3ba05eeff665ce1121a94d9045",
+            "evidence_level": null
+          }
+        ]
+      },
+      "real_verified": false,
+      "gaps": [
+        "original file and verified identity",
+        "real log",
+        "new scan"
+      ]
+    },
+    {
+      "sample": "4-yhzll",
+      "static_rule_count": 2,
+      "static_feature_count": 1,
+      "behavior_rule_count": 4,
+      "behavior_nonidentity_count": 3,
+      "rules": {
+        "static_rules": [
+          {
+            "id": "Course_Identity_Extra4",
+            "profile": "course",
+            "kind": "exact_identity",
+            "source": "course:sigma_lab/evidence/hash_paragraph_495.png",
+            "samples": [
+              "4-yhzll"
+            ],
+            "file": "rules/yara/course/extra_identity.yar",
+            "sha256": "a1c3e74b0a241008bc9365e2215865e7fa08ceede299a0ac0d13a39968fb5f7e"
+          },
+          {
+            "id": "Course_Feature_Extra4",
+            "profile": "report_candidates",
+            "kind": "sample_feature",
+            "source": "course:uploaded/lab1#section 2.4; Strings analysis",
+            "samples": [
+              "4-yhzll"
+            ],
+            "file": "rules/yara/report_candidates/report_features.yar",
+            "sha256": "d5f56bf1a74abdb6c4ed7841941413217587879a50cde97d03048441d4b301bf"
+          }
+        ],
+        "behavior_rules": [
+          {
+            "id": "a606560a-2c07-4af7-a0e6-2bb67c57f58c",
+            "profile": "course",
+            "kind": "hash",
+            "source": "course:rules/proc_creation_sample_4_sha256.yml",
+            "samples": [
+              "4-yhzll"
+            ],
+            "category": "process_creation",
+            "file": "rules/sigma/course/proc_creation_sample_4_sha256.yml",
+            "sha256": "776293bd3c5fbad4dde826ac4d07477b01e181afcee3f13f8d5a9277c68a5672",
+            "evidence_level": null
+          },
+          {
+            "id": "01a291aa-e155-4116-98f5-f3832a357634",
+            "profile": "course",
+            "kind": "behavior",
+            "source": "course:rules/file_event_yhzll_syste2.yml",
+            "samples": [
+              "4-yhzll"
+            ],
+            "category": "file_event",
+            "file": "rules/sigma/course/file_event_yhzll_syste2.yml",
+            "sha256": "89a903048d21a2cc3fbac11d8d94fc3efd83116dbf4cd87f938970c180321c18",
+            "evidence_level": null
+          },
+          {
+            "id": "aabd062d-4424-4617-9889-48ab9d343c7e",
+            "profile": "course",
+            "kind": "behavior",
+            "source": "course:rules/registry_set_yhzll_syste2_run.yml",
+            "samples": [
+              "4-yhzll"
+            ],
+            "category": "registry_set",
+            "file": "rules/sigma/course/registry_set_yhzll_syste2_run.yml",
+            "sha256": "3d98a7c60b4305618d257a14d5a326b3df6b260f49ca4edc3397dea9e9324cc6",
+            "evidence_level": null
+          },
+          {
+            "id": "4e400e54-1f5e-4bd3-b923-fde1869e3fb6",
+            "profile": "course",
+            "kind": "shared_behavior",
+            "source": "course:rules/proc_creation_shared_forced_taskkill.yml",
+            "samples": [
+              "3-BUG32",
+              "4-yhzll",
+              "5-BossDaMajor"
+            ],
+            "category": "process_creation",
+            "file": "rules/sigma/course/proc_creation_shared_forced_taskkill.yml",
+            "sha256": "4b865f8ce76ea38995e6df51a2717c26f361b24fed9103b3a9fa1a69ec5d8dff",
+            "evidence_level": null
+          }
+        ]
+      },
+      "real_verified": false,
+      "gaps": [
+        "original file and verified identity",
+        "real log",
+        "new scan"
+      ]
+    },
+    {
+      "sample": "5-BossDaMajor",
+      "static_rule_count": 2,
+      "static_feature_count": 1,
+      "behavior_rule_count": 6,
+      "behavior_nonidentity_count": 5,
+      "rules": {
+        "static_rules": [
+          {
+            "id": "Course_Identity_Extra5",
+            "profile": "course",
+            "kind": "exact_identity",
+            "source": "course:sigma_lab/evidence/hash_paragraph_572.png",
+            "samples": [
+              "5-BossDaMajor"
+            ],
+            "file": "rules/yara/course/extra_identity.yar",
+            "sha256": "a1c3e74b0a241008bc9365e2215865e7fa08ceede299a0ac0d13a39968fb5f7e"
+          },
+          {
+            "id": "Course_Feature_Extra5",
+            "profile": "report_candidates",
+            "kind": "sample_feature",
+            "source": "course:uploaded/lab1#section 2.5; Strings analysis",
+            "samples": [
+              "5-BossDaMajor"
+            ],
+            "file": "rules/yara/report_candidates/report_features.yar",
+            "sha256": "d5f56bf1a74abdb6c4ed7841941413217587879a50cde97d03048441d4b301bf"
+          }
+        ],
+        "behavior_rules": [
+          {
+            "id": "48b4e5eb-60fe-4be9-a4d4-c49db138b220",
+            "profile": "course",
+            "kind": "hash",
+            "source": "course:rules/proc_creation_sample_5_sha256.yml",
+            "samples": [
+              "5-BossDaMajor"
+            ],
+            "category": "process_creation",
+            "file": "rules/sigma/course/proc_creation_sample_5_sha256.yml",
+            "sha256": "656357806d556bb56e3831a2ad494f7ccb6e71084779754ed1c52c84ee416410",
+            "evidence_level": null
+          },
+          {
+            "id": "1ebe8559-67cf-4d82-8894-5fddb8327972",
+            "profile": "course",
+            "kind": "behavior",
+            "source": "course:rules/file_event_bossdamajor_components.yml",
+            "samples": [
+              "5-BossDaMajor"
+            ],
+            "category": "file_event",
+            "file": "rules/sigma/course/file_event_bossdamajor_components.yml",
+            "sha256": "6fb4b59cf6c9166aace784b17e539be9fc969c1b54babb003f897afec1fbb258",
+            "evidence_level": null
+          },
+          {
+            "id": "52bc8c94-2d72-4f9f-a653-15588ed30913",
+            "profile": "course",
+            "kind": "behavior",
+            "source": "course:rules/registry_set_bossdamajor_winlogon_shell.yml",
+            "samples": [
+              "5-BossDaMajor"
+            ],
+            "category": "registry_set",
+            "file": "rules/sigma/course/registry_set_bossdamajor_winlogon_shell.yml",
+            "sha256": "b16855a51347c036cd98387466a0ecccb9dc556cc82d2e081536163f8c030517",
+            "evidence_level": null
+          },
+          {
+            "id": "2d09b377-1f1f-4e2f-86f5-5f5d973a749c",
+            "profile": "course",
+            "kind": "shared_behavior",
+            "source": "course:rules/registry_set_shared_restrictive_policies.yml",
+            "samples": [
+              "3-BUG32",
+              "5-BossDaMajor"
+            ],
+            "category": "registry_set",
+            "file": "rules/sigma/course/registry_set_shared_restrictive_policies.yml",
+            "sha256": "1c910a2871c9b906e055bca0367ea8f2233a28e0289102715ca3db37c01238b7",
+            "evidence_level": null
+          },
+          {
+            "id": "4e400e54-1f5e-4bd3-b923-fde1869e3fb6",
+            "profile": "course",
+            "kind": "shared_behavior",
+            "source": "course:rules/proc_creation_shared_forced_taskkill.yml",
+            "samples": [
+              "3-BUG32",
+              "4-yhzll",
+              "5-BossDaMajor"
+            ],
+            "category": "process_creation",
+            "file": "rules/sigma/course/proc_creation_shared_forced_taskkill.yml",
+            "sha256": "4b865f8ce76ea38995e6df51a2717c26f361b24fed9103b3a9fa1a69ec5d8dff",
+            "evidence_level": null
+          },
+          {
+            "id": "ce56ac75-9f95-44ec-a916-8316c9291ac0",
+            "profile": "course",
+            "kind": "behavior",
+            "source": "course:rules/proc_creation_bug32_bossdamajor_scripts.yml",
+            "samples": [
+              "3-BUG32",
+              "5-BossDaMajor"
+            ],
+            "category": "process_creation",
+            "file": "rules/sigma/course/proc_creation_bug32_bossdamajor_scripts.yml",
+            "sha256": "7bae501440f6dc543d13366c26d7bd05c555bc3ba05eeff665ce1121a94d9045",
+            "evidence_level": null
+          }
+        ]
+      },
+      "real_verified": false,
+      "gaps": [
+        "original file and verified identity",
+        "real log",
+        "new scan"
+      ]
+    }
+  ]
+}

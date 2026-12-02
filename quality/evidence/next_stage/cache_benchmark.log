@@ -1,0 +1,19 @@
+Traceback (most recent call last):
+  File "D:\AgeisAV_CourseReview_20261130\candidate\quality\next_stage\cache_benchmark.py", line 50, in <module>
+    value=run(a.rounds)
+          ^^^^^^^^^^^^^
+  File "D:\AgeisAV_CourseReview_20261130\candidate\quality\next_stage\cache_benchmark.py", line 39, in run
+    rules=load_rules(root/'rules/sigma',profile);fingerprint=hashlib.sha256(json.dumps(rules,sort_keys=True).encode()).hexdigest()
+                                                                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\lenovo\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\json\__init__.py", line 238, in dumps
+    **kw).encode(obj)
+          ^^^^^^^^^^^
+  File "C:\Users\lenovo\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\json\encoder.py", line 200, in encode
+    chunks = self.iterencode(o, _one_shot=True)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\lenovo\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\json\encoder.py", line 258, in iterencode
+    return _iterencode(o, 0)
+           ^^^^^^^^^^^^^^^^^
+  File "C:\Users\lenovo\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\json\encoder.py", line 180, in default
+    raise TypeError(f'Object of type {o.__class__.__name__} '
+TypeError: Object of type date is not JSON serializable

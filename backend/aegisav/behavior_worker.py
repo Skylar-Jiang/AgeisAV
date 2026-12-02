@@ -9,7 +9,7 @@ def main():
     contain_worker()
     from .behavior import MAX_BYTES, analyze
     try:
-        message={'report':analyze(sys.stdin.buffer.read(MAX_BYTES+1))}
+        message={'report':analyze(sys.stdin.buffer.read(MAX_BYTES+1), rule_profile=sys.argv[1] if len(sys.argv)>1 else 'public')}
     except (ValueError, OverflowError, RecursionError) as error:
         message={'invalid':str(error)[:200]}
     raw=json.dumps(message,ensure_ascii=False).encode()

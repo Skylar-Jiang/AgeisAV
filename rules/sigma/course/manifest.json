@@ -1,0 +1,191 @@
+{
+  "schema": 1,
+  "version": "course-sigma-20261130.1",
+  "license": "course-authored; redistribution license not declared",
+  "rules": [
+    {
+      "file": "proc_creation_sample_1_sha256.yml",
+      "sha256": "51ef1ff7e89eda37c8eea27663bfc2ce7a983d143b10b30e109f2f5fd2309ca5",
+      "source": "course:rules/proc_creation_sample_1_sha256.yml",
+      "source_sha256": "85cdda0be4626264b3b8fce6f5c96fae89eddebab95ee52237f198f09be4d55e",
+      "kind": "hash",
+      "samples": [
+        "1-WannaCrypt0r"
+      ],
+      "license": "course-authored; redistribution license not declared",
+      "version": "1.1.0"
+    },
+    {
+      "file": "proc_creation_sample_2_sha256.yml",
+      "sha256": "3342f3f582b39ff5ac91fc6983c8ddcea7c10583449ff41d5593186254ec1b32",
+      "source": "course:rules/proc_creation_sample_2_sha256.yml",
+      "source_sha256": "f9598cf1fa734fcad333ff2fd025a4bb20bf9acaaeb8a7206748630e6690bb65",
+      "kind": "hash",
+      "samples": [
+        "2-hrtg"
+      ],
+      "license": "course-authored; redistribution license not declared",
+      "version": "1.1.0"
+    },
+    {
+      "file": "proc_creation_sample_3_sha256.yml",
+      "sha256": "1865f96ce0acd519e2316b76681dbd381b7efc5c1681b2c597895d73ed17db82",
+      "source": "course:rules/proc_creation_sample_3_sha256.yml",
+      "source_sha256": "37dfe59bfef11b8c9cc8d7f2e43975e8a51c507fe0c78962d0770c7da3d264ed",
+      "kind": "hash",
+      "samples": [
+        "3-BUG32"
+      ],
+      "license": "course-authored; redistribution license not declared",
+      "version": "1.1.0"
+    },
+    {
+      "file": "proc_creation_sample_4_sha256.yml",
+      "sha256": "776293bd3c5fbad4dde826ac4d07477b01e181afcee3f13f8d5a9277c68a5672",
+      "source": "course:rules/proc_creation_sample_4_sha256.yml",
+      "source_sha256": "33d631c64a2eb2d4724ac47062364b50fe686a3099c857ac8ee75648241af759",
+      "kind": "hash",
+      "samples": [
+        "4-yhzll"
+      ],
+      "license": "course-authored; redistribution license not declared",
+      "version": "1.1.0"
+    },
+    {
+      "file": "proc_creation_sample_5_sha256.yml",
+      "sha256": "656357806d556bb56e3831a2ad494f7ccb6e71084779754ed1c52c84ee416410",
+      "source": "course:rules/proc_creation_sample_5_sha256.yml",
+      "source_sha256": "dfcf5340addf67ecab8f063f5ce4830e060982e5586587be27afd0a0a6580f1c",
+      "kind": "hash",
+      "samples": [
+        "5-BossDaMajor"
+      ],
+      "license": "course-authored; redistribution license not declared",
+      "version": "1.1.0"
+    },
+    {
+      "file": "file_event_wannacryptor_components.yml",
+      "sha256": "a1e6d56cfbfac53e589bda14127b0aa5aa91e02a0fe53b7ff66f8dfcda81ba3c",
+      "source": "course:rules/file_event_wannacryptor_components.yml",
+      "source_sha256": "a1e6d56cfbfac53e589bda14127b0aa5aa91e02a0fe53b7ff66f8dfcda81ba3c",
+      "kind": "behavior",
+      "samples": [
+        "1-WannaCrypt0r"
+      ],
+      "license": "course-authored; redistribution license not declared",
+      "version": "1.0.0"
+    },
+    {
+      "file": "file_event_bug32_components.yml",
+      "sha256": "32d64d03df6dbdac31fe1265a5009d185e8f7f34195ace1c37d9c9d8e652a05d",
+      "source": "course:rules/file_event_bug32_components.yml",
+      "source_sha256": "32d64d03df6dbdac31fe1265a5009d185e8f7f34195ace1c37d9c9d8e652a05d",
+      "kind": "behavior",
+      "samples": [
+        "3-BUG32"
+      ],
+      "license": "course-authored; redistribution license not declared",
+      "version": "1.0.0"
+    },
+    {
+      "file": "registry_set_bug32_winlogon_shell.yml",
+      "sha256": "11b20bfe15b44297074b9e9c03d650c4038571b42a569e361d7227f81195672a",
+      "source": "course:rules/registry_set_bug32_winlogon_shell.yml",
+      "source_sha256": "11b20bfe15b44297074b9e9c03d650c4038571b42a569e361d7227f81195672a",
+      "kind": "behavior",
+      "samples": [
+        "3-BUG32"
+      ],
+      "license": "course-authored; redistribution license not declared",
+      "version": "1.0.0"
+    },
+    {
+      "file": "file_event_yhzll_syste2.yml",
+      "sha256": "89a903048d21a2cc3fbac11d8d94fc3efd83116dbf4cd87f938970c180321c18",
+      "source": "course:rules/file_event_yhzll_syste2.yml",
+      "source_sha256": "89a903048d21a2cc3fbac11d8d94fc3efd83116dbf4cd87f938970c180321c18",
+      "kind": "behavior",
+      "samples": [
+        "4-yhzll"
+      ],
+      "license": "course-authored; redistribution license not declared",
+      "version": "1.0.0"
+    },
+    {
+      "file": "registry_set_yhzll_syste2_run.yml",
+      "sha256": "3d98a7c60b4305618d257a14d5a326b3df6b260f49ca4edc3397dea9e9324cc6",
+      "source": "course:rules/registry_set_yhzll_syste2_run.yml",
+      "source_sha256": "3d98a7c60b4305618d257a14d5a326b3df6b260f49ca4edc3397dea9e9324cc6",
+      "kind": "behavior",
+      "samples": [
+        "4-yhzll"
+      ],
+      "license": "course-authored; redistribution license not declared",
+      "version": "1.0.0"
+    },
+    {
+      "file": "file_event_bossdamajor_components.yml",
+      "sha256": "6fb4b59cf6c9166aace784b17e539be9fc969c1b54babb003f897afec1fbb258",
+      "source": "course:rules/file_event_bossdamajor_components.yml",
+      "source_sha256": "6fb4b59cf6c9166aace784b17e539be9fc969c1b54babb003f897afec1fbb258",
+      "kind": "behavior",
+      "samples": [
+        "5-BossDaMajor"
+      ],
+      "license": "course-authored; redistribution license not declared",
+      "version": "1.0.0"
+    },
+    {
+      "file": "registry_set_bossdamajor_winlogon_shell.yml",
+      "sha256": "b16855a51347c036cd98387466a0ecccb9dc556cc82d2e081536163f8c030517",
+      "source": "course:rules/registry_set_bossdamajor_winlogon_shell.yml",
+      "source_sha256": "b16855a51347c036cd98387466a0ecccb9dc556cc82d2e081536163f8c030517",
+      "kind": "behavior",
+      "samples": [
+        "5-BossDaMajor"
+      ],
+      "license": "course-authored; redistribution license not declared",
+      "version": "1.0.0"
+    },
+    {
+      "file": "registry_set_shared_restrictive_policies.yml",
+      "sha256": "1c910a2871c9b906e055bca0367ea8f2233a28e0289102715ca3db37c01238b7",
+      "source": "course:rules/registry_set_shared_restrictive_policies.yml",
+      "source_sha256": "1c910a2871c9b906e055bca0367ea8f2233a28e0289102715ca3db37c01238b7",
+      "kind": "shared_behavior",
+      "samples": [
+        "3-BUG32",
+        "5-BossDaMajor"
+      ],
+      "license": "course-authored; redistribution license not declared",
+      "version": "1.0.0"
+    },
+    {
+      "file": "proc_creation_shared_forced_taskkill.yml",
+      "sha256": "4b865f8ce76ea38995e6df51a2717c26f361b24fed9103b3a9fa1a69ec5d8dff",
+      "source": "course:rules/proc_creation_shared_forced_taskkill.yml",
+      "source_sha256": "4b865f8ce76ea38995e6df51a2717c26f361b24fed9103b3a9fa1a69ec5d8dff",
+      "kind": "shared_behavior",
+      "samples": [
+        "3-BUG32",
+        "4-yhzll",
+        "5-BossDaMajor"
+      ],
+      "license": "course-authored; redistribution license not declared",
+      "version": "1.0.0"
+    },
+    {
+      "file": "proc_creation_bug32_bossdamajor_scripts.yml",
+      "sha256": "7bae501440f6dc543d13366c26d7bd05c555bc3ba05eeff665ce1121a94d9045",
+      "source": "course:rules/proc_creation_bug32_bossdamajor_scripts.yml",
+      "source_sha256": "7bae501440f6dc543d13366c26d7bd05c555bc3ba05eeff665ce1121a94d9045",
+      "kind": "behavior",
+      "samples": [
+        "3-BUG32",
+        "5-BossDaMajor"
+      ],
+      "license": "course-authored; redistribution license not declared",
+      "version": "1.0.0"
+    }
+  ]
+}

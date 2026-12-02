@@ -1,0 +1,15 @@
+{
+  "pid": 3008,
+  "controller_pid": 43268,
+  "version": "ClamAV 1.5.5",
+  "database": "28197",
+  "loopback": "127.0.0.1:3310",
+  "memory_job_bytes": 2684354560,
+  "lifetime_seconds": 3600,
+  "started_seconds": 22.671000000002095,
+  "command": [
+    "D:\\AgeisAV_NextStage_20261130\\runtime\\clamav-1.5.5\\bin\\clamd.exe",
+    "--config-file=D:\\AgeisAV_NextStage_20261130\\runtime\\clamav-1.5.5\\clamd.conf",
+    "--foreground"
+  ]
+}

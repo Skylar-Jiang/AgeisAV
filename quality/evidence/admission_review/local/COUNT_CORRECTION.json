@@ -1,0 +1,17 @@
+{
+  "schema": 1,
+  "type": "source_declaration_accounting_correction_not_rule_change",
+  "input_archive_sha256": "e3666d58ae1a24dde4599533f75ffdae8f50736cd179f1568dca5114d57ff438",
+  "source_path": "quality/public_candidates/yara/97c00fcb1316_APT_APT1.yar",
+  "source_sha256": "97c00fcb1316e1db68918f639b6f1acb5db0169afe3a6d472504d8868ec6d1d1",
+  "excluded_id": "APT1_payloads",
+  "reason": "Inside /* block comment beginning at line 1127; declaration text begins at line 1128",
+  "historical_yara_declarations": 974,
+  "source_verified_yara_declarations": 973,
+  "historical_failed_declarations": 95,
+  "source_verified_failed_declarations": 94,
+  "screening_records_changed": false,
+  "source_rule_bytes_changed": false,
+  "new_scans": 0,
+  "new_activations": 0
+}

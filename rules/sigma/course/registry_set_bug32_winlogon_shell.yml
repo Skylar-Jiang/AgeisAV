@@ -1,0 +1,30 @@
+title: 'BUG32 Winlogon Shell 脚本持久化'
+id: '31889cd8-6603-4997-b81c-d70e1dd468fc'
+status: 'experimental'
+description: '实验一 2.3：Winlogon Shell 中的 wscript.exe 和 C:\bug32\runner.vbs。'
+author: '2412096'
+date: '2026-11-02'
+version: '1.0.0'
+logsource:
+  category: 'registry_set'
+  product: 'windows'
+  service: 'sysmon'
+detection:
+  selection:
+    TargetObject|endswith: '\Microsoft\Windows NT\CurrentVersion\Winlogon\Shell'
+    Details|contains|all:
+      - 'wscript.exe'
+      - 'C:\bug32\runner.vbs'
+  condition: 'selection'
+fields:
+  - 'Image'
+  - 'TargetObject'
+  - 'Details'
+  - 'ProcessGuid'
+  - 'User'
+falsepositives:
+  - '教学复现或同名组件；需结合样本哈希和进程树核对。'
+level: 'high'
+tags:
+  - 'attack.persistence'
+  - 'attack.t1547.004'

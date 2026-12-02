@@ -1,0 +1,18 @@
+title: lab07_03_file
+id: 3123137e-c17d-50f2-bc97-27edbed71118
+status: experimental
+description: Reported write to lookalike DLL; not proof of PE import rewriting.
+author: AegisAV course integration
+version: 1.0.0
+logsource:
+  category: file_event
+  product: windows
+  service: sysmon
+detection:
+  selection:
+    TargetFilename|endswith: \Windows\System32\kerne132.dll
+  condition: selection
+falsepositives:
+- Authorized teaching replay or similar legitimate component; corroborate sample identity
+  and host/process evidence.
+level: medium

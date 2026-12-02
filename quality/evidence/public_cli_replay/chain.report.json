@@ -1,0 +1,342 @@
+{
+  "schema": 1,
+  "parser_version": "sysmon-offline-v1",
+  "status": "matched",
+  "rule_profile": "public",
+  "source": {
+    "sha256": "95eae86f8bd470d721edb8422543795df1b576d7c08a14cbe04f8a9743a9a34c",
+    "size_bytes": 3259,
+    "format": "sysmon_json_v1"
+  },
+  "static_policy_modified": false,
+  "events": [
+    {
+      "id": "e0",
+      "input_index": 0,
+      "event_id": 1,
+      "record_id": "1",
+      "provider": "Microsoft-Windows-Sysmon",
+      "computer": "synthetic.example.invalid",
+      "timestamp": "2026-10-19T00:00:01.000000+00:00",
+      "timestamp_raw": "2026-10-19T00:00:01Z",
+      "fields": {
+        "ProcessGuid": "{00000000-0000-0000-0000-000000000001}",
+        "ProcessId": "40",
+        "Image": "C:\\Lab\\parent.exe",
+        "CommandLine": "synthetic parent, not executed",
+        "FixtureNotice": "Synthetic log descriptions only; no processes were executed"
+      },
+      "kind": "process_create",
+      "missing_fields": [],
+      "process_id": "p0"
+    },
+    {
+      "id": "e1",
+      "input_index": 1,
+      "event_id": 1,
+      "record_id": "2",
+      "provider": "Microsoft-Windows-Sysmon",
+      "computer": "synthetic.example.invalid",
+      "timestamp": "2026-10-19T00:00:02.000000+00:00",
+      "timestamp_raw": "2026-10-19T00:00:02Z",
+      "fields": {
+        "ProcessGuid": "{00000000-0000-0000-0000-000000000002}",
+        "ParentProcessGuid": "{00000000-0000-0000-0000-000000000001}",
+        "ProcessId": "41",
+        "Image": "C:\\Windows\\System32\\certutil.exe",
+        "CommandLine": "certutil -urlcache https://example.invalid/inert.txt"
+      },
+      "kind": "process_create",
+      "missing_fields": [],
+      "process_id": "p1"
+    },
+    {
+      "id": "e2",
+      "input_index": 2,
+      "event_id": 3,
+      "record_id": "3",
+      "provider": "Microsoft-Windows-Sysmon",
+      "computer": "synthetic.example.invalid",
+      "timestamp": "2026-10-19T00:00:03.000000+00:00",
+      "timestamp_raw": "2026-10-19T00:00:03Z",
+      "fields": {
+        "ProcessGuid": "{00000000-0000-0000-0000-000000000002}",
+        "ProcessId": "41",
+        "DestinationIp": "192.0.2.1",
+        "DestinationPort": "443"
+      },
+      "kind": "network",
+      "missing_fields": [],
+      "process_id": "p1"
+    },
+    {
+      "id": "e3",
+      "input_index": 3,
+      "event_id": 11,
+      "record_id": "4",
+      "provider": "Microsoft-Windows-Sysmon",
+      "computer": "synthetic.example.invalid",
+      "timestamp": "2026-10-19T00:00:04.000000+00:00",
+      "timestamp_raw": "2026-10-19T00:00:04Z",
+      "fields": {
+        "ProcessGuid": "{00000000-0000-0000-0000-000000000002}",
+        "TargetFilename": "C:\\Lab\\inert.txt"
+      },
+      "kind": "file",
+      "missing_fields": [],
+      "process_id": "p1"
+    },
+    {
+      "id": "e4",
+      "input_index": 4,
+      "event_id": 13,
+      "record_id": "5",
+      "provider": "Microsoft-Windows-Sysmon",
+      "computer": "synthetic.example.invalid",
+      "timestamp": "2026-10-19T00:00:05.000000+00:00",
+      "timestamp_raw": "2026-10-19T00:00:05Z",
+      "fields": {
+        "ProcessGuid": "{00000000-0000-0000-0000-000000000002}",
+        "TargetObject": "HKCU\\Software\\AegisAV\\Fixture",
+        "Details": "inert"
+      },
+      "kind": "registry",
+      "missing_fields": [],
+      "process_id": "p1"
+    },
+    {
+      "id": "e5",
+      "input_index": 5,
+      "event_id": 5,
+      "record_id": "6",
+      "provider": "Microsoft-Windows-Sysmon",
+      "computer": "synthetic.example.invalid",
+      "timestamp": "2026-10-19T00:00:06.000000+00:00",
+      "timestamp_raw": "2026-10-19T00:00:06Z",
+      "fields": {
+        "ProcessGuid": "{00000000-0000-0000-0000-000000000002}",
+        "ProcessId": "41"
+      },
+      "kind": "process_end",
+      "missing_fields": [],
+      "process_id": "p1"
+    },
+    {
+      "id": "e6",
+      "input_index": 6,
+      "event_id": 1,
+      "record_id": "7",
+      "provider": "Microsoft-Windows-Sysmon",
+      "computer": "synthetic.example.invalid",
+      "timestamp": "2026-10-19T00:00:07.000000+00:00",
+      "timestamp_raw": "2026-10-19T00:00:07Z",
+      "fields": {
+        "ProcessGuid": "{course-whoami}",
+        "ParentProcessGuid": "{00000000-0000-0000-0000-000000000001}",
+        "ProcessId": "42",
+        "Image": "C:\\Windows\\System32\\whoami.exe",
+        "CommandLine": "whoami /groups",
+        "OriginalFileName": "whoami.exe"
+      },
+      "kind": "process_create",
+      "missing_fields": [],
+      "process_id": "p2"
+    },
+    {
+      "id": "e7",
+      "input_index": 7,
+      "event_id": 22,
+      "record_id": "8",
+      "provider": "Microsoft-Windows-Sysmon",
+      "computer": "synthetic.example.invalid",
+      "timestamp": "2026-10-19T00:00:08.000000+00:00",
+      "timestamp_raw": "2026-10-19T00:00:08Z",
+      "fields": {
+        "ProcessGuid": "{course-whoami}",
+        "ProcessId": "42",
+        "QueryName": "example.invalid"
+      },
+      "kind": "dns",
+      "missing_fields": [],
+      "process_id": "p2"
+    }
+  ],
+  "processes": [
+    {
+      "id": "p0",
+      "computer": "synthetic.example.invalid",
+      "guid": "{00000000-0000-0000-0000-000000000001}",
+      "pid": "40",
+      "image": "C:\\Lab\\parent.exe",
+      "start": "2026-10-19T00:00:01.000000+00:00",
+      "end": null,
+      "parent_id": null,
+      "event_ids": [
+        "e0"
+      ],
+      "creation_event": "e0",
+      "hashes": ""
+    },
+    {
+      "id": "p1",
+      "computer": "synthetic.example.invalid",
+      "guid": "{00000000-0000-0000-0000-000000000002}",
+      "pid": "41",
+      "image": "C:\\Windows\\System32\\certutil.exe",
+      "start": "2026-10-19T00:00:02.000000+00:00",
+      "end": "2026-10-19T00:00:06.000000+00:00",
+      "parent_id": "p0",
+      "event_ids": [
+        "e1",
+        "e2",
+        "e3",
+        "e4",
+        "e5"
+      ],
+      "creation_event": "e1",
+      "hashes": ""
+    },
+    {
+      "id": "p2",
+      "computer": "synthetic.example.invalid",
+      "guid": "{course-whoami}",
+      "pid": "42",
+      "image": "C:\\Windows\\System32\\whoami.exe",
+      "start": "2026-10-19T00:00:07.000000+00:00",
+      "end": null,
+      "parent_id": "p0",
+      "event_ids": [
+        "e6",
+        "e7"
+      ],
+      "creation_event": "e6",
+      "hashes": ""
+    }
+  ],
+  "matches": [
+    {
+      "rule_id": "19b08b1c-861d-4e75-a1ef-ea0c1baf202b",
+      "title": "Suspicious Download Via Certutil.EXE",
+      "level": "medium",
+      "author": "Florian Roth (Nextron Systems), Jonhnathan Ribeiro, oscd.community, Nasreddine Bencherchali (Nextron Systems)",
+      "source": "https://github.com/SigmaHQ/sigma/blob/b7920ed31356fb7f6a9275b34737d8604c65bac3/rules/windows/process_creation/proc_creation_win_certutil_download.yml",
+      "license": "DRL-1.1",
+      "asset_version": "sigma-offline-v1",
+      "asset_sha256": "1262c65c22592b28f2c63906462f07f9c0d95e8fa065405505d18979a5f278af",
+      "rule_origin": "public",
+      "rule_kind": "upstream_behavior",
+      "status": "matched",
+      "event_statuses": {
+        "no_match": 2,
+        "matched": 1
+      },
+      "reason": null,
+      "event_ids": [
+        "e1"
+      ]
+    },
+    {
+      "rule_id": "bd8b828d-0dca-48e1-8a63-8a58ecf2644f",
+      "title": "Group Membership Reconnaissance Via Whoami.EXE",
+      "level": "medium",
+      "author": "Nasreddine Bencherchali (Nextron Systems)",
+      "source": "https://github.com/SigmaHQ/sigma/blob/b7920ed31356fb7f6a9275b34737d8604c65bac3/rules/windows/process_creation/proc_creation_win_whoami_groups_discovery.yml",
+      "license": "DRL-1.1",
+      "asset_version": "sigma-offline-v1",
+      "asset_sha256": "9811f214ced5d77bc91b9ba4656513fd488a4c98e25f058fd43c3b86cb190cc1",
+      "rule_origin": "public",
+      "rule_kind": "upstream_behavior",
+      "status": "matched",
+      "event_statuses": {
+        "no_match": 2,
+        "matched": 1
+      },
+      "reason": null,
+      "event_ids": [
+        "e6"
+      ]
+    }
+  ],
+  "rules": [
+    {
+      "rule_id": "19b08b1c-861d-4e75-a1ef-ea0c1baf202b",
+      "title": "Suspicious Download Via Certutil.EXE",
+      "level": "medium",
+      "author": "Florian Roth (Nextron Systems), Jonhnathan Ribeiro, oscd.community, Nasreddine Bencherchali (Nextron Systems)",
+      "source": "https://github.com/SigmaHQ/sigma/blob/b7920ed31356fb7f6a9275b34737d8604c65bac3/rules/windows/process_creation/proc_creation_win_certutil_download.yml",
+      "license": "DRL-1.1",
+      "asset_version": "sigma-offline-v1",
+      "asset_sha256": "1262c65c22592b28f2c63906462f07f9c0d95e8fa065405505d18979a5f278af",
+      "rule_origin": "public",
+      "rule_kind": "upstream_behavior",
+      "status": "matched",
+      "event_statuses": {
+        "no_match": 2,
+        "matched": 1
+      },
+      "reason": null,
+      "event_ids": [
+        "e1"
+      ]
+    },
+    {
+      "rule_id": "bd8b828d-0dca-48e1-8a63-8a58ecf2644f",
+      "title": "Group Membership Reconnaissance Via Whoami.EXE",
+      "level": "medium",
+      "author": "Nasreddine Bencherchali (Nextron Systems)",
+      "source": "https://github.com/SigmaHQ/sigma/blob/b7920ed31356fb7f6a9275b34737d8604c65bac3/rules/windows/process_creation/proc_creation_win_whoami_groups_discovery.yml",
+      "license": "DRL-1.1",
+      "asset_version": "sigma-offline-v1",
+      "asset_sha256": "9811f214ced5d77bc91b9ba4656513fd488a4c98e25f058fd43c3b86cb190cc1",
+      "rule_origin": "public",
+      "rule_kind": "upstream_behavior",
+      "status": "matched",
+      "event_statuses": {
+        "no_match": 2,
+        "matched": 1
+      },
+      "reason": null,
+      "event_ids": [
+        "e6"
+      ]
+    }
+  ],
+  "rules_error": null,
+  "parse_errors": [],
+  "coverage": {
+    "input_events": 8,
+    "parsed_events": 8,
+    "sysmon_events": 8,
+    "observed_event_ids": [
+      1,
+      3,
+      5,
+      11,
+      13,
+      22
+    ],
+    "unsupported_event_ids": [],
+    "unobserved_event_ids": [
+      12,
+      14,
+      23,
+      26,
+      255
+    ],
+    "missing_field_events": 0,
+    "sensor_configuration_known": false,
+    "completeness_proven": false
+  },
+  "limits": {
+    "max_bytes": 4194304,
+    "max_events": 1000,
+    "normalized_evidence_bytes": 786432
+  },
+  "correlation_policy": "host-guid-time-v1; pid fallback only inside unique explicit closed lifetime",
+  "interpretation": "Rule matches are reviewable behavior signals, not proof of malware; missing events do not prove safety",
+  "static_link": {
+    "status": "not_linked",
+    "reason": "CLI did not select a static API report",
+    "authenticity_verified": false
+  }
+}

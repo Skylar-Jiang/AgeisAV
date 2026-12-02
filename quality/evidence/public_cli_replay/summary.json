@@ -1,0 +1,146 @@
+{
+  "schema": 1,
+  "synthetic_only": true,
+  "program_execution": false,
+  "accuracy_evaluation": false,
+  "interpretation": "Fixed replay expectations validate wiring, not malware detection accuracy",
+  "rule_manifest_sha256": "b8e20fbc1a9001a08e563bfac70fcc0ffd1d89cbf504e643cf6874456a87aab6",
+  "cases": [
+    {
+      "name": "certutil_download",
+      "status": "matched",
+      "rules": {
+        "19b08b1c-861d-4e75-a1ef-ea0c1baf202b": "matched",
+        "bd8b828d-0dca-48e1-8a63-8a58ecf2644f": "no_match"
+      },
+      "expected_status": "matched",
+      "expected_rules": {
+        "19b08b1c-861d-4e75-a1ef-ea0c1baf202b": "matched",
+        "bd8b828d-0dca-48e1-8a63-8a58ecf2644f": "no_match"
+      },
+      "passed": true,
+      "events": 1,
+      "processes": 1,
+      "input_sha256": "5be86cdd54389ce98f463c496e7606a19270ec859d2a99fae7e77d2bc3baa64e"
+    },
+    {
+      "name": "whoami_groups",
+      "status": "matched",
+      "rules": {
+        "19b08b1c-861d-4e75-a1ef-ea0c1baf202b": "no_match",
+        "bd8b828d-0dca-48e1-8a63-8a58ecf2644f": "matched"
+      },
+      "expected_status": "matched",
+      "expected_rules": {
+        "19b08b1c-861d-4e75-a1ef-ea0c1baf202b": "no_match",
+        "bd8b828d-0dca-48e1-8a63-8a58ecf2644f": "matched"
+      },
+      "passed": true,
+      "events": 1,
+      "processes": 1,
+      "input_sha256": "4e6e320e9347f73cb4b2be255da810d264bed08ccd1b9f0aa80dc1f748f99839"
+    },
+    {
+      "name": "benign_controls",
+      "status": "no_match",
+      "rules": {
+        "19b08b1c-861d-4e75-a1ef-ea0c1baf202b": "no_match",
+        "bd8b828d-0dca-48e1-8a63-8a58ecf2644f": "no_match"
+      },
+      "expected_status": "no_match",
+      "expected_rules": {
+        "19b08b1c-861d-4e75-a1ef-ea0c1baf202b": "no_match",
+        "bd8b828d-0dca-48e1-8a63-8a58ecf2644f": "no_match"
+      },
+      "passed": true,
+      "events": 2,
+      "processes": 2,
+      "input_sha256": "74a30369fee47c4cc20664335daf103f855955862a4110486d2bc34a8f59f9fd"
+    },
+    {
+      "name": "missing_command",
+      "status": "incomplete",
+      "rules": {
+        "19b08b1c-861d-4e75-a1ef-ea0c1baf202b": "field_incompatible",
+        "bd8b828d-0dca-48e1-8a63-8a58ecf2644f": "no_match"
+      },
+      "expected_status": "incomplete",
+      "expected_rules": {
+        "19b08b1c-861d-4e75-a1ef-ea0c1baf202b": "field_incompatible",
+        "bd8b828d-0dca-48e1-8a63-8a58ecf2644f": "no_match"
+      },
+      "passed": true,
+      "events": 1,
+      "processes": 1,
+      "input_sha256": "516ce9c5bea0379673ae08e3ed5e28b5630819f156b602820a7080ad8788ba1b"
+    },
+    {
+      "name": "no_process_create",
+      "status": "not_observed",
+      "rules": {
+        "19b08b1c-861d-4e75-a1ef-ea0c1baf202b": "not_observed",
+        "bd8b828d-0dca-48e1-8a63-8a58ecf2644f": "not_observed"
+      },
+      "expected_status": "not_observed",
+      "expected_rules": {
+        "19b08b1c-861d-4e75-a1ef-ea0c1baf202b": "not_observed",
+        "bd8b828d-0dca-48e1-8a63-8a58ecf2644f": "not_observed"
+      },
+      "passed": true,
+      "events": 1,
+      "processes": 0,
+      "input_sha256": "618d3b746165a0c8437157daadecbd8c1eebb720187b94c04d46282359c178bd"
+    },
+    {
+      "name": "sensor_error",
+      "status": "incomplete",
+      "rules": {
+        "19b08b1c-861d-4e75-a1ef-ea0c1baf202b": "not_observed",
+        "bd8b828d-0dca-48e1-8a63-8a58ecf2644f": "not_observed"
+      },
+      "expected_status": "incomplete",
+      "expected_rules": {
+        "19b08b1c-861d-4e75-a1ef-ea0c1baf202b": "not_observed",
+        "bd8b828d-0dca-48e1-8a63-8a58ecf2644f": "not_observed"
+      },
+      "passed": true,
+      "events": 1,
+      "processes": 0,
+      "input_sha256": "11321d09379b4015f53adde39010a8abfa720184dfabc1df4372a1e83d98d708"
+    },
+    {
+      "name": "unsupported_event",
+      "status": "incomplete",
+      "rules": {
+        "19b08b1c-861d-4e75-a1ef-ea0c1baf202b": "not_observed",
+        "bd8b828d-0dca-48e1-8a63-8a58ecf2644f": "not_observed"
+      },
+      "expected_status": "incomplete",
+      "expected_rules": {
+        "19b08b1c-861d-4e75-a1ef-ea0c1baf202b": "not_observed",
+        "bd8b828d-0dca-48e1-8a63-8a58ecf2644f": "not_observed"
+      },
+      "passed": true,
+      "events": 1,
+      "processes": 0,
+      "input_sha256": "e21203be83cf287d5a43455b2260334d28f3c92307b326db88f211aa5305c927"
+    },
+    {
+      "name": "chain",
+      "status": "matched",
+      "rules": {
+        "19b08b1c-861d-4e75-a1ef-ea0c1baf202b": "matched",
+        "bd8b828d-0dca-48e1-8a63-8a58ecf2644f": "matched"
+      },
+      "expected_status": "matched",
+      "expected_rules": {
+        "19b08b1c-861d-4e75-a1ef-ea0c1baf202b": "matched",
+        "bd8b828d-0dca-48e1-8a63-8a58ecf2644f": "matched"
+      },
+      "passed": true,
+      "events": 8,
+      "processes": 3,
+      "input_sha256": "95eae86f8bd470d721edb8422543795df1b576d7c08a14cbe04f8a9743a9a34c"
+    }
+  ]
+}

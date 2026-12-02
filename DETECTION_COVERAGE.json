@@ -1,0 +1,1021 @@
+{
+  "schema": 1,
+  "baseline": "49fb037e35026583777ae8f654bf28a623e1d886",
+  "course_scope_complete": false,
+  "samples": [
+    {
+      "sample_id": "Lab01-01.exe",
+      "source": "course Lab historical report",
+      "sha256": null,
+      "sha256_basis": null,
+      "size_bytes": null,
+      "identity_verified": false,
+      "relation": null,
+      "log_identity": null,
+      "static_rules": [
+        {
+          "id": "PMA_Feature_Lab01_01_EXE",
+          "kind": "sample_feature",
+          "profile": "course",
+          "source": "course:pma_lab01_yara/rules/pma_lab01_optimized.yar",
+          "validation": "not_run"
+        },
+        {
+          "id": "PMA_Feature_Lab07_03_EXE",
+          "kind": "sample_feature",
+          "profile": "report_candidates",
+          "source": "course:uploaded/lab7#section 3.4 Q1; Lab1 section 1.3",
+          "validation": "historical_shared_candidate_not_real_verified",
+          "association": "shared feature only; not identity or new detection"
+        }
+      ],
+      "behavior_rules": [
+        {
+          "id": "3123137e-c17d-50f2-bc97-27edbed71118",
+          "kind": "behavior_candidate",
+          "profile": "report_candidates",
+          "source": "course:uploaded/lab7#section 3.4 Q1, figures 83–86",
+          "validation": "synthetic_selector_controls_passed"
+        }
+      ],
+      "actual_static_result": null,
+      "actual_behavior_result": null,
+      "real_validation": "missing_input",
+      "gaps": [
+        "original file and verified identity",
+        "real log",
+        "new scan"
+      ]
+    },
+    {
+      "sample_id": "Lab01-01.dll",
+      "source": "course Lab historical report",
+      "sha256": "f50e42c8dfaab649bde0398867e930b86c2a599e8db83b8260393082268f2dba",
+      "sha256_basis": "Historical user-supplied report screenshot; original bytes not reverified",
+      "size_bytes": 163840,
+      "identity_verified": false,
+      "relation": null,
+      "log_identity": null,
+      "static_rules": [
+        {
+          "id": "PMA_Feature_Lab01_01_DLL",
+          "kind": "sample_feature",
+          "profile": "course",
+          "source": "course:pma_lab01_yara/rules/pma_lab01_optimized.yar",
+          "validation": "not_run"
+        },
+        {
+          "id": "PMA_Feature_Lab07_03_DLL",
+          "kind": "sample_feature",
+          "profile": "report_candidates",
+          "source": "course:uploaded/lab7#section 3.4 Q2–3",
+          "validation": "historical_shared_candidate_not_real_verified",
+          "association": "shared feature only; not identity or new detection"
+        }
+      ],
+      "behavior_rules": [
+        {
+          "id": "232cae0e-0eb4-5482-becd-06de8f65d349",
+          "kind": "sample_identity",
+          "profile": "report_candidates",
+          "source": "course:report_identities/66_image8.png",
+          "validation": "synthetic_positive_negative_missing_field_wrong_event_passed",
+          "evidence_path": "quality/evidence/report_identities/66_image8.png"
+        }
+      ],
+      "actual_static_result": null,
+      "actual_behavior_result": null,
+      "real_validation": "missing_input",
+      "gaps": [
+        "original file and verified identity",
+        "real log",
+        "new scan"
+      ],
+      "identity_evidence": {
+        "sample": "Lab01-01.dll",
+        "sha256": "f50e42c8dfaab649bde0398867e930b86c2a599e8db83b8260393082268f2dba",
+        "reported_size_bytes": 163840,
+        "rule_id": "232cae0e-0eb4-5482-becd-06de8f65d349",
+        "sysmon_event": 7,
+        "image_path": "quality/evidence/report_identities/66_image8.png",
+        "image_sha256": "2caa42dd5040c1f819f19230c194761bccf923dd16644d5868ca0a9d5dfef0a0",
+        "original_bytes_verified_this_stage": false,
+        "real_telemetry_verified_this_stage": false
+      }
+    },
+    {
+      "sample_id": "Lab01-02.exe",
+      "source": "course Lab historical report",
+      "sha256": "c876a332d7dd8da331cb8eee7ab7bf32752834d4b2b54eaa362674a2a48f64a6",
+      "sha256_basis": "Historical user-supplied report screenshot; original bytes not reverified",
+      "size_bytes": 3072,
+      "identity_verified": false,
+      "relation": null,
+      "log_identity": null,
+      "static_rules": [
+        {
+          "id": "PMA_Feature_Lab01_02_UPX",
+          "kind": "sample_feature",
+          "profile": "course",
+          "source": "course:pma_lab01_yara/rules/pma_lab01_optimized.yar",
+          "validation": "not_run"
+        }
+      ],
+      "behavior_rules": [
+        {
+          "id": "4bca3c55-b5e7-55a0-9508-9a703b5e87e5",
+          "kind": "sample_identity",
+          "profile": "report_candidates",
+          "source": "course:report_identities/131_image31.png",
+          "validation": "synthetic_positive_negative_missing_field_wrong_event_passed",
+          "evidence_path": "quality/evidence/report_identities/131_image31.png"
+        }
+      ],
+      "actual_static_result": null,
+      "actual_behavior_result": null,
+      "real_validation": "missing_input",
+      "gaps": [
+        "original file and verified identity",
+        "real log",
+        "new scan"
+      ],
+      "identity_evidence": {
+        "sample": "Lab01-02.exe",
+        "sha256": "c876a332d7dd8da331cb8eee7ab7bf32752834d4b2b54eaa362674a2a48f64a6",
+        "reported_size_bytes": 3072,
+        "rule_id": "4bca3c55-b5e7-55a0-9508-9a703b5e87e5",
+        "sysmon_event": 1,
+        "image_path": "quality/evidence/report_identities/131_image31.png",
+        "image_sha256": "6e9dd058627624905c4b3e88fb74a9d8c769bc7cf1444879f59fd491331efa37",
+        "original_bytes_verified_this_stage": false,
+        "real_telemetry_verified_this_stage": false
+      }
+    },
+    {
+      "sample_id": "Lab01-03.exe",
+      "source": "course Lab historical report",
+      "sha256": "7983a582939924c70e3da2da80fd3352ebc90de7b8c4c427d484ff4f050f0aec",
+      "sha256_basis": "Historical user-supplied report screenshot; original bytes not reverified",
+      "size_bytes": 4752,
+      "identity_verified": false,
+      "relation": null,
+      "log_identity": null,
+      "static_rules": [
+        {
+          "id": "PMA_Feature_Lab01_03_FSG",
+          "kind": "sample_feature",
+          "profile": "course",
+          "source": "course:pma_lab01_yara/rules/pma_lab01_optimized.yar",
+          "validation": "not_run"
+        }
+      ],
+      "behavior_rules": [
+        {
+          "id": "526d1539-5a1a-5ddc-8f09-245bf1fdeba2",
+          "kind": "sample_identity",
+          "profile": "report_candidates",
+          "source": "course:report_identities/174_image51.png",
+          "validation": "synthetic_positive_negative_missing_field_wrong_event_passed",
+          "evidence_path": "quality/evidence/report_identities/174_image51.png"
+        }
+      ],
+      "actual_static_result": null,
+      "actual_behavior_result": null,
+      "real_validation": "missing_input",
+      "gaps": [
+        "original file and verified identity",
+        "real log",
+        "new scan"
+      ],
+      "identity_evidence": {
+        "sample": "Lab01-03.exe",
+        "sha256": "7983a582939924c70e3da2da80fd3352ebc90de7b8c4c427d484ff4f050f0aec",
+        "reported_size_bytes": 4752,
+        "rule_id": "526d1539-5a1a-5ddc-8f09-245bf1fdeba2",
+        "sysmon_event": 1,
+        "image_path": "quality/evidence/report_identities/174_image51.png",
+        "image_sha256": "ced052a68b9b915a2662872388bbccc6a5175d313687d96589ad2c44bdcc4a2e",
+        "original_bytes_verified_this_stage": false,
+        "real_telemetry_verified_this_stage": false
+      }
+    },
+    {
+      "sample_id": "Lab01-04.exe",
+      "source": "course Lab historical report",
+      "sha256": "0fa1498340fca6c562cfa389ad3e93395f44c72fd128d7ba08579a69aaf3b126",
+      "sha256_basis": "Historical user-supplied report screenshot; original bytes not reverified",
+      "size_bytes": 36864,
+      "identity_verified": false,
+      "relation": null,
+      "log_identity": null,
+      "static_rules": [
+        {
+          "id": "PMA_Feature_Lab01_04",
+          "kind": "sample_feature",
+          "profile": "course",
+          "source": "course:pma_lab01_yara/rules/pma_lab01_optimized.yar",
+          "validation": "not_run"
+        }
+      ],
+      "behavior_rules": [
+        {
+          "id": "9b027fef-5579-5356-b2b3-c3e942987fa2",
+          "kind": "sample_identity",
+          "profile": "report_candidates",
+          "source": "course:report_identities/204_image64.png",
+          "validation": "synthetic_positive_negative_missing_field_wrong_event_passed",
+          "evidence_path": "quality/evidence/report_identities/204_image64.png"
+        }
+      ],
+      "actual_static_result": null,
+      "actual_behavior_result": null,
+      "real_validation": "missing_input",
+      "gaps": [
+        "original file and verified identity",
+        "real log",
+        "new scan"
+      ],
+      "identity_evidence": {
+        "sample": "Lab01-04.exe",
+        "sha256": "0fa1498340fca6c562cfa389ad3e93395f44c72fd128d7ba08579a69aaf3b126",
+        "reported_size_bytes": 36864,
+        "rule_id": "9b027fef-5579-5356-b2b3-c3e942987fa2",
+        "sysmon_event": 1,
+        "image_path": "quality/evidence/report_identities/204_image64.png",
+        "image_sha256": "d82829d6db0e1ef7eee34fd322b43c2758884f7c6e5e3c91a897541ad630b60f",
+        "original_bytes_verified_this_stage": false,
+        "real_telemetry_verified_this_stage": false
+      }
+    },
+    {
+      "sample_id": "Lab03-01.exe",
+      "source": "course Lab historical report",
+      "sha256": null,
+      "sha256_basis": null,
+      "size_bytes": null,
+      "identity_verified": false,
+      "relation": null,
+      "log_identity": null,
+      "static_rules": [
+        {
+          "id": "PMA_Feature_Lab03_01",
+          "kind": "sample_feature",
+          "profile": "report_candidates",
+          "source": "course:uploaded/lab3#pp.8–9, 16–19",
+          "validation": "not_run"
+        }
+      ],
+      "behavior_rules": [
+        {
+          "id": "f1a7a004-bf28-5a50-94cd-497a09cfb163",
+          "kind": "behavior_candidate",
+          "profile": "report_candidates",
+          "source": "course:uploaded/lab3#pp.16–19",
+          "validation": "synthetic_selector_controls_passed"
+        },
+        {
+          "id": "6276dd4f-aab6-55bb-bdbf-195c802ec42b",
+          "kind": "behavior_candidate",
+          "profile": "report_candidates",
+          "source": "course:uploaded/lab3#pp.17–19",
+          "validation": "synthetic_selector_controls_passed"
+        },
+        {
+          "id": "55ba11ba-be76-51ac-b0c2-b884c73de50b",
+          "kind": "behavior_candidate",
+          "profile": "report_candidates",
+          "source": "course:uploaded/lab3#p.19",
+          "validation": "synthetic_selector_controls_passed"
+        }
+      ],
+      "actual_static_result": null,
+      "actual_behavior_result": null,
+      "real_validation": "missing_input",
+      "gaps": [
+        "original file and verified identity",
+        "real log",
+        "new scan"
+      ]
+    },
+    {
+      "sample_id": "Lab03-02.dll",
+      "source": "course Lab historical report",
+      "sha256": null,
+      "sha256_basis": null,
+      "size_bytes": null,
+      "identity_verified": false,
+      "relation": null,
+      "log_identity": null,
+      "static_rules": [
+        {
+          "id": "PMA_Feature_Lab03_02",
+          "kind": "sample_feature",
+          "profile": "report_candidates",
+          "source": "course:uploaded/lab3#pp.20, 23, 27–30",
+          "validation": "not_run"
+        }
+      ],
+      "behavior_rules": [
+        {
+          "id": "332213c4-c730-5d0b-bd2f-101c5b1e5b30",
+          "kind": "behavior_candidate",
+          "profile": "report_candidates",
+          "source": "course:uploaded/lab3#pp.27–29",
+          "validation": "synthetic_selector_controls_passed"
+        }
+      ],
+      "actual_static_result": null,
+      "actual_behavior_result": null,
+      "real_validation": "missing_input",
+      "gaps": [
+        "original file and verified identity",
+        "real log",
+        "new scan"
+      ]
+    },
+    {
+      "sample_id": "Lab03-03.exe",
+      "source": "course Lab historical report",
+      "sha256": null,
+      "sha256_basis": null,
+      "size_bytes": null,
+      "identity_verified": false,
+      "relation": null,
+      "log_identity": null,
+      "static_rules": [],
+      "behavior_rules": [
+        {
+          "id": "194d3496-3ed9-5ca1-9633-3f3e4b11a7df",
+          "kind": "behavior_candidate",
+          "profile": "report_candidates",
+          "source": "course:uploaded/lab3#pp.33–40",
+          "validation": "synthetic_selector_controls_passed"
+        }
+      ],
+      "actual_static_result": null,
+      "actual_behavior_result": null,
+      "real_validation": "missing_input",
+      "gaps": [
+        "original file and verified identity",
+        "real log",
+        "new scan",
+        "static feature rule"
+      ]
+    },
+    {
+      "sample_id": "Lab03-04.exe",
+      "source": "course Lab historical report",
+      "sha256": null,
+      "sha256_basis": null,
+      "size_bytes": null,
+      "identity_verified": false,
+      "relation": null,
+      "log_identity": null,
+      "static_rules": [],
+      "behavior_rules": [
+        {
+          "id": "d7dcfbc5-7d50-528a-9bba-de8364b7f8ef",
+          "kind": "behavior_candidate",
+          "profile": "report_candidates",
+          "source": "course:uploaded/lab3#pp.44–54",
+          "validation": "synthetic_selector_controls_passed"
+        }
+      ],
+      "actual_static_result": null,
+      "actual_behavior_result": null,
+      "real_validation": "missing_input",
+      "gaps": [
+        "original file and verified identity",
+        "real log",
+        "new scan",
+        "static feature rule"
+      ]
+    },
+    {
+      "sample_id": "Lab07-01.exe",
+      "source": "course Lab historical report",
+      "sha256": null,
+      "sha256_basis": null,
+      "size_bytes": null,
+      "identity_verified": false,
+      "relation": null,
+      "log_identity": null,
+      "static_rules": [
+        {
+          "id": "PMA_Feature_Lab07_01",
+          "kind": "sample_feature",
+          "profile": "report_candidates",
+          "source": "course:uploaded/lab7#pp.12–24; Lab1 section 1.4",
+          "validation": "not_run"
+        }
+      ],
+      "behavior_rules": [
+        {
+          "id": "c99d5587-7b93-5847-8688-e9010a617df1",
+          "kind": "behavior_candidate",
+          "profile": "report_candidates",
+          "source": "course:uploaded/lab7#pp.15–22",
+          "validation": "synthetic_selector_controls_passed"
+        }
+      ],
+      "actual_static_result": null,
+      "actual_behavior_result": null,
+      "real_validation": "missing_input",
+      "gaps": [
+        "original file and verified identity",
+        "real log",
+        "new scan"
+      ]
+    },
+    {
+      "sample_id": "Lab07-02.exe",
+      "source": "course Lab historical report",
+      "sha256": null,
+      "sha256_basis": null,
+      "size_bytes": null,
+      "identity_verified": false,
+      "relation": null,
+      "log_identity": null,
+      "static_rules": [
+        {
+          "id": "PMA_Feature_Lab07_02",
+          "kind": "sample_feature",
+          "profile": "report_candidates",
+          "source": "course:uploaded/lab7#section 3.3; Lab1 section 1.5",
+          "validation": "not_run"
+        }
+      ],
+      "behavior_rules": [],
+      "actual_static_result": null,
+      "actual_behavior_result": null,
+      "real_validation": "missing_input",
+      "gaps": [
+        "original file and verified identity",
+        "real log",
+        "new scan",
+        "behavior rule"
+      ]
+    },
+    {
+      "sample_id": "Lab07-03.exe",
+      "source": "course Lab historical report",
+      "sha256": null,
+      "sha256_basis": null,
+      "size_bytes": null,
+      "identity_verified": false,
+      "relation": null,
+      "log_identity": null,
+      "static_rules": [
+        {
+          "id": "PMA_Feature_Lab07_03_EXE",
+          "kind": "sample_feature",
+          "profile": "report_candidates",
+          "source": "course:uploaded/lab7#section 3.4 Q1; Lab1 section 1.3",
+          "validation": "not_run"
+        }
+      ],
+      "behavior_rules": [
+        {
+          "id": "3123137e-c17d-50f2-bc97-27edbed71118",
+          "kind": "behavior_candidate",
+          "profile": "report_candidates",
+          "source": "course:uploaded/lab7#section 3.4 Q1, figures 83–86",
+          "validation": "synthetic_selector_controls_passed"
+        }
+      ],
+      "actual_static_result": null,
+      "actual_behavior_result": null,
+      "real_validation": "missing_input",
+      "gaps": [
+        "original file and verified identity",
+        "real log",
+        "new scan"
+      ]
+    },
+    {
+      "sample_id": "Lab07-03.dll",
+      "source": "course Lab historical report",
+      "sha256": null,
+      "sha256_basis": null,
+      "size_bytes": null,
+      "identity_verified": false,
+      "relation": null,
+      "log_identity": null,
+      "static_rules": [
+        {
+          "id": "PMA_Feature_Lab07_03_DLL",
+          "kind": "sample_feature",
+          "profile": "report_candidates",
+          "source": "course:uploaded/lab7#section 3.4 Q2–3",
+          "validation": "not_run"
+        }
+      ],
+      "behavior_rules": [],
+      "actual_static_result": null,
+      "actual_behavior_result": null,
+      "real_validation": "missing_input",
+      "gaps": [
+        "original file and verified identity",
+        "real log",
+        "new scan",
+        "behavior rule"
+      ]
+    },
+    {
+      "sample_id": "1-WannaCrypt0r",
+      "source": "historical extra report screenshot",
+      "sha256": "ed01ebfbc9eb5bbea545af4d01bf5f1071661840480439c6e5babe8e080e41aa",
+      "sha256_basis": "evidence/hash_paragraph_263.png",
+      "size_bytes": null,
+      "identity_verified": false,
+      "relation": null,
+      "log_identity": null,
+      "static_rules": [
+        {
+          "id": "Course_Identity_Extra1",
+          "kind": "exact_identity",
+          "profile": "course",
+          "source": "course:sigma_lab/evidence/hash_paragraph_263.png",
+          "validation": "not_run"
+        },
+        {
+          "id": "Course_Feature_Extra1",
+          "kind": "sample_feature",
+          "profile": "report_candidates",
+          "source": "course:uploaded/lab1#section 2.1; Strings analysis",
+          "validation": "not_run"
+        }
+      ],
+      "behavior_rules": [
+        {
+          "id": "177acd85-2c6b-4b6e-9e67-262c2538df40",
+          "kind": "hash",
+          "profile": "course",
+          "source": "course:rules/proc_creation_sample_1_sha256.yml",
+          "validation": "synthetic_controls_passed"
+        },
+        {
+          "id": "e3abfaf1-6d26-4b2a-97b4-b4b223c2032d",
+          "kind": "behavior",
+          "profile": "course",
+          "source": "course:rules/file_event_wannacryptor_components.yml",
+          "validation": "synthetic_controls_passed"
+        }
+      ],
+      "actual_static_result": null,
+      "actual_behavior_result": null,
+      "real_validation": "missing_input",
+      "gaps": [
+        "original file and verified identity",
+        "real log",
+        "new scan"
+      ]
+    },
+    {
+      "sample_id": "2-hrtg",
+      "source": "historical extra report screenshot",
+      "sha256": "e1764f7ada1025ab76bc1aedaf15388bccad85dc3a9bbdbf49ceb0a58c6c76c7",
+      "sha256_basis": "evidence/hash_paragraph_338.png",
+      "size_bytes": 41771008,
+      "identity_verified": false,
+      "relation": null,
+      "log_identity": null,
+      "static_rules": [
+        {
+          "id": "Course_Identity_Extra2",
+          "kind": "exact_identity",
+          "profile": "course",
+          "source": "course:sigma_lab/evidence/hash_paragraph_338.png",
+          "validation": "not_run"
+        }
+      ],
+      "behavior_rules": [
+        {
+          "id": "86efdab4-d302-4559-a4a1-2f07de0ad1b3",
+          "kind": "hash",
+          "profile": "course",
+          "source": "course:rules/proc_creation_sample_2_sha256.yml",
+          "validation": "synthetic_controls_passed"
+        }
+      ],
+      "actual_static_result": null,
+      "actual_behavior_result": null,
+      "real_validation": "missing_input",
+      "gaps": [
+        "original file and verified identity",
+        "real log",
+        "new scan"
+      ]
+    },
+    {
+      "sample_id": "3-BUG32",
+      "source": "historical extra report screenshot",
+      "sha256": "817a695e53a1d6e24f2c701751b4d18468f20698f30fada420dfba6e21a09797",
+      "sha256_basis": "evidence/hash_paragraph_410.png",
+      "size_bytes": null,
+      "identity_verified": false,
+      "relation": null,
+      "log_identity": null,
+      "static_rules": [
+        {
+          "id": "Course_Identity_Extra3",
+          "kind": "exact_identity",
+          "profile": "course",
+          "source": "course:sigma_lab/evidence/hash_paragraph_410.png",
+          "validation": "not_run"
+        },
+        {
+          "id": "Course_Feature_Extra3",
+          "kind": "sample_feature",
+          "profile": "report_candidates",
+          "source": "course:uploaded/lab1#section 2.3; Strings analysis",
+          "validation": "not_run"
+        }
+      ],
+      "behavior_rules": [
+        {
+          "id": "441705d7-fde5-442e-889c-82ca8f4e9a5e",
+          "kind": "hash",
+          "profile": "course",
+          "source": "course:rules/proc_creation_sample_3_sha256.yml",
+          "validation": "synthetic_controls_passed"
+        },
+        {
+          "id": "0b06abcd-383d-4ce0-927a-c2cdbb8a425f",
+          "kind": "behavior",
+          "profile": "course",
+          "source": "course:rules/file_event_bug32_components.yml",
+          "validation": "synthetic_controls_passed"
+        },
+        {
+          "id": "31889cd8-6603-4997-b81c-d70e1dd468fc",
+          "kind": "behavior",
+          "profile": "course",
+          "source": "course:rules/registry_set_bug32_winlogon_shell.yml",
+          "validation": "synthetic_controls_passed"
+        },
+        {
+          "id": "2d09b377-1f1f-4e2f-86f5-5f5d973a749c",
+          "kind": "shared_behavior",
+          "profile": "course",
+          "source": "course:rules/registry_set_shared_restrictive_policies.yml",
+          "validation": "synthetic_controls_passed"
+        },
+        {
+          "id": "4e400e54-1f5e-4bd3-b923-fde1869e3fb6",
+          "kind": "shared_behavior",
+          "profile": "course",
+          "source": "course:rules/proc_creation_shared_forced_taskkill.yml",
+          "validation": "synthetic_controls_passed"
+        },
+        {
+          "id": "ce56ac75-9f95-44ec-a916-8316c9291ac0",
+          "kind": "behavior",
+          "profile": "course",
+          "source": "course:rules/proc_creation_bug32_bossdamajor_scripts.yml",
+          "validation": "synthetic_controls_passed"
+        }
+      ],
+      "actual_static_result": null,
+      "actual_behavior_result": null,
+      "real_validation": "missing_input",
+      "gaps": [
+        "original file and verified identity",
+        "real log",
+        "new scan"
+      ]
+    },
+    {
+      "sample_id": "4-yhzll",
+      "source": "historical extra report screenshot",
+      "sha256": "131b141acb1c4b1eb1b1654d7166feeef9dba521cee4216abd2d9ad48370797b",
+      "sha256_basis": "evidence/hash_paragraph_495.png",
+      "size_bytes": null,
+      "identity_verified": false,
+      "relation": null,
+      "log_identity": null,
+      "static_rules": [
+        {
+          "id": "Course_Identity_Extra4",
+          "kind": "exact_identity",
+          "profile": "course",
+          "source": "course:sigma_lab/evidence/hash_paragraph_495.png",
+          "validation": "not_run"
+        },
+        {
+          "id": "Course_Feature_Extra4",
+          "kind": "sample_feature",
+          "profile": "report_candidates",
+          "source": "course:uploaded/lab1#section 2.4; Strings analysis",
+          "validation": "not_run"
+        }
+      ],
+      "behavior_rules": [
+        {
+          "id": "a606560a-2c07-4af7-a0e6-2bb67c57f58c",
+          "kind": "hash",
+          "profile": "course",
+          "source": "course:rules/proc_creation_sample_4_sha256.yml",
+          "validation": "synthetic_controls_passed"
+        },
+        {
+          "id": "01a291aa-e155-4116-98f5-f3832a357634",
+          "kind": "behavior",
+          "profile": "course",
+          "source": "course:rules/file_event_yhzll_syste2.yml",
+          "validation": "synthetic_controls_passed"
+        },
+        {
+          "id": "aabd062d-4424-4617-9889-48ab9d343c7e",
+          "kind": "behavior",
+          "profile": "course",
+          "source": "course:rules/registry_set_yhzll_syste2_run.yml",
+          "validation": "synthetic_controls_passed"
+        },
+        {
+          "id": "4e400e54-1f5e-4bd3-b923-fde1869e3fb6",
+          "kind": "shared_behavior",
+          "profile": "course",
+          "source": "course:rules/proc_creation_shared_forced_taskkill.yml",
+          "validation": "synthetic_controls_passed"
+        }
+      ],
+      "actual_static_result": null,
+      "actual_behavior_result": null,
+      "real_validation": "missing_input",
+      "gaps": [
+        "original file and verified identity",
+        "real log",
+        "new scan"
+      ]
+    },
+    {
+      "sample_id": "5-BossDaMajor",
+      "source": "historical extra report screenshot",
+      "sha256": "730a41a7656f606a22e9f0d68782612d6e00ab8cfe1260160b9e0b00bc2e442a",
+      "sha256_basis": "evidence/hash_paragraph_572.png",
+      "size_bytes": null,
+      "identity_verified": false,
+      "relation": null,
+      "log_identity": null,
+      "static_rules": [
+        {
+          "id": "Course_Identity_Extra5",
+          "kind": "exact_identity",
+          "profile": "course",
+          "source": "course:sigma_lab/evidence/hash_paragraph_572.png",
+          "validation": "not_run"
+        },
+        {
+          "id": "Course_Feature_Extra5",
+          "kind": "sample_feature",
+          "profile": "report_candidates",
+          "source": "course:uploaded/lab1#section 2.5; Strings analysis",
+          "validation": "not_run"
+        }
+      ],
+      "behavior_rules": [
+        {
+          "id": "48b4e5eb-60fe-4be9-a4d4-c49db138b220",
+          "kind": "hash",
+          "profile": "course",
+          "source": "course:rules/proc_creation_sample_5_sha256.yml",
+          "validation": "synthetic_controls_passed"
+        },
+        {
+          "id": "1ebe8559-67cf-4d82-8894-5fddb8327972",
+          "kind": "behavior",
+          "profile": "course",
+          "source": "course:rules/file_event_bossdamajor_components.yml",
+          "validation": "synthetic_controls_passed"
+        },
+        {
+          "id": "52bc8c94-2d72-4f9f-a653-15588ed30913",
+          "kind": "behavior",
+          "profile": "course",
+          "source": "course:rules/registry_set_bossdamajor_winlogon_shell.yml",
+          "validation": "synthetic_controls_passed"
+        },
+        {
+          "id": "2d09b377-1f1f-4e2f-86f5-5f5d973a749c",
+          "kind": "shared_behavior",
+          "profile": "course",
+          "source": "course:rules/registry_set_shared_restrictive_policies.yml",
+          "validation": "synthetic_controls_passed"
+        },
+        {
+          "id": "4e400e54-1f5e-4bd3-b923-fde1869e3fb6",
+          "kind": "shared_behavior",
+          "profile": "course",
+          "source": "course:rules/proc_creation_shared_forced_taskkill.yml",
+          "validation": "synthetic_controls_passed"
+        },
+        {
+          "id": "ce56ac75-9f95-44ec-a916-8316c9291ac0",
+          "kind": "behavior",
+          "profile": "course",
+          "source": "course:rules/proc_creation_bug32_bossdamajor_scripts.yml",
+          "validation": "synthetic_controls_passed"
+        }
+      ],
+      "actual_static_result": null,
+      "actual_behavior_result": null,
+      "real_validation": "missing_input",
+      "gaps": [
+        "original file and verified identity",
+        "real log",
+        "new scan"
+      ]
+    }
+  ],
+  "virusshare": {
+    "unique_acquired": 0,
+    "unique_scanned": 0,
+    "target": 1000,
+    "status": "missing_input"
+  },
+  "benign": {
+    "unique_acquired": 10,
+    "unique_scanned": 10,
+    "target": 1000,
+    "status": "narrow_signed_Windows_pilot",
+    "independent_evaluation": false,
+    "representative_diversity": false,
+    "evidence": "quality/evidence/next_stage/benign_pilot/audit.json"
+  },
+  "types": [
+    {
+      "type": "ransomware",
+      "real_verified": 0,
+      "status": "missing_input"
+    },
+    {
+      "type": "backdoor",
+      "real_verified": 0,
+      "status": "missing_input"
+    },
+    {
+      "type": "trojan",
+      "real_verified": 0,
+      "status": "missing_input"
+    },
+    {
+      "type": "infostealer",
+      "real_verified": 0,
+      "status": "missing_input"
+    },
+    {
+      "type": "downloader",
+      "real_verified": 0,
+      "status": "missing_input"
+    },
+    {
+      "type": "rat",
+      "real_verified": 0,
+      "status": "missing_input"
+    },
+    {
+      "type": "worm",
+      "real_verified": 0,
+      "status": "missing_input"
+    },
+    {
+      "type": "miner",
+      "real_verified": 0,
+      "status": "missing_input"
+    }
+  ],
+  "input_features": [
+    {
+      "feature": "PE32",
+      "status": "not_validated"
+    },
+    {
+      "feature": "PE32+",
+      "status": "not_validated"
+    },
+    {
+      "feature": "EXE",
+      "status": "not_validated"
+    },
+    {
+      "feature": "DLL",
+      "status": "not_validated"
+    },
+    {
+      "feature": ".NET",
+      "status": "not_validated"
+    },
+    {
+      "feature": "packed",
+      "status": "not_validated"
+    },
+    {
+      "feature": "obfuscated",
+      "status": "not_validated"
+    },
+    {
+      "feature": "large_resource",
+      "status": "not_validated"
+    },
+    {
+      "feature": "large_file",
+      "status": "not_validated"
+    }
+  ],
+  "layers": [
+    {
+      "layer": "file",
+      "status": "compiled_and_harmless_tested; real_course_validation_pending"
+    },
+    {
+      "layer": "process",
+      "status": "synthetic_validated"
+    },
+    {
+      "layer": "file_create",
+      "status": "synthetic_validated"
+    },
+    {
+      "layer": "registry_set",
+      "status": "synthetic_validated"
+    },
+    {
+      "layer": "DNS",
+      "status": "synthetic_selector_controls_passed"
+    },
+    {
+      "layer": "network",
+      "status": "parsed_only"
+    },
+    {
+      "layer": "script",
+      "status": "not_supported"
+    },
+    {
+      "layer": "module_load",
+      "status": "synthetic_identity_selector_validated; sensor_event_7_configuration_not_verified"
+    }
+  ],
+  "coverage_audit": "quality/evidence/compatibility/20261202/coverage_audit.json",
+  "coverage_audit_history": "quality/evidence/admission_review/coverage_audit.json",
+  "baseline_before_compatibility": "ea66a72b13d1ebb40fb986e8d398dbdb9c80708f",
+  "compatibility_20261202": {
+    "date": "2026-12-02",
+    "branch": "codex/compat-upstream-20261202",
+    "upstream": "49fb037e35026583777ae8f654bf28a623e1d886",
+    "previous_upstream": "ea66a72b13d1ebb40fb986e8d398dbdb9c80708f",
+    "previous_source_sha256": "889dff5742ac016b4415ac864e50e4592619e792bdc487e8981dc9609766a057",
+    "full_backend": {
+      "passed": 590,
+      "skipped": 2,
+      "warnings": 1,
+      "elapsed_seconds": 57.45,
+      "exit": 0
+    },
+    "audit_unittest": {
+      "passed": 66,
+      "elapsed_seconds": 10.303,
+      "exit": 0
+    },
+    "upstream_baseline": {
+      "passed": 64,
+      "elapsed_seconds": 19.87,
+      "exit": 0
+    },
+    "frontend": {
+      "next": "16.4.6",
+      "typecheck_exit": 0,
+      "build_exit": 0,
+      "static_pages": 10,
+      "lock_changed_from_previous": false
+    },
+    "sigma_profiles": {
+      "public": 14,
+      "course": 29,
+      "report_candidates": 41
+    },
+    "sigma_public_provenance": {
+      "upstream_external": 2,
+      "upstream_project": 12
+    },
+    "yara_profiles": {
+      "public": 246,
+      "course": 256,
+      "report_candidates": 266
+    },
+    "new_real_sample_scans": 0,
+    "new_real_logs_scanned": 0,
+    "quarantine_candidates_activated": 0,
+    "merge_to_main": false,
+    "push": false,
+    "final_course_acceptance": false,
+    "conflict_files": [
+      "backend/aegisav/behavior.py",
+      "frontend/src/components/behavior-workspace.tsx",
+      "frontend/src/lib/behavior.ts"
+    ],
+    "first_regression_failure": "New DNS positive fixture used a non-matching Image. Corrected to the existing report-supported Lab03-01.exe image; assertions retained. First run 586 passed/1 failed/2 skipped. Final complete run 590 passed/2 skipped includes three additional API profile tests."
+  },
+  "coverage_audit_before_compatibility": "quality/evidence/admission_review/local/coverage_audit.json"
+}
