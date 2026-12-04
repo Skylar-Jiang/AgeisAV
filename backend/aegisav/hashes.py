@@ -50,39 +50,72 @@ class HashDatabase:
         return cls.from_records(records)
 
 
-def compute_fuzzy(data: bytes, ssdeep_hash=None) -> dict[str, str | None]:
+def _compute_fuzzy_details(data: bytes, ssdeep_hash=None):
+    hashes = {"tlsh": None, "ssdeep": None}
+    errors = {}
     try:
-        # The binding converts an update buffer into a native integer sequence.
-        # Bound conversion memory for large PEs in the restricted analysis worker.
+        # Bound native conversion memory for each update.
         hasher = tlsh.Tlsh()
         for offset in range(0, len(data), 1024 * 1024):
             hasher.update(data[offset:offset + 1024 * 1024])
         hasher.final()
-        tlsh_hash = hasher.hexdigest(ver=1)
+        hashes["tlsh"] = hasher.hexdigest(ver=1)
     except AssertionError:
-        tlsh_hash = None
-    return {"tlsh": tlsh_hash, "ssdeep": (ssdeep_hash or ppdeep.hash)(data) or None}
+        # Short/low entropy inputs may legitimately have no TLSH.
+        pass
+    except Exception as exc:
+        errors["tlsh"] = type(exc).__name__
+    try:
+        hashes["ssdeep"] = (ssdeep_hash or ppdeep.hash)(data) or None
+    except Exception as exc:
+        errors["ssdeep"] = type(exc).__name__
+    return hashes, errors
 
 
-def hash_scan(data: bytes, database: HashDatabase, digest: str | None = None, ssdeep_hash=None) -> dict:
+def compute_fuzzy(data: bytes, ssdeep_hash=None) -> dict[str, str | None]:
+    return _compute_fuzzy_details(data, ssdeep_hash)[0]
+
+
+def hash_scan(data: bytes, database: HashDatabase, digest: str | None = None, ssdeep_hash=None, *, max_fuzzy_bytes=16 * 1024**2) -> dict:
     exact_started = time.perf_counter()
     digest = digest or hashlib.sha256(data).hexdigest()
     found = database.by_sha.get(digest)
     exact_ms = (time.perf_counter() - exact_started) * 1000
     fuzzy_started = time.perf_counter()
-    fuzzy = compute_fuzzy(data, ssdeep_hash)
     candidates = []
-    for record in database.fuzzy_records:
-        if record["sha256"] == digest:
-            continue
-        if fuzzy["tlsh"] and record.get("tlsh"):
-            distance = tlsh.diff(fuzzy["tlsh"], record["tlsh"])
-            if distance <= 40:
-                candidates.append({"sha256": record["sha256"], "source": record["source"], "method": "tlsh", "distance": distance})
-        if fuzzy["ssdeep"] and record.get("ssdeep"):
-            similarity = ppdeep.compare(fuzzy["ssdeep"], record["ssdeep"])
-            if similarity >= 80:
-                candidates.append({"sha256": record["sha256"], "source": record["source"], "method": "ssdeep", "similarity": similarity})
+    fuzzy = {"tlsh": None, "ssdeep": None}
+    errors = {}
+    reason = None
+    status = "no_match"
+    if len(data) > max_fuzzy_bytes:
+        status, reason = "not_applicable", "fuzzy_byte_budget"
+    else:
+        fuzzy, errors = _compute_fuzzy_details(data, ssdeep_hash)
+        for record in database.fuzzy_records:
+            if record["sha256"] == digest:
+                continue
+            if fuzzy["tlsh"] and record.get("tlsh"):
+                try:
+                    distance = tlsh.diff(fuzzy["tlsh"], record["tlsh"])
+                    if distance <= 40:
+                        candidates.append({"sha256": record["sha256"], "source": record["source"], "method": "tlsh", "distance": distance})
+                except Exception as exc:
+                    errors["tlsh_compare"] = type(exc).__name__
+            if fuzzy["ssdeep"] and record.get("ssdeep"):
+                try:
+                    similarity = ppdeep.compare(fuzzy["ssdeep"], record["ssdeep"])
+                    if similarity >= 80:
+                        candidates.append({"sha256": record["sha256"], "source": record["source"], "method": "ssdeep", "similarity": similarity})
+                except Exception as exc:
+                    errors["ssdeep_compare"] = type(exc).__name__
+        if candidates:
+            status = "matched"
+        elif errors:
+            status = "partial" if any(fuzzy.values()) else "error"
+        elif not any(fuzzy.values()):
+            status, reason = "not_applicable", "no_usable_fuzzy_digest"
+        if errors:
+            reason = "fuzzy_algorithm_error"
     return {
         "sha256": digest,
         "exact": {
@@ -90,6 +123,6 @@ def hash_scan(data: bytes, database: HashDatabase, digest: str | None = None, ss
             "evidence": [found] if found else [],
             "elapsed_ms": exact_ms,
         },
-        "fuzzy": {"status": "matched" if candidates else "no_match", "evidence": candidates,
+        "fuzzy": {"status": status, "reason": reason, "algorithm_errors": errors, "evidence": candidates,
                   "hashes": fuzzy, "elapsed_ms": (time.perf_counter() - fuzzy_started) * 1000},
     }

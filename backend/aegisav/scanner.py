@@ -9,10 +9,13 @@ from threading import Lock
 
 from .hashes import HashDatabase, hash_scan
 from .pe import validate_pe
+from .file_features import inspect_file, FEATURE_VERSION
+from .archive_view import inspect_archive
 
 # Installed package versions cannot change inside a running process.
 FUZZY_VERSION = f"tlsh-python/{version('tlsh-python')} ppdeep/{version('ppdeep')}"
-CACHEABLE = {"matched", "no_match"}
+CACHEABLE = {"matched", "no_match", "not_applicable"}
+SCAN_POLICY_VERSION = "all-readable-bytes-v2"
 
 
 def engine_result(name, status, *, engine_version, artifact_version=None, elapsed_ms=0.0,
@@ -47,13 +50,14 @@ class StaticScanner:
         self.fuzzy_version = FUZZY_VERSION + (" " + ssdeep_backend.engine_version if ssdeep_backend is not None else "")
 
     def _artifacts(self):
-        return (self.database_version, getattr(self.yara_engine, "artifact_version", None),
+        return (SCAN_POLICY_VERSION, FEATURE_VERSION, self.fuzzy_version,
+                self.database_version, getattr(self.yara_engine, "artifact_version", None),
                 getattr(self.clamav_engine, "artifact_version", None),
                 getattr(self.ml_engine, "artifact_version", None),
                 getattr(self.ssdeep_backend, "engine_version", None))
 
     def scan(self, data: bytes) -> dict:
-        validate_pe(data)
+        analysis = inspect_file(data, validate_pe)
         started = time.perf_counter()
         clamav_ready = self.clamav_engine is None or probe(self.clamav_engine)
         clamav_probe_ms = (time.perf_counter() - started) * 1000
@@ -65,7 +69,7 @@ class StaticScanner:
         # The cache key includes every artifact version, so a rule/model change never reuses old reports.
         key = (digest, self._artifacts())
         # A miss cannot reuse stale evidence, so only probe the ML assets when a cached report could be returned.
-        if clamav_ready and key in self.cache and probe(self.ml_engine):
+        if clamav_ready and key in self.cache and (not analysis["pe_valid"] or probe(self.ml_engine)):
             with self.cache_lock:
                 cached = self.cache.get(key)
                 if cached is not None:
@@ -82,12 +86,12 @@ class StaticScanner:
         overlap_hashes = len(data) >= 1024**2
         hashes = None if overlap_hashes else hash_scan(*hash_args)
         configured = [("yara_x", self.yara_engine), ("clamav", self.clamav_engine)]
-        if self.ml_engine is not None:
+        if self.ml_engine is not None and analysis["pe_valid"] and len(data) <= 16 * 1024**2:
             configured.append(("lightgbm", self.ml_engine))
 
         with ThreadPoolExecutor(max_workers=4 if overlap_hashes else 3) as pool:
             hash_future = pool.submit(hash_scan, *hash_args) if overlap_hashes else None
-            futures = {name: pool.submit(self._run_engine, name, engine, data)
+            futures = {name: pool.submit(self._run_engine, name, engine, data, analysis)
                        for name, engine in configured
                        if engine is not None and (name != "clamav" or clamav_ready)}
             if hash_future is not None:
@@ -101,6 +105,7 @@ class StaticScanner:
                 "fuzzy": engine_result(
                     "fuzzy", fuzzy["status"], engine_version=self.fuzzy_version, artifact_version=self.database_version,
                     elapsed_ms=round(fuzzy["elapsed_ms"], 6), evidence=fuzzy["evidence"], hashes=fuzzy["hashes"],
+                    reason=fuzzy.get("reason"), algorithm_errors=fuzzy.get("algorithm_errors", {}),
                     risk_signal="suspicious" if fuzzy["evidence"] else None),
             }
             for name, engine in configured:
@@ -114,19 +119,56 @@ class StaticScanner:
             for name, future in futures.items():
                 engines[name] = future.result()
 
+        if "lightgbm" not in engines:
+            if not analysis["pe_valid"] or len(data) > 16 * 1024**2:
+                engines["lightgbm"] = engine_result(
+                    "lightgbm", "not_applicable", engine_version="LightGBM/4.6.0 EMBER2024/v3",
+                    artifact_version=getattr(self.ml_engine, "artifact_version", None),
+                    reason="model_input_byte_budget" if len(data) > 16 * 1024**2 and data.startswith(b"MZ") else "non_validated_pe")
+            else:
+                engines["lightgbm"] = engine_result("lightgbm", "unavailable", engine_version="unavailable",
+                                                     reason="model_not_configured")
+        # Review-only observations are not folded into the calibrated engine verdict.
+        # A raw token or a document form is not independent proof of maliciousness.
         report = {"sha256": digest, "size_bytes": len(data), "verdict": self._verdict(engines, exact),
-                  "engines": engines, "cached": False}
+                  "engines": engines, "cached": False, "file_analysis": analysis,
+                  "review_required": bool(analysis["review_signals"]),
+                  "scan_policy_version": SCAN_POLICY_VERSION}
+        incomplete = [name for name, item in engines.items()
+                      if item["status"] not in CACHEABLE or item.get("algorithm_errors")
+                      or item.get("reason") in {"fuzzy_byte_budget", "model_input_byte_budget", "generic_rules_not_enabled"}]
+        report["scan_coverage"] = {"byte_engines": "incomplete" if incomplete else "complete_applicable",
+                                   "incomplete_engines": incomplete,
+                                   "container_members": "not_scanned" if analysis["file_type"] in {"zip", "7z", "rar", "tar", "gzip"} else "not_applicable"}
         report["fusion"] = {"policy_id": "evidence-or-v1",
                             "positive_engines": [name for name, item in engines.items() if item.get("risk_signal")],
+                            "review_signals": analysis["review_signals"],
                             "abstained_engines": [name for name, item in engines.items()
-                                                  if item["status"] not in {"matched", "no_match", "not_applicable"}],
+                                                  if item["status"] not in {"matched", "no_match", "not_applicable"}
+                                                  or item.get("algorithm_errors")],
                             "ml_score_calibrated_probability": False,
                             "deployment_fpr_guaranteed": False}
-        if clamav_ready and {item["status"] for item in engines.values()} <= CACHEABLE:
+        # Optional unconfigured ML has a stable explicit unavailable status; configured
+        # unavailable or failed engines are never cached as complete.
+        cache_statuses = {item["status"] for name, item in engines.items()
+                          if not (name == "lightgbm" and self.ml_engine is None)}
+        if (clamav_ready and cache_statuses <= CACHEABLE and self.cache_capacity > 0
+                and not fuzzy.get("algorithm_errors") and fuzzy.get("reason") != "fuzzy_byte_budget"):
             with self.cache_lock:
                 self.cache[key] = copy.deepcopy(report)
                 if len(self.cache) > self.cache_capacity:
                     self.cache.popitem(last=False)
+        return report
+
+    def scan_tree(self, data: bytes) -> dict:
+        """Interactive/API scan of root bytes plus bounded readable archive members."""
+        report = self.scan(data)
+        tree = inspect_archive(data, self.scan)
+        if tree["status"] != "not_applicable":
+            report["archive_coverage"] = tree
+            report["scan_coverage"]["container_members"] = tree["status"]
+            report["review_required"] = bool(report["review_required"] or tree["child_alert_count"]
+                                             or tree["child_review_count"])
         return report
 
     @staticmethod
@@ -141,9 +183,11 @@ class StaticScanner:
         return "undetermined"
 
     @staticmethod
-    def _run_engine(name, engine, data):
+    def _run_engine(name, engine, data, analysis=None):
         started = time.perf_counter()
         try:
+            if name == "yara_x" and hasattr(engine, "scan_typed") and analysis is not None:
+                return engine.scan_typed(data, analysis)
             return engine.scan(data)
         except Exception:
             return engine_result(name, "error", engine_version="unknown",
@@ -156,7 +200,7 @@ class StaticScanner:
         for index, digest in enumerate(digests):
             first_index.setdefault(digest, index)
         with ThreadPoolExecutor(max_workers=self.max_workers) as pool:
-            futures = {index: pool.submit(self.scan, files[index]) for index in first_index.values()}
+            futures = {index: pool.submit(self.scan_tree, files[index]) for index in first_index.values()}
             unique = {index: future.result() for index, future in futures.items()}
         results = []
         for digest in digests:

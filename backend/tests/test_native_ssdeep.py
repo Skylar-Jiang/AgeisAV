@@ -1,6 +1,7 @@
 import hashlib
 import json
 import struct
+import sys
 
 import pytest
 
@@ -54,6 +55,24 @@ def test_backend_selection_requires_explicit_supported_mode(monkeypatch, tmp_pat
     monkeypatch.setenv('AEGISAV_SSDEEP_BACKEND', 'native')
     with pytest.raises(NativeBackendError):
         select_backend(tmp_path)
+
+
+@pytest.mark.skipif(sys.platform != 'linux', reason='Linux native candidate')
+def test_linux_native_rejects_untrusted_library_directory(monkeypatch, tmp_path):
+    from aegisav import native_ssdeep
+
+    data = bytearray(64)
+    data[:7] = b'\x7fELF\x02\x01\x01'
+    struct.pack_into('<HH', data, 16, 3, 62)
+    (tmp_path / 'aegisav_ssdeep.so').write_bytes(data)
+    (tmp_path / 'manifest.json').write_text(json.dumps({'schema': 1, 'abi': 1,
+        'file': 'aegisav_ssdeep.so', 'sha256': hashlib.sha256(data).hexdigest()}))
+    tmp_path.chmod(0o777)
+    monkeypatch.setattr(native_ssdeep.os, 'geteuid', lambda: 1000)
+    monkeypatch.setattr(native_ssdeep.ctypes, 'CDLL', lambda *args, **kwargs: pytest.fail('Unsafe native load'))
+
+    with pytest.raises(native_ssdeep.NativeBackendError, match='containment'):
+        native_ssdeep.NativeSSDeep(tmp_path).hash(b'inert bytes')
 
 
 @pytest.mark.skipif(__import__('os').name != 'nt', reason='Windows native candidate')

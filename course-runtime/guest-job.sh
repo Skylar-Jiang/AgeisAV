@@ -1,0 +1,150 @@
+#!/bin/bash
+set -euo pipefail
+umask 077
+work=/home/malware/aegis-course-run
+stage=/mnt/aegisav-course-stage
+python=/opt/aegisav-course/.venv/bin/python
+run_limited() {
+    local credential=$1
+    shift
+    printf '%s\n' "$credential" | sudo -S -- systemd-run --quiet --uid=malware \
+        --property=CPUQuota=30% --property=CPUWeight=25 --property=IOWeight=25 \
+        --property=Nice=10 --property=IOSchedulingClass=idle --property=MemoryMax=3G \
+        --property=NoNewPrivileges=yes --property=PrivateDevices=yes --property=ProtectSystem=strict \
+        --property=ReadWritePaths="$work/results" --property=UMask=0077 \
+        --setenv=OMP_NUM_THREADS=1 --setenv=OPENBLAS_NUM_THREADS=1 "$@"
+}
+
+operation=$1
+shift
+case "$operation" in
+    control)
+        exec >"$work/control.log" 2>&1
+        printf '%s\n' "$1" >"$work/archive-password"
+        "$python" - "$work" <<'PY'
+import io
+from pathlib import Path
+import sys
+import zipfile
+
+root = Path(sys.argv[1])
+nested = io.BytesIO()
+with zipfile.ZipFile(nested, 'w', zipfile.ZIP_DEFLATED) as inner:
+    inner.writestr('plain.sh', '# benign control; static bytes only\n')
+with zipfile.ZipFile(root / 'benign-control.zip', 'w', zipfile.ZIP_DEFLATED) as package:
+    package.writestr('readme.txt', 'AegisAV benign course pipeline control')
+    package.writestr('nested.zip', nested.getvalue())
+    pe = Path.home() / 'aegisav-results/synthetic-control.exe'
+    if pe.is_file():
+        package.write(pe, 'synthetic-control.exe')
+PY
+        control_dir=$(mktemp -d "$work/results/control-XXXXXXXX")
+        "$python" -B "$work/scan.py" "$work/benign-control.zip" "$control_dir/report" "$work/archive-password"
+        cp -- "$control_dir/report/status.json" "$work/control-status.json"
+        ;;
+    control-unit)
+        exec >"$work/control-unit.log" 2>&1
+        control_dir=$(mktemp -d "$work/results/capped-control-XXXXXXXX")
+        run_limited "$1" --wait --collect --unit=aegisav-course-control "$python" -B "$work/scan.py" \
+            "$work/benign-control.zip" "$control_dir/report" "$work/archive-password"
+        cat "$control_dir/report/status.json"
+        ;;
+    launch|resume)
+        archive=$1
+        expected=$2
+        exec >"$work/launch-$archive.log" 2>&1
+        trap 'printf "Guest launch command failed at line %s\n" "$LINENO"' ERR
+        source="$stage/inbox/$archive.zip"
+        [[ $archive =~ ^Malware(2023|2024|2025_[12])$ ]]
+        if [[ ${4-} == optical ]]; then
+            media=/mnt/aegisav-course-media
+            [[ $(findmnt --mountpoint "$media" -n -o FSTYPE) == udf ]]
+            [[ ,$(findmnt --mountpoint "$media" -n -o OPTIONS), == *,ro,* ]]
+            source="$media/$archive.zip"
+        else
+            [[ $(findmnt --mountpoint "$stage" -n -o LABEL) == AEGISSTAGE ]]
+        fi
+        [[ $(stat -c %s -- "$source") == "$expected" ]]
+        [[ ! -L $source ]]
+        /usr/local/bin/aegisav-isolation-check
+        scanner="$work/scan.py"
+        expected_args=()
+        native_env=()
+        if [[ -n ${5-} ]]; then
+            [[ $5 =~ ^[0-9a-f]{64}$ ]]
+            scanner=/opt/aegisav-course-run/scan.py
+            expected_args=("$5")
+            if [[ -r /opt/aegisav-course/native/manifest.json ]]; then
+                native_env=(--setenv=AEGISAV_SSDEEP_BACKEND=native)
+                printf 'Native SSDeep manifest: '
+                cat /opt/aegisav-course/native/manifest.json
+            fi
+        fi
+        if [[ $operation == resume ]]; then
+            [[ $archive == Malware2023 && ${#native_env[@]} == 1 && -n ${5-} ]]
+            result="$work/results/$archive"
+            [[ -f "$result/members.jsonl" ]]
+            "$python" - "$result/status.json" "$5" <<'PY'
+import json
+from pathlib import Path
+import sys
+
+state = json.loads(Path(sys.argv[1]).read_text())
+assert state['state'] in {'scanning', 'failed'} and state['archive_sha256'] == sys.argv[2]
+PY
+            unit="aegisav-course-$archive.service"
+            service_state=$(systemctl show "$unit" -P ActiveState)
+            case "$service_state" in
+                active) printf '%s\n' "$3" | sudo -S -- systemctl stop "$unit" ;;
+                failed) printf '%s\n' "$3" | sudo -S -- systemctl reset-failed "$unit" ;;
+                inactive) ;;
+                *) exit 2 ;;
+            esac
+            checkpoint="$(mktemp -d "$work/results/checkpoint-$archive-XXXXXXXX")/report"
+            mv -T -- "$result" "$checkpoint"
+            printf 'Saved checkpoint: %s\n' "$checkpoint"
+            expected_args+=("$checkpoint")
+        fi
+        [[ ! -e "$work/results/$archive" ]]
+        run_limited "$3" --unit="aegisav-course-$archive" "${native_env[@]}" \
+            "$python" -B "$scanner" "$source" "$work/results/$archive" "$work/archive-password" "${expected_args[@]}"
+        ;;
+    state)
+        systemctl show "aegisav-course-$1.service" -P ActiveState >"$work/service-state.txt"
+        ;;
+    prepare-retry)
+        archive=$1
+        [[ $archive =~ ^Malware(2023|2024|2025_[12])$ ]]
+        service_state=$(systemctl show "aegisav-course-$archive.service" -P ActiveState || true)
+        [[ $service_state == inactive || $service_state == failed ]]
+        result="$work/results/$archive"
+        if [[ -e $result ]]; then
+            "$python" - "$result/status.json" <<'PY'
+import json
+from pathlib import Path
+import sys
+
+path = Path(sys.argv[1])
+if path.is_file() and json.loads(path.read_text()).get('state') == 'finished':
+    raise SystemExit('Refusing to move an already completed report')
+PY
+            mv -- "$result" "$(mktemp -d "$work/results/interrupted-$archive-XXXXXXXX")/report"
+        fi
+        ;;
+    reset-input|append-input)
+        [[ $1 =~ ^Malware(2023|2024|2025_[12])$ ]]
+        [[ $(findmnt --mountpoint "$stage" -n -o LABEL) == AEGISSTAGE ]]
+        source="$stage/inbox/$1.zip"
+        [[ ! -L $source ]]
+        if [[ $operation == reset-input ]]; then
+            : >"$source"
+        else
+            part="$stage/inbox/$1.chunk"
+            [[ ! -L $part && $(stat -c %s -- "$part") == "$3" ]]
+            [[ $(stat -c %s -- "$source") == "$2" ]]
+            cat -- "$part" >>"$source"
+            rm -- "$part"
+        fi
+        ;;
+    *) exit 2 ;;
+esac

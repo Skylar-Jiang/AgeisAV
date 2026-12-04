@@ -1,5 +1,7 @@
 export type EngineResult = { engine_id: string; engine_version: string; artifact_version: string | null; status: string; elapsed_ms: number; evidence: unknown[]; risk_signal?: string | null; score?: number | null; threshold?: number | null; profile?: string; model_id?: string; pe_scope?: string };
-export type ScanReport = { sha256: string; size_bytes: number; verdict: string; cached: boolean; engines: Record<string, EngineResult>; fusion?: { policy_id: string; positive_engines?: string[]; abstained_engines: string[] } };
+export type FileAnalysis = { version: string; file_type: string; recognition: string; pe_valid: boolean; scope: string; inspected_bytes: number; observations: unknown[]; review_signals: string[]; limitations: string[] };
+export type ArchiveCoverage = { status: string; format: string; visited_entries: number; expanded_bytes: number; child_alert_count: number; child_review_count: number; members: { path: string; sha256: string; size_bytes: number; file_type: string; verdict: string; review_signals: string[]; engines: Record<string, { status: string; evidence: string[]; reason?: string | null }> }[]; gaps: { path: string; reason: string }[] };
+export type ScanReport = { archive_coverage?: ArchiveCoverage; scan_coverage?: { byte_engines: string; incomplete_engines: string[]; container_members: string }; file_analysis?: FileAnalysis; review_required?: boolean; scan_policy_version?: string; sha256: string; size_bytes: number; verdict: string; cached: boolean; engines: Record<string, EngineResult>; fusion?: { policy_id: string; positive_engines?: string[]; abstained_engines: string[] } };
 export type TaskFile = { name: string; size_bytes: number; status: string; report: ScanReport | null; error: string | null; elapsed_ms?: number; duplicate_of?: number; verdict?: string | null };
 export type ScanTask = { id: string; status: string; created_at: string; updated_at?: string; deadline_at?: string; service_release?: string | null; error?: string | null; total: number; finished: number; persistent: boolean; cancel_requested: boolean; files: TaskFile[] };
 export type TaskList = { tasks: ScanTask[]; persistent: boolean };
@@ -20,7 +22,7 @@ export const statusText: Record<string, string> = {
   completed_with_errors: '部分失败', error: '检测失败', timeout: '超时（弃权）', unavailable: '不可用（弃权）',
   not_applicable: '不适用（弃权）', no_match: '未命中', matched: '命中证据', malicious: '恶意', suspicious: '需复核',
   benign: '良性参考', undetermined: '未定', interrupted: '中断 · 需重提交', timed_out: '超时 · 无结论', failed: '失败 · 无结论',
-  ready: '就绪',
+  encrypted_content: '加密内容（覆盖不完整）', partial: '部分检测完成', ready: '就绪',
 };
 
 export type Tone = 'critical' | 'review' | 'ok' | 'info' | 'abstain';

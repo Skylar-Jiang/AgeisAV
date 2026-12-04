@@ -10,13 +10,16 @@ from aegisav.hashes import HashDatabase
 from aegisav.scanner import StaticScanner
 
 
-def test_scan_api_returns_report_and_rejects_non_pe(pe_bytes):
+def test_scan_api_returns_report_for_pe_and_non_pe(pe_bytes):
     client = TestClient(create_app(StaticScanner(HashDatabase.from_records([]))))
     report = client.post("/v1/scan", content=pe_bytes, headers={"content-type": "application/octet-stream"})
     assert report.status_code == 200
     assert report.json()["sha256"]
     assert report.json()["verdict"] == "undetermined"
-    assert client.post("/v1/scan", content=b"hello").status_code == 422
+    text = client.post("/v1/scan", content=b"hello")
+    assert text.status_code == 200
+    assert text.json()["file_analysis"]["file_type"] == "text"
+    assert text.json()["engines"]["lightgbm"]["status"] == "not_applicable"
 
 
 def test_scan_api_rejects_oversized_body(pe_bytes):

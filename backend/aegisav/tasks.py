@@ -131,7 +131,7 @@ class ScanTasks:
                             result['report'] = self.runner.scan(data, self.signals[identity],
                                                                min(deadline,time.monotonic()+self.file_timeout))
                         else:
-                            result['report'] = self.scanner.scan(data)
+                            result['report'] = (getattr(self.scanner, 'scan_tree', None) or self.scanner.scan)(data)
                         seen[digest] = index
                 except ScanStopped as error:
                     result.update(status=error.status,error='scan_process_'+error.status)

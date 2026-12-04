@@ -176,7 +176,7 @@ def create_app(scanner: StaticScanner, max_file_bytes: int = 16 * 1024 * 1024, r
         profile=manifest.get('models',{}).get('general' if getattr(model,'profile',None)=='general' else 'win64',{})
         metadata=getattr(getattr(scanner,'yara_engine',None),'metadata',{})
         return {'service_release': release_id, 'fusion_policy': 'evidence-or-v1','engines':engines,
-                'rules':{'count':len(metadata),'entries':[{key:row.get(key) for key in ('rule_id','version','source','scope','confidence')} for row in metadata.values()]},
+                'rules':{'count':len(metadata),'generic_candidate_state':getattr(getattr(scanner,'yara_engine',None),'generic_state',None),'entries':[{key:row.get(key) for key in ('rule_id','version','source','scope','confidence')} for row in metadata.values()]},
                 'hash_reference_count':len(getattr(getattr(scanner,'database',None),'records',[])),
                 'task_limits':{'max_file_bytes':max_file_bytes,'max_files':MAX_FILES,'max_task_bytes':MAX_TASK_BYTES,
                                'max_pending':tasks.max_pending,'max_reserved_bytes':tasks.max_bytes,'workers':1,'persistent':tasks.persistent,

@@ -199,3 +199,11 @@ def test_scanner_reprobes_outages_and_versions_before_reusing_complete_results(p
         finally:
             server.shutdown()
             thread.join(timeout=2)
+
+
+def test_encrypted_heuristic_does_not_count_as_detected(pe_bytes):
+    port, _, thread = fake_clamd(b"stream: Heuristics.Encrypted.Zip FOUND\0")
+    result = ClamAVEngine(port=port).scan(pe_bytes)
+    thread.join(timeout=2)
+    assert result["status"] == "encrypted_content"
+    assert result["risk_signal"] is None

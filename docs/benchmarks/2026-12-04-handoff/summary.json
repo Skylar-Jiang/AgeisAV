@@ -1,0 +1,188 @@
+{
+  "archive": "Malware2023",
+  "archive_walk_completed": true,
+  "coverage_review_complete": false,
+  "remaining_archives": [
+    "Malware2024",
+    "Malware2025_1",
+    "Malware2025_2"
+  ],
+  "source_report_integrity_verified": true,
+  "source_report_sha256": "de19fc6aeba72db303d5b821ecd81ff139a4c974b2087517e4d6bd976a219f9f",
+  "counts": {
+    "resumed_member": 850554,
+    "clamav_matched": 52486,
+    "aegisav_non_pe": 1031652,
+    "any_engine_match": 52487,
+    "member_processed": 1057922,
+    "clamav_no_match": 1005356,
+    "aegisav_scanned": 25851,
+    "aegisav_invalid_pe": 358,
+    "aegisav_size_limit": 61,
+    "clamav_timeout": 80,
+    "member_read_error": 96,
+    "archive_error": 22,
+    "skipped_size_limit": 2
+  },
+  "fresh_processed": 207368,
+  "coverage_gaps": 200,
+  "issues_by_reason": {
+    "clamav_scan_timeout": 80,
+    "password_rejected": 13,
+    "unrecognized_archive_format": 16,
+    "damaged_zip_archive": 6,
+    "over_64_mib_member_limit": 2,
+    "zip_compressed_size_mismatch": 81,
+    "zip_decompression_failed": 2
+  },
+  "engines": {
+    "clamav": "ClamAV 1.5.5",
+    "clamav_database": "28199",
+    "fuzzy_engine": "tlsh-python/0.1.0 ppdeep/20260221 native-ssdeep/abi1+fbdfe86f2e0510ce"
+  },
+  "limits_bytes": {
+    "zip_member": 67108864,
+    "aegisav_pe": 16777216
+  },
+  "observed_engine_statuses": {
+    "clamav": {
+      "matched": 52486,
+      "no_match": 1005356,
+      "timeout": 80
+    },
+    "yara_x": {
+      "no_match": 25849,
+      "matched": 2
+    },
+    "sha256": {
+      "no_match": 25851
+    },
+    "fuzzy": {
+      "no_match": 25851
+    },
+    "lightgbm": {
+      "unavailable": 25851
+    }
+  },
+  "top_signature_or_rule_ids": {
+    "clamav": [
+      [
+        "Pdf.Phishing.Trojan-d2568dad23a94d95-d2568dad23a94d95-10044375-0",
+        21742
+      ],
+      [
+        "Pdf.Phishing.Trojan-d2528dad23a95d95-d2528dad23a95d95-10044376-0",
+        9119
+      ],
+      [
+        "Win.Trojan.Generic-9908396-0",
+        4937
+      ],
+      [
+        "Win.Malware.Zusy-9764479-0",
+        1081
+      ],
+      [
+        "Win.Malware.Generickdz-10004857-0",
+        703
+      ],
+      [
+        "Win.Packed.Generic-9967832-0",
+        603
+      ],
+      [
+        "Win.Malware.Zusy-9957983-0",
+        602
+      ],
+      [
+        "Win.Worm.Nupik-1",
+        511
+      ],
+      [
+        "Win.Downloader.Jqxm-9876004-0",
+        402
+      ],
+      [
+        "Win.Malware.Msilkrypt-9839010-0",
+        363
+      ],
+      [
+        "Win.Malware.Genkryptik-9839711-0",
+        331
+      ],
+      [
+        "Win.Malware.Vmprotect-9878104-0",
+        244
+      ],
+      [
+        "Win.Packed.Krucky-6941986-0",
+        208
+      ],
+      [
+        "Win.Virus.Delf-9955432-0",
+        201
+      ],
+      [
+        "Win.Malware.Beebone-9762279-0",
+        193
+      ],
+      [
+        "Win.Malware.Fugrafa-9806497-0",
+        188
+      ],
+      [
+        "Win.Worm.Mydoom-7",
+        185
+      ],
+      [
+        "Win.Worm.Vindor-9886047-0",
+        184
+      ],
+      [
+        "Win.Malware.Hoax-10019944-0",
+        163
+      ],
+      [
+        "Win.Malware.Ulise-9786791-0",
+        146
+      ],
+      [
+        "Win.Malware.Fileinfector-9834127-0",
+        135
+      ],
+      [
+        "Win.Malware.Generic-9899488-0",
+        131
+      ],
+      [
+        "Win.Trojan.Finfish-9787043-0",
+        127
+      ],
+      [
+        "BC.Win.Virus.Ransom-9157.A",
+        118
+      ],
+      [
+        "Html.Trojan.Iframe-6736972-0",
+        117
+      ]
+    ],
+    "yara_x": [
+      [
+        "Redeemer_Code_h9dbed7a591",
+        1
+      ],
+      [
+        "Kovter_Code_hbb1df4ad16",
+        1
+      ]
+    ]
+  },
+  "sum_of_engine_elapsed_ms_excluding_reused_rows": {
+    "clamav": 21755534,
+    "yara_x": 67905,
+    "sha256": 5377,
+    "fuzzy": 290796,
+    "lightgbm": 6
+  }
+}

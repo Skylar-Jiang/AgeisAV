@@ -62,7 +62,12 @@ class ClamAVEngine:
                 elif response.endswith(b"\0") and message.startswith("stream: ") and message.endswith(" FOUND"):
                     signature = message[len("stream: "):-len(" FOUND")]
                     evidence = [{"signature": signature}]
-                    status = "error" if signature.startswith("Heuristics.Limits.Exceeded") else "matched"
+                    if signature.startswith("Heuristics.Limits.Exceeded"):
+                        status = "error"
+                    elif signature.startswith("Heuristics.Encrypted."):
+                        status = "encrypted_content"
+                    else:
+                        status = "matched"
         except (ConnectionRefusedError, ConnectionResetError, OSError) as exc:
             status = "timeout" if isinstance(exc, TimeoutError) else "unavailable"
         return {

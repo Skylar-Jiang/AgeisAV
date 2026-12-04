@@ -13,7 +13,7 @@ def main():
     if len(data)>16*1024**2:
         raise ValueError('File too large')
     try:
-        message = {'report':build_scanner().scan(data)}
+        message = {'report':build_scanner().scan_tree(data)}
     except ValueError as error:
         message = {'invalid':str(error)[:200]}
     raw = json.dumps(message,ensure_ascii=False).encode('utf-8')

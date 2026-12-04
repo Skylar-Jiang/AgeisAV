@@ -68,7 +68,7 @@ export function ReportDetail() {
 
         <section className="card">
           <div className="card-head"><h2>文件与策略</h2></div>
-          <dl className="meta"><div><dt>文件大小</dt><dd>{bytesText(report.size_bytes)}</dd></div><div><dt>融合策略</dt><dd>{report.fusion?.policy_id ?? '—'}</dd></div><div><dt>弃权引擎</dt><dd>{report.fusion?.abstained_engines.map(e => engines.find(x => x.id === e)?.name ?? e).join('、') || '无'}</dd></div><div><dt>PE 架构范围</dt><dd>{ml?.pe_scope ?? '—'}</dd></div>{file.duplicate_of != null && <div><dt>任务内去重</dt><dd>复用第 {file.duplicate_of + 1} 个文件</dd></div>}<div><dt>独立标签</dt><dd>未知（无独立真值）</dd></div></dl>
+          <dl className="meta"><div><dt>文件大小</dt><dd>{bytesText(report.size_bytes)}</dd></div><div><dt>文件类型</dt><dd>{report.file_analysis?.file_type ?? "—"}</dd></div><div><dt>融合策略</dt><dd>{report.fusion?.policy_id ?? '—'}</dd></div><div><dt>弃权引擎</dt><dd>{report.fusion?.abstained_engines.map(e => engines.find(x => x.id === e)?.name ?? e).join('、') || '无'}</dd></div><div><dt>PE 架构范围</dt><dd>{ml?.pe_scope ?? '—'}</dd></div>{file.duplicate_of != null && <div><dt>任务内去重</dt><dd>复用第 {file.duplicate_of + 1} 个文件</dd></div>}<div><dt>独立标签</dt><dd>未知（无独立真值）</dd></div></dl>
         </section>
         <section className="card">
           <div className="card-head"><div><h2>离线行为证据</h2><p className="card-sub">独立于静态裁决，仅按日志声明的精确 SHA-256 关联</p></div><a className="btn" href={`/behavior/?task=${id}&file=${index}`}>导入日志</a></div>
@@ -90,6 +90,21 @@ export function ReportDetail() {
           <p className="notice">各引擎并行执行，耗时不能相加为总时延。</p>
         </section>
 
+        {report.scan_coverage && <section className="card">
+          <div className="card-head"><h2>检测覆盖状态</h2></div>
+          <p className="notice">字节检测：{report.scan_coverage.byte_engines} · 归档成员：{report.scan_coverage.container_members}</p>
+          {report.scan_coverage.incomplete_engines.length > 0 && <p className="notice">未完成：{report.scan_coverage.incomplete_engines.join('、')}</p>}
+          {report.archive_coverage && <><p className="card-sub">已访问 {report.archive_coverage.visited_entries} 项 · 内部告警 {report.archive_coverage.child_alert_count} · 特征待复核 {report.archive_coverage.child_review_count}</p>
+          <details><summary>归档内部成员及检测证据</summary><pre>{JSON.stringify(report.archive_coverage.members, null, 2)}</pre></details>
+          {report.archive_coverage.gaps.length > 0 && <details open><summary>内部覆盖缺口</summary><pre>{JSON.stringify(report.archive_coverage.gaps, null, 2)}</pre></details>}</>}
+        </section>}
+        {report.file_analysis && <section className="card">
+          <div className="card-head"><div><h2>文件内容特征</h2><p className="card-sub">格式识别及有界静态观察，独立于引擎裁决</p></div><Chip tone={report.review_required ? 'review' : 'info'}>{report.review_required ? '特征待复核' : '无组合提示'}</Chip></div>
+          <dl className="meta"><div><dt>内容类型</dt><dd>{report.file_analysis.file_type}</dd></div><div><dt>识别依据</dt><dd>{report.file_analysis.recognition}</dd></div><div><dt>观察范围</dt><dd>{report.file_analysis.scope}</dd></div><div><dt>特征版本</dt><dd>{report.file_analysis.version}</dd></div></dl>
+          {report.file_analysis.review_signals.length > 0 && <p className="notice">{report.file_analysis.review_signals.join('、')}</p>}
+          {report.file_analysis.observations.length > 0 && <pre>{JSON.stringify(report.file_analysis.observations, null, 2)}</pre>}
+          {report.file_analysis.limitations.length > 0 && <p className="notice">局限：{report.file_analysis.limitations.join('、')}</p>}
+        </section>}
         <section className="card">
           <div className="card-head"><div><h2>检测来源图</h2><p className="card-sub">{sources.length ? `${sources.length} 条具体证据来自 ${new Set(sources.map(s => s.engine)).size} 个引擎` : '没有引擎给出风险证据'}</p></div></div>
           <SourceMap nodes={nodes} sources={sources} coreValue={statusText[report.verdict] ?? report.verdict} coreLabel="本文件"/>

@@ -27,18 +27,32 @@ class YaraEngine:
     def scan(self, data: bytes) -> dict:
         started = time.perf_counter()
         evidence = []
+        match_count = 0
+        evidence_truncated = False
         try:
             scanner = yara_x.Scanner(self.rules)
             scanner.set_timeout(self.timeout_seconds)
             for rule in scanner.scan(data).matching_rules:
+                match_count += 1
+                if len(evidence) >= 128:
+                    evidence_truncated = True
+                    continue
+                matches = []
+                omitted = False
+                for pattern in rule.patterns:
+                    for match in pattern.matches:
+                        if len(matches) >= 32:
+                            omitted = True
+                            break
+                        matches.append({"pattern": pattern.identifier, "offset": match.offset, "length": match.length})
+                    if omitted:
+                        break
+                evidence_truncated |= omitted
                 evidence.append({
                     "rule_id": rule.identifier,
                     "version": self.metadata[rule.identifier]["version"],
                     "source": self.metadata[rule.identifier]["source"],
-                    "matches": [
-                        {"pattern": pattern.identifier, "offset": match.offset, "length": match.length}
-                        for pattern in rule.patterns for match in pattern.matches
-                    ],
+                    "matches": matches, "matches_truncated": omitted,
                 })
             status = "matched" if evidence else "no_match"
         except yara_x.TimeoutError:
@@ -50,6 +64,7 @@ class YaraEngine:
             "artifact_version": self.artifact_version, "status": status,
             "elapsed_ms": round((time.perf_counter() - started) * 1000, 3),
             "risk_signal": "suspicious" if evidence else None, "evidence": evidence,
+            "matched_rule_count": match_count, "evidence_truncated": evidence_truncated,
         }
 
 
