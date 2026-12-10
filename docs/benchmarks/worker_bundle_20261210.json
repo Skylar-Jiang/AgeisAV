@@ -1,0 +1,431 @@
+{
+  "schema": 1,
+  "date": "2026-12-10",
+  "baseline_commit": "11b4be2202efe79429a16b4bf39496ca1e558186",
+  "scope": "Development regression, no independent accuracy or low-FPR claim",
+  "candidate": "Explicit trusted YARA bundle in actual contained production worker; source compilation remains default",
+  "production_assets_changed": false,
+  "clamav_stratum": "unavailable",
+  "ssdeep_backend": "python",
+  "dataset": {
+    "unique_files": 20,
+    "malicious_operational_proxy": 10,
+    "unknown": 2,
+    "presumed_benign_operational": 8,
+    "controls_deliberately_include_five_known_false_positives": true,
+    "independently_admitted_final_files": 0,
+    "families_proxy": {
+      "Emotet": 1,
+      "StealC V2": 4,
+      "Amadey": 1,
+      "FormBook": 1,
+      "ZionSiphon": 2,
+      "StrelaStealer": 2,
+      "DarkCloud": 1
+    },
+    "benign_source_groups": {
+      ".NET SDK": 1,
+      "SQLite": 2,
+      "Igor Pavlov": 2,
+      "CMake": 1,
+      "PuTTY authors": 1,
+      "Python Software Foundation": 1
+    }
+  },
+  "linux": {
+    "system": "Linux",
+    "release": "6.8.0-146-generic",
+    "machine": "x86_64",
+    "profiles": {
+      "public": {
+        "bundle_bytes": 1503920,
+        "bundle_sha256": "ced57d026a7517d92c9c18c3a03c1e2c5c7108c15ae6a9cf4a1ccc1a870b2916",
+        "report_pairs_identical_except_timings": 40,
+        "arms": {
+          "baseline": {
+            "observations": 40,
+            "p50_ms": 4094.1906304997246,
+            "p95_nearest_rank_ms": 9834.346348998224,
+            "scan_worker_files_per_second": 0.19833974259456624,
+            "peak_tree_rss_bytes_sampled": 295174144,
+            "all_cleanup_confirmed": true,
+            "development_regression_counts": {
+              "fusion": {
+                "status:completed": 20,
+                "fn": 1,
+                "tp": 9,
+                "unknown_no_alert": 1,
+                "unknown_alert": 1,
+                "fp": 5,
+                "tn": 3
+              },
+              "sha256": {
+                "status:no_match": 20,
+                "fn": 10,
+                "unknown_no_alert": 2,
+                "tn": 8
+              },
+              "fuzzy": {
+                "status:no_match": 20,
+                "fn": 10,
+                "unknown_no_alert": 2,
+                "tn": 8
+              },
+              "yara_x": {
+                "status:no_match": 20,
+                "fn": 10,
+                "unknown_no_alert": 2,
+                "tn": 8
+              },
+              "clamav": {
+                "status:unavailable": 20,
+                "abstained:malicious_operational_proxy": 10,
+                "abstained:unknown": 2,
+                "abstained:presumed_benign_operational": 8
+              },
+              "lightgbm": {
+                "status:no_match": 5,
+                "fn": 1,
+                "status:matched": 15,
+                "tp": 9,
+                "unknown_no_alert": 1,
+                "unknown_alert": 1,
+                "fp": 5,
+                "tn": 3
+              }
+            },
+            "artifact_versions": {
+              "sha256": [
+                "279d0104511d2850"
+              ],
+              "fuzzy": [
+                "279d0104511d2850"
+              ],
+              "clamav": [
+                "unknown"
+              ],
+              "yara_x": [
+                "55ccec8463af1166"
+              ],
+              "lightgbm": [
+                "13f35d8cd69b71e1f07f205b4ec633aafacce80423a10ebf4052293aa100b6f5:general"
+              ]
+            }
+          },
+          "candidate": {
+            "observations": 40,
+            "p50_ms": 2700.665905000278,
+            "p95_nearest_rank_ms": 9290.994931001478,
+            "scan_worker_files_per_second": 0.27166967337468806,
+            "peak_tree_rss_bytes_sampled": 103321600,
+            "all_cleanup_confirmed": true,
+            "development_regression_counts": {
+              "fusion": {
+                "status:completed": 20,
+                "fn": 1,
+                "tp": 9,
+                "unknown_no_alert": 1,
+                "unknown_alert": 1,
+                "fp": 5,
+                "tn": 3
+              },
+              "sha256": {
+                "status:no_match": 20,
+                "fn": 10,
+                "unknown_no_alert": 2,
+                "tn": 8
+              },
+              "fuzzy": {
+                "status:no_match": 20,
+                "fn": 10,
+                "unknown_no_alert": 2,
+                "tn": 8
+              },
+              "yara_x": {
+                "status:no_match": 20,
+                "fn": 10,
+                "unknown_no_alert": 2,
+                "tn": 8
+              },
+              "clamav": {
+                "status:unavailable": 20,
+                "abstained:malicious_operational_proxy": 10,
+                "abstained:unknown": 2,
+                "abstained:presumed_benign_operational": 8
+              },
+              "lightgbm": {
+                "status:no_match": 5,
+                "fn": 1,
+                "status:matched": 15,
+                "tp": 9,
+                "unknown_no_alert": 1,
+                "unknown_alert": 1,
+                "fp": 5,
+                "tn": 3
+              }
+            },
+            "artifact_versions": {
+              "sha256": [
+                "279d0104511d2850"
+              ],
+              "fuzzy": [
+                "279d0104511d2850"
+              ],
+              "clamav": [
+                "unknown"
+              ],
+              "yara_x": [
+                "55ccec8463af1166"
+              ],
+              "lightgbm": [
+                "13f35d8cd69b71e1f07f205b4ec633aafacce80423a10ebf4052293aa100b6f5:general"
+              ]
+            }
+          }
+        },
+        "p50_reduction_percent": 34.03663510727532,
+        "throughput_increase_percent": 36.97187957434143
+      },
+      "course": {
+        "bundle_bytes": 1508530,
+        "bundle_sha256": "f63cc4815438582ebe2b85aead5271015be4f219332bad069b0cd070c61a4df5",
+        "report_pairs_identical_except_timings": 40,
+        "arms": {
+          "baseline": {
+            "observations": 40,
+            "p50_ms": 4039.4115319995763,
+            "p95_nearest_rank_ms": 12296.977539997897,
+            "scan_worker_files_per_second": 0.19434547689771042,
+            "peak_tree_rss_bytes_sampled": 284778496,
+            "all_cleanup_confirmed": true,
+            "development_regression_counts": {
+              "fusion": {
+                "status:completed": 20,
+                "fn": 1,
+                "tp": 9,
+                "unknown_no_alert": 1,
+                "unknown_alert": 1,
+                "fp": 5,
+                "tn": 3
+              },
+              "sha256": {
+                "status:no_match": 20,
+                "fn": 10,
+                "unknown_no_alert": 2,
+                "tn": 8
+              },
+              "fuzzy": {
+                "status:no_match": 20,
+                "fn": 10,
+                "unknown_no_alert": 2,
+                "tn": 8
+              },
+              "yara_x": {
+                "status:no_match": 20,
+                "fn": 10,
+                "unknown_no_alert": 2,
+                "tn": 8
+              },
+              "clamav": {
+                "status:unavailable": 20,
+                "abstained:malicious_operational_proxy": 10,
+                "abstained:unknown": 2,
+                "abstained:presumed_benign_operational": 8
+              },
+              "lightgbm": {
+                "status:no_match": 5,
+                "fn": 1,
+                "status:matched": 15,
+                "tp": 9,
+                "unknown_no_alert": 1,
+                "unknown_alert": 1,
+                "fp": 5,
+                "tn": 3
+              }
+            },
+            "artifact_versions": {
+              "sha256": [
+                "279d0104511d2850"
+              ],
+              "fuzzy": [
+                "279d0104511d2850"
+              ],
+              "clamav": [
+                "unknown"
+              ],
+              "yara_x": [
+                "4053d6b4056b6ee0"
+              ],
+              "lightgbm": [
+                "13f35d8cd69b71e1f07f205b4ec633aafacce80423a10ebf4052293aa100b6f5:general"
+              ]
+            }
+          },
+          "candidate": {
+            "observations": 40,
+            "p50_ms": 2834.6775394984434,
+            "p95_nearest_rank_ms": 9441.009479000058,
+            "scan_worker_files_per_second": 0.27051970610918946,
+            "peak_tree_rss_bytes_sampled": 103260160,
+            "all_cleanup_confirmed": true,
+            "development_regression_counts": {
+              "fusion": {
+                "status:completed": 20,
+                "fn": 1,
+                "tp": 9,
+                "unknown_no_alert": 1,
+                "unknown_alert": 1,
+                "fp": 5,
+                "tn": 3
+              },
+              "sha256": {
+                "status:no_match": 20,
+                "fn": 10,
+                "unknown_no_alert": 2,
+                "tn": 8
+              },
+              "fuzzy": {
+                "status:no_match": 20,
+                "fn": 10,
+                "unknown_no_alert": 2,
+                "tn": 8
+              },
+              "yara_x": {
+                "status:no_match": 20,
+                "fn": 10,
+                "unknown_no_alert": 2,
+                "tn": 8
+              },
+              "clamav": {
+                "status:unavailable": 20,
+                "abstained:malicious_operational_proxy": 10,
+                "abstained:unknown": 2,
+                "abstained:presumed_benign_operational": 8
+              },
+              "lightgbm": {
+                "status:no_match": 5,
+                "fn": 1,
+                "status:matched": 15,
+                "tp": 9,
+                "unknown_no_alert": 1,
+                "unknown_alert": 1,
+                "fp": 5,
+                "tn": 3
+              }
+            },
+            "artifact_versions": {
+              "sha256": [
+                "279d0104511d2850"
+              ],
+              "fuzzy": [
+                "279d0104511d2850"
+              ],
+              "clamav": [
+                "unknown"
+              ],
+              "yara_x": [
+                "4053d6b4056b6ee0"
+              ],
+              "lightgbm": [
+                "13f35d8cd69b71e1f07f205b4ec633aafacce80423a10ebf4052293aa100b6f5:general"
+              ]
+            }
+          }
+        },
+        "p50_reduction_percent": 29.824492576639482,
+        "throughput_increase_percent": 39.19526732879495
+      }
+    },
+    "virtual_cpus": 4,
+    "configured_memory_bytes": 6442450944,
+    "host_cpu": "Intel Core Ultra 7 155H",
+    "same_isolation_boot_before_after": true
+  },
+  "validation": {
+    "backend": "595 passed / 2 skipped; one existing AnyIO deprecation warning",
+    "focused": "14 passed",
+    "review": "Read-only review found no blockers",
+    "source_profile_digest_version_mismatch_rejected": true,
+    "real_worker_cancel_and_recovery": true,
+    "backend_seconds": 40.35,
+    "skip_reasons": [
+      "Optional NumPy absent from the base test environment; the separate pinned ML runtime was actually used by scan experiments.",
+      "Private archive evidence excluded from public source."
+    ]
+  },
+  "private_evidence_sha256": {
+    "static_study": "1c47c6dcbc88e3a4fa0e318db02b14ec25b8dcd8bcf1b119d819c4e7856e2627",
+    "static_runner": "d8b3461eb7ab36bb05be85b5f2f175e84ff67788756472bdfa29a980908f7a8e",
+    "windows_http": "d4642335dcd5a537e716b4f0a15eb4ba61347b6570a9a694c10dbe914310b303",
+    "windows_wrapper": "542d08e099594d988601986a0a3ddd484cf4994cef8c2e41b554c1d38637e5ee",
+    "final_pytest_log": "d0cdeaf2dc233642026489c41d9454839d1b9f080e9c9e64799317ab82720be7"
+  },
+  "limitations": [
+    "Labels are prior operational proxies and unresolved conflicts; not independently reviewed truth.",
+    "Known false positives intentionally overrepresented; FP counts are regression counts, not a deployment FPR estimate.",
+    "All input cases previously observed; repeated scans are not additional unique samples.",
+    "Linux numbers time disposable worker including startup/IPC/engines; exclude input acquisition and host HTTP.",
+    "RSS is a 20 ms sum of process-tree samples, not kernel-enforced aggregate peak.",
+    "ClamAV unavailable throughout; this is not healthy five-engine validation.",
+    "No default enablement, stable ZIP replacement, model/rule/threshold/fusion change or new malicious binary acquisition.",
+    "Host is not a dedicated benchmark machine; other-session load was not fully controlled. Recheck on target course hardware."
+  ],
+  "windows_http": {
+    "summary": {
+      "small": {
+        "baseline": {
+          "p50_ms": 3405.2325999946333,
+          "p95_ms": 4362.139600008959,
+          "throughput_inputs_per_second": 0.2719173323449736
+        },
+        "candidate": {
+          "p50_ms": 2482.032399973832,
+          "p95_ms": 2518.4193000022788,
+          "throughput_inputs_per_second": 0.41221650325293435
+        }
+      },
+      "large": {
+        "baseline": {
+          "p50_ms": 8482.687999989139,
+          "p95_ms": 8709.24679999007,
+          "throughput_inputs_per_second": 0.11701074567016143
+        },
+        "candidate": {
+          "p50_ms": 7105.990200012457,
+          "p95_ms": 7243.322800000897,
+          "throughput_inputs_per_second": 0.140676948260151
+        }
+      },
+      "batch": {
+        "baseline": {
+          "p50_ms": 11993.764599988936,
+          "p95_ms": 12154.52660000301,
+          "throughput_inputs_per_second": 0.3419972318571695
+        },
+        "candidate": {
+          "p50_ms": 7413.212400017073,
+          "p95_ms": 7777.225300000282,
+          "throughput_inputs_per_second": 0.5417877530309392
+        }
+      }
+    },
+    "fault_checks": {
+      "baseline": {
+        "real_api_cancel_tree_cleanup": true,
+        "following_task_completed": true
+      },
+      "candidate": {
+        "real_api_cancel_tree_cleanup": true,
+        "following_task_completed": true
+      }
+    },
+    "all_report_pairs_equal": true,
+    "sqlite_reload_equal": true,
+    "services_and_workers_closed": true,
+    "actual_production_worker": true,
+    "rounds": 3,
+    "observations": 18,
+    "clamav_stratum": "unavailable",
+    "inputs": "Five installed Windows controls; batch includes one duplicate input; not accuracy testing"
+  }
+}

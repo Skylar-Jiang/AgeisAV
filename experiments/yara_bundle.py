@@ -1,7 +1,7 @@
 """Build an explicit YARA candidate; deserialize only in the disposable worker.
 
 The emitted SHA256 must be pinned outside the bundle by trusted configuration.
-No automatic cache, environment selection, or default production path changes.
+No automatic cache or default production path changes.
 """
 import argparse
 import hashlib
@@ -15,9 +15,9 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / 'backend'))
 
 
-def build_bundle(rule_dir, metadata_file, output):
+def build_bundle(rule_dir, metadata_file, output, *, extra_dirs=()):
     from aegisav.yara_engine import load_yara_engine
-    engine = load_yara_engine(rule_dir, metadata_file)
+    engine = load_yara_engine(rule_dir, metadata_file, extra_dirs=extra_dirs)
     payload = io.BytesIO()
     engine.rules.serialize_into(payload)
     manifest = {'schema': 1, 'yara_version': version('yara-x'), 'source_sha256': engine.source_sha256}
@@ -71,8 +71,10 @@ def main():
     parser.add_argument('--rule-dir', type=Path, default=ROOT / 'rules/yara')
     parser.add_argument('--metadata', type=Path, default=ROOT / 'rules/yara/metadata.json')
     parser.add_argument('--output', type=Path, required=True)
+    parser.add_argument('--profile', choices=('public', 'course', 'report_candidates'), default='public')
     args = parser.parse_args()
-    digest = build_bundle(args.rule_dir, args.metadata, args.output)
+    from aegisav.course_profiles import extra_dirs
+    digest = build_bundle(args.rule_dir, args.metadata, args.output, extra_dirs=extra_dirs(args.rule_dir, args.profile))
     print(json.dumps({'path': str(args.output.resolve()), 'sha256': digest}))
 
 

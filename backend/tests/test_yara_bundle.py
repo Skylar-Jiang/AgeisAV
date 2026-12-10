@@ -84,6 +84,92 @@ def test_bundle_builder_preserves_existing_candidate(tmp_path):
     assert hashlib.sha256(output.read_bytes()).hexdigest() == digest
 
 
+def test_runtime_bundle_is_opt_in_and_preserves_scan_evidence(tmp_path, pe_bytes, monkeypatch):
+    from aegisav import runtime
+    from experiments.yara_bundle import build_bundle
+    root = tmp_path / 'rules'
+    root.mkdir()
+    rules, metadata = make_rules(root)
+    rules.rename(root / 'yara')
+    rules = root / 'yara'
+    metadata.rename(rules / 'metadata.json')
+    (root / 'hashes.json').write_text('[]', encoding='utf-8')
+    bundle = tmp_path / 'verified.bundle'
+    digest = build_bundle(rules, rules / 'metadata.json', bundle)
+    monkeypatch.setattr(runtime, 'ROOT', tmp_path)
+    monkeypatch.delenv('AEGISAV_RULE_PROFILE', raising=False)
+    monkeypatch.setenv('AEGISAV_YARA_BUNDLE', str(bundle))
+    monkeypatch.setenv('AEGISAV_YARA_BUNDLE_SHA256', digest)
+    reference = runtime.build_scanner().yara_engine
+    def unexpected_compile(*args, **kwargs):
+        pytest.fail('The production worker must deserialize the pinned bundle')
+    monkeypatch.setattr('aegisav.yara_engine.yara_x.compile', unexpected_compile)
+    candidate = runtime.build_scanner(use_yara_bundle=True).yara_engine
+    for data in (pe_bytes, pe_bytes + b'AEGIS_SAFE_MARKER'):
+        before, after = reference.scan(data), candidate.scan(data)
+        before.pop('elapsed_ms'); after.pop('elapsed_ms')
+        assert before == after
+    monkeypatch.setenv('AEGISAV_YARA_BUNDLE_SHA256', '0' * 64)
+    with pytest.raises(ValueError, match='digest'):
+        runtime.build_scanner(use_yara_bundle=True)
+    monkeypatch.delenv('AEGISAV_YARA_BUNDLE_SHA256')
+    with pytest.raises(ValueError, match='together'):
+        runtime.build_scanner(use_yara_bundle=True)
+
+
+def test_bundle_builder_binds_selected_profile(tmp_path):
+    from experiments.yara_bundle import build_bundle
+    from test_yara_rules import META
+    rules, metadata = make_rules(tmp_path)
+    extra = rules / 'course'
+    extra.mkdir()
+    extra_id = 'Generic_Bytes_CourseMarker'
+    (extra / 'course.yar').write_text(RULE.replace(META['rule_id'], extra_id), encoding='utf-8')
+    (extra / 'metadata.json').write_text(json.dumps([dict(META, rule_id=extra_id)]), encoding='utf-8')
+    bundle = tmp_path / 'course.bundle'
+    digest = build_bundle(rules, metadata, bundle, extra_dirs=(extra,))
+    candidate = load_yara_engine(rules, metadata, extra_dirs=(extra,), compiled_file=bundle, compiled_sha256=digest)
+    assert len(candidate.metadata) == 2
+    with pytest.raises(ValueError, match='source'):
+        load_yara_engine(rules, metadata, compiled_file=bundle, compiled_sha256=digest)
+
+
+@pytest.mark.parametrize('profile', ['public', 'course', 'report_candidates'])
+def test_production_worker_bundle_matches_source_and_recovers_after_rejection(tmp_path, pe_bytes, monkeypatch, profile):
+    import threading
+    import time
+    from aegisav.course_profiles import extra_dirs
+    from aegisav.scan_process import ProcessScanner
+    from aegisav.tasks import ScanStopped
+    from experiments.compare_scan_latency import normalized
+    from experiments.yara_bundle import build_bundle
+    root = Path(__file__).resolve().parents[2]
+    rules = root / 'rules/yara'
+    bundle = tmp_path / 'worker.bundle'
+    digest = build_bundle(rules, rules / 'metadata.json', bundle, extra_dirs=extra_dirs(rules, profile))
+    monkeypatch.setenv('AEGISAV_RULE_PROFILE', profile)
+    monkeypatch.setenv('AEGISAV_MODEL_DIR', str(tmp_path / 'unconfigured-model'))
+    monkeypatch.delenv('AEGISAV_YARA_BUNDLE', raising=False)
+    monkeypatch.delenv('AEGISAV_YARA_BUNDLE_SHA256', raising=False)
+    runner = ProcessScanner()
+    def scan(cancel=None):
+        return runner.scan(pe_bytes, cancel or threading.Event(), time.monotonic() + 30)
+    reference = normalized(scan())
+    monkeypatch.setenv('AEGISAV_YARA_BUNDLE', str(bundle))
+    monkeypatch.setenv('AEGISAV_YARA_BUNDLE_SHA256', '0' * 64)
+    with pytest.raises(ValueError, match='digest'):
+        scan()
+    assert runner.healthy and runner.active_pid is None
+    monkeypatch.setenv('AEGISAV_YARA_BUNDLE_SHA256', digest)
+    cancel = threading.Event()
+    cancel.set()
+    with pytest.raises(ScanStopped) as caught:
+        scan(cancel)
+    assert caught.value.status == 'cancelled'
+    assert runner.healthy and runner.active_pid is None
+    assert normalized(scan()) == reference
+
+
 def test_experiment_worker_uses_declared_backend_and_explicit_ssdeep_mode(tmp_path):
     from experiments.yara_bundle import worker_command
     package = tmp_path / 'backend/aegisav'

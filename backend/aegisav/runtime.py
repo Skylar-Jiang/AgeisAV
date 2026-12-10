@@ -12,11 +12,23 @@ from .course_profiles import extra_dirs
 ROOT = Path(__file__).resolve().parents[2]
 
 
-def build_scanner() -> StaticScanner:
+def build_scanner(*, use_yara_bundle=False) -> StaticScanner:
     rule_dir = ROOT / "rules" / "yara"
     yara_engine = None
+    bundle_options = {}
+    # Only the contained scan worker opts in. API health/startup still reads source.
+    if use_yara_bundle:
+        bundle = os.environ.get('AEGISAV_YARA_BUNDLE')
+        digest = os.environ.get('AEGISAV_YARA_BUNDLE_SHA256')
+        if (bundle is None) != (digest is None):
+            raise ValueError('Compiled file and trusted digest must be provided together')
+        if bundle is not None:
+            bundle_options = dict(compiled_file=Path(bundle), compiled_sha256=digest)
+            if not any(rule_dir.glob('*.yar')):
+                raise ValueError('Compiled YARA bundle requires matching rule sources')
     if any(rule_dir.glob("*.yar")):
-        yara_engine = load_yara_engine(rule_dir, rule_dir / "metadata.json", extra_dirs=extra_dirs(rule_dir))
+        yara_engine = load_yara_engine(rule_dir, rule_dir / "metadata.json", extra_dirs=extra_dirs(rule_dir),
+                                       **bundle_options)
     clamav = ClamAVEngine()
     local_ml_python = ROOT / '.venv-ml' / ('Scripts/python.exe' if os.name == 'nt' else 'bin/python')
     return StaticScanner(

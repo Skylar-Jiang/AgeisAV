@@ -14,7 +14,7 @@ def main():
     if len(data)>file_limit():
         raise ValueError('File too large')
     try:
-        message = {'report':build_scanner().scan(data)}
+        message = {'report':build_scanner(use_yara_bundle=True).scan(data)}
     except ValueError as error:
         message = {'invalid':str(error)[:200]}
     raw = json.dumps(message,ensure_ascii=False).encode('utf-8')
