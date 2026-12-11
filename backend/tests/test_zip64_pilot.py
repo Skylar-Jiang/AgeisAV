@@ -1,0 +1,40 @@
+import struct
+import zipfile
+
+import pytest
+
+from vm.zip64_pilot import inspect_archive, scan_sample
+
+
+def test_zip64_pilot_counts_duplicate_contents_and_does_not_extract(tmp_path, monkeypatch, pe_bytes):
+    archive = tmp_path / "pilot.zip"
+    monkeypatch.setattr(zipfile, "ZIP_FILECOUNT_LIMIT", 1)
+    with zipfile.ZipFile(archive, "w", zipfile.ZIP_DEFLATED) as output:
+        output.writestr("first", pe_bytes)
+        output.writestr("second", pe_bytes)
+        output.writestr("data", b"harmless text")
+        output.writestr("oversize", b"x" * (16 * 1024**2 + 1))
+        output.writestr("unsupported", b"harmless text", compress_type=zipfile.ZIP_BZIP2)
+    seen = []
+
+    def scan(data, digest):
+        seen.append(data)
+        return {"verdict": "undetermined"}
+
+    with archive.open("rb") as source:
+        assert inspect_archive(source) == 5
+        with zipfile.ZipFile(source) as package:
+            rows = list(scan_sample(package, None, range(5), scan))
+    assert [row["status"] for row in rows] == [
+        "completed", "duplicate", "not_pe", "size_limit", "unsupported_member",
+    ]
+    assert rows[0]["sha256"] == rows[1]["sha256"]
+    assert seen == [pe_bytes]
+    assert list(tmp_path.iterdir()) == [archive]
+
+
+def test_zip64_pilot_rejects_oversized_central_directory_before_reading_it(tmp_path):
+    path = tmp_path / "invalid.zip"
+    path.write_bytes(struct.pack("<4s4H2LH", b"PK\x05\x06", 0, 0, 1, 1, 32 * 1024**2, 0, 0))
+    with path.open("rb") as source, pytest.raises(ValueError, match="directory"):
+        inspect_archive(source)

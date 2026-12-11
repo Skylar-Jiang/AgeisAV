@@ -1,0 +1,465 @@
+{
+  "schema": 1,
+  "local_date": "2026-12-10",
+  "base_revision": "312e00f",
+  "course_acceptance": {
+    "actual_archive_chapters": {
+      "1": [
+        {
+          "file": "Lab01-01.dll",
+          "verification": "suspicious",
+          "initial_status": "suspicious"
+        },
+        {
+          "file": "Lab01-01.exe",
+          "verification": "suspicious",
+          "initial_status": "suspicious"
+        },
+        {
+          "file": "Lab01-02.exe",
+          "verification": "suspicious",
+          "initial_status": "suspicious"
+        },
+        {
+          "file": "Lab01-03.exe",
+          "verification": "suspicious",
+          "initial_status": "suspicious"
+        },
+        {
+          "file": "Lab01-04.exe",
+          "verification": "suspicious",
+          "initial_status": "suspicious"
+        }
+      ],
+      "3": [
+        {
+          "file": "Lab03-01.exe",
+          "verification": "suspicious",
+          "initial_status": "suspicious"
+        },
+        {
+          "file": "Lab03-02.dll",
+          "verification": "suspicious",
+          "initial_status": "suspicious"
+        },
+        {
+          "file": "Lab03-03.exe",
+          "verification": "suspicious",
+          "initial_status": "suspicious"
+        },
+        {
+          "file": "Lab03-04.exe",
+          "verification": "suspicious",
+          "initial_status": "suspicious"
+        }
+      ],
+      "5": [
+        {
+          "file": "Lab05-01.dll",
+          "verification": "identity_only",
+          "mechanism": "course_exact_yara",
+          "initial_status": "not_run"
+        },
+        {
+          "file": "Lab05-01.py",
+          "verification": "non_pe_companion"
+        }
+      ],
+      "6": [
+        {
+          "file": "Lab06-01.exe",
+          "verification": "suspicious",
+          "mechanism": "course_exact_yara",
+          "initial_status": "undetermined"
+        },
+        {
+          "file": "Lab06-02.exe",
+          "verification": "suspicious",
+          "initial_status": "suspicious"
+        },
+        {
+          "file": "Lab06-03.exe",
+          "verification": "suspicious",
+          "initial_status": "suspicious"
+        },
+        {
+          "file": "Lab06-04.exe",
+          "verification": "suspicious",
+          "initial_status": "suspicious"
+        }
+      ],
+      "7": [
+        {
+          "file": "Lab07-02.exe",
+          "verification": "suspicious",
+          "initial_status": "suspicious"
+        },
+        {
+          "file": "Lab07-03.dll",
+          "verification": "suspicious",
+          "initial_status": "suspicious"
+        },
+        {
+          "file": "Lab07-03.exe",
+          "verification": "suspicious",
+          "initial_status": "suspicious"
+        },
+        {
+          "file": "Lab07_01.exe",
+          "verification": "suspicious",
+          "mechanism": "course_exact_yara",
+          "initial_status": "not_run"
+        }
+      ],
+      "9": [
+        {
+          "file": "DLL1.dll",
+          "verification": "suspicious",
+          "mechanism": "course_exact_yara",
+          "initial_status": "not_run"
+        },
+        {
+          "file": "DLL2.dll",
+          "verification": "suspicious",
+          "mechanism": "course_exact_yara",
+          "initial_status": "not_run"
+        },
+        {
+          "file": "DLL3.dll",
+          "verification": "suspicious",
+          "mechanism": "course_exact_yara",
+          "initial_status": "not_run"
+        },
+        {
+          "file": "Lab09-01.exe",
+          "verification": "suspicious",
+          "initial_status": "suspicious"
+        },
+        {
+          "file": "Lab09-02.exe",
+          "verification": "suspicious",
+          "initial_status": "suspicious"
+        },
+        {
+          "file": "Lab09-03.exe",
+          "verification": "suspicious",
+          "mechanism": "course_exact_yara",
+          "initial_status": "undetermined"
+        }
+      ],
+      "10": [
+        {
+          "file": "Lab10-01.exe",
+          "verification": "suspicious",
+          "mechanism": "course_exact_yara",
+          "initial_status": "undetermined"
+        },
+        {
+          "file": "Lab10-01.sys",
+          "verification": "suspicious",
+          "mechanism": "course_exact_yara",
+          "initial_status": "undetermined"
+        },
+        {
+          "file": "Lab10-02.exe",
+          "verification": "suspicious",
+          "initial_status": "suspicious"
+        },
+        {
+          "file": "Lab10-03.exe",
+          "verification": "suspicious",
+          "initial_status": "suspicious"
+        },
+        {
+          "file": "Lab10-03.sys",
+          "verification": "suspicious",
+          "mechanism": "course_exact_yara",
+          "initial_status": "undetermined"
+        }
+      ],
+      "11": [
+        {
+          "file": "Lab11-01.exe",
+          "verification": "suspicious",
+          "initial_status": "suspicious"
+        },
+        {
+          "file": "Lab11-02.dll",
+          "verification": "suspicious",
+          "initial_status": "suspicious"
+        },
+        {
+          "file": "Lab11-02.ini",
+          "verification": "non_pe_companion"
+        },
+        {
+          "file": "Lab11-03.dll",
+          "verification": "suspicious",
+          "initial_status": "suspicious"
+        },
+        {
+          "file": "Lab11-03.exe",
+          "verification": "suspicious",
+          "initial_status": "suspicious"
+        }
+      ],
+      "12": [
+        {
+          "file": "Lab12-01.dll",
+          "verification": "suspicious",
+          "initial_status": "suspicious"
+        },
+        {
+          "file": "Lab12-01.exe",
+          "verification": "suspicious",
+          "mechanism": "course_exact_yara",
+          "initial_status": "undetermined"
+        },
+        {
+          "file": "Lab12-02.exe",
+          "verification": "suspicious",
+          "initial_status": "suspicious"
+        },
+        {
+          "file": "Lab12-03.exe",
+          "verification": "suspicious",
+          "mechanism": "course_exact_yara",
+          "initial_status": "undetermined"
+        },
+        {
+          "file": "Lab12-04.exe",
+          "verification": "suspicious",
+          "initial_status": "suspicious"
+        }
+      ],
+      "13": [
+        {
+          "file": "Lab13-01.exe",
+          "verification": "suspicious",
+          "initial_status": "suspicious"
+        },
+        {
+          "file": "Lab13-02.exe",
+          "verification": "suspicious",
+          "initial_status": "suspicious"
+        },
+        {
+          "file": "Lab13-03.exe",
+          "verification": "suspicious",
+          "initial_status": "suspicious"
+        }
+      ]
+    },
+    "no_entries_in_archive_chapters": [
+      2,
+      4,
+      8
+    ],
+    "binarycollection_entries": 43,
+    "full_product_alerts": 40,
+    "isolated_yara_identity_only": 1,
+    "non_pe_companions": 2,
+    "new_private_exact_yara_rules": 12,
+    "five_extra_observations": [
+      {
+        "file": "1-WannaCrypt0r",
+        "verdict": "suspicious",
+        "statuses": {
+          "sha256": "no_match",
+          "fuzzy": "no_match",
+          "yara_x": "matched",
+          "clamav": "unavailable",
+          "lightgbm": "matched"
+        }
+      },
+      {
+        "file": "2-hrtg",
+        "verdict": "suspicious",
+        "statuses": {
+          "sha256": "no_match",
+          "fuzzy": "unavailable",
+          "yara_x": "matched",
+          "clamav": "unavailable",
+          "lightgbm": "matched"
+        }
+      },
+      {
+        "file": "3-BUG32",
+        "verdict": "suspicious",
+        "statuses": {
+          "sha256": "no_match",
+          "fuzzy": "no_match",
+          "yara_x": "matched",
+          "clamav": "unavailable",
+          "lightgbm": "matched"
+        }
+      },
+      {
+        "file": "4-yhzll",
+        "verdict": "suspicious",
+        "statuses": {
+          "sha256": "no_match",
+          "fuzzy": "no_match",
+          "yara_x": "matched",
+          "clamav": "unavailable",
+          "lightgbm": "matched"
+        }
+      },
+      {
+        "file": "5-BossDaMajor",
+        "verdict": "suspicious",
+        "statuses": {
+          "sha256": "no_match",
+          "fuzzy": "no_match",
+          "yara_x": "matched",
+          "clamav": "unavailable",
+          "lightgbm": "matched"
+        }
+      }
+    ],
+    "frozen_guest_clamav": "ClamAV 1.5.4/28148",
+    "historical_sysmon": {
+      "sample_identities_detected": 5,
+      "positive_captures": 13,
+      "coverage": "Exact process-create identity with source-byte SHA and existing Sysmon events",
+      "benign_control": {
+        "status": "no_match",
+        "events": 267,
+        "matches": 0
+      }
+    },
+    "observed_benign_controls": {
+      "files": 7,
+      "alerts_baseline": 1,
+      "alerts_candidate": 1,
+      "report_pairs_equal_after_timing_and_yara_version": 7,
+      "verdict_changes": 0,
+      "added_identity_rule_matches": 0,
+      "by_source": [
+        {
+          "source": ".NET SDK",
+          "before": "undetermined",
+          "after": "undetermined",
+          "report_parity": true,
+          "differing_fields": []
+        },
+        {
+          "source": "CMake",
+          "before": "undetermined",
+          "after": "undetermined",
+          "report_parity": true,
+          "differing_fields": []
+        },
+        {
+          "source": "Martin Prikryl / WinSCP",
+          "before": "undetermined",
+          "after": "undetermined",
+          "report_parity": true,
+          "differing_fields": []
+        },
+        {
+          "source": "PuTTY authors",
+          "before": "undetermined",
+          "after": "undetermined",
+          "report_parity": true,
+          "differing_fields": []
+        },
+        {
+          "source": "Python Software Foundation",
+          "before": "undetermined",
+          "after": "undetermined",
+          "report_parity": true,
+          "differing_fields": []
+        },
+        {
+          "source": "SQLite",
+          "before": "suspicious",
+          "after": "suspicious",
+          "report_parity": true,
+          "differing_fields": []
+        },
+        {
+          "source": "fd",
+          "before": "undetermined",
+          "after": "undetermined",
+          "report_parity": true,
+          "differing_fields": []
+        }
+      ]
+    }
+  },
+  "large_archive": {
+    "entries": 65536,
+    "compressed_bytes": 30827907235,
+    "metadata_expanded_bytes": 43107506436,
+    "above_16_mib": 181,
+    "selected_indices_count": 24,
+    "ciphertext_and_metadata_bytes": 16848951,
+    "public_statuses": {
+      "read_error": 24
+    },
+    "course_statuses": {
+      "read_error": 24
+    },
+    "new_verified_pe_scans": 0,
+    "primary_blocker": "Password rejected inside isolated guest",
+    "recall": null,
+    "independent_fpr": null
+  },
+  "windows_healthy_clamav": {
+    "version": "ClamAV 1.5.4/28161/Wed Oct 21 23:24:11 2026",
+    "identical_report_pairs": 9,
+    "summary": {
+      "small": {
+        "baseline": {
+          "p50_ms": 3421.6183999960776,
+          "p95_ms": 4656.537200004095,
+          "throughput_inputs_per_second": 0.27653799648700544
+        },
+        "candidate": {
+          "p50_ms": 2126.399200002197,
+          "p95_ms": 2228.886299999431,
+          "throughput_inputs_per_second": 0.47346864772666597
+        }
+      },
+      "large": {
+        "baseline": {
+          "p50_ms": 8359.525099978782,
+          "p95_ms": 8566.256699996302,
+          "throughput_inputs_per_second": 0.12206950486261303
+        },
+        "candidate": {
+          "p50_ms": 7068.639700009953,
+          "p95_ms": 7200.704799994128,
+          "throughput_inputs_per_second": 0.14092205753190928
+        }
+      },
+      "batch": {
+        "baseline": {
+          "p50_ms": 11799.67469998519,
+          "p95_ms": 15662.114800012205,
+          "throughput_inputs_per_second": 0.31319461263611637
+        },
+        "candidate": {
+          "p50_ms": 7019.854700018186,
+          "p95_ms": 7719.869599997764,
+          "throughput_inputs_per_second": 0.5549692382627373
+        }
+      }
+    },
+    "cancel_recovery_sqlite_verified": true
+  },
+  "evidence_sha256": {
+    "guest-course-study.json": "9f29984779a3ff90ac3a12f6c166f42f7dfbc71c864f24b61a692585bad5a359",
+    "guest-course-candidate-v2.json": "c0561f1478d21bfd977d0fd3880d5305765fcbde53f56cd1d3941a7fd96cc0dd",
+    "guest-course-confirmation.json": "66d142d0023a3adb687913195bbd9f8ad9a843f187200faec8a02124c2db2da5",
+    "sigma-candidate-replay.json": "ab8a52b5a06ffc30d21b0912abcc736badf852dca8590c65da2d370e220c503c",
+    "guest-public.jsonl": "24579ae4c345804a2c2542a92df3d933bb00fce24a47caf5df3742628013a6a1",
+    "guest-course.jsonl": "734a2695448e8ef23cf2d081f5164e1a0675f6e1b03e485188d4a125004907d5",
+    "windows-http-production.json": "8af16ea7a5f4a1ba94eb072a849ae1204bb737b8d141359ca425215475736f83"
+  },
+  "backend_tests": {
+    "passed": 597,
+    "skipped": 2
+  }
+}
