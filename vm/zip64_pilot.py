@@ -48,7 +48,7 @@ def inspect_archive(stream):
     return members
 
 
-def scan_sample(package, password, indices, scan):
+def scan_sample(package, password, indices, scan, *, prefix_screen=False):
     seen = set()
     remaining_bytes = 256 * MIB
     for index in indices:
@@ -66,13 +66,18 @@ def scan_sample(package, password, indices, scan):
         started = time.perf_counter()
         try:
             with package.open(member, pwd=password) as source:
-                data = source.read(member.file_size + 1)
-            if len(data) != member.file_size:
+                data = None
+                if not prefix_screen or source.peek(2)[:2] == b"MZ":
+                    data = source.read(member.file_size + 1)
+            if data is not None and len(data) != member.file_size:
                 raise ValueError("Size mismatch")
         except (OSError, ValueError, RuntimeError, zipfile.BadZipFile):
             yield dict(row, status="read_error", read_seconds=time.perf_counter() - started)
             continue
         row["read_seconds"] = time.perf_counter() - started
+        if data is None:
+            yield dict(row, status="non_pe_prefix")
+            continue
         if not data.startswith(b"MZ"):
             yield dict(row, status="not_pe")
             continue
@@ -103,6 +108,8 @@ def main():
     parser.add_argument("--count", type=int, default=24)
     parser.add_argument("--seed", type=int, default=20251202)
     parser.add_argument("--password-file", type=Path)
+    parser.add_argument("--prefix-screen", action="store_true",
+                        help="Skip full CRC validation for entries without an MZ prefix")
     args = parser.parse_args()
     if not 1 <= args.count <= 32:
         parser.error("Select 1–32 samples")
@@ -182,8 +189,8 @@ def main():
                         "files": len(files), "size_limit_exclusions": sum(
                             package.infolist()[i].file_size > MAX_MEMBER for i in files),
                         "isolation": isolation, "role": "development", "labels": "unknown",
-                        "seed": args.seed, "sample_indices": indices})
-                for row in scan_sample(package, password, indices, scan):
+                        "seed": args.seed, "sample_indices": indices, "prefix_screen": args.prefix_screen})
+                for row in scan_sample(package, password, indices, scan, prefix_screen=args.prefix_screen):
                     record(row)
                     statuses[row["status"]] += 1
                     if time.monotonic() >= deadline:

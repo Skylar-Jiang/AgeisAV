@@ -38,3 +38,23 @@ def test_zip64_pilot_rejects_oversized_central_directory_before_reading_it(tmp_p
     path.write_bytes(struct.pack("<4s4H2LH", b"PK\x05\x06", 0, 0, 1, 1, 32 * 1024**2, 0, 0))
     with path.open("rb") as source, pytest.raises(ValueError, match="directory"):
         inspect_archive(source)
+
+
+def test_prefix_screen_keeps_complete_pe_reads_and_marks_unverified_non_pe(tmp_path, pe_bytes):
+    archive = tmp_path / "prefix.zip"
+    with zipfile.ZipFile(archive, "w", zipfile.ZIP_DEFLATED) as output:
+        output.writestr("text", b"harmless text" * 1000)
+        output.writestr("pe", pe_bytes)
+    seen = []
+
+    def scan(data, digest):
+        seen.append(data)
+        return {"verdict": "undetermined"}
+
+    with zipfile.ZipFile(archive) as package:
+        screened = list(scan_sample(package, None, range(2), scan, prefix_screen=True))
+        verified = list(scan_sample(package, None, range(2), scan))
+    assert [r["status"] for r in screened] == ["non_pe_prefix", "completed"]
+    assert [r["status"] for r in verified] == ["not_pe", "completed"]
+    assert screened[1]["sha256"] == verified[1]["sha256"]
+    assert seen == [pe_bytes, pe_bytes]
