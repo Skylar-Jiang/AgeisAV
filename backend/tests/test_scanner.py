@@ -4,6 +4,52 @@ import pytest
 
 from aegisav.hashes import HashDatabase, compute_fuzzy
 from aegisav.scanner import StaticScanner
+from aegisav.yara_engine import load_yara_engine
+from test_yara_rules import make_rules
+
+
+def test_pdf_uses_generic_engines_and_can_cache_without_probing_pe_model():
+    class GenericEngine:
+        def __init__(self, name):
+            self.name = name
+
+        def scan(self, data):
+            assert data.startswith(b"%PDF-")
+            return {"engine_id": self.name, "status": "no_match", "risk_signal": None}
+
+    class PEModel:
+        def probe(self):
+            pytest.fail("PDF has no PE model assets to verify")
+
+        def scan(self, data):
+            pytest.fail("PDF must not enter PE inference")
+
+    scanner = StaticScanner(HashDatabase.from_records([]), GenericEngine("yara_x"),
+                           GenericEngine("clamav"), ml_engine=PEModel())
+    data = b"%PDF-1.7\n% inert static-scan fixture\n%%EOF\n"
+    result = scanner.scan(data)
+    assert result["file_format"] == "pdf"
+    assert result["verdict"] == "undetermined"
+    assert set(result["engines"]) == {"sha256", "fuzzy", "yara_x", "clamav", "lightgbm"}
+    assert result["engines"]["lightgbm"]["status"] == "not_applicable"
+    assert "lightgbm" not in result["fusion"]["abstained_engines"]
+    assert result["cached"] is False
+    assert scanner.scan(data)["cached"] is True
+
+
+def test_pdf_yara_evidence_reaches_fusion(tmp_path):
+    yara = load_yara_engine(*make_rules(tmp_path))
+    scanner = StaticScanner(HashDatabase.from_records([]), yara_engine=yara)
+    report = scanner.scan(b"%PDF-1.7\n%AEGIS_SAFE_MARKER\n%%EOF\n")
+    assert report["verdict"] == "suspicious"
+    assert report["fusion"]["positive_engines"] == ["yara_x"]
+    assert report["engines"]["yara_x"]["status"] == "matched"
+
+
+@pytest.mark.parametrize("data", [b"%PDF-not-a-version", b"prefix%PDF-1.7\n", b"MZ%PDF-1.7\n"])
+def test_unrecognized_input_and_invalid_pe_are_not_treated_as_pdf(data):
+    with pytest.raises(ValueError):
+        StaticScanner(HashDatabase.from_records([])).scan(data)
 
 
 @pytest.mark.parametrize('clam_ready', [False, True])

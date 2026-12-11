@@ -12,7 +12,7 @@ from .course_profiles import extra_dirs
 ROOT = Path(__file__).resolve().parents[2]
 
 
-def build_scanner(*, use_yara_bundle=False) -> StaticScanner:
+def build_scanner(*, use_yara_bundle=False, enable_ml=True) -> StaticScanner:
     rule_dir = ROOT / "rules" / "yara"
     yara_engine = None
     bundle_options = {}
@@ -30,14 +30,17 @@ def build_scanner(*, use_yara_bundle=False) -> StaticScanner:
         yara_engine = load_yara_engine(rule_dir, rule_dir / "metadata.json", extra_dirs=extra_dirs(rule_dir),
                                        **bundle_options)
     clamav = ClamAVEngine()
-    local_ml_python = ROOT / '.venv-ml' / ('Scripts/python.exe' if os.name == 'nt' else 'bin/python')
+    ml_engine = None
+    if enable_ml:
+        local_ml_python = ROOT / '.venv-ml' / ('Scripts/python.exe' if os.name == 'nt' else 'bin/python')
+        ml_engine = MLEngine(os.environ.get('AEGISAV_MODEL_DIR', str(ROOT / 'models/ember2024')),
+                             profile=os.environ.get('AEGISAV_ML_PROFILE', 'general'),
+                             python_executable=os.environ.get('AEGISAV_ML_PYTHON') or
+                             (str(local_ml_python) if local_ml_python.exists() else None))
     return StaticScanner(
         HashDatabase.from_file(ROOT / "rules" / "hashes.json"),
         yara_engine=yara_engine,
         clamav_engine=clamav,
         ssdeep_backend=select_backend(ROOT),
-        ml_engine=MLEngine(os.environ.get('AEGISAV_MODEL_DIR', str(ROOT / 'models/ember2024')),
-                           profile=os.environ.get('AEGISAV_ML_PROFILE', 'general'),
-                           python_executable=os.environ.get('AEGISAV_ML_PYTHON') or
-                           (str(local_ml_python) if local_ml_python.exists() else None)),
+        ml_engine=ml_engine,
     )

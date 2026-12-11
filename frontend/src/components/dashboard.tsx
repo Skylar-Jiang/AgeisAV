@@ -36,8 +36,9 @@ export function Dashboard() {
   const nodes: MapEngine[] = engines.map(engine => {
     const results = reports.map(row => row.report.engines[engine.id]).filter(Boolean);
     const hits = results.filter(result => result.risk_signal).length;
-    const abstained = results.filter(result => !['matched', 'no_match', 'not_applicable'].includes(result.status)).length;
-    return { id: engine.id, state: hits ? 'hit' : results.length && abstained === results.length ? 'abstain' : 'clear', caption: hits ? `${hits} 份命中` : abstained === results.length && results.length ? '弃权' : results.length ? '未命中' : '无报告' };
+    const negatives = results.filter(result => result.status === 'no_match').length;
+    const inapplicable = results.length > 0 && results.every(result => result.status === 'not_applicable');
+    return { id: engine.id, state: hits ? 'hit' : negatives ? 'clear' : 'abstain', caption: hits ? `${hits} 份命中` : negatives ? '未命中' : inapplicable ? '不适用' : results.length ? '弃权' : '无报告' };
   });
   const sourceCounts = new Map<string, MapSource>();
   for (const row of reports) for (const source of evidenceSources(row.report)) {
@@ -113,7 +114,7 @@ export function Dashboard() {
         <div className="engine-health">{engines.map(engine => {
           const state = inventory.data?.engines.find(item => item.id === engine.id)?.status;
           const cost = stats.data?.recent.engines[engine.id]?.cost;
-          const ticks = [...reports].reverse().map(row => { const result = row.report.engines[engine.id]; return !result ? 'off' as const : result.risk_signal ? 'hit' as const : ['matched', 'no_match', 'not_applicable'].includes(result.status) ? 'on' as const : 'off' as const; });
+          const ticks = [...reports].reverse().map(row => { const result = row.report.engines[engine.id]; return !result ? 'off' as const : result.risk_signal ? 'hit' as const : ['matched', 'no_match'].includes(result.status) ? 'on' as const : 'off' as const; });
           return <div key={engine.id} className="engine-tile"><header><strong>{engine.name}</strong><Chip tone={tone(state)}>{state ? statusText[state] ?? state : '待核验'}</Chip></header><small>{engine.kind}</small><Ticks values={ticks}/><footer><span>P50 {msText(cost?.p50_ms)}</span><span>P95 {msText(cost?.p95_ms)}</span></footer></div>;
         })}</div>
       </section>

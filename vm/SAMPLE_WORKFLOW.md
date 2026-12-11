@@ -65,6 +65,10 @@ PYTHONPATH=backend python -B -m vm.zip64_pilot /absolute/path/input.zip /absolut
 这些条目只读前缀，未完整解压和核对 CRC。带 `MZ` 前缀的条目仍须完整读取、校验并交给受限 Worker。
 需要归档完整性审计时保留默认完整读取。
 
+混合归档可加入 `--include-pdf --prefix-screen`。PE 和 PDF 候选均保留完整读取和 CRC 检查，
+其余前缀记为 `unsupported_prefix`；超限、读取失败和格式以外的排除项应单独计数。
+PDF 报告中 LightGBM 状态为 `not_applicable`。
+
 与整包输入相比，本轮私有复现使用固定索引对应的加密区段和完整 ZIP 目录创建客体内稀疏投影。原包身份与投影身份分开记录。
 投影只覆盖冻结索引，复现时须使用相同种子和抽样数；换样或全量评测需补齐对应区段。仅传输加密区段，不转移解密产物。
 

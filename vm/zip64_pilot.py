@@ -48,7 +48,10 @@ def inspect_archive(stream):
     return members
 
 
-def scan_sample(package, password, indices, scan, *, prefix_screen=False):
+def scan_sample(package, password, indices, scan, *, prefix_screen=False, include_pdf=False):
+    from aegisav.file_formats import static_format
+
+    formats = {"pe", "pdf"} if include_pdf else {"pe"}
     seen = set()
     remaining_bytes = 256 * MIB
     for index in indices:
@@ -67,7 +70,7 @@ def scan_sample(package, password, indices, scan, *, prefix_screen=False):
         try:
             with package.open(member, pwd=password) as source:
                 data = None
-                if not prefix_screen or source.peek(2)[:2] == b"MZ":
+                if not prefix_screen or static_format(source.peek(9)[:9]) in formats:
                     data = source.read(member.file_size + 1)
             if data is not None and len(data) != member.file_size:
                 raise ValueError("Size mismatch")
@@ -76,11 +79,14 @@ def scan_sample(package, password, indices, scan, *, prefix_screen=False):
             continue
         row["read_seconds"] = time.perf_counter() - started
         if data is None:
-            yield dict(row, status="non_pe_prefix")
+            yield dict(row, status="unsupported_prefix" if include_pdf else "non_pe_prefix")
             continue
-        if not data.startswith(b"MZ"):
-            yield dict(row, status="not_pe")
+        file_format = static_format(data)
+        if file_format not in formats:
+            yield dict(row, status="unsupported_format" if include_pdf else "not_pe")
             continue
+        if include_pdf:
+            row["file_format"] = file_format
         digest = hashlib.sha256(data).hexdigest()
         row["sha256"] = digest
         if digest in seen:
@@ -109,7 +115,8 @@ def main():
     parser.add_argument("--seed", type=int, default=20251202)
     parser.add_argument("--password-file", type=Path)
     parser.add_argument("--prefix-screen", action="store_true",
-                        help="Skip full CRC validation for entries without an MZ prefix")
+                        help="Skip full CRC validation for entries without a supported format prefix")
+    parser.add_argument("--include-pdf", action="store_true", help="Scan PDF members alongside PE")
     args = parser.parse_args()
     if not 1 <= args.count <= 32:
         parser.error("Select 1–32 samples")
@@ -162,7 +169,7 @@ def main():
                 except ScanStopped as error:
                     return {"status": error.status}
                 except ValueError:
-                    return {"status": "invalid_pe_or_configuration"}
+                    return {"status": "invalid_input_or_configuration" if args.include_pdf else "invalid_pe_or_configuration"}
                 except RuntimeError:
                     if not runner.healthy:
                         raise
@@ -189,8 +196,10 @@ def main():
                         "files": len(files), "size_limit_exclusions": sum(
                             package.infolist()[i].file_size > MAX_MEMBER for i in files),
                         "isolation": isolation, "role": "development", "labels": "unknown",
-                        "seed": args.seed, "sample_indices": indices, "prefix_screen": args.prefix_screen})
-                for row in scan_sample(package, password, indices, scan, prefix_screen=args.prefix_screen):
+                        "seed": args.seed, "sample_indices": indices, "prefix_screen": args.prefix_screen,
+                        "include_pdf": args.include_pdf})
+                for row in scan_sample(package, password, indices, scan, prefix_screen=args.prefix_screen,
+                                       include_pdf=args.include_pdf):
                     record(row)
                     statuses[row["status"]] += 1
                     if time.monotonic() >= deadline:

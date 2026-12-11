@@ -58,3 +58,28 @@ def test_prefix_screen_keeps_complete_pe_reads_and_marks_unverified_non_pe(tmp_p
     assert [r["status"] for r in verified] == ["not_pe", "completed"]
     assert screened[1]["sha256"] == verified[1]["sha256"]
     assert seen == [pe_bytes, pe_bytes]
+
+
+@pytest.mark.parametrize("prefix_screen", [False, True])
+def test_pdf_intake_is_explicit_and_keeps_member_crc_checks(tmp_path, pe_bytes, prefix_screen):
+    archive = tmp_path / "mixed.zip"
+    pdf = b"%PDF-2.0\n% inert fixture\n%%EOF\n"
+    with zipfile.ZipFile(archive, "w", zipfile.ZIP_STORED) as output:
+        output.writestr("wrong-extension.exe", pdf)
+        output.writestr("pdf-with-broken-crc", pdf + b"!tamper")
+        output.writestr("pe", pe_bytes)
+        output.writestr("other.pdf", b"plain text")
+    archive.write_bytes(archive.read_bytes().replace(b"!tamper", b"!tampEr"))
+    seen = []
+
+    def scan(data, digest):
+        seen.append(data)
+        return {"verdict": "undetermined"}
+
+    with zipfile.ZipFile(archive) as package:
+        rows = list(scan_sample(package, None, range(4), scan, prefix_screen=prefix_screen, include_pdf=True))
+    assert [row["status"] for row in rows] == [
+        "completed", "read_error", "completed", "unsupported_prefix" if prefix_screen else "unsupported_format",
+    ]
+    assert [rows[0]["file_format"], rows[2]["file_format"]] == ["pdf", "pe"]
+    assert seen == [pdf, pe_bytes]

@@ -45,7 +45,7 @@ export function ReportDetail() {
   const sources = evidenceSources(report);
   const nodes = engines.map(engine => {
     const result = report.engines[engine.id];
-    const abstained = !result || !['matched', 'no_match', 'not_applicable'].includes(result.status);
+    const abstained = !result || !['matched', 'no_match'].includes(result.status);
     return { id: engine.id, state: result?.risk_signal ? 'hit' as const : abstained ? 'abstain' as const : 'clear' as const, caption: result ? statusText[result.status] ?? result.status : '未返回' };
   });
 
@@ -63,7 +63,7 @@ export function ReportDetail() {
           <div className="card-head"><div><h2>模型风险仪表</h2><p className="card-sub">LightGBM · EMBER2024 静态特征</p></div><Chip tone={tone(ml?.status)}>{ml ? statusText[ml.status] ?? ml.status : '未配置'}</Chip></div>
           <div className="gauge"><ScoreGauge score={ml?.score ?? null} threshold={ml?.threshold ?? null}/>
             <dl className="gauge-side"><dt>冻结阈值</dt><dd className="mono">{ml?.threshold ?? '—'}</dd><dt>模型配置</dt><dd style={{ fontSize: 15 }}>{ml?.model_id ?? ml?.profile ?? '—'}</dd></dl></div>
-          <p className="notice">分数不是校准后的恶意概率；模型弃权时以其他引擎证据为准。</p>
+          <p className="notice">{report.file_format === 'pdf' ? 'EMBER2024 模型仅适用于 PE。PDF 的结论来自适用引擎。' : '分数不是校准后的恶意概率；模型弃权时以其他引擎证据为准。'}</p>
         </section>
 
         <section className="card">
