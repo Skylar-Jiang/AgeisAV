@@ -1,0 +1,458 @@
+{
+  "schema": 1,
+  "baseline_commit": "be60f5b3320fff43b29199ab78698a4744ede517",
+  "clamav": "ClamAV 1.5.4/28148",
+  "model_registry_sha256": "13f35d8cd69b71e1f07f205b4ec633aafacce80423a10ebf4052293aa100b6f5",
+  "prior_exact_identities_excluded_before_scoring": 0,
+  "unchanged_non_model_engine_evidence_pairs": 29,
+  "unchanged_feature_vector_pairs": 29,
+  "cohorts": {
+    "historical_malicious_proxy": {
+      "count": 10,
+      "scope_counts": {
+        "win64": 7,
+        "win32": 2,
+        "dot_net": 1
+      },
+      "source_counts": {
+        "unknown": 1,
+        "Zscaler": 5,
+        "Elastic Security Labs": 1,
+        "PaloAltoNetworks": 3
+      },
+      "transitions": {
+        "undetermined -> undetermined": 1,
+        "suspicious -> suspicious": 9
+      },
+      "general": {
+        "verdicts": {
+          "undetermined": 1,
+          "suspicious": 9
+        },
+        "fusion_metrics": {
+          "tp": 9,
+          "fp": 0,
+          "tn": 0,
+          "fn": 1,
+          "unknown_excluded": 0,
+          "labelled_abstained": 0,
+          "recall_descriptive": 0.9,
+          "fpr_descriptive": null,
+          "precision_descriptive": 1.0,
+          "f1_descriptive": 0.9473684210526315,
+          "interpretation": "Operational/proxy labels, completed decisions only; unknown excluded. No independent accuracy or deployment estimate; no-alert is not a clean verdict."
+        },
+        "engines": {
+          "sha256": {
+            "no_match": 10
+          },
+          "fuzzy": {
+            "no_match": 10
+          },
+          "yara_x": {
+            "no_match": 10
+          },
+          "clamav": {
+            "no_match": 6,
+            "matched": 4
+          },
+          "lightgbm": {
+            "no_match": 1,
+            "matched": 9
+          }
+        },
+        "full_worker": {
+          "n": 10,
+          "p50_s": 2.0406,
+          "p95_s": 2.8818,
+          "items_per_s": 0.4648
+        },
+        "model_p50_ms": 1453.696
+      },
+      "win64_low_fpr": {
+        "verdicts": {
+          "undetermined": 1,
+          "suspicious": 9
+        },
+        "fusion_metrics": {
+          "tp": 9,
+          "fp": 0,
+          "tn": 0,
+          "fn": 1,
+          "unknown_excluded": 0,
+          "labelled_abstained": 0,
+          "recall_descriptive": 0.9,
+          "fpr_descriptive": null,
+          "precision_descriptive": 1.0,
+          "f1_descriptive": 0.9473684210526315,
+          "interpretation": "Operational/proxy labels, completed decisions only; unknown excluded. No independent accuracy or deployment estimate; no-alert is not a clean verdict."
+        },
+        "engines": {
+          "sha256": {
+            "no_match": 10
+          },
+          "fuzzy": {
+            "no_match": 10
+          },
+          "yara_x": {
+            "no_match": 10
+          },
+          "clamav": {
+            "no_match": 6,
+            "matched": 4
+          },
+          "lightgbm": {
+            "no_match": 1,
+            "matched": 9
+          }
+        },
+        "full_worker": {
+          "n": 10,
+          "p50_s": 1.944,
+          "p95_s": 2.7824,
+          "items_per_s": 0.4921
+        },
+        "model_p50_ms": 1505.396
+      }
+    },
+    "historical_ambiguous": {
+      "count": 2,
+      "scope_counts": {
+        "win64": 1,
+        "dot_net": 1
+      },
+      "source_counts": {
+        "PaloAltoNetworks": 1,
+        "eSentire": 1
+      },
+      "transitions": {
+        "undetermined -> undetermined": 1,
+        "suspicious -> suspicious": 1
+      },
+      "general": {
+        "verdicts": {
+          "undetermined": 1,
+          "suspicious": 1
+        },
+        "fusion_metrics": {
+          "tp": 0,
+          "fp": 0,
+          "tn": 0,
+          "fn": 0,
+          "unknown_excluded": 2,
+          "labelled_abstained": 0,
+          "recall_descriptive": null,
+          "fpr_descriptive": null,
+          "precision_descriptive": null,
+          "f1_descriptive": null,
+          "interpretation": "Operational/proxy labels, completed decisions only; unknown excluded. No independent accuracy or deployment estimate; no-alert is not a clean verdict."
+        },
+        "engines": {
+          "sha256": {
+            "no_match": 2
+          },
+          "fuzzy": {
+            "no_match": 2
+          },
+          "yara_x": {
+            "no_match": 2
+          },
+          "clamav": {
+            "no_match": 2
+          },
+          "lightgbm": {
+            "no_match": 1,
+            "matched": 1
+          }
+        },
+        "full_worker": {
+          "n": 2,
+          "p50_s": 2.9116,
+          "p95_s": 3.5935,
+          "items_per_s": 0.3435
+        },
+        "model_p50_ms": 2233.09
+      },
+      "win64_low_fpr": {
+        "verdicts": {
+          "undetermined": 1,
+          "suspicious": 1
+        },
+        "fusion_metrics": {
+          "tp": 0,
+          "fp": 0,
+          "tn": 0,
+          "fn": 0,
+          "unknown_excluded": 2,
+          "labelled_abstained": 0,
+          "recall_descriptive": null,
+          "fpr_descriptive": null,
+          "precision_descriptive": null,
+          "f1_descriptive": null,
+          "interpretation": "Operational/proxy labels, completed decisions only; unknown excluded. No independent accuracy or deployment estimate; no-alert is not a clean verdict."
+        },
+        "engines": {
+          "sha256": {
+            "no_match": 2
+          },
+          "fuzzy": {
+            "no_match": 2
+          },
+          "yara_x": {
+            "no_match": 2
+          },
+          "clamav": {
+            "no_match": 2
+          },
+          "lightgbm": {
+            "no_match": 1,
+            "matched": 1
+          }
+        },
+        "full_worker": {
+          "n": 2,
+          "p50_s": 2.941,
+          "p95_s": 3.6245,
+          "items_per_s": 0.34
+        },
+        "model_p50_ms": 2334.566
+      }
+    },
+    "historical_alerted_control": {
+      "count": 5,
+      "scope_counts": {
+        "win64": 4,
+        "win32": 1
+      },
+      "source_counts": {
+        ".NET SDK": 1,
+        "SQLite": 2,
+        "Igor Pavlov": 2
+      },
+      "transitions": {
+        "suspicious -> undetermined": 4,
+        "suspicious -> suspicious": 1
+      },
+      "general": {
+        "verdicts": {
+          "suspicious": 5
+        },
+        "fusion_metrics": {
+          "tp": 0,
+          "fp": 5,
+          "tn": 0,
+          "fn": 0,
+          "unknown_excluded": 0,
+          "labelled_abstained": 0,
+          "recall_descriptive": null,
+          "fpr_descriptive": 1.0,
+          "precision_descriptive": 0.0,
+          "f1_descriptive": 0.0,
+          "interpretation": "Operational/proxy labels, completed decisions only; unknown excluded. No independent accuracy or deployment estimate; no-alert is not a clean verdict."
+        },
+        "engines": {
+          "sha256": {
+            "no_match": 5
+          },
+          "fuzzy": {
+            "no_match": 5
+          },
+          "yara_x": {
+            "no_match": 5
+          },
+          "clamav": {
+            "no_match": 5
+          },
+          "lightgbm": {
+            "matched": 5
+          }
+        },
+        "full_worker": {
+          "n": 5,
+          "p50_s": 4.8995,
+          "p95_s": 6.7821,
+          "items_per_s": 0.2066
+        },
+        "model_p50_ms": 3528.771
+      },
+      "win64_low_fpr": {
+        "verdicts": {
+          "undetermined": 4,
+          "suspicious": 1
+        },
+        "fusion_metrics": {
+          "tp": 0,
+          "fp": 1,
+          "tn": 4,
+          "fn": 0,
+          "unknown_excluded": 0,
+          "labelled_abstained": 0,
+          "recall_descriptive": null,
+          "fpr_descriptive": 0.2,
+          "precision_descriptive": 0.0,
+          "f1_descriptive": 0.0,
+          "interpretation": "Operational/proxy labels, completed decisions only; unknown excluded. No independent accuracy or deployment estimate; no-alert is not a clean verdict."
+        },
+        "engines": {
+          "sha256": {
+            "no_match": 5
+          },
+          "fuzzy": {
+            "no_match": 5
+          },
+          "yara_x": {
+            "no_match": 5
+          },
+          "clamav": {
+            "no_match": 5
+          },
+          "lightgbm": {
+            "no_match": 4,
+            "matched": 1
+          }
+        },
+        "full_worker": {
+          "n": 5,
+          "p50_s": 4.5622,
+          "p95_s": 7.7448,
+          "items_per_s": 0.2071
+        },
+        "model_p50_ms": 2680.568
+      }
+    },
+    "new_signed_control": {
+      "count": 12,
+      "scope_counts": {
+        "win64": 12
+      },
+      "source_counts": {
+        "windows_openssh": 3,
+        "jetbrains_runtime": 3,
+        "chrome": 1,
+        "edge": 2,
+        "obsidian": 3
+      },
+      "transitions": {
+        "undetermined -> undetermined": 12
+      },
+      "general": {
+        "verdicts": {
+          "undetermined": 12
+        },
+        "fusion_metrics": {
+          "tp": 0,
+          "fp": 0,
+          "tn": 12,
+          "fn": 0,
+          "unknown_excluded": 0,
+          "labelled_abstained": 0,
+          "recall_descriptive": null,
+          "fpr_descriptive": 0.0,
+          "precision_descriptive": null,
+          "f1_descriptive": null,
+          "interpretation": "Operational/proxy labels, completed decisions only; unknown excluded. No independent accuracy or deployment estimate; no-alert is not a clean verdict."
+        },
+        "engines": {
+          "sha256": {
+            "no_match": 12
+          },
+          "fuzzy": {
+            "no_match": 12
+          },
+          "yara_x": {
+            "no_match": 12
+          },
+          "clamav": {
+            "no_match": 12
+          },
+          "lightgbm": {
+            "no_match": 12
+          }
+        },
+        "full_worker": {
+          "n": 12,
+          "p50_s": 2.3964,
+          "p95_s": 4.0088,
+          "items_per_s": 0.3822
+        },
+        "model_p50_ms": 1762.188
+      },
+      "win64_low_fpr": {
+        "verdicts": {
+          "undetermined": 12
+        },
+        "fusion_metrics": {
+          "tp": 0,
+          "fp": 0,
+          "tn": 12,
+          "fn": 0,
+          "unknown_excluded": 0,
+          "labelled_abstained": 0,
+          "recall_descriptive": null,
+          "fpr_descriptive": 0.0,
+          "precision_descriptive": null,
+          "f1_descriptive": null,
+          "interpretation": "Operational/proxy labels, completed decisions only; unknown excluded. No independent accuracy or deployment estimate; no-alert is not a clean verdict."
+        },
+        "engines": {
+          "sha256": {
+            "no_match": 12
+          },
+          "fuzzy": {
+            "no_match": 12
+          },
+          "yara_x": {
+            "no_match": 12
+          },
+          "clamav": {
+            "no_match": 12
+          },
+          "lightgbm": {
+            "no_match": 12
+          }
+        },
+        "full_worker": {
+          "n": 12,
+          "p50_s": 2.2976,
+          "p95_s": 3.673,
+          "items_per_s": 0.4067
+        },
+        "model_p50_ms": 1652.405
+      }
+    }
+  },
+  "win64_performance_on_all_development_roles": {
+    "general": {
+      "full_worker": {
+        "n": 24,
+        "p50_s": 2.4321,
+        "p95_s": 4.8995,
+        "items_per_s": 0.3505
+      },
+      "model_p50_ms": 1898.619
+    },
+    "win64_low_fpr": {
+      "full_worker": {
+        "n": 24,
+        "p50_s": 2.3626,
+        "p95_s": 6.4565,
+        "items_per_s": 0.3442
+      },
+      "model_p50_ms": 1666.008
+    }
+  },
+  "historical_unalerted_proxy": {
+    "general": {
+      "verdict": "undetermined",
+      "ml_score": 0.4142651616989789,
+      "ml_threshold": 0.5
+    },
+    "win64_low_fpr": {
+      "verdict": "undetermined",
+      "ml_score": 0.7071527234832317,
+      "ml_threshold": 0.9831222501035356
+    }
+  },
+  "strict_independent_final_count": 0,
+  "candidate_decision": "research_only"
+}

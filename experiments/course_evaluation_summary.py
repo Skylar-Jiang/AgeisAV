@@ -39,22 +39,34 @@ def quantiles(values):
 
 
 def engine_status(row, engine):
-    return row.get('report', {}).get('engines', {}).get(engine, {}).get('status', 'not_recorded')
+    return (row.get('report') or {}).get('engines', {}).get(engine, {}).get('status', 'not_recorded')
+
+
+def applicable_engines_completed(statuses):
+    applicable = [status for status in statuses if status != 'not_applicable']
+    return bool(applicable) and all(status in ('matched', 'no_match') for status in applicable)
 
 
 def signal_state(row, strategy):
     if strategy in ENGINES:
         return engine_status(row, strategy)
+    report = row.get('report') or {}
     if strategy == 'routed_or_alert':
-        statuses = [engine_status(row, e) for e in ENGINES if e != 'lightgbm'] + [
-            row.get('shadow', {}).get('status', 'not_recorded')]
-        return 'matched' if 'matched' in statuses else (
-            'no_match' if all(x == 'no_match' for x in statuses) else 'abstain')
-    verdict = row.get('report', {}).get('verdict')
-    if verdict not in ('malicious', 'suspicious', 'undetermined', 'clean'):
+        non_ml = {e: engine_status(row, e) for e in ENGINES if e != 'lightgbm'}
+        exact = report.get('engines', {}).get('sha256', {})
+        # An explicit exact hash match can be benign instead of a risk signal.
+        if non_ml['sha256'] == 'matched' and exact.get('risk_signal', 'not_recorded') is None:
+            non_ml['sha256'] = 'no_match'
+        ml_fallback = 'not_applicable' if engine_status(row, 'lightgbm') == 'not_applicable' else 'not_recorded'
+        statuses = [*non_ml.values(), (row.get('shadow') or {}).get('status', ml_fallback)]
+        if 'matched' in statuses:
+            return 'matched'
+        return 'no_match' if applicable_engines_completed(statuses) else 'abstain'
+    verdict = report.get('verdict')
+    if verdict not in ('malicious', 'suspicious', 'undetermined', 'clean', 'benign'):
         return 'abstain'
-    if verdict in ('undetermined', 'clean') and any(engine_status(row, e) not in
-            ('matched', 'no_match') for e in ENGINES):
+    if verdict in ('undetermined', 'clean', 'benign') and not applicable_engines_completed(
+            engine_status(row, e) for e in ENGINES):
         return 'abstain'
     if strategy == 'general_malicious_only':
         return 'matched' if verdict == 'malicious' else 'no_match'
@@ -64,10 +76,14 @@ def signal_state(row, strategy):
 def descriptive_metrics(rows, strategy):
     counts = Counter()
     for row in rows:
-        label, state = row['evaluation_label'], signal_state(row, strategy)
+        label = row['evaluation_label']
         if label == 'unknown':
             counts['unknown_excluded'] += 1
-        elif state not in ('matched', 'no_match'):
+            continue
+        if label not in ('malicious_operational_proxy', 'presumed_benign_operational'):
+            raise ValueError('Unrecognized evaluation label')
+        state = signal_state(row, strategy)
+        if state not in ('matched', 'no_match'):
             counts['labelled_abstained'] += 1
         else:
             counts[('tp' if state == 'matched' else 'fn') if label == 'malicious_operational_proxy'
@@ -83,20 +99,19 @@ def descriptive_metrics(rows, strategy):
 
 
 def summarize(rows):
+    reports = [r.get('report') or {} for r in rows]
     result = {'files': len(rows), 'evaluation_labels': dict(Counter(r['evaluation_label'] for r in rows)),
-              'verdict_counts': dict(Counter(r.get('report', {}).get('verdict', 'not_recorded') for r in rows)),
+              'verdict_counts': dict(Counter(r.get('verdict', 'not_recorded') for r in reports)),
               'file_statuses': dict(Counter(r['status'] for r in rows)), 'engines': {}}
     for engine in ENGINES:
         statuses = Counter(engine_status(row, engine) for row in rows)
+        observations = [r['engines'][engine] for r in reports if engine in r.get('engines', {})]
         result['engines'][engine] = {
             'status_counts': dict(statuses), 'positive_signals': statuses['matched'],
             'abstained_or_missing': sum(n for state, n in statuses.items() if state not in ('matched', 'no_match')),
-            'latency': quantiles([r['report']['engines'][engine]['elapsed_ms'] for r in rows
-                                 if engine in r.get('report', {}).get('engines', {})
-                                 and 'elapsed_ms' in r['report']['engines'][engine]]),
-            'versions': sorted({str(r['report']['engines'][engine].get('engine_version')) + ' / ' +
-                                str(r['report']['engines'][engine].get('artifact_version')) for r in rows
-                                if engine in r.get('report', {}).get('engines', {})}),
+            'latency': quantiles([r['elapsed_ms'] for r in observations if 'elapsed_ms' in r]),
+            'versions': sorted({str(r.get('engine_version')) + ' / ' + str(r.get('artifact_version'))
+                                for r in observations}),
             'descriptive_operational_metrics': descriptive_metrics(rows, engine)}
     for strategy in ('general_or_alert', 'general_malicious_only', 'routed_or_alert'):
         result[strategy] = {'status_counts': dict(Counter(signal_state(r, strategy) for r in rows)),

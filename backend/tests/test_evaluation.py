@@ -6,6 +6,7 @@ import pytest
 from aegisav.hashes import HashDatabase
 from aegisav.scanner import StaticScanner
 from experiments import evaluate_stage1
+from experiments.course_evaluation_summary import descriptive_metrics, signal_state, summarize
 from experiments.evaluate_stage1 import aggregate_engine_metrics, load_samples, benchmark_configs
 
 
@@ -27,6 +28,34 @@ def test_false_positive_rate_excludes_unscanned_benign_files():
     result = aggregate_engine_metrics(["benign", "benign"], ["matched", "unavailable"])
     assert result["fpr"] == 1.0
     assert result["false_positive_yield"] == 0.5
+
+
+def test_course_fusion_counts_benign_evidence_and_non_pe_scope_correctly():
+    engines = {eng: {"status": "no_match"} for eng in ("sha256", "fuzzy", "yara_x", "clamav", "lightgbm")}
+    engines["sha256"] = {"status": "matched", "risk_signal": None}
+    engines["lightgbm"] = {"status": "not_applicable"}
+    row = {"evaluation_label": "presumed_benign_operational",
+           "report": {"verdict": "benign", "engines": engines}}
+    for strategy in ("general_or_alert", "routed_or_alert"):
+        assert descriptive_metrics([row], strategy)["tn"] == 1
+    assert descriptive_metrics([row], "lightgbm")["labelled_abstained"] == 1
+    engines["clamav"] = {"status": "unavailable"}
+    for strategy in ("general_or_alert", "routed_or_alert"):
+        assert signal_state(row, strategy) == "abstain"
+
+
+def test_course_metrics_reject_unrecognized_label_instead_of_counting_it_as_benign():
+    row = {"evaluation_label": "mislabeled", "report": {"verdict": "suspicious"}}
+    with pytest.raises(ValueError, match="evaluation label"):
+        descriptive_metrics([row], "general_or_alert")
+
+
+def test_course_summary_counts_a_missing_report_as_abstention():
+    row = {"status": "error", "evaluation_label": "presumed_benign_operational", "report": None}
+    report = summarize([row])
+    assert report["verdict_counts"] == {"not_recorded": 1}
+    metrics = report["general_or_alert"]["descriptive_operational_metrics"]
+    assert metrics["labelled_abstained"] == 1 and metrics["tn"] == 0
 
 
 def test_manifest_rejects_changed_pe_bytes(tmp_path, pe_bytes):
