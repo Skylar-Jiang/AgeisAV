@@ -23,6 +23,7 @@ MIB = 1024**2
 MAX_MEMBER = 16 * MIB
 MAX_MEMBERS = 100_000
 MAX_SELECTION_BYTES = 8192
+MAX_BATCHES = 4
 
 
 def inspect_archive(stream):
@@ -52,6 +53,31 @@ def inspect_archive(stream):
 
 
 def read_sample_selection(path, files):
+    digest, indices, _ = read_sample_batches([path], files)
+    return digest, indices
+
+
+def read_sample_batches(paths, files):
+    """Join disjoint replay selections under one digest and one scan budget."""
+    if not 1 <= len(paths) <= MAX_BATCHES:
+        raise ValueError("Expected 1–4 saved selections")
+    digest = None
+    indices, sizes = [], []
+    allowed = set(files)
+    for path in paths:
+        current, batch, lengths = _read_selection(path, allowed)
+        if digest is not None and current != digest:
+            raise ValueError("All selections must use the same archive SHA-256")
+        digest = current
+        indices.extend(batch)
+        sizes.extend(lengths)
+        if len(sizes) > MAX_BATCHES:
+            raise ValueError("Expected at most four batches")
+        allowed.difference_update(batch)
+    return digest, indices, sizes
+
+
+def _read_selection(path, allowed):
     with path.open("rb") as source:
         raw = source.read(MAX_SELECTION_BYTES + 1)
     if len(raw) > MAX_SELECTION_BYTES:
@@ -63,11 +89,20 @@ def read_sample_selection(path, files):
     if not isinstance(digest, str) or len(digest) != 64 or any(c not in "0123456789abcdef" for c in digest):
         raise ValueError("Saved selection requires an archive SHA-256")
     indices = selection.get("sample_indices")
-    allowed = set(files)
-    if (not isinstance(indices, list) or not 1 <= len(indices) <= 32
+    if not isinstance(indices, list):
+        raise ValueError("Expected saved file indices")
+    sizes = selection.get("batch_sizes", [len(indices)])
+    if (not isinstance(sizes, list) or not 1 <= len(sizes) <= MAX_BATCHES
+            or any(type(n) is not int or not 1 <= n <= 32 for n in sizes) or sum(sizes) != len(indices)
             or any(type(i) is not int or i not in allowed for i in indices) or len(set(indices)) != len(indices)):
-        raise ValueError("Saved selection requires 1–32 distinct file indices")
-    return digest, indices
+        raise ValueError("Each batch requires 1–32 distinct file indices without overlap")
+    return digest, indices, sizes
+
+
+def archive_unchanged(source, original):
+    current = os.fstat(source.fileno())
+    return (current.st_size, current.st_mtime_ns, current.st_ctime_ns) == (
+        original.st_size, original.st_mtime_ns, original.st_ctime_ns)
 
 
 def read_members(package, password, indices, prefix_screen, include_pdf, include_other):
@@ -186,7 +221,8 @@ def main():
     parser.add_argument("output", type=Path)
     parser.add_argument("--count", type=int, help="Number of randomly selected members (default: 24)")
     parser.add_argument("--seed", type=int, help="Random selection seed (default: 20251202)")
-    parser.add_argument("--indices-file", type=Path, help="Replay the archive SHA-256 and indices in a saved JSON header")
+    parser.add_argument("--indices-file", type=Path, action="append",
+                        help="Replay a saved header. Repeat for up to four disjoint batches of the same archive")
     parser.add_argument("--password-file", type=Path)
     parser.add_argument("--prefix-screen", action="store_true",
                         help="Skip full CRC validation for entries without a supported format prefix")
@@ -225,9 +261,10 @@ def main():
                 raise ValueError("No file members")
             expected_archive = None
             if args.indices_file:
-                expected_archive, indices = read_sample_selection(args.indices_file, files)
+                expected_archive, indices, sizes = read_sample_batches(args.indices_file, files)
             else:
                 indices = sorted(random.Random(seed).sample(files, min(count, len(files))))
+                sizes = [len(indices)]
             if any(package.infolist()[i].flag_bits & 1 for i in indices):
                 if args.password_file:
                     fd = os.open(args.password_file, os.O_RDONLY | os.O_NOFOLLOW | os.O_NONBLOCK)
@@ -252,6 +289,8 @@ def main():
             hash_seconds = time.perf_counter() - hash_started
             if expected_archive is not None and archive_sha256 != expected_archive:
                 raise ValueError("Saved selection does not match this archive SHA-256")
+            if not archive_unchanged(source, original):
+                raise ValueError("Archive changed during verification")
             deadline = time.monotonic() + 600
             cancel = Event()
 
@@ -295,7 +334,8 @@ def main():
                     output.write(json.dumps(row, allow_nan=False) + "\n")
                     output.flush()
 
-                record({"schema": 1, "archive_sha256": archive_sha256, "archive_hash_seconds": hash_seconds,
+                record({"schema": 1 if len(sizes) == 1 else 2, "archive_sha256": archive_sha256,
+                        "archive_hash_seconds": hash_seconds, **({"batch_sizes": sizes} if len(sizes) > 1 else {}),
                         "entries": entries,
                         "files": len(files), "size_limit_exclusions": sum(
                             package.infolist()[i].file_size > MAX_MEMBER for i in files),
@@ -312,8 +352,7 @@ def main():
                         statuses[row["status"]] += 1
                         if time.monotonic() >= deadline:
                             break
-                current = os.fstat(source.fileno())
-                stable = (current.st_size, current.st_mtime_ns) == (original.st_size, original.st_mtime_ns)
+                stable = archive_unchanged(source, original)
                 record({"completed": stable and sum(statuses.values()) == len(indices),
                         "archive_stable": stable, "status_counts": dict(statuses),
                         "batch_seconds": time.perf_counter() - started})

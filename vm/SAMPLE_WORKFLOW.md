@@ -84,6 +84,17 @@ PYTHONPATH=backend python -B -m vm.zip64_pilot /absolute/path/input.zip /absolut
 
 配对时沿用原批次的格式参数和引擎配置。同一选择文件可以用于新候选和冻结基线。
 
+连续批次可重复指定 `--indices-file`。同一进程通过一个打开的归档句柄计算一次完整 SHA-256，
+所有清单必须绑定同一摘要且索引互不重叠。每次新启动仍会重新校验。下例按 A、B 的顺序写入同一份结果。
+
+```bash
+PYTHONPATH=backend python -B -m vm.zip64_pilot /absolute/path/input.zip /absolute/path/two-batches.jsonl --indices-file /absolute/path/a.json --indices-file /absolute/path/b.json --include-other --workers 2
+```
+
+一次最多 4 批，每批 1–32 项。合并后共享 256 MiB 解压预算、600 秒扫描时限和成功摘要去重集合。
+多批首行使用 schema 2，`batch_sizes` 记录各批长度，`sample_indices` 保留完整顺序，首行可再次直接重放。
+归档大小、修改时间或状态变更时间在校验过程中变化会中止扫描，扫描期间变化会令末行标记为未完成。
+
 在离线 VM 内可给上述命令追加 `--workers 2`，默认值为 1。并行模式按选择顺序写出结果，
 同时最多两个受限扫描进程，其中 PE 最多一个。PE 和其他文件的单进程地址空间上限分别为 2 GiB 和 512 MiB。
 每次并行派发前检查客体可用内存，低于 1 GiB 时中止。仅成功完成的摘要参与去重。中断后须检查末行是否完整，

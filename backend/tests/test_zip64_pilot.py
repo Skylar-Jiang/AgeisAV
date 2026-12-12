@@ -1,11 +1,12 @@
 import json
+import os
 import struct
 from threading import Event
 import zipfile
 
 import pytest
 
-from vm.zip64_pilot import inspect_archive, read_sample_selection, scan_sample
+from vm.zip64_pilot import archive_unchanged, inspect_archive, read_sample_batches, read_sample_selection, scan_sample
 
 
 def test_zip64_pilot_counts_duplicate_contents_and_does_not_extract(tmp_path, monkeypatch, pe_bytes):
@@ -118,6 +119,39 @@ def test_saved_selection_preserves_order_and_requires_explicit_archive_binding(t
     plan.write_text(json.dumps({"archive_sha256": "not-a-digest", "sample_indices": [2]}), encoding="utf-8")
     with pytest.raises(ValueError, match="SHA-256"):
         read_sample_selection(plan, [0, 2, 4])
+
+
+def test_combined_replay_round_trip_and_shared_limits(tmp_path):
+    digest = "7" * 64
+    first, second, combined = (tmp_path / name for name in ("a", "b", "both"))
+    first.write_text(json.dumps({"archive_sha256": digest, "sample_indices": [36, 34]}))
+    second.write_text(json.dumps({"archive_sha256": digest, "sample_indices": list(range(32))}))
+    result = read_sample_batches([first, second], range(40))
+    assert result == (digest, [36, 34, *range(32)], [2, 32])
+    combined.write_text(json.dumps({"schema": 2, "archive_sha256": digest, "sample_indices": result[1],
+                                    "batch_sizes": result[2]}))
+    assert read_sample_batches([combined], range(40)) == result
+    with pytest.raises(ValueError, match="indices"):
+        read_sample_batches([first, combined], range(40))
+    with pytest.raises(ValueError, match="selections"):
+        read_sample_batches([first] * 5, range(40))
+    second.write_text(json.dumps({"archive_sha256": "8" * 64, "sample_indices": [0]}))
+    with pytest.raises(ValueError, match="same archive"):
+        read_sample_batches([first, second], range(40))
+    for bad_sizes in ([1, True], [2, 1], [0, 2], [33], [], None):
+        second.write_text(json.dumps({"archive_sha256": digest, "sample_indices": [0, 1], "batch_sizes": bad_sizes}))
+        with pytest.raises(ValueError, match="indices"):
+            read_sample_batches([second], range(40))
+
+
+def test_archive_must_remain_stable_during_the_run(tmp_path):
+    path = tmp_path / "archive"
+    path.write_bytes(b"test")
+    with path.open("rb") as source:
+        original = os.fstat(source.fileno())
+        assert archive_unchanged(source, original)
+        os.utime(path, ns=(original.st_atime_ns, original.st_mtime_ns + 10_000_000_000))
+        assert not archive_unchanged(source, original)
 
 
 def test_parallel_mixed_order_retry_and_duplicate_after_pending(tmp_path, pe_bytes):
