@@ -1,7 +1,9 @@
 """Bounded development scan of a single existing archive in the offline Ubuntu VM."""
 
 import argparse
-from collections import Counter
+from collections import Counter, deque
+from concurrent.futures import ThreadPoolExecutor
+from contextlib import closing, nullcontext
 import getpass
 import hashlib
 import json
@@ -68,7 +70,7 @@ def read_sample_selection(path, files):
     return digest, indices
 
 
-def scan_sample(package, password, indices, scan, *, prefix_screen=False, include_pdf=False, include_other=False):
+def read_members(package, password, indices, prefix_screen, include_pdf, include_other):
     from aegisav.file_formats import static_format
 
     if prefix_screen and include_other:
@@ -77,18 +79,17 @@ def scan_sample(package, password, indices, scan, *, prefix_screen=False, includ
     formats = {"pe", "pdf"} if include_pdf else {"pe"}
     if include_other:
         formats.add("other")
-    seen = set()
     remaining_bytes = 256 * MIB
     for index in indices:
         member = package.infolist()[index]
         row = {"index": index, "size_bytes": member.file_size}
         if (member.is_dir() or not member.file_size or member.file_size > MAX_MEMBER
                 or member.compress_size > 2 * MAX_MEMBER or member.file_size > remaining_bytes):
-            yield dict(row, status="size_limit")
+            yield dict(row, status="size_limit"), None
             continue
         if (stat.S_ISLNK(member.external_attr >> 16)
                 or member.compress_type not in (zipfile.ZIP_STORED, zipfile.ZIP_DEFLATED)):
-            yield dict(row, status="unsupported_member")
+            yield dict(row, status="unsupported_member"), None
             continue
         remaining_bytes -= member.file_size
         started = time.perf_counter()
@@ -100,34 +101,79 @@ def scan_sample(package, password, indices, scan, *, prefix_screen=False, includ
             if data is not None and len(data) != member.file_size:
                 raise ValueError("Size mismatch")
         except (OSError, ValueError, RuntimeError, zipfile.BadZipFile):
-            yield dict(row, status="read_error", read_seconds=time.perf_counter() - started)
+            yield dict(row, status="read_error", read_seconds=time.perf_counter() - started), None
             continue
         row["read_seconds"] = time.perf_counter() - started
         if data is None:
-            yield dict(row, status="unsupported_prefix" if include_pdf else "non_pe_prefix")
+            yield dict(row, status="unsupported_prefix" if include_pdf else "non_pe_prefix"), None
             continue
         file_format = static_format(data)
         if include_other and file_format is None:
             file_format = "other"
         if file_format not in formats:
-            yield dict(row, status="unsupported_format" if include_pdf else "not_pe")
+            yield dict(row, status="unsupported_format" if include_pdf else "not_pe"), None
             continue
         if include_pdf:
             row["file_format"] = file_format
-        digest = hashlib.sha256(data).hexdigest()
-        row["sha256"] = digest
-        if digest in seen:
-            yield dict(row, status="duplicate")
-            continue
+        row["sha256"] = hashlib.sha256(data).hexdigest()
+        yield row, data
+        del data
+
+
+def scan_sample(package, password, indices, scan, *, prefix_screen=False, include_pdf=False, include_other=False,
+                workers=1, cancel=None):
+    if workers not in (1, 2):
+        raise ValueError("Expected one or two workers")
+    seen = set()
+    pending = deque()
+
+    def run(row, data):
         started = time.perf_counter()
-        report = scan(data, digest)
+        report = scan(data, row["sha256"])
         row["worker_seconds"] = time.perf_counter() - started
         if report.get("status") is None:
             row.update(status="completed", report=report)
-            seen.add(digest)
         else:
             row.update(status=report["status"])
-        yield row
+        return row
+
+    def finish(row):
+        if row["status"] == "completed":
+            seen.add(row["sha256"])
+        return row
+
+    members = read_members(package, password, indices, prefix_screen, include_pdf, include_other)
+    with ThreadPoolExecutor(max_workers=2) if workers == 2 else nullcontext() as pool:
+        try:
+            for row, data in members:
+                # One previous item may overlap this read. Drain before retrying a
+                # digest, reporting a skip, or starting another memory-heavy PE.
+                if pending:
+                    previous, future = pending[0]
+                    if (data is None or row["sha256"] in seen or previous["sha256"] == row["sha256"]
+                            or previous.get("file_format", "pe") == row.get("file_format", "pe") == "pe"):
+                        pending.popleft()
+                        yield finish(future.result())
+                if data is None:
+                    yield row
+                elif row["sha256"] in seen:
+                    yield dict(row, status="duplicate")
+                elif pool is None:
+                    yield finish(run(row, data))
+                else:
+                    pending.append((row, pool.submit(run, row, data)))
+                    if len(pending) == 2:
+                        yield finish(pending.popleft()[1].result())
+                del data
+            if pending:
+                yield finish(pending.popleft()[1].result())
+        except BaseException:
+            # Includes generator close on deadline and an operator interrupt.
+            if cancel is not None:
+                cancel.set()
+            for _, future in pending:
+                future.result()
+            raise
 
 
 def main():
@@ -146,6 +192,7 @@ def main():
                         help="Skip full CRC validation for entries without a supported format prefix")
     parser.add_argument("--include-pdf", action="store_true", help="Scan PDF members alongside PE")
     parser.add_argument("--include-other", action="store_true", help="Scan bounded members of any format")
+    parser.add_argument("--workers", type=int, choices=(1, 2), default=1, help="Bounded offline scan concurrency")
     args = parser.parse_args()
     if args.indices_file and (args.count is not None or args.seed is not None):
         parser.error("--indices-file cannot be combined with --count or --seed")
@@ -163,9 +210,9 @@ def main():
         raise RuntimeError("Guest isolation check did not pass")
     os.umask(0o077)
     archive = args.archive.expanduser()
-    runner = ProcessScanner(command=[
+    command = [
         sys.executable, '-B', '-c', 'from aegisav.scan_worker import main; main(include_other=True)',
-    ] if args.include_other else None)
+    ] if args.include_other else None
 
     with archive.open("rb") as source:
         original = os.fstat(source.fileno())
@@ -206,10 +253,23 @@ def main():
             if expected_archive is not None and archive_sha256 != expected_archive:
                 raise ValueError("Saved selection does not match this archive SHA-256")
             deadline = time.monotonic() + 600
+            cancel = Event()
 
             def scan(data, digest):
+                if time.monotonic() >= deadline:
+                    return {"status": "timed_out"}
+                memory = 2048 * MIB
+                if args.workers == 2:
+                    available = next(line for line in Path("/proc/meminfo").read_text().splitlines()
+                                     if line.startswith("MemAvailable:"))
+                    if int(available.split()[1]) < 1024**2:
+                        cancel.set()
+                        raise RuntimeError("Guest memory reserve reached")
+                    if not data.startswith(b"MZ"):
+                        memory = 512 * MIB
+                runner = ProcessScanner(command=command, memory_bytes=memory)
                 try:
-                    report = runner.scan(data, Event(), min(deadline, time.monotonic() + 90))
+                    report = runner.scan(data, cancel, min(deadline, time.monotonic() + 90))
                 except ScanStopped as error:
                     return {"status": error.status}
                 except ValueError:
@@ -242,17 +302,21 @@ def main():
                         "isolation": isolation, "role": "development", "labels": "unknown",
                         "seed": None if expected_archive is not None else seed,
                         "sample_indices": indices, "prefix_screen": args.prefix_screen,
-                        "include_pdf": include_pdf, "include_other": args.include_other})
-                for row in scan_sample(package, password, indices, scan, prefix_screen=args.prefix_screen,
-                                       include_pdf=include_pdf, include_other=args.include_other):
-                    record(row)
-                    statuses[row["status"]] += 1
-                    if time.monotonic() >= deadline:
-                        break
+                        "include_pdf": include_pdf, "include_other": args.include_other, "workers": args.workers})
+                started = time.perf_counter()
+                with closing(scan_sample(package, password, indices, scan, prefix_screen=args.prefix_screen,
+                                         include_pdf=include_pdf, include_other=args.include_other,
+                                         workers=args.workers, cancel=cancel)) as rows:
+                    for row in rows:
+                        record(row)
+                        statuses[row["status"]] += 1
+                        if time.monotonic() >= deadline:
+                            break
                 current = os.fstat(source.fileno())
                 stable = (current.st_size, current.st_mtime_ns) == (original.st_size, original.st_mtime_ns)
                 record({"completed": stable and sum(statuses.values()) == len(indices),
-                        "archive_stable": stable, "status_counts": dict(statuses)})
+                        "archive_stable": stable, "status_counts": dict(statuses),
+                        "batch_seconds": time.perf_counter() - started})
 
 
 if __name__ == "__main__":

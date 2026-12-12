@@ -1,0 +1,383 @@
+{
+  "schema": 1,
+  "base_revision": "65cb4b517a14faab92294c5c06c0caa93c8479ef",
+  "pilot_sha256": "70ce4df7cb2d1d75a4a88996168842855aefae7f3ca8dd1c686f02fb398b999b",
+  "environment": "Offline Ubuntu VM, ClamAV 1.5.4/28148 MaxThreads 1, Python SSDeep, public YARA bundle, frozen general PE ML",
+  "independent_final_test_count": 0,
+  "archive_labels": "unknown",
+  "alert_definition": "suspicious or malicious",
+  "worker_study": {
+    "cohort": "3 PE, 3 PDF, 3 other archive files and 3 signed PE controls, already observed",
+    "pairs": 48,
+    "normalized_differences": 0,
+    "excluded": [
+      "archive read",
+      "clamd startup",
+      "queue wait for per-item latency"
+    ],
+    "rss_poll_ms": 20,
+    "fault_checks": {
+      "shared_cancelled": 2,
+      "owned_supervisors_gone": true,
+      "independent_timeout": true,
+      "sibling_completed": true
+    },
+    "phase": {
+      "first": {
+        "serial": {
+          "batches_s": [
+            24.2381,
+            22.8514
+          ],
+          "latency": {
+            "n": 24,
+            "p50_s": 1.848,
+            "p95_nearest_rank_s": 7.1974
+          },
+          "peak_worker_rss_mib": 90.01,
+          "peak_workers_and_clamd_rss_mib": 1233.43,
+          "min_guest_available_mib": 4160.02,
+          "max_active_workers": 1
+        },
+        "two": {
+          "batches_s": [
+            16.5825,
+            18.3566
+          ],
+          "latency": {
+            "n": 24,
+            "p50_s": 1.5485,
+            "p95_nearest_rank_s": 8.2334
+          },
+          "peak_worker_rss_mib": 172.57,
+          "peak_workers_and_clamd_rss_mib": 1299.71,
+          "min_guest_available_mib": 4129.05,
+          "max_active_workers": 2
+        },
+        "batch_mean": {
+          "serial_s": 23.5447,
+          "two_s": 17.4696,
+          "serial_per_s": 0.5097,
+          "two_per_s": 0.6869,
+          "seconds_reduction_pct": 25.8,
+          "throughput_gain_pct": 34.78
+        }
+      },
+      "repeat": {
+        "serial": {
+          "batches_s": [
+            15.5017,
+            17.172
+          ],
+          "latency": {
+            "n": 24,
+            "p50_s": 1.6366,
+            "p95_nearest_rank_s": 2.9908
+          },
+          "peak_worker_rss_mib": 90.0,
+          "peak_workers_and_clamd_rss_mib": 1210.48,
+          "min_guest_available_mib": 4126.62,
+          "max_active_workers": 1
+        },
+        "two": {
+          "batches_s": [
+            11.9749,
+            13.3922
+          ],
+          "latency": {
+            "n": 24,
+            "p50_s": 1.5552,
+            "p95_nearest_rank_s": 3.2853
+          },
+          "peak_worker_rss_mib": 172.48,
+          "peak_workers_and_clamd_rss_mib": 1274.92,
+          "min_guest_available_mib": 4121.45,
+          "max_active_workers": 2
+        },
+        "batch_mean": {
+          "serial_s": 16.3369,
+          "two_s": 12.6836,
+          "serial_per_s": 0.7345,
+          "two_per_s": 0.9461,
+          "seconds_reduction_pct": 22.36,
+          "throughput_gain_pct": 28.8
+        }
+      }
+    },
+    "signed_control_alerts_per_run": 0
+  },
+  "archive_cli_replay": {
+    "pairs": 24,
+    "normalized_differences": 0,
+    "order": [
+      "serial",
+      "two"
+    ],
+    "projection_bytes": 31113749569,
+    "projection_source": "format_intake_20261211.json fresh_archive, explicit original indices",
+    "formats": {
+      "pdf": 11,
+      "pe": 10,
+      "other": 3
+    },
+    "verdicts": {
+      "suspicious": 20,
+      "undetermined": 4
+    },
+    "engines": {
+      "clamav": {
+        "matched": 17,
+        "no_match": 7
+      },
+      "lightgbm": {
+        "not_applicable": 14,
+        "matched": 10
+      },
+      "fuzzy": {
+        "no_match": 24
+      },
+      "sha256": {
+        "no_match": 24
+      },
+      "yara_x": {
+        "no_match": 24
+      }
+    },
+    "hash_s": [
+      79.9714,
+      80.4707
+    ],
+    "worker_latency": [
+      {
+        "n": 24,
+        "p50_s": 0.4392,
+        "p95_nearest_rank_s": 7.7061
+      },
+      {
+        "n": 24,
+        "p50_s": 0.6121,
+        "p95_nearest_rank_s": 7.8509
+      }
+    ],
+    "batch": {
+      "serial_s": 47.2183,
+      "two_s": 43.6793,
+      "serial_per_s": 0.5083,
+      "two_per_s": 0.5495,
+      "seconds_reduction_pct": 7.5,
+      "throughput_gain_pct": 8.1
+    },
+    "command": {
+      "serial_s": 127.6762,
+      "two_s": 124.6427,
+      "serial_per_s": 0.188,
+      "two_per_s": 0.1926,
+      "seconds_reduction_pct": 2.38,
+      "throughput_gain_pct": 2.43
+    },
+    "excluded_attempt": {
+      "reason": "Seed-only replay omitted earlier index exclusions, selected absent sparse ranges",
+      "read_errors": 24
+    }
+  },
+  "new_archive_batch": {
+    "seed": 2026121201,
+    "selection": "32 random indices excluding preceding 136, sorted; encrypted projection",
+    "order": [
+      "two",
+      "serial"
+    ],
+    "pairs": 32,
+    "normalized_differences": 0,
+    "prior_known_sha_repeats": 0,
+    "statuses": {
+      "completed": 32
+    },
+    "by_format": {
+      "other": {
+        "n": 1,
+        "verdicts": {
+          "suspicious": 1
+        },
+        "engines": {
+          "sha256": {
+            "no_match": 1
+          },
+          "fuzzy": {
+            "no_match": 1
+          },
+          "yara_x": {
+            "no_match": 1
+          },
+          "clamav": {
+            "matched": 1
+          },
+          "lightgbm": {
+            "not_applicable": 1
+          }
+        }
+      },
+      "pdf": {
+        "n": 15,
+        "verdicts": {
+          "suspicious": 12,
+          "undetermined": 3
+        },
+        "engines": {
+          "sha256": {
+            "no_match": 15
+          },
+          "fuzzy": {
+            "no_match": 15
+          },
+          "yara_x": {
+            "no_match": 15
+          },
+          "clamav": {
+            "matched": 12,
+            "no_match": 3
+          },
+          "lightgbm": {
+            "not_applicable": 15
+          }
+        }
+      },
+      "pe": {
+        "n": 16,
+        "verdicts": {
+          "suspicious": 16
+        },
+        "engines": {
+          "sha256": {
+            "no_match": 16
+          },
+          "fuzzy": {
+            "no_match": 16
+          },
+          "yara_x": {
+            "no_match": 16
+          },
+          "clamav": {
+            "no_match": 3,
+            "matched": 13
+          },
+          "lightgbm": {
+            "matched": 16
+          }
+        }
+      }
+    },
+    "worker_latency_by_mode": {
+      "1": {
+        "n": 32,
+        "p50_s": 1.0121,
+        "p95_nearest_rank_s": 4.0764
+      },
+      "2": {
+        "n": 32,
+        "p50_s": 1.0669,
+        "p95_nearest_rank_s": 4.3203
+      }
+    },
+    "batch": {
+      "serial_s": 57.9316,
+      "two_s": 55.2343,
+      "serial_per_s": 0.5524,
+      "two_per_s": 0.5794,
+      "seconds_reduction_pct": 4.66,
+      "throughput_gain_pct": 4.88
+    },
+    "prior_known_sha_scope": "Prior 136 indices with recorded full content digests only"
+  },
+  "evidence_sha256": {
+    "latest.json": "45266c22058f978a3edb8e15a6ba9ddfe606e3a6d04b31eda12a2642d5b97110",
+    "paired.json": "ea72746ad7b47c630c2c77d1d5f271e825df491897401f92fa2652d87e1d952c",
+    "results.json": "ac7e13956fee8df4ed8f1dc7c4968e898a0364f6e1f357e8e2d8d4033635530d",
+    "projection-plan.json": "59f48d0a7497da3b914813064e92edf8f15e8bb277bc704eff99bce0bf7317ce",
+    "overlap.json": "3feb0e46189bdd6d1a621abf071b3642e0e970be98baab441ed5abca5908bf27",
+    "expanded.json": "762f872355232e8b0be17f7513ffdd77fb6c020d71bf9b46fb87cb89c51d8f24"
+  },
+  "pdf_review": {
+    "reference": "19 previously alerted archive PDFs from development_cycle_20261211, no independent malicious labels",
+    "host_overlap": {
+      "minimum_shared_hosts": 3,
+      "minimum_jaccard": 0.5,
+      "groups": {
+        "later_archive_pdf_suspicious": {
+          "n": 10,
+          "flagged": 0
+        },
+        "later_archive_pdf_undetermined": {
+          "n": 1,
+          "flagged": 0
+        },
+        "public_benign_pdf_control": {
+          "n": 6,
+          "flagged": 0
+        },
+        "synthetic_benign_pdf_control": {
+          "n": 3,
+          "flagged": 0
+        },
+        "new_pdf_suspicious": {
+          "n": 12,
+          "flagged": 0
+        },
+        "new_pdf_undetermined": {
+          "n": 3,
+          "flagged": 0
+        }
+      },
+      "max_jaccard": 0.04878
+    },
+    "visible_pdf_name_sequences": {
+      "token_window": 5,
+      "minimum_overlapping_windows": 20,
+      "minimum_jaccard": 0.9,
+      "minimum_literal_web_links": 2,
+      "groups": {
+        "later_archive_pdf_suspicious": {
+          "n": 10,
+          "flagged": 10
+        },
+        "later_archive_pdf_undetermined": {
+          "n": 1,
+          "flagged": 1
+        },
+        "public_benign_pdf_control": {
+          "n": 6,
+          "flagged": 0
+        },
+        "synthetic_benign_pdf_control": {
+          "n": 3,
+          "flagged": 0
+        },
+        "new_pdf_suspicious": {
+          "n": 12,
+          "flagged": 10
+        },
+        "new_pdf_undetermined": {
+          "n": 3,
+          "flagged": 0
+        },
+        "historical_pdf_suspicious": {
+          "n": 43,
+          "flagged": 42
+        }
+      },
+      "separate_benign_reference_check": [
+        {
+          "similarity": 1.0,
+          "shared": 35,
+          "signal": true
+        },
+        {
+          "similarity": 1.0,
+          "shared": 35,
+          "signal": true
+        }
+      ],
+      "decision": "Review only. Reused benign templates also match one another."
+    }
+  }
+}

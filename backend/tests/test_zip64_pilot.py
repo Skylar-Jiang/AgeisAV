@@ -1,5 +1,6 @@
 import json
 import struct
+from threading import Event
 import zipfile
 
 import pytest
@@ -86,7 +87,8 @@ def test_pdf_intake_is_explicit_and_keeps_member_crc_checks(tmp_path, pe_bytes, 
     assert seen == [pdf, pe_bytes]
 
 
-def test_other_intake_checks_crc_and_deduplicates_by_content(tmp_path):
+@pytest.mark.parametrize("workers", [1, 2])
+def test_other_intake_checks_crc_and_deduplicates_by_content(tmp_path, workers):
     archive = tmp_path / "all-formats.zip"
     html = b"<!doctype html><title>Benign appendix</title>"
     with zipfile.ZipFile(archive, "w", zipfile.ZIP_STORED) as output:
@@ -97,7 +99,7 @@ def test_other_intake_checks_crc_and_deduplicates_by_content(tmp_path):
     archive.write_bytes(archive.read_bytes().replace(b"temporary-sentinel", b"Temporary-sentinel"))
     with zipfile.ZipFile(archive) as package:
         rows = list(scan_sample(package, None, range(4), lambda data, digest: {"verdict": "undetermined"},
-                                include_other=True))
+                                include_other=True, workers=workers))
         with pytest.raises(ValueError, match="prefix"):
             list(scan_sample(package, None, range(4), lambda *_: None, prefix_screen=True, include_other=True))
     assert [row["status"] for row in rows] == ["completed", "duplicate", "read_error", "completed"]
@@ -116,3 +118,53 @@ def test_saved_selection_preserves_order_and_requires_explicit_archive_binding(t
     plan.write_text(json.dumps({"archive_sha256": "not-a-digest", "sample_indices": [2]}), encoding="utf-8")
     with pytest.raises(ValueError, match="SHA-256"):
         read_sample_selection(plan, [0, 2, 4])
+
+
+def test_parallel_mixed_order_retry_and_duplicate_after_pending(tmp_path, pe_bytes):
+    path = tmp_path / "mixed.zip"
+    with zipfile.ZipFile(path, "w") as package:
+        for i, data in enumerate([pe_bytes, b"notes", b"notes", b"third", pe_bytes, b"notes", b""]):
+            package.writestr(str(i), data)
+    notes_started = Event()
+    calls = []
+
+    def scan(data, digest):
+        calls.append(data)
+        if data == pe_bytes and calls.count(pe_bytes) == 1:
+            assert notes_started.wait(3)
+        if data == b"notes":
+            notes_started.set()
+            if calls.count(data) == 1:
+                return {"status": "timed_out"}
+        return {"verdict": "undetermined"}
+
+    with zipfile.ZipFile(path) as package:
+        rows = list(scan_sample(package, None, range(7), scan, workers=2, include_other=True))
+    assert [r["index"] for r in rows] == list(range(7))
+    assert [r["status"] for r in rows] == [
+        "completed", "timed_out", "completed", "completed", "duplicate", "duplicate", "size_limit",
+    ]
+    assert calls.count(pe_bytes) == 1 and calls.count(b"notes") == 2
+
+
+def test_parallel_close_cancels_and_joins_pending_worker(tmp_path):
+    path = tmp_path / "cancel.zip"
+    with zipfile.ZipFile(path, "w") as package:
+        package.writestr("a", b"one")
+        package.writestr("b", b"two")
+    started, cancelled, stopped = Event(), Event(), Event()
+
+    def scan(data, digest):
+        if data == b"one":
+            assert started.wait(3)
+            return {"verdict": "undetermined"}
+        started.set()
+        assert cancelled.wait(3)
+        stopped.set()
+        return {"status": "cancelled"}
+
+    with zipfile.ZipFile(path) as package:
+        rows = scan_sample(package, None, [0, 1], scan, workers=2, include_other=True, cancel=cancelled)
+        assert next(rows)["status"] == "completed"
+        rows.close()
+        assert stopped.is_set()
