@@ -53,11 +53,11 @@ class StaticScanner:
                 getattr(self.ml_engine, "artifact_version", None),
                 getattr(self.ssdeep_backend, "engine_version", None))
 
-    def scan(self, data: bytes) -> dict:
-        file_format = require_static_format(data)
-        if file_format == "pe":
+    def scan(self, data: bytes, *, include_other: bool = False) -> dict:
+        file_format = require_static_format(data, include_other=include_other)
+        is_pe = file_format == "pe"
+        if is_pe:
             validate_pe(data)
-        is_pdf = file_format == "pdf"
         started = time.perf_counter()
         clamav_ready = self.clamav_engine is None or probe(self.clamav_engine)
         clamav_probe_ms = (time.perf_counter() - started) * 1000
@@ -69,7 +69,7 @@ class StaticScanner:
         # The cache key includes every artifact version, so a rule/model change never reuses old reports.
         key = (digest, self._artifacts())
         # A miss cannot reuse stale evidence, so only probe the ML assets when a cached report could be returned.
-        if clamav_ready and key in self.cache and (is_pdf or probe(self.ml_engine)):
+        if clamav_ready and key in self.cache and (not is_pe or probe(self.ml_engine)):
             with self.cache_lock:
                 cached = self.cache.get(key)
                 if cached is not None:
@@ -86,7 +86,7 @@ class StaticScanner:
         overlap_hashes = len(data) >= 1024**2
         hashes = None if overlap_hashes else hash_scan(*hash_args)
         configured = [("yara_x", self.yara_engine), ("clamav", self.clamav_engine)]
-        if not is_pdf and self.ml_engine is not None:
+        if is_pe and self.ml_engine is not None:
             configured.append(("lightgbm", self.ml_engine))
 
         with ThreadPoolExecutor(max_workers=4 if overlap_hashes else 3) as pool:
@@ -118,12 +118,12 @@ class StaticScanner:
             for name, future in futures.items():
                 engines[name] = future.result()
 
-        if is_pdf:
+        if not is_pe:
             engines["lightgbm"] = engine_result("lightgbm", "not_applicable", engine_version="not_applicable",
                                                 reason="pe_model_requires_pe")
         report = {"sha256": digest, "size_bytes": len(data), "verdict": self._verdict(engines, exact),
                   "engines": engines, "cached": False}
-        if is_pdf:
+        if not is_pe:
             report["file_format"] = file_format
         report["fusion"] = {"policy_id": "evidence-or-v1",
                             "positive_engines": [name for name, item in engines.items() if item.get("risk_signal")],
@@ -132,7 +132,7 @@ class StaticScanner:
                             "ml_score_calibrated_probability": False,
                             "deployment_fpr_guaranteed": False}
         if clamav_ready and all(item["status"] in CACHEABLE
-                                for name, item in engines.items() if not (is_pdf and name == "lightgbm")):
+                                for name, item in engines.items() if is_pe or name != "lightgbm"):
             with self.cache_lock:
                 self.cache[key] = copy.deepcopy(report)
                 if len(self.cache) > self.cache_capacity:

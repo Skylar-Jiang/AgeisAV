@@ -48,10 +48,15 @@ def inspect_archive(stream):
     return members
 
 
-def scan_sample(package, password, indices, scan, *, prefix_screen=False, include_pdf=False):
+def scan_sample(package, password, indices, scan, *, prefix_screen=False, include_pdf=False, include_other=False):
     from aegisav.file_formats import static_format
 
+    if prefix_screen and include_other:
+        raise ValueError("Other formats require a complete read without prefix screening")
+    include_pdf = include_pdf or include_other
     formats = {"pe", "pdf"} if include_pdf else {"pe"}
+    if include_other:
+        formats.add("other")
     seen = set()
     remaining_bytes = 256 * MIB
     for index in indices:
@@ -82,6 +87,8 @@ def scan_sample(package, password, indices, scan, *, prefix_screen=False, includ
             yield dict(row, status="unsupported_prefix" if include_pdf else "non_pe_prefix")
             continue
         file_format = static_format(data)
+        if include_other and file_format is None:
+            file_format = "other"
         if file_format not in formats:
             yield dict(row, status="unsupported_format" if include_pdf else "not_pe")
             continue
@@ -117,9 +124,13 @@ def main():
     parser.add_argument("--prefix-screen", action="store_true",
                         help="Skip full CRC validation for entries without a supported format prefix")
     parser.add_argument("--include-pdf", action="store_true", help="Scan PDF members alongside PE")
+    parser.add_argument("--include-other", action="store_true", help="Scan bounded members of any format")
     args = parser.parse_args()
     if not 1 <= args.count <= 32:
         parser.error("Select 1–32 samples")
+    if args.include_other and args.prefix_screen:
+        parser.error("--include-other requires full reads without --prefix-screen")
+    include_pdf = args.include_pdf or args.include_other
     if sys.platform != "linux" or os.getuid() != 1001 or file_limit() != MAX_MEMBER:
         parser.error("Requires the isolated VM operator and the default 16 MiB limit")
     isolation = subprocess.check_output(["/usr/local/bin/aegisav-isolation-check"], text=True).strip()
@@ -127,7 +138,9 @@ def main():
         raise RuntimeError("Guest isolation check did not pass")
     os.umask(0o077)
     archive = args.archive.expanduser()
-    runner = ProcessScanner()
+    runner = ProcessScanner(command=[
+        sys.executable, '-B', '-c', 'from aegisav.scan_worker import main; main(include_other=True)',
+    ] if args.include_other else None)
 
     with archive.open("rb") as source:
         original = os.fstat(source.fileno())
@@ -169,7 +182,7 @@ def main():
                 except ScanStopped as error:
                     return {"status": error.status}
                 except ValueError:
-                    return {"status": "invalid_input_or_configuration" if args.include_pdf else "invalid_pe_or_configuration"}
+                    return {"status": "invalid_input_or_configuration" if include_pdf else "invalid_pe_or_configuration"}
                 except RuntimeError:
                     if not runner.healthy:
                         raise
@@ -197,9 +210,9 @@ def main():
                             package.infolist()[i].file_size > MAX_MEMBER for i in files),
                         "isolation": isolation, "role": "development", "labels": "unknown",
                         "seed": args.seed, "sample_indices": indices, "prefix_screen": args.prefix_screen,
-                        "include_pdf": args.include_pdf})
+                        "include_pdf": include_pdf, "include_other": args.include_other})
                 for row in scan_sample(package, password, indices, scan, prefix_screen=args.prefix_screen,
-                                       include_pdf=args.include_pdf):
+                                       include_pdf=include_pdf, include_other=args.include_other):
                     record(row)
                     statuses[row["status"]] += 1
                     if time.monotonic() >= deadline:

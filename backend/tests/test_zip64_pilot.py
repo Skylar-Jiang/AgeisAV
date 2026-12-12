@@ -83,3 +83,21 @@ def test_pdf_intake_is_explicit_and_keeps_member_crc_checks(tmp_path, pe_bytes, 
     ]
     assert [rows[0]["file_format"], rows[2]["file_format"]] == ["pdf", "pe"]
     assert seen == [pdf, pe_bytes]
+
+
+def test_other_intake_checks_crc_and_deduplicates_by_content(tmp_path):
+    archive = tmp_path / "all-formats.zip"
+    html = b"<!doctype html><title>Benign appendix</title>"
+    with zipfile.ZipFile(archive, "w", zipfile.ZIP_STORED) as output:
+        output.writestr("appendix.html", html)
+        output.writestr("duplicate", html)
+        output.writestr("bad-crc.bin", b"temporary-sentinel")
+        output.writestr("report.pdf", b"%PDF-1.7\n%%EOF\n")
+    archive.write_bytes(archive.read_bytes().replace(b"temporary-sentinel", b"Temporary-sentinel"))
+    with zipfile.ZipFile(archive) as package:
+        rows = list(scan_sample(package, None, range(4), lambda data, digest: {"verdict": "undetermined"},
+                                include_other=True))
+        with pytest.raises(ValueError, match="prefix"):
+            list(scan_sample(package, None, range(4), lambda *_: None, prefix_screen=True, include_other=True))
+    assert [row["status"] for row in rows] == ["completed", "duplicate", "read_error", "completed"]
+    assert [rows[i]["file_format"] for i in (0, 1, 3)] == ["other", "other", "pdf"]

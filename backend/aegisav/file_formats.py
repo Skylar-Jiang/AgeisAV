@@ -14,8 +14,10 @@ def static_format(prefix: bytes) -> str | None:
     return None
 
 
-def require_static_format(data: bytes) -> str:
+def require_static_format(data: bytes, *, include_other: bool = False) -> str:
     kind = static_format(data)
     if kind is None:
+        if include_other and data:
+            return "other"
         raise ValueError("Input is not a supported PE or PDF file")
     return kind

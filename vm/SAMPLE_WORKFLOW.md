@@ -69,6 +69,11 @@ PYTHONPATH=backend python -B -m vm.zip64_pilot /absolute/path/input.zip /absolut
 其余前缀记为 `unsupported_prefix`；超限、读取失败和格式以外的排除项应单独计数。
 PDF 报告中 LightGBM 状态为 `not_applicable`。
 
+在隔离 VM 内可显式使用 `--include-other`，对单项及批次预算内的成员完整读取并校验 CRC。
+此模式包含 PE 和 PDF，其余内容进入同一受限 Worker 的通用静态扫描，报告格式记为 `other`，
+并使用 SHA-256、模糊哈希、YARA-X 和 ClamAV。PE 模型显示为 `not_applicable`。
+该选项要求完整读取，与 `--prefix-screen` 互斥。APK、ZIP 等容器仅覆盖已启用引擎在其资源预算内可见的内容。
+
 与整包输入相比，本轮私有复现使用固定索引对应的加密区段和完整 ZIP 目录创建客体内稀疏投影。原包身份与投影身份分开记录。
 投影只覆盖冻结索引，复现时须使用相同种子和抽样数；换样或全量评测需补齐对应区段。仅传输加密区段，不转移解密产物。
 

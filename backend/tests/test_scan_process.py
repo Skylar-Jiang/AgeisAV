@@ -22,6 +22,20 @@ def test_unsupported_input_is_rejected_before_loading_engine_configuration(monke
     assert scanner.healthy and scanner.active_pid is None
 
 
+def test_other_intake_worker_is_explicit_and_reports_pe_model_inapplicable():
+    data = b"<!doctype html><title>Benign appendix</title>"
+    scanner = ProcessScanner([sys.executable, '-B', '-c',
+                              'from aegisav.scan_worker import main; main(include_other=True)'])
+    report = scanner.scan(data, threading.Event(), time.monotonic() + 15)
+    assert report["file_format"] == "other"
+    assert report["engines"]["lightgbm"]["status"] == "not_applicable"
+    assert set(report["engines"]) == {"sha256", "fuzzy", "yara_x", "clamav", "lightgbm"}
+    with pytest.raises(ValueError, match="valid PE"):
+        scanner.scan(b"MZtruncated", threading.Event(), time.monotonic() + 15)
+    with pytest.raises(ValueError, match="not a supported PE or PDF file"):
+        ProcessScanner().scan(data, threading.Event(), time.monotonic() + 5)
+
+
 def test_process_deadline_kills_owned_tree_and_releases_slot():
     scanner = runner('hang')
     started = time.monotonic()
