@@ -175,6 +175,8 @@ def scan_sample(package, password, indices, scan, *, prefix_screen=False, includ
     def finish(row):
         if row["status"] == "completed":
             seen.add(row["sha256"])
+            if row["report"].get("pe_validation") == "failed":
+                row["file_format"] = "invalid_pe"
         return row
 
     members = read_members(package, password, indices, prefix_screen, include_pdf, include_other)
@@ -228,6 +230,8 @@ def main():
                         help="Skip full CRC validation for entries without a supported format prefix")
     parser.add_argument("--include-pdf", action="store_true", help="Scan PDF members alongside PE")
     parser.add_argument("--include-other", action="store_true", help="Scan bounded members of any format")
+    parser.add_argument("--scan-invalid-pe", action="store_true",
+                        help="Keep generic engine results for invalid PE candidates and exclude them from PE ML")
     parser.add_argument("--workers", type=int, choices=(1, 2), default=1, help="Bounded offline scan concurrency")
     args = parser.parse_args()
     if args.indices_file and (args.count is not None or args.seed is not None):
@@ -247,8 +251,9 @@ def main():
     os.umask(0o077)
     archive = args.archive.expanduser()
     command = [
-        sys.executable, '-B', '-c', 'from aegisav.scan_worker import main; main(include_other=True)',
-    ] if args.include_other else None
+        sys.executable, '-B', '-c', 'from aegisav.scan_worker import main; '
+        f'main(include_other={args.include_other}, scan_invalid_pe={args.scan_invalid_pe})',
+    ] if args.include_other or args.scan_invalid_pe else None
 
     with archive.open("rb") as source:
         original = os.fstat(source.fileno())
@@ -321,6 +326,7 @@ def main():
                     raise ValueError("Scan report identity mismatch")
                 return {
                     "verdict": report["verdict"],
+                    **({"pe_validation": "failed"} if report.get("file_format") == "invalid_pe" else {}),
                     "engines": {name: {key: engine[key] for key in
                                        ("status", "artifact_version", "engine_version", "elapsed_ms")}
                                 for name, engine in report["engines"].items()},
@@ -342,7 +348,8 @@ def main():
                         "isolation": isolation, "role": "development", "labels": "unknown",
                         "seed": None if expected_archive is not None else seed,
                         "sample_indices": indices, "prefix_screen": args.prefix_screen,
-                        "include_pdf": include_pdf, "include_other": args.include_other, "workers": args.workers})
+                        "include_pdf": include_pdf, "include_other": args.include_other, "workers": args.workers,
+                        **({"scan_invalid_pe": True} if args.scan_invalid_pe else {})})
                 started = time.perf_counter()
                 with closing(scan_sample(package, password, indices, scan, prefix_screen=args.prefix_screen,
                                          include_pdf=include_pdf, include_other=args.include_other,

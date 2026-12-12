@@ -53,11 +53,18 @@ class StaticScanner:
                 getattr(self.ml_engine, "artifact_version", None),
                 getattr(self.ssdeep_backend, "engine_version", None))
 
-    def scan(self, data: bytes, *, include_other: bool = False) -> dict:
+    def scan(self, data: bytes, *, include_other: bool = False, scan_invalid_pe: bool = False) -> dict:
         file_format = require_static_format(data, include_other=include_other)
         is_pe = file_format == "pe"
         if is_pe:
-            validate_pe(data)
+            try:
+                validate_pe(data)
+            except ValueError:
+                if not scan_invalid_pe:
+                    raise
+                # The offline archive pilot can retain generic evidence even
+                # when PE validation failed. Never send these bytes to ML.
+                file_format, is_pe = "invalid_pe", False
         started = time.perf_counter()
         clamav_ready = self.clamav_engine is None or probe(self.clamav_engine)
         clamav_probe_ms = (time.perf_counter() - started) * 1000
@@ -120,7 +127,8 @@ class StaticScanner:
 
         if not is_pe:
             engines["lightgbm"] = engine_result("lightgbm", "not_applicable", engine_version="not_applicable",
-                                                reason="pe_model_requires_pe")
+                                                reason="pe_validation_failed" if file_format == "invalid_pe"
+                                                else "pe_model_requires_pe")
         report = {"sha256": digest, "size_bytes": len(data), "verdict": self._verdict(engines, exact),
                   "engines": engines, "cached": False}
         if not is_pe:

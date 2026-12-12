@@ -46,6 +46,27 @@ def test_pdf_yara_evidence_reaches_fusion(tmp_path):
     assert report["engines"]["yara_x"]["status"] == "matched"
 
 
+def test_invalid_pe_generic_evidence_is_opt_in_and_never_enters_ml(tmp_path):
+    class PEModel:
+        def scan(self, data):
+            pytest.fail("Invalid PE must not enter model inference")
+
+    scanner = StaticScanner(HashDatabase.from_records([]), yara_engine=load_yara_engine(*make_rules(tmp_path)),
+                            ml_engine=PEModel())
+    data = b"MZ\nAEGIS_SAFE_MARKER\n"
+    result = scanner.scan(data, scan_invalid_pe=True)
+    assert result["file_format"] == "invalid_pe"
+    assert result["verdict"] == "suspicious"
+    assert result["fusion"]["positive_engines"] == ["yara_x"]
+    assert result["engines"]["lightgbm"]["status"] == "not_applicable"
+    assert result["engines"]["lightgbm"]["reason"] == "pe_validation_failed"
+    assert result["engines"]["clamav"]["status"] == "unavailable"
+    with pytest.raises(ValueError, match="valid PE"):
+        scanner.scan(data, include_other=True)
+    with pytest.raises(ValueError, match="not a supported"):
+        scanner.scan(b"plain text", scan_invalid_pe=True)
+
+
 @pytest.mark.parametrize("data", [b"%PDF-not-a-version", b"prefix%PDF-1.7\n", b"MZ%PDF-1.7\n"])
 def test_unrecognized_input_and_invalid_pe_are_not_treated_as_pdf(data):
     with pytest.raises(ValueError):

@@ -154,6 +154,21 @@ def test_archive_must_remain_stable_during_the_run(tmp_path):
         assert not archive_unchanged(source, original)
 
 
+def test_invalid_pe_evidence_remains_separate_from_valid_pe(tmp_path, pe_bytes):
+    path = tmp_path / "invalid.zip"
+    with zipfile.ZipFile(path, "w") as package:
+        package.writestr("invalid", b"MZ")
+        package.writestr("valid", pe_bytes)
+
+    def scan(data, digest):
+        return {"pe_validation": "failed"} if data == b"MZ" else {"verdict": "undetermined"}
+
+    with zipfile.ZipFile(path) as package:
+        rows = list(scan_sample(package, None, [0, 1], scan, include_other=True, workers=2))
+    assert [row["file_format"] for row in rows] == ["invalid_pe", "pe"]
+    assert rows[0]["report"]["pe_validation"] == "failed"
+
+
 def test_parallel_mixed_order_retry_and_duplicate_after_pending(tmp_path, pe_bytes):
     path = tmp_path / "mixed.zip"
     with zipfile.ZipFile(path, "w") as package:

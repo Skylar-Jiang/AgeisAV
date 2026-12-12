@@ -74,8 +74,12 @@ PDF 报告中 LightGBM 状态为 `not_applicable`。
 并使用 SHA-256、模糊哈希、YARA-X 和 ClamAV。PE 模型显示为 `not_applicable`。
 该选项要求完整读取，与 `--prefix-screen` 互斥。APK、ZIP 等容器仅覆盖已启用引擎在其资源预算内可见的内容。
 
+可另加 `--scan-invalid-pe`。带 MZ 前缀但未通过 PE 校验的条目继续接受哈希、YARA-X 和 ClamAV 静态检查，
+成功取得报告时记录 `file_format=invalid_pe` 及 `report.pe_validation=failed`，LightGBM 显示不适用。
+统计时将其单列，不能归入有效 PE。默认仍拒绝无效 PE，配置错误和 Worker 故障仍走原有失败路径。
+
 配对复测可将上一份 JSONL 的首行保存成独立 JSON，并以 `--indices-file` 重放同一顺序。
-重放会核对归档 SHA-256，支持 1–32 个有效且互异的文件索引，使用新的输出路径。
+单批重放会核对归档 SHA-256，支持 1–32 个有效且互异的文件索引，使用新的输出路径。
 
 ```bash
 head -n 1 /absolute/path/baseline.jsonl > /absolute/path/selection.json

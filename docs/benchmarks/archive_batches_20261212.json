@@ -1,0 +1,274 @@
+{
+  "schema": 1,
+  "base_revision": "d411e2a66cdd6ded3f2721dfc84b524ef45665c4",
+  "experiment": "Offline VM, frozen ClamAV 1.5.4/28148 MaxThreads 1, public YARA, Python SSDeep, general ML, two workers, new daemon per arm, startup excluded",
+  "selection": "Malware2023 encrypted sparse projection, 64 sorted random indices excluding earlier 168; two consecutive groups of 32",
+  "seed": 2026121202,
+  "label": "unknown",
+  "known_prior_digest_repeats": 0,
+  "independent_final_count": 0,
+  "timing": {
+    "two_commands": {
+      "n": 64,
+      "commands": 2,
+      "wall_s": 340.4607,
+      "archive_hash_s": 174.8249,
+      "members_s": 164.4231,
+      "input_items_per_s": 0.188,
+      "reports_per_s": 0.1792,
+      "worker_p50_s": 0.3757,
+      "worker_p95_nearest_rank_s": 12.6597,
+      "statuses": {
+        "completed": 61,
+        "invalid_input_or_configuration": 3
+      },
+      "verdicts": {
+        "suspicious": 50,
+        "undetermined": 11
+      }
+    },
+    "one_command": {
+      "n": 64,
+      "commands": 1,
+      "wall_s": 243.5875,
+      "archive_hash_s": 86.31,
+      "members_s": 156.7198,
+      "input_items_per_s": 0.2627,
+      "reports_per_s": 0.2504,
+      "worker_p50_s": 0.4087,
+      "worker_p95_nearest_rank_s": 12.7882,
+      "statuses": {
+        "completed": 61,
+        "invalid_input_or_configuration": 3
+      },
+      "verdicts": {
+        "suspicious": 50,
+        "undetermined": 11
+      }
+    },
+    "one_command_plus_invalid_pe": {
+      "n": 64,
+      "commands": 1,
+      "wall_s": 244.3417,
+      "archive_hash_s": 74.2393,
+      "members_s": 169.6978,
+      "input_items_per_s": 0.2619,
+      "reports_per_s": 0.2619,
+      "worker_p50_s": 0.352,
+      "worker_p95_nearest_rank_s": 15.5417,
+      "statuses": {
+        "completed": 64
+      },
+      "verdicts": {
+        "suspicious": 53,
+        "undetermined": 11
+      }
+    }
+  },
+  "normalized_differences": {
+    "merged": 0,
+    "merged_plus_invalid_pe": 3
+  },
+  "final_groups": {
+    "pe": {
+      "n": 20,
+      "verdicts": {
+        "suspicious": 19,
+        "undetermined": 1
+      },
+      "engines": {
+        "sha256": {
+          "no_match": 20
+        },
+        "fuzzy": {
+          "no_match": 20
+        },
+        "yara_x": {
+          "no_match": 20
+        },
+        "clamav": {
+          "matched": 16,
+          "no_match": 4
+        },
+        "lightgbm": {
+          "matched": 19,
+          "no_match": 1
+        }
+      }
+    },
+    "invalid_pe": {
+      "n": 3,
+      "verdicts": {
+        "suspicious": 3
+      },
+      "engines": {
+        "sha256": {
+          "no_match": 3
+        },
+        "fuzzy": {
+          "no_match": 3
+        },
+        "yara_x": {
+          "no_match": 3
+        },
+        "clamav": {
+          "matched": 3
+        },
+        "lightgbm": {
+          "not_applicable": 3
+        }
+      }
+    },
+    "pdf": {
+      "n": 29,
+      "verdicts": {
+        "suspicious": 28,
+        "undetermined": 1
+      },
+      "engines": {
+        "sha256": {
+          "no_match": 29
+        },
+        "fuzzy": {
+          "no_match": 29
+        },
+        "yara_x": {
+          "no_match": 29
+        },
+        "clamav": {
+          "matched": 28,
+          "no_match": 1
+        },
+        "lightgbm": {
+          "not_applicable": 29
+        }
+      }
+    },
+    "other": {
+      "n": 12,
+      "verdicts": {
+        "undetermined": 9,
+        "suspicious": 3
+      },
+      "engines": {
+        "sha256": {
+          "no_match": 12
+        },
+        "fuzzy": {
+          "no_match": 12
+        },
+        "yara_x": {
+          "no_match": 12
+        },
+        "clamav": {
+          "no_match": 9,
+          "matched": 3
+        },
+        "lightgbm": {
+          "not_applicable": 12
+        }
+      }
+    }
+  },
+  "pdf_template_recheck": {
+    "suspicious": {
+      "True": 25,
+      "False": 3
+    },
+    "undetermined": {
+      "False": 1
+    }
+  },
+  "other_prefix_mime": {
+    "application/gzip": {
+      "suspicious": 1
+    },
+    "application/javascript": {
+      "undetermined": 3
+    },
+    "application/vnd.android.package-archive": {
+      "undetermined": 3
+    },
+    "application/x-executable": {
+      "suspicious": 1
+    },
+    "application/x-ms-shortcut": {
+      "undetermined": 1
+    },
+    "application/x-rar": {
+      "undetermined": 1
+    },
+    "text/html": {
+      "undetermined": 1,
+      "suspicious": 1
+    }
+  },
+  "validation_recheck": {
+    "fresh": {
+      "errors": {
+        "Input is a truncated PE file": 2,
+        "Input is not a complete PE file": 1
+      },
+      "verdicts": {
+        "suspicious": 3
+      }
+    },
+    "historical": {
+      "errors": {
+        "Input is a truncated PE file": 1
+      },
+      "verdicts": {
+        "suspicious": 1
+      }
+    },
+    "inert": {
+      "errors": {
+        "Input is not a valid PE file": 3
+      },
+      "verdicts": {
+        "undetermined": 3
+      }
+    }
+  },
+  "course_lab05_01": [
+    {
+      "category": "course",
+      "private": false,
+      "validation": "Input is a truncated PE file",
+      "seconds": 1.2310293730001831,
+      "result": "suspicious",
+      "engines": {
+        "sha256": "no_match",
+        "fuzzy": "no_match",
+        "yara_x": "no_match",
+        "clamav": "matched",
+        "lightgbm": "not_applicable"
+      },
+      "teacher_identity": false
+    },
+    {
+      "category": "course",
+      "private": true,
+      "validation": "Input is a truncated PE file",
+      "seconds": 1.8102776320001794,
+      "result": "suspicious",
+      "engines": {
+        "sha256": "no_match",
+        "fuzzy": "no_match",
+        "yara_x": "matched",
+        "clamav": "matched",
+        "lightgbm": "not_applicable"
+      },
+      "teacher_identity": true
+    }
+  ],
+  "sha256": {
+    "separate.json": "955ee1276650726daa2fc5e211e08fdb90baf1c855d877a1d47288665466f4ef",
+    "combined.json": "0c9a9200d1310389282f7a06cd593a9d1e4e4e41f8ab388a4c229c0b056a0c21",
+    "fallback.json": "c0b1afd862b44b6cee4d1387a6d918e8876862c0a11cb96b217e24f0cd40fb3b",
+    "categories.json": "7da8ecd65e163197e8a59052165faa001c4c9dda32f2bab2bb09756cb56badc4",
+    "recheck.json": "05dcedec4f5d679d7c3988e69f265b4b8010410a874b18de6812b9c4ec8e1513",
+    "teacher.json": "b27d77ae77fb60252b5b8a24fa560076779a75cdf85cfffc8918235f73461224",
+    "ciphertext/projection-plan.json": "87aa023c26025410686088ed524dc5a41a519ef06c850ed370c06a84f20f25b3"
+  }
+}
