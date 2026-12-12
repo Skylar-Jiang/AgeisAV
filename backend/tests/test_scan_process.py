@@ -13,6 +13,15 @@ def runner(code):
     return ProcessScanner(command=[sys.executable, str(Path(__file__).with_name('fixtures_scan_worker.py')), code], memory_bytes=512*1024**2)
 
 
+def test_unsupported_input_is_rejected_before_loading_engine_configuration(monkeypatch):
+    monkeypatch.setenv("AEGISAV_YARA_BUNDLE", "unused.bundle")
+    monkeypatch.delenv("AEGISAV_YARA_BUNDLE_SHA256", raising=False)
+    scanner = ProcessScanner()
+    with pytest.raises(ValueError, match="not a supported PE or PDF file"):
+        scanner.scan(b"unrecognized file", threading.Event(), time.monotonic() + 10)
+    assert scanner.healthy and scanner.active_pid is None
+
+
 def test_process_deadline_kills_owned_tree_and_releases_slot():
     scanner = runner('hang')
     started = time.monotonic()

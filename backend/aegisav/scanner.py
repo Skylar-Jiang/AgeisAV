@@ -7,7 +7,7 @@ from concurrent.futures import ThreadPoolExecutor
 from importlib.metadata import version
 from threading import Lock
 
-from .file_formats import static_format
+from .file_formats import require_static_format
 from .hashes import HashDatabase, hash_scan
 from .pe import validate_pe
 
@@ -54,11 +54,9 @@ class StaticScanner:
                 getattr(self.ssdeep_backend, "engine_version", None))
 
     def scan(self, data: bytes) -> dict:
-        file_format = static_format(data)
+        file_format = require_static_format(data)
         if file_format == "pe":
             validate_pe(data)
-        elif file_format is None:
-            raise ValueError("Input is not a supported PE or PDF file")
         is_pdf = file_format == "pdf"
         started = time.perf_counter()
         clamav_ready = self.clamav_engine is None or probe(self.clamav_engine)

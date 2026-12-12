@@ -12,3 +12,10 @@ def static_format(prefix: bytes) -> str | None:
     if PDF_HEADER.match(prefix):
         return "pdf"
     return None
+
+
+def require_static_format(data: bytes) -> str:
+    kind = static_format(data)
+    if kind is None:
+        raise ValueError("Input is not a supported PE or PDF file")
+    return kind

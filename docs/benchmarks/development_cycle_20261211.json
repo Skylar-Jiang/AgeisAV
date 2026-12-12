@@ -1,0 +1,391 @@
+{
+  "schema": 1,
+  "baseline_commit": "3ab40ef18c66e582871764ad84fc883c79e4d93e",
+  "seed": 20261211,
+  "independent_final_test_count": 0,
+  "healthy_ubuntu": {
+    "clamav": "ClamAV 1.5.4/28148",
+    "archive": {
+      "pdf": {
+        "n": 19,
+        "verdicts": {
+          "suspicious": 19
+        },
+        "engines": {
+          "sha256": {
+            "no_match": 19
+          },
+          "fuzzy": {
+            "no_match": 19
+          },
+          "yara_x": {
+            "no_match": 19
+          },
+          "clamav": {
+            "matched": 19
+          },
+          "lightgbm": {
+            "not_applicable": 19
+          }
+        },
+        "worker": {
+          "n": 19,
+          "p50_s": 0.2883,
+          "p95_s": 0.6463,
+          "sum_s": 6.2096,
+          "items_per_s": 3.0598
+        }
+      },
+      "pe": {
+        "n": 10,
+        "verdicts": {
+          "suspicious": 10
+        },
+        "engines": {
+          "sha256": {
+            "no_match": 10
+          },
+          "fuzzy": {
+            "no_match": 10
+          },
+          "yara_x": {
+            "no_match": 10
+          },
+          "clamav": {
+            "matched": 9,
+            "no_match": 1
+          },
+          "lightgbm": {
+            "matched": 10
+          }
+        },
+        "worker": {
+          "n": 10,
+          "p50_s": 1.7744,
+          "p95_s": 9.7143,
+          "sum_s": 31.991,
+          "items_per_s": 0.3126
+        }
+      }
+    },
+    "index_count": 32,
+    "distinct_completed_count": 29,
+    "labels": "unknown",
+    "status_counts": {
+      "completed": 29,
+      "unsupported_prefix": 3
+    },
+    "read": {
+      "n": 32,
+      "p50_s": 0.0402,
+      "p95_s": 1.0394,
+      "sum_s": 5.0181,
+      "items_per_s": 6.3769
+    },
+    "other_prefix_mime": {
+      "application/javascript": 2,
+      "text/plain": 1
+    },
+    "historical_controls": {
+      "presumed_benign_pe": {
+        "n": 4,
+        "verdicts": {
+          "undetermined": 3,
+          "suspicious": 1
+        },
+        "engines": {
+          "sha256": {
+            "no_match": 4
+          },
+          "fuzzy": {
+            "no_match": 4
+          },
+          "yara_x": {
+            "no_match": 4
+          },
+          "clamav": {
+            "no_match": 4
+          },
+          "lightgbm": {
+            "no_match": 3,
+            "matched": 1
+          }
+        },
+        "worker": {
+          "n": 4,
+          "p50_s": 4.322,
+          "p95_s": 14.7591,
+          "sum_s": 25.2562,
+          "items_per_s": 0.1584
+        }
+      },
+      "historical_emotet_proxy": {
+        "n": 1,
+        "verdicts": {
+          "undetermined": 1
+        },
+        "engines": {
+          "sha256": {
+            "no_match": 1
+          },
+          "fuzzy": {
+            "no_match": 1
+          },
+          "yara_x": {
+            "no_match": 1
+          },
+          "clamav": {
+            "no_match": 1
+          },
+          "lightgbm": {
+            "no_match": 1
+          }
+        },
+        "worker": {
+          "n": 1,
+          "p50_s": 2.2032,
+          "p95_s": 2.2032,
+          "sum_s": 2.2032,
+          "items_per_s": 0.4539
+        }
+      }
+    },
+    "pe_model_scopes": {
+      "dot_net": 1,
+      "win32": 9
+    },
+    "historical_emotet_score": 0.4142651616989789,
+    "higher_scoring_unalerted_benign_controls": 1
+  },
+  "fallback_pdf_ablation": {
+    "clamav": "unavailable",
+    "decision": "rejected_for_benign_alerts",
+    "sha256": "8c0f9391d810da3f5fef4de6fef3a27a92ca3d3f1e2234cc5d934bba90b7b9af",
+    "fresh_pdfs": {
+      "old": {
+        "worker": {
+          "n": 19,
+          "p50_s": 0.2837,
+          "p95_s": 0.3993,
+          "sum_s": 5.5946,
+          "items_per_s": 3.3962
+        },
+        "verdicts": {
+          "undetermined": 19
+        },
+        "yara_statuses": {
+          "no_match": 19
+        }
+      },
+      "new": {
+        "worker": {
+          "n": 19,
+          "p50_s": 0.3316,
+          "p95_s": 0.3495,
+          "sum_s": 5.9764,
+          "items_per_s": 3.1792
+        },
+        "verdicts": {
+          "suspicious": 18,
+          "undetermined": 1
+        },
+        "yara_statuses": {
+          "matched": 18,
+          "no_match": 1
+        }
+      }
+    },
+    "public_controls": {
+      "old": {
+        "worker": {
+          "n": 6,
+          "p50_s": 0.2861,
+          "p95_s": 1.0887,
+          "sum_s": 3.2588,
+          "items_per_s": 1.8411
+        },
+        "verdicts": {
+          "undetermined": 6
+        },
+        "yara_statuses": {
+          "no_match": 6
+        }
+      },
+      "new": {
+        "worker": {
+          "n": 6,
+          "p50_s": 0.2828,
+          "p95_s": 1.137,
+          "sum_s": 3.2968,
+          "items_per_s": 1.8199
+        },
+        "verdicts": {
+          "suspicious": 2,
+          "undetermined": 4
+        },
+        "yara_statuses": {
+          "matched": 2,
+          "no_match": 4
+        }
+      }
+    },
+    "public_control_sources": [
+      {
+        "url": "https://www.rfc-editor.org/rfc/rfc9000.pdf",
+        "sha256": "24f411581702fea968f554264a629a80aa5a03a2a959733063391575256edcc7",
+        "size_bytes": 1535216,
+        "literal_links": {
+          "total": 150,
+          "distinct_hosts": 6,
+          "max_same_host": 139,
+          "distinct_host_path": 57,
+          "max_same_host_path": 32
+        },
+        "candidate_alert": true
+      },
+      {
+        "url": "https://www.rfc-editor.org/rfc/rfc9110.pdf",
+        "sha256": "60b30efa1048900833d1758440247fe8ac85a3134f2327388dcb24e07d814c89",
+        "size_bytes": 2858365,
+        "literal_links": {
+          "total": 288,
+          "distinct_hosts": 12,
+          "max_same_host": 236,
+          "distinct_host_path": 132,
+          "max_same_host_path": 33
+        },
+        "candidate_alert": true
+      },
+      {
+        "url": "https://www.w3.org/WAI/WCAG20/Techniques/working-examples/PDF9/cooking.pdf",
+        "sha256": "7e522ee8b722e0ddb8bf756df86b313721369d7e45df502e2e69c20c7fbcdb94",
+        "size_bytes": 48546,
+        "literal_links": {
+          "total": 0,
+          "distinct_hosts": 0,
+          "max_same_host": 0,
+          "distinct_host_path": 0,
+          "max_same_host_path": 0
+        },
+        "candidate_alert": false
+      },
+      {
+        "url": "https://www.w3.org/WAI/WCAG20/Techniques/working-examples/PDF13/link-text-oo.pdf",
+        "sha256": "2d6b834dbaf9aaba0b3f1d8c99bac089fcef781f715548f69f218601dac90a52",
+        "size_bytes": 44085,
+        "literal_links": {
+          "total": 1,
+          "distinct_hosts": 1,
+          "max_same_host": 1,
+          "distinct_host_path": 1,
+          "max_same_host_path": 1
+        },
+        "candidate_alert": false
+      },
+      {
+        "url": "https://www.w3.org/WAI/WCAG22/working-examples/pdf-links/links.pdf",
+        "sha256": "2ddbca838061520aefe7d1deb87e33426ced0c28b7a282a9e658603610037c13",
+        "size_bytes": 94902,
+        "literal_links": {
+          "total": 6,
+          "distinct_hosts": 1,
+          "max_same_host": 6,
+          "distinct_host_path": 5,
+          "max_same_host_path": 2
+        },
+        "candidate_alert": false
+      },
+      {
+        "url": "https://www.w3.org/WAI/WCAG20/Techniques/working-examples/PDF3/reading-order-2cols-word.pdf",
+        "sha256": "d04dd44ad6bee1a27b493ea7ad9d9b73be7d20d94381fe9a1c32cd75964f9f98",
+        "size_bytes": 63680,
+        "literal_links": {
+          "total": 0,
+          "distinct_hosts": 0,
+          "max_same_host": 0,
+          "distinct_host_path": 0,
+          "max_same_host_path": 0
+        },
+        "candidate_alert": false
+      }
+    ],
+    "archive_link_profiles": {
+      "pdfs": 19,
+      "one_literal_link_per_hostname": 17
+    }
+  },
+  "legacy_emotet_rule": {
+    "sha256": "9a0749387089c47ad48f90d6284bc432876751bf07a86224a8899624ff7dc16c",
+    "matches": {
+      "historical_emotet_proxy": {
+        "no_match": 1
+      },
+      "other_historical_case": {
+        "no_match": 11
+      },
+      "presumed_benign_pe": {
+        "no_match": 4
+      }
+    }
+  },
+  "windows_http_input_gate": {
+    "clamav": "unavailable",
+    "rules": "public_source",
+    "input_counts": {
+      "unsupported": 5,
+      "mixed": 4,
+      "supported": 2
+    },
+    "latency": {
+      "unsupported": {
+        "old": {
+          "n": 3,
+          "p50_s": 7.0569,
+          "p95_s": 14.454,
+          "sum_s": 27.7065,
+          "items_per_s": 0.5414
+        },
+        "new": {
+          "n": 3,
+          "p50_s": 0.9065,
+          "p95_s": 1.1221,
+          "sum_s": 2.8839,
+          "items_per_s": 5.2012
+        }
+      },
+      "mixed": {
+        "old": {
+          "n": 3,
+          "p50_s": 7.1021,
+          "p95_s": 8.9129,
+          "sum_s": 22.9611,
+          "items_per_s": 0.5226
+        },
+        "new": {
+          "n": 3,
+          "p50_s": 4.9989,
+          "p95_s": 6.5862,
+          "sum_s": 16.3414,
+          "items_per_s": 0.7343
+        }
+      },
+      "supported": {
+        "old": {
+          "n": 3,
+          "p50_s": 4.6888,
+          "p95_s": 5.4779,
+          "sum_s": 14.8084,
+          "items_per_s": 0.4052
+        },
+        "new": {
+          "n": 3,
+          "p50_s": 4.6684,
+          "p95_s": 5.496,
+          "sum_s": 14.7497,
+          "items_per_s": 0.4068
+        }
+      }
+    },
+    "report_pairs_equal": 9
+  }
+}
