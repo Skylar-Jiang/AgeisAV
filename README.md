@@ -7,6 +7,7 @@
 PDF 链接密度候选在正常 RFC 文档上产生告警，已淘汰。参见[新索引开发循环](docs/EVALUATION.md#新索引开发循环2026-12-11)。
 离线归档工具新增显式 `--include-other`，可在隔离 VM 内评测通用静态引擎对其他格式的覆盖。
 开发回放在此前排除的 HTML 上取得 1 项 ClamAV 告警。[格式扩充评测](docs/EVALUATION.md#隔离归档扩充格式2026-12-11)
+归档复测支持 `--indices-file`，按归档 SHA-256 和原顺序复用同批索引。[复现说明](vm/SAMPLE_WORKFLOW.md#zip64-开发抽样)
 
 ## 2026-12-10 Worker 性能候选
 

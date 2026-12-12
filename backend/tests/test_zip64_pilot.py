@@ -1,9 +1,10 @@
+import json
 import struct
 import zipfile
 
 import pytest
 
-from vm.zip64_pilot import inspect_archive, scan_sample
+from vm.zip64_pilot import inspect_archive, read_sample_selection, scan_sample
 
 
 def test_zip64_pilot_counts_duplicate_contents_and_does_not_extract(tmp_path, monkeypatch, pe_bytes):
@@ -101,3 +102,17 @@ def test_other_intake_checks_crc_and_deduplicates_by_content(tmp_path):
             list(scan_sample(package, None, range(4), lambda *_: None, prefix_screen=True, include_other=True))
     assert [row["status"] for row in rows] == ["completed", "duplicate", "read_error", "completed"]
     assert [rows[i]["file_format"] for i in (0, 1, 3)] == ["other", "other", "pdf"]
+
+
+def test_saved_selection_preserves_order_and_requires_explicit_archive_binding(tmp_path):
+    plan = tmp_path / "selection.json"
+    digest = "7" * 64
+    plan.write_text(json.dumps({"archive_sha256": digest, "sample_indices": [4, 2]}), encoding="utf-8")
+    assert read_sample_selection(plan, [0, 2, 4]) == (digest, [4, 2])
+    for invalid_indices in ([2, 2], [3], [True], [], list(range(33))):
+        plan.write_text(json.dumps({"archive_sha256": digest, "sample_indices": invalid_indices}), encoding="utf-8")
+        with pytest.raises(ValueError, match="indices"):
+            read_sample_selection(plan, [0, 2, 4])
+    plan.write_text(json.dumps({"archive_sha256": "not-a-digest", "sample_indices": [2]}), encoding="utf-8")
+    with pytest.raises(ValueError, match="SHA-256"):
+        read_sample_selection(plan, [0, 2, 4])

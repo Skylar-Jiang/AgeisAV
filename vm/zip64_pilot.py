@@ -20,6 +20,7 @@ import zipfile
 MIB = 1024**2
 MAX_MEMBER = 16 * MIB
 MAX_MEMBERS = 100_000
+MAX_SELECTION_BYTES = 8192
 
 
 def inspect_archive(stream):
@@ -46,6 +47,25 @@ def inspect_archive(stream):
     if position != len(directory) or len(directory) != size:
         raise ValueError("ZIP directory count or size mismatch")
     return members
+
+
+def read_sample_selection(path, files):
+    with path.open("rb") as source:
+        raw = source.read(MAX_SELECTION_BYTES + 1)
+    if len(raw) > MAX_SELECTION_BYTES:
+        raise ValueError("Saved selection exceeds its size budget")
+    selection = json.loads(raw)
+    if not isinstance(selection, dict):
+        raise ValueError("Expected a saved selection object")
+    digest = selection.get("archive_sha256")
+    if not isinstance(digest, str) or len(digest) != 64 or any(c not in "0123456789abcdef" for c in digest):
+        raise ValueError("Saved selection requires an archive SHA-256")
+    indices = selection.get("sample_indices")
+    allowed = set(files)
+    if (not isinstance(indices, list) or not 1 <= len(indices) <= 32
+            or any(type(i) is not int or i not in allowed for i in indices) or len(set(indices)) != len(indices)):
+        raise ValueError("Saved selection requires 1–32 distinct file indices")
+    return digest, indices
 
 
 def scan_sample(package, password, indices, scan, *, prefix_screen=False, include_pdf=False, include_other=False):
@@ -118,15 +138,20 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("archive", type=Path)
     parser.add_argument("output", type=Path)
-    parser.add_argument("--count", type=int, default=24)
-    parser.add_argument("--seed", type=int, default=20251202)
+    parser.add_argument("--count", type=int, help="Number of randomly selected members (default: 24)")
+    parser.add_argument("--seed", type=int, help="Random selection seed (default: 20251202)")
+    parser.add_argument("--indices-file", type=Path, help="Replay the archive SHA-256 and indices in a saved JSON header")
     parser.add_argument("--password-file", type=Path)
     parser.add_argument("--prefix-screen", action="store_true",
                         help="Skip full CRC validation for entries without a supported format prefix")
     parser.add_argument("--include-pdf", action="store_true", help="Scan PDF members alongside PE")
     parser.add_argument("--include-other", action="store_true", help="Scan bounded members of any format")
     args = parser.parse_args()
-    if not 1 <= args.count <= 32:
+    if args.indices_file and (args.count is not None or args.seed is not None):
+        parser.error("--indices-file cannot be combined with --count or --seed")
+    count = args.count if args.count is not None else 24
+    seed = args.seed if args.seed is not None else 20251202
+    if not 1 <= count <= 32:
         parser.error("Select 1–32 samples")
     if args.include_other and args.prefix_screen:
         parser.error("--include-other requires full reads without --prefix-screen")
@@ -151,7 +176,11 @@ def main():
             files = [i for i, m in enumerate(package.infolist()) if not m.is_dir()]
             if not files:
                 raise ValueError("No file members")
-            indices = sorted(random.Random(args.seed).sample(files, min(args.count, len(files))))
+            expected_archive = None
+            if args.indices_file:
+                expected_archive, indices = read_sample_selection(args.indices_file, files)
+            else:
+                indices = sorted(random.Random(seed).sample(files, min(count, len(files))))
             if any(package.infolist()[i].flag_bits & 1 for i in indices):
                 if args.password_file:
                     fd = os.open(args.password_file, os.O_RDONLY | os.O_NOFOLLOW | os.O_NONBLOCK)
@@ -174,6 +203,8 @@ def main():
             hash_started = time.perf_counter()
             archive_sha256 = hashlib.file_digest(source, "sha256").hexdigest()
             hash_seconds = time.perf_counter() - hash_started
+            if expected_archive is not None and archive_sha256 != expected_archive:
+                raise ValueError("Saved selection does not match this archive SHA-256")
             deadline = time.monotonic() + 600
 
             def scan(data, digest):
@@ -209,7 +240,8 @@ def main():
                         "files": len(files), "size_limit_exclusions": sum(
                             package.infolist()[i].file_size > MAX_MEMBER for i in files),
                         "isolation": isolation, "role": "development", "labels": "unknown",
-                        "seed": args.seed, "sample_indices": indices, "prefix_screen": args.prefix_screen,
+                        "seed": None if expected_archive is not None else seed,
+                        "sample_indices": indices, "prefix_screen": args.prefix_screen,
                         "include_pdf": include_pdf, "include_other": args.include_other})
                 for row in scan_sample(package, password, indices, scan, prefix_screen=args.prefix_screen,
                                        include_pdf=include_pdf, include_other=args.include_other):

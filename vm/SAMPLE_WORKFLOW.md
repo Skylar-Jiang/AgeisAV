@@ -74,6 +74,16 @@ PDF 报告中 LightGBM 状态为 `not_applicable`。
 并使用 SHA-256、模糊哈希、YARA-X 和 ClamAV。PE 模型显示为 `not_applicable`。
 该选项要求完整读取，与 `--prefix-screen` 互斥。APK、ZIP 等容器仅覆盖已启用引擎在其资源预算内可见的内容。
 
+配对复测可将上一份 JSONL 的首行保存成独立 JSON，并以 `--indices-file` 重放同一顺序。
+重放会核对归档 SHA-256，支持 1–32 个有效且互异的文件索引，使用新的输出路径。
+
+```bash
+head -n 1 /absolute/path/baseline.jsonl > /absolute/path/selection.json
+PYTHONPATH=backend python -B -m vm.zip64_pilot /absolute/path/input.zip /absolute/path/paired.jsonl --indices-file /absolute/path/selection.json --include-other
+```
+
+配对时沿用原批次的格式参数和引擎配置。同一选择文件可以用于新候选和冻结基线。
+
 与整包输入相比，本轮私有复现使用固定索引对应的加密区段和完整 ZIP 目录创建客体内稀疏投影。原包身份与投影身份分开记录。
 投影只覆盖冻结索引，复现时须使用相同种子和抽样数；换样或全量评测需补齐对应区段。仅传输加密区段，不转移解密产物。
 

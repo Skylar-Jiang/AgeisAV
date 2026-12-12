@@ -1,0 +1,282 @@
+{
+  "schema": 1,
+  "baseline_commit": "3af1ee7a28a223f329cfb7fe80b9a101cc889445",
+  "clamav": "ClamAV 1.5.4/28148",
+  "label_limits": "unknown archive files, presumed benign installed controls",
+  "pairs_equal_except_timing_and_backend_suffix": 24,
+  "input_categories": {
+    "archive_apk": {
+      "role": "archive_unknown",
+      "bytes": 1821125
+    },
+    "archive_jar": {
+      "role": "archive_unknown",
+      "bytes": 3636529
+    },
+    "jetbrains-stats.jar": {
+      "role": "pycharm_2024_1_4_installed",
+      "bytes": 2283079
+    },
+    "jre-jce.jar": {
+      "role": "matlab_bundled_jre_installed",
+      "bytes": 115646
+    },
+    "jre-jsse.jar": {
+      "role": "matlab_bundled_jre_installed",
+      "bytes": 675599
+    },
+    "jre-resources.jar": {
+      "role": "matlab_bundled_jre_installed",
+      "bytes": 3492439
+    }
+  },
+  "owned_daemon_lifetimes": {
+    "count": 4,
+    "ready_seconds": [
+      12.559593596000013,
+      10.289655329999988,
+      10.672463427999958,
+      9.836726510999995
+    ],
+    "resident_high_water_bytes": 1036697600,
+    "all_stopped": true
+  },
+  "first_and_repeat": {
+    "first": {
+      "python": {
+        "worker": {
+          "n": 12,
+          "p50_s": 3.4805,
+          "p95_s": 11.2751,
+          "sum_s": 56.9085,
+          "items_per_s": 0.2109
+        },
+        "fuzzy": {
+          "n": 12,
+          "p50_s": 1.0824,
+          "p95_s": 1.8777,
+          "sum_s": 12.6041,
+          "items_per_s": 0.9521
+        },
+        "clamav": {
+          "n": 12,
+          "p50_s": 3.0596,
+          "p95_s": 10.7481,
+          "sum_s": 51.477,
+          "items_per_s": 0.2331
+        },
+        "verdicts": {
+          "undetermined": 12
+        },
+        "clamav_statuses": {
+          "no_match": 12
+        }
+      },
+      "native": {
+        "worker": {
+          "n": 12,
+          "p50_s": 3.4547,
+          "p95_s": 12.3556,
+          "sum_s": 59.4647,
+          "items_per_s": 0.2018
+        },
+        "fuzzy": {
+          "n": 12,
+          "p50_s": 0.0508,
+          "p95_s": 0.089,
+          "sum_s": 0.5556,
+          "items_per_s": 21.6002
+        },
+        "clamav": {
+          "n": 12,
+          "p50_s": 3.1371,
+          "p95_s": 12.0115,
+          "sum_s": 55.8852,
+          "items_per_s": 0.2147
+        },
+        "verdicts": {
+          "undetermined": 12
+        },
+        "clamav_statuses": {
+          "no_match": 12
+        }
+      }
+    },
+    "repeat": {
+      "python": {
+        "worker": {
+          "n": 12,
+          "p50_s": 1.4884,
+          "p95_s": 5.7409,
+          "sum_s": 23.532,
+          "items_per_s": 0.5099
+        },
+        "fuzzy": {
+          "n": 12,
+          "p50_s": 1.0886,
+          "p95_s": 1.9224,
+          "sum_s": 12.6539,
+          "items_per_s": 0.9483
+        },
+        "clamav": {
+          "n": 12,
+          "p50_s": 0.0621,
+          "p95_s": 5.346,
+          "sum_s": 11.0406,
+          "items_per_s": 1.0869
+        },
+        "verdicts": {
+          "undetermined": 12
+        },
+        "clamav_statuses": {
+          "no_match": 12
+        }
+      },
+      "native": {
+        "worker": {
+          "n": 12,
+          "p50_s": 0.3303,
+          "p95_s": 5.8802,
+          "sum_s": 14.8797,
+          "items_per_s": 0.8065
+        },
+        "fuzzy": {
+          "n": 12,
+          "p50_s": 0.0523,
+          "p95_s": 0.0954,
+          "sum_s": 0.5961,
+          "items_per_s": 20.1304
+        },
+        "clamav": {
+          "n": 12,
+          "p50_s": 0.0117,
+          "p95_s": 5.4912,
+          "sum_s": 11.0977,
+          "items_per_s": 1.0813
+        },
+        "verdicts": {
+          "undetermined": 12
+        },
+        "clamav_statuses": {
+          "no_match": 12
+        }
+      }
+    }
+  },
+  "per_archive_container": {
+    "archive_jar": {
+      "first": {
+        "python": {
+          "n": 2,
+          "p50_s": 7.7007,
+          "p95_s": 8.204,
+          "sum_s": 15.4015,
+          "items_per_s": 0.1299
+        },
+        "native": {
+          "n": 2,
+          "p50_s": 8.0768,
+          "p95_s": 8.4681,
+          "sum_s": 16.1536,
+          "items_per_s": 0.1238
+        }
+      },
+      "repeat": {
+        "python": {
+          "n": 2,
+          "p50_s": 2.1593,
+          "p95_s": 2.1809,
+          "sum_s": 4.3187,
+          "items_per_s": 0.4631
+        },
+        "native": {
+          "n": 2,
+          "p50_s": 0.3581,
+          "p95_s": 0.3858,
+          "sum_s": 0.7162,
+          "items_per_s": 2.7925
+        }
+      }
+    },
+    "archive_apk": {
+      "first": {
+        "python": {
+          "n": 2,
+          "p50_s": 2.3602,
+          "p95_s": 2.4646,
+          "sum_s": 4.7204,
+          "items_per_s": 0.4237
+        },
+        "native": {
+          "n": 2,
+          "p50_s": 2.1832,
+          "p95_s": 2.215,
+          "sum_s": 4.3665,
+          "items_per_s": 0.458
+        }
+      },
+      "repeat": {
+        "python": {
+          "n": 2,
+          "p50_s": 0.7652,
+          "p95_s": 0.793,
+          "sum_s": 1.5305,
+          "items_per_s": 1.3068
+        },
+        "native": {
+          "n": 2,
+          "p50_s": 0.3318,
+          "p95_s": 0.3335,
+          "sum_s": 0.6637,
+          "items_per_s": 3.0135
+        }
+      }
+    }
+  },
+  "selection_replay": {
+    "matched_rows": 3,
+    "wrong_archive_rejected_pre_output": true
+  },
+  "pdf_layout_trial": {
+    "groups": {
+      "later_archive_pdf": {
+        "inputs": 11,
+        "link_rectangles_available": 11,
+        "wide_link_alarms": 0,
+        "reused_rectangle_alarms": 0
+      },
+      "observed_archive_pdf": {
+        "inputs": 19,
+        "link_rectangles_available": 19,
+        "wide_link_alarms": 0,
+        "reused_rectangle_alarms": 0
+      },
+      "public_benign_pdf": {
+        "inputs": 6,
+        "link_rectangles_available": 4,
+        "wide_link_alarms": 0,
+        "reused_rectangle_alarms": 0
+      },
+      "synthetic_benign_pdf": {
+        "inputs": 3,
+        "link_rectangles_available": 3,
+        "wide_link_alarms": 0,
+        "reused_rectangle_alarms": 0
+      }
+    },
+    "unalerted_observation": {
+      "role": "later_archive_pdf",
+      "size_bytes": 87041,
+      "prior_verdict": "undetermined",
+      "literal_links": 25,
+      "hosts": 25,
+      "rectangles": 25,
+      "largest_area_fraction": 0.01746,
+      "max_duplicate_rectangles": 1,
+      "wide_link_candidate": false,
+      "reused_rectangle_candidate": false
+    },
+    "decision": "rejected_for_no_archive_coverage"
+  },
+  "independent_final_test_count": 0
+}
