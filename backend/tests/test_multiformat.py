@@ -20,6 +20,10 @@ CASES = json.loads((Path(__file__).parent / "fixtures/multiformat_tokens.json").
 
 def fixture(rid, markers, codec="utf-8"):
     prefix = b""
+    if rid == "Aegis_HTML_CredentialPost":
+        form, password, action, method, decode, redirect = [m if m in markers else "" for m in CASES[rid]]
+        return (f'{form} {action}example.invalid" {method}><input {password}></form>'
+                f' [INERT] {decode} [INERT] {redirect}').encode(codec)
     if "_PDF_" in rid:
         prefix = b"%PDF-1.4\n"
     elif "_RTF_" in rid:
@@ -72,6 +76,28 @@ def test_shared_shell_marker_in_combined_rules(engine, codec):
     rid = "Aegis_VBScript_StreamLaunch"
     tokens = [token.swapcase() for token in CASES[rid]]
     assert matches(engine, fixture(rid, tokens, codec)) == {rid}
+
+
+@pytest.mark.parametrize("codec", ["utf-8", "utf-16"])
+@pytest.mark.parametrize("quote", ["'", '"'])
+@pytest.mark.parametrize("space", ["", "  "])
+@pytest.mark.parametrize("reverse", [False, True])
+def test_credential_post_requires_same_form_attributes(engine, codec, quote, space, reverse):
+    def attr(name, value):
+        return f"{name}{space}={space}{quote}{value}{quote}"
+
+    action = attr("action", "https://example.invalid")
+    method = attr("method", "POST")
+    fields = [method, action] if reverse else [action, method]
+    form = "<form " + " ".join(fields) + ">"
+    password = "<input " + attr("type", "password") + ">"
+    labels = " [label] atob( [label] location.replace("
+    page = form + password + "</form>" + labels
+    assert matches(engine, page.encode(codec)) == {"Aegis_HTML_CredentialPost"}
+    for negative in (f"<form {action}></form><form {method}>" + password + labels,
+                     page.replace("type", "data-type"), page.replace("method", "data-method"),
+                     page.replace("action", "data-action"), page.replace("atob(", "none")):
+        assert not matches(engine, negative.encode(codec))
 
 
 def test_rtf_object_hex_is_scoped_to_package_data(engine):

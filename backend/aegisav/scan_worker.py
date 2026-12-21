@@ -19,7 +19,8 @@ def main(*, include_other=False, scan_invalid_pe=False, defer_ml=False):
         import_started = time.perf_counter()
         from .runtime import build_scanner
         import_ms = (time.perf_counter() - import_started) * 1000
-        scanner = build_scanner(use_yara_bundle=True, enable_ml=file_format == "pe")
+        scanner = build_scanner(use_yara_bundle=True, enable_ml=file_format == "pe",
+                                worker_overlap=file_format == "pe" and not defer_ml)
         scanner.cache_capacity = 0  # This worker returns exactly one report.
         message = {'report':scanner.scan(data, include_other=include_other, scan_invalid_pe=scan_invalid_pe,
                                          defer_ml=defer_ml)}

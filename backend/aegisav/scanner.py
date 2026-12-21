@@ -33,6 +33,8 @@ def probe(engine) -> bool:
 
 
 class StaticScanner:
+    worker_yara_loader = None
+
     def __init__(self, database: HashDatabase, yara_engine=None, clamav_engine=None,
                  max_workers: int = 4, cache_capacity: int = 512, ml_engine=None, ssdeep_backend=None):
         self.database = database
@@ -94,10 +96,7 @@ class StaticScanner:
         hash_args = (data, self.database, digest)
         if self.ssdeep_backend is not None:
             hash_args += (self.ssdeep_backend.hash,)
-        configured = [("yara_x", self.yara_engine), ("clamav", self.clamav_engine)]
         use_ml = is_pe and self.ml_engine is not None
-        if use_ml:
-            configured.append(("lightgbm", self.ml_engine))
 
         with ThreadPoolExecutor(max_workers=3) as pool:
             if overlap:
@@ -105,6 +104,14 @@ class StaticScanner:
                 started = time.perf_counter()
                 clamav_ready = probe(self.clamav_engine)
                 clamav_probe_ms = (time.perf_counter() - started) * 1000
+            # Load verified rules while the disposable model process starts.
+            # Setup errors must propagate, never become a negative engine result.
+            if self.worker_yara_loader is not None:
+                self.yara_engine = self.worker_yara_loader()
+                self.worker_yara_loader = None
+            configured = [("yara_x", self.yara_engine), ("clamav", self.clamav_engine)]
+            if use_ml:
+                configured.append(("lightgbm", self.ml_engine))
             futures = {name: pool.submit(self._run_engine, name, engine, data)
                        for name, engine in configured
                        if engine is not None and (name != "clamav" or clamav_ready)

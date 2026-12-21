@@ -22,19 +22,19 @@ rule Aegis_HTML_CredentialPost : multiformat html
 {
     meta:
         author = "AegisAV"
-        description = "密码表单向外部提交且包含解码与跳转"
+        description = "同一表单声明 HTTPS POST，页面含密码输入、解码与跳转标记"
         false_positive = "单点登录页面"
-        version = "1.0.0"
+        version = "1.1.0"
     strings:
-        $s1 = "<form" ascii wide nocase
-        $s2 = "type=\"password\"" ascii wide nocase
-        $s3 = "action=\"https://" ascii wide nocase
-        $s4 = "method=\"post\"" ascii wide nocase
+        $action = /<form(\s[^<>]{0,384})?\saction\s{0,8}=\s{0,8}["']https:\/\// ascii wide nocase
+        $method = /<form(\s[^<>]{0,384})?\smethod\s{0,8}=\s{0,8}("post"|'post')/ ascii wide nocase
+        $s2 = /<input(\s[^<>]{0,384})?\stype\s{0,8}=\s{0,8}("password"|'password')/ ascii wide nocase
         $s5 = "atob(" ascii wide nocase
         $s6 = "location.replace(" ascii wide nocase
     condition:
         filesize <= 512KB and uint16(0) != 0x5a4d and uint32(0) != 0x04034b50 and uint32(0) != 0x46445025 and uint32(0) != 0xe011cfd0
-        and all of ($s*)
+        and all of ($s*) and $action and $method
+        and for any i in (1..#action) : ($method at @action[i])
 }
 
 rule Aegis_HTML_BlobDownload : multiformat html

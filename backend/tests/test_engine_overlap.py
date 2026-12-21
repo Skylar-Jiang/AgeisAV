@@ -8,6 +8,27 @@ from aegisav.hashes import HashDatabase
 from aegisav.scanner import StaticScanner
 
 
+def test_disposable_worker_loads_yara_during_inference_and_propagates_failure(pe_bytes):
+    started, release = Event(), Event()
+
+    class Model:
+        def scan(self, data):
+            started.set()
+            release.wait(3)
+            return dict(status='no_match', evidence=[], risk_signal=None)
+
+    def load():
+        assert started.wait(2)
+        release.set()
+        raise ValueError('Compiled YARA bundle digest mismatch')
+
+    scanner = StaticScanner(HashDatabase.from_records([]), ml_engine=Model(), cache_capacity=0)
+    scanner.worker_yara_loader = load
+    with pytest.raises(ValueError, match='digest mismatch'):
+        scanner.scan(pe_bytes)
+    assert not scanner.cache
+
+
 @pytest.mark.parametrize('padding', [128 * 1024, 1024**2])
 def test_fuzzy_work_does_not_delay_independent_engines_or_change_fusion_order(monkeypatch, pe_bytes, padding):
     from aegisav import scanner as module
