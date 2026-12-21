@@ -29,7 +29,7 @@ def _load_yara(use_yara_bundle):
                 raise ValueError('Compiled YARA bundle requires matching rule sources')
     if any(rule_dir.glob("*.yar")):
         yara_engine = load_yara_engine(rule_dir, rule_dir / "metadata.json", extra_dirs=yara_dirs(rule_dir),
-                                       **bundle_options)
+                                       include_scan_helpers=True, **bundle_options)
     return yara_engine
 
 

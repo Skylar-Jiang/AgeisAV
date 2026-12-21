@@ -49,10 +49,14 @@ export function ReportDetail() {
   const ml = report.engines.lightgbm;
   const script = report.script_analysis;
   const sources = evidenceSources(report);
+  const yaraHints = (report.engines.yara_x?.evidence ?? []).flatMap(raw => {
+    const item = raw as { informational?: boolean; rule_id?: string } | null;
+    return item?.informational === true && typeof item.rule_id === 'string' ? [item.rule_id] : [];
+  });
   const nodes = engines.map(engine => {
     const result = report.engines[engine.id];
     const abstained = !result || !['matched', 'no_match'].includes(result.status);
-    return { id: engine.id, state: result?.risk_signal ? 'hit' as const : abstained ? 'abstain' as const : 'clear' as const, caption: result ? statusText[result.status] ?? result.status : '未返回' };
+    return { id: engine.id, state: result?.risk_signal ? 'hit' as const : abstained ? 'abstain' as const : 'clear' as const, caption: result?.informational_only ? '仅提示' : result ? statusText[result.status] ?? result.status : '未返回' };
   });
 
   return <Shell view="report" title={file.name} subtitle={subtitle} actions={actions}>
@@ -72,6 +76,11 @@ export function ReportDetail() {
             <p className="notice">此 HTML 表单已预填邮箱，并要求输入密码。请核实页面来源和提交地址。该提示不参与恶意判定。</p>}
           {report.review_signals?.includes('encoded_inline_script_eval') &&
             <p className="notice">同一段内嵌脚本含密集十六进制转义、字符转换和多处动态求值标记。请复核页面来源。此提示不参与恶意判定。</p>}
+          {yaraHints.length > 0 && <div className="notice">
+            <strong>YARA 静态特征提示 · 仅供参考</strong>
+            <ul>{yaraHints.map(id => <li key={id}><code className="mono">{id}</code></li>)}</ul>
+            这些特征也可能出现在正常软件中，不参与恶意判定。
+          </div>}
           <p className="notice" role="status">{notice || '只有经审定来源的精确哈希命中才直接支持「恶意 / 良性」；其他告警只产生「需复核」。'}</p>
         </section>
 
@@ -106,7 +115,7 @@ export function ReportDetail() {
           <div className="engine-list">{engines.map(engine => {
             const result = report.engines[engine.id];
             return <details key={engine.id} className="engine-row" data-hit={Boolean(result?.risk_signal)} open={Boolean(result?.risk_signal)}>
-              <summary><span className="engine-badge">{engine.short}</span><div><strong>{engine.name}</strong><small>{engine.kind}</small></div><Chip tone={tone(result?.status)}>{result ? statusText[result.status] ?? result.status : '未返回（弃权）'}</Chip><span className="ms">{msText(result?.elapsed_ms)}</span><ChevronRight className="chev" aria-hidden="true"/></summary>
+              <summary><span className="engine-badge">{engine.short}</span><div><strong>{engine.name}</strong><small>{engine.kind}</small></div><Chip tone={result?.informational_only ? 'info' : tone(result?.status)}>{result?.informational_only ? '仅提示' : result ? statusText[result.status] ?? result.status : '未返回（弃权）'}</Chip><span className="ms">{msText(result?.elapsed_ms)}</span><ChevronRight className="chev" aria-hidden="true"/></summary>
               <div className="engine-body"><dl className="meta"><div><dt>引擎版本</dt><dd className="mono">{result?.engine_version ?? '未返回'}</dd></div><div><dt>资产版本</dt><dd className="mono">{result?.artifact_version ?? '未配置'}</dd></div></dl>
                 {result?.evidence.length ? <pre tabIndex={0} aria-label={`${engine.name} 原始证据`}>{JSON.stringify(result.evidence, null, 2)}</pre> : <p className="card-sub">无返回证据；请结合状态阅读，不能据此认定安全。</p>}</div>
             </details>;

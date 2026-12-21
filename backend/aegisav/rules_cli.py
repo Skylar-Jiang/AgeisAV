@@ -20,7 +20,8 @@ def main(argv=None) -> int:
         if not any(args.rules.glob("*.yar")) and json.loads(args.metadata.read_text(encoding="utf-8")) == []:
             print(json.dumps({"valid": True, "rule_count": 0, "artifact_version": None}))
             return 0
-        engine = load_yara_engine(args.rules, args.metadata, extra_dirs=yara_dirs(args.rules, args.profile))
+        engine = load_yara_engine(args.rules, args.metadata, extra_dirs=yara_dirs(args.rules, args.profile),
+                                  include_scan_helpers=True)
     except (OSError, ValueError) as exc:
         print(json.dumps({"valid": False, "error": str(exc)}))
         return 1

@@ -51,7 +51,7 @@ class YaraEngine:
                 positions = ({"pattern": p.identifier, "offset": m.offset, "length": m.length}
                              for p in rule.patterns for m in p.matches)
                 # Repeated script tokens must not exhaust the worker's JSON budget.
-                limit = 32 if meta.get("rule_kind") == "static_feature" else None
+                limit = 32 if meta.get("rule_kind") in ("static_feature", "analysis_helper") else None
                 matches = list(islice(positions, limit + 1 if limit else None))
                 evidence.append({
                     "rule_id": rule.identifier,
@@ -80,9 +80,14 @@ class YaraEngine:
 
 
 def load_yara_engine(rule_dir: Path, metadata_file: Path, timeout_seconds: int = 2,
-                     *, compiled_file: Path | None = None, compiled_sha256: str | None = None, extra_dirs=()) -> YaraEngine:
+                     *, compiled_file: Path | None = None, compiled_sha256: str | None = None, extra_dirs=(),
+                     include_scan_helpers: bool = False) -> YaraEngine:
     if (compiled_file is None) != (compiled_sha256 is None):
         raise ValueError("Compiled file and trusted digest must be provided together")
+    # Keep standalone profile audits independent of the application's informational rules.
+    helpers = rule_dir / "malware2025_2_candidates"
+    if include_scan_helpers and helpers.is_dir() and helpers not in extra_dirs:
+        extra_dirs = (*extra_dirs, helpers)
     files = sorted(rule_dir.glob("*.yar"))
     metadata = json.loads(metadata_file.read_text(encoding="utf-8"))
     if not files or not isinstance(metadata, list):
@@ -92,6 +97,10 @@ def load_yara_engine(rule_dir: Path, metadata_file: Path, timeout_seconds: int =
         extra = json.loads((directory / "metadata.json").read_text(encoding="utf-8"))
         if not isinstance(extra, list):
             raise ValueError("Extra rule metadata must be a list")
+        if include_scan_helpers and directory == helpers and any(
+            not isinstance(item, dict) or item.get("rule_kind") != "analysis_helper" for item in extra
+        ):
+            raise ValueError("Scan helpers must be informational")
         metadata.extend(extra)
     by_id = {}
     for item in metadata:

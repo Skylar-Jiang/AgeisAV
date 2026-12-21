@@ -14,7 +14,7 @@ sys.path.insert(0, str(ROOT / 'backend'))
 
 def build_bundle(rule_dir, metadata_file, output, *, extra_dirs=()):
     from aegisav.yara_engine import load_yara_engine
-    engine = load_yara_engine(rule_dir, metadata_file, extra_dirs=extra_dirs)
+    engine = load_yara_engine(rule_dir, metadata_file, extra_dirs=extra_dirs, include_scan_helpers=True)
     return engine.write_bundle(Path(output))
 
 

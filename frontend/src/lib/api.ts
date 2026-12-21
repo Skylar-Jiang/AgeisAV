@@ -1,4 +1,4 @@
-export type EngineResult = { engine_id: string; engine_version: string; artifact_version: string | null; status: string; elapsed_ms: number; evidence: unknown[]; risk_signal?: string | null; score?: number | null; threshold?: number | null; profile?: string; model_id?: string; pe_scope?: string };
+export type EngineResult = { engine_id: string; engine_version: string; artifact_version: string | null; status: string; elapsed_ms: number; evidence: unknown[]; informational_only?: boolean; risk_signal?: string | null; score?: number | null; threshold?: number | null; profile?: string; model_id?: string; pe_scope?: string };
 type ScriptAnalysis = {
   encoding: string; method: 'lexical' | 'python_ast'; bytes_inspected: number; lines_inspected: number;
   truncated: boolean; imports?: number; functions?: number; calls?: number;
@@ -52,6 +52,7 @@ export function evidenceSources(report: ScanReport): Source[] {
     if (!result.risk_signal) continue;
     for (const raw of result.evidence) {
       const item = (raw ?? {}) as Record<string, unknown>;
+      if (engine === 'yara_x' && item.informational === true) continue;
       const text = (key: string) => typeof item[key] === 'string' ? item[key] as string : undefined;
       if (engine === 'sha256') out.push({ engine, label: text('family') ?? '参考哈希', detail: text('source') ?? '' });
       else if (engine === 'fuzzy') out.push({ engine, label: `${text('method') ?? 'fuzzy'} ${item.distance ?? item.similarity ?? ''}`.trim(), detail: text('source') ?? '' });
