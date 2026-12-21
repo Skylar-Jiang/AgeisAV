@@ -27,6 +27,17 @@ class YaraEngine:
     timeout_seconds: int
     source_sha256: str
 
+    def write_bundle(self, output: Path) -> str:
+        payload = io.BytesIO()
+        self.rules.serialize_into(payload)
+        manifest = {'schema': 1, 'yara_version': YARA_VERSION, 'source_sha256': self.source_sha256}
+        raw = json.dumps(manifest, sort_keys=True).encode() + b'\n' + payload.getvalue()
+        if len(raw) > 8 * 1024**2:
+            raise ValueError('Compiled YARA bundle size limit')
+        with output.open('xb') as stream:
+            stream.write(raw)
+        return hashlib.sha256(raw).hexdigest()
+
     def scan(self, data: bytes, *, _scanner=None) -> dict:
         started = time.perf_counter()
         evidence = []

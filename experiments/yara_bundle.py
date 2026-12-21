@@ -4,10 +4,7 @@ The emitted SHA256 must be pinned outside the bundle by trusted configuration.
 No automatic cache or default production path changes.
 """
 import argparse
-import hashlib
-import io
 import json
-from importlib.metadata import version
 from pathlib import Path
 import sys
 
@@ -18,15 +15,7 @@ sys.path.insert(0, str(ROOT / 'backend'))
 def build_bundle(rule_dir, metadata_file, output, *, extra_dirs=()):
     from aegisav.yara_engine import load_yara_engine
     engine = load_yara_engine(rule_dir, metadata_file, extra_dirs=extra_dirs)
-    payload = io.BytesIO()
-    engine.rules.serialize_into(payload)
-    manifest = {'schema': 1, 'yara_version': version('yara-x'), 'source_sha256': engine.source_sha256}
-    raw = json.dumps(manifest, sort_keys=True).encode() + b'\n' + payload.getvalue()
-    if len(raw) > 8 * 1024**2:
-        raise ValueError('Compiled YARA bundle size limit')
-    with Path(output).open('xb') as stream:
-        stream.write(raw)
-    return hashlib.sha256(raw).hexdigest()
+    return engine.write_bundle(Path(output))
 
 
 def worker(bundle=None, expected_sha256=None, native_root=None):

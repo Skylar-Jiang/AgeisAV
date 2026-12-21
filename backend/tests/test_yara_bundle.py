@@ -32,6 +32,29 @@ def test_bundle_reuses_compilation_with_identical_positive_and_negative_evidence
         assert before == after
 
 
+def test_service_bundle_lifetime_and_pins(tmp_path, monkeypatch):
+    from aegisav.scan_process import ProcessScanner
+    rules, metadata = make_rules(tmp_path)
+    engine = load_yara_engine(rules, metadata)
+    monkeypatch.setenv('AEGISAV_NON_PE_WORKERS', '2')
+    monkeypatch.setenv('AEGISAV_AUTO_YARA_BUNDLE', '1')
+    for name in ('AEGISAV_YARA_BUNDLE', 'AEGISAV_YARA_BUNDLE_SHA256'):
+        monkeypatch.delenv(name, raising=False)
+    runner = ProcessScanner.for_static_service()
+    workers = (runner, *runner.non_pe_pair)
+    with pytest.raises(RuntimeError, match='shutdown'):
+        with runner.service_rules(engine):
+            path, digest = runner.service_bundle
+            assert all(w.service_bundle == (path, digest) for w in workers)
+            assert hashlib.sha256(Path(path).read_bytes()).hexdigest() == digest
+            assert 'AEGISAV_YARA_BUNDLE' not in os.environ
+            raise RuntimeError('shutdown')
+    assert not Path(path).exists() and all(w.service_bundle is None for w in workers)
+    monkeypatch.setenv('AEGISAV_YARA_BUNDLE', 'explicit')
+    with runner.service_rules(engine):
+        assert runner.service_bundle is None
+
+
 def test_bundle_rejects_changed_bytes(tmp_path):
     rules, metadata, output, digest = bundle_for(tmp_path)
     output.write_bytes(output.read_bytes() + b'changed')

@@ -74,6 +74,16 @@ def test_shared_shell_marker_in_combined_rules(engine, codec):
     assert matches(engine, fixture(rid, tokens, codec)) == {rid}
 
 
+def test_rtf_object_hex_is_scoped_to_package_data(engine):
+    header = br"{\rtf1\object\objclass Package\objdata "
+    marker = b"wscript.exe".hex().upper().encode()
+    assert matches(engine, header + b"0102\r\n00" + marker + b"}") == {"Aegis_RTF_EmbeddedPackage"}
+    for negative in (header + b"}" + marker, header + b"00" * 257 + marker,
+                     header.replace(b"Package", b"Image") + marker, header + marker[:-2],
+                     b"plain " + header + marker):
+        assert not matches(engine, negative)
+
+
 def test_repeated_patterns_and_size_budget(engine):
     rid = "Aegis_Python_PackedExec"
     data = fixture(rid, CASES[rid]) * 100

@@ -1,5 +1,6 @@
 """Disposable static-parser process, with owned-tree termination and OS limits."""
 import ctypes
+from contextlib import contextmanager
 import json
 import os
 from pathlib import Path
@@ -87,6 +88,27 @@ def contain_worker():
 
 class ProcessScanner:
     include_other = False
+    service_bundle = None
+
+    @contextmanager
+    def service_rules(self, engine):
+        # Explicit pins (even incomplete ones) must still go through runtime validation.
+        from .yara_engine import YaraEngine
+        if (not isinstance(engine, YaraEngine) or os.getenv('AEGISAV_AUTO_YARA_BUNDLE', '1') != '1'
+                or 'AEGISAV_YARA_BUNDLE' in os.environ or 'AEGISAV_YARA_BUNDLE_SHA256' in os.environ):
+            yield
+            return
+        with tempfile.TemporaryDirectory(prefix='aegisav-rules-') as directory:
+            path = Path(directory) / 'rules.bundle'
+            bundle = (str(path), engine.write_bundle(path))
+            workers = (self, *getattr(self, 'non_pe_pair', ()))
+            for worker in workers:
+                worker.service_bundle = bundle
+            try:
+                yield
+            finally:
+                for worker in workers:
+                    worker.service_bundle = None
 
     @classmethod
     def for_static_service(cls):
@@ -115,6 +137,8 @@ class ProcessScanner:
         if not self.healthy:
             raise RuntimeError('Scan worker cleanup previously failed; restart and inspect resources')
         env = os.environ.copy()
+        if self.service_bundle is not None:
+            env['AEGISAV_YARA_BUNDLE'], env['AEGISAV_YARA_BUNDLE_SHA256'] = self.service_bundle
         for key in list(env):
             if any(word in key.upper() for word in ('TOKEN','PASSWORD','SECRET','AUTH_KEY','API_KEY')) or key == 'AEGISAV_TASK_DB':
                 env.pop(key,None)

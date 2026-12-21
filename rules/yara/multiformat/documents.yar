@@ -151,16 +151,17 @@ rule Aegis_RTF_EmbeddedPackage : multiformat rtf
 {
     meta:
         author = "AegisAV"
-        description = "RTF 内嵌对象与脚本宿主引用"
+        description = "RTF 内嵌对象与明文或对象数据中的脚本宿主引用"
         false_positive = "嵌入示例的安全培训材料"
-        version = "1.0.0"
+        version = "1.1.0"
     strings:
         $header = "{\\rtf"
         $s1 = "\\object" ascii nocase
         $s2 = "\\objdata" ascii nocase
         $s3 = "\\objclass Package" ascii nocase
         $s4 = "wscript.exe" ascii nocase
+        $object_hex = /\\objdata[ \t\r\n]+([0-9a-f]{2}[ \t\r\n]{0,2}){0,256}777363726970742e657865/ nocase
     condition:
         filesize <= 16MB and $header at 0
-        and all of ($s*)
+        and $s1 and $s2 and $s3 and ($s4 or $object_hex)
 }
