@@ -20,6 +20,11 @@ CASES = json.loads((Path(__file__).parent / "fixtures/multiformat_tokens.json").
 
 def fixture(rid, markers, codec="utf-8"):
     prefix = b""
+    if rid == "Aegis_JavaScript_ObfuscatedRedirect":
+        return " [INERT] ".join(m * n for m, n in zip(CASES[rid], (12, 24, 1, 1, 1, 1))
+                                if m in markers).encode(codec)
+    if rid == "Aegis_MIME_AttachedCredentialPost":
+        return "\r\n".join(markers).encode(codec)
     if rid == "Aegis_PDF_ExternalSubmit":
         action, submit, target = [m if m in markers else "" for m in CASES[rid]]
         return f"%PDF-1.4\n{action} << {submit} {target} >>".encode(codec)
@@ -61,10 +66,37 @@ def test_pdf_external_submit_target(engine, body, expected):
     assert ("Aegis_PDF_ExternalSubmit" in hits) is expected
 
 
+def test_mime_credential_post_requires_attachment_context(engine):
+    rid = "Aegis_MIME_AttachedCredentialPost"
+    data = fixture(rid, CASES[rid])
+    for control in (
+        data.replace(b"attachment", b"inline"),
+        data.replace(b"https://example.invalid/", b"/login"),
+        data.replace(b"text/html", b"text/plain"),
+        data.replace(b".ajax(", b"Content-Type: text/plain\r\n.ajax("),
+        data.replace(b"POST", b"GET"),
+    ):
+        assert rid not in matches(engine, control)
+
+
+@pytest.mark.parametrize("codec", ["utf-8", "utf-16"])
+def test_encoded_eval_ignores_identifier_suffix(engine, codec):
+    rid = "Aegis_JavaScript_EncodedEval"
+    tokens = [t.replace("eval(", "def_eval(") for t in CASES[rid]]
+    assert rid not in matches(engine, fixture(rid, tokens, codec))
+
+
+def test_redirect_requires_dense_script_markers(engine):
+    rid = "Aegis_JavaScript_ObfuscatedRedirect"
+    data = fixture(rid, CASES[rid])
+    assert rid not in matches(engine, data.replace(b"function(){return", b"", 1))
+    assert rid not in matches(engine, data.replace(br"\x41", b"", 1))
+
+
 def test_explicit_profile_and_no_sigma_changes(engine, monkeypatch):
     monkeypatch.delenv("AEGISAV_RULE_PROFILE", raising=False)
     assert not yara_dirs(YARA)
-    assert len(engine.metadata) == 373
+    assert len(engine.metadata) == 375
     assert {rid for rid in engine.metadata if rid.startswith("Aegis_")} == set(CASES)
     with pytest.raises(ValueError):
         profile("multiformat")

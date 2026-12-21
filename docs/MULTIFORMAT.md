@@ -4,7 +4,16 @@
 
 ## 开启与回退
 
-当前多格式档新增第 25 条项目规则 `Aegis_HTML_TinyExternalFrame`。它要求同一个 iframe 的宽高均为
+多格式档含 27 条项目规则。独立审核共 375 条，应用还会载入 5 条仅作分析提示的 PE 规则。
+最近新增的两条规则仅给出可疑提示，见[配对复测](EVALUATION.md)。
+
+- `Aegis_JavaScript_ObfuscatedRedirect` 检查小型脚本中的密集转义、重复短函数、Cookie 访问、
+  字符转换和跳转。混淆过的正常登录脚本也可能命中。
+- `Aegis_MIME_AttachedCredentialPost` 检查多部分邮件的 HTML 附件标记、密码框、取值及
+  向外部 URL 提交的 AJAX 片段。仅检查字节模式，支持部分 quoted-printable 写法。
+  不解析完整 MIME 树，不证明密码确实外传，不访问目标地址。
+
+`Aegis_HTML_TinyExternalFrame` 要求同一个 iframe 的宽高均为
 0 或 1 像素，地址使用明文 HTTP，且页面同时包含 ActiveX、解码和求值标记。命中仅提示可疑，
 不能证明脚本被执行或页面已经失陷。旧版浏览器兼容库和跟踪框架可能共同触发。
 普通 HTML 结构可单独显示格式提示，不会自动告警。见[开发样本复测](EVALUATION.md)。

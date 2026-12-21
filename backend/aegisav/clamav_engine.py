@@ -49,9 +49,18 @@ class ClamAVEngine:
             with socket.create_connection((self.host, self.port), timeout=self.timeout_seconds) as connection:
                 connection.settimeout(self.timeout_seconds)
                 connection.sendall(b"zINSTREAM\0")
-                for offset in range(0, len(data), 1024 * 1024):
-                    chunk = data[offset:offset + 1024 * 1024]
-                    connection.sendall(struct.pack("!I", len(chunk)) + chunk)
+                block = 1024 * 1024
+                if 0 < len(data) <= block:
+                    connection.sendall(struct.pack("!I", len(data)) + data)
+                elif data:
+                    # Reuse one framed buffer, including for the short tail.
+                    source = memoryview(data)
+                    frame = memoryview(bytearray(block + 4))
+                    for offset in range(0, len(data), block):
+                        chunk = source[offset:offset + block]
+                        struct.pack_into("!I", frame, 0, len(chunk))
+                        frame[4:4 + len(chunk)] = chunk
+                        connection.sendall(frame[:4 + len(chunk)])
                 connection.sendall(struct.pack("!I", 0))
                 response = bytearray()
                 while not response.endswith(b"\0") and len(response) < 4096:

@@ -73,13 +73,13 @@ rule Aegis_JavaScript_EncodedEval : multiformat javascript
 {
     meta:
         author = "AegisAV"
-        description = "动态求值与字符编码转换"
+        description = "独立 eval 调用标记与字符编码转换"
         false_positive = "混淆的前端库"
-        version = "1.0.0"
+        version = "1.1.0"
     strings:
         $s1 = "String.fromCharCode(" ascii wide
         $s2 = ".charCodeAt(" ascii wide
-        $s3 = "eval(" ascii wide
+        $s3 = /\beval\(/ ascii wide
         $s4 = "unescape(" ascii wide
     condition:
         filesize <= 512KB and uint16(0) != 0x5a4d and uint32(0) != 0x04034b50 and uint32(0) != 0x46445025 and uint32(0) != 0xe011cfd0
@@ -266,4 +266,23 @@ rule Aegis_Shell_EncodedPipe : multiformat shell
     condition:
         filesize <= 512KB and uint16(0) != 0x5a4d and uint32(0) != 0x04034b50 and uint32(0) != 0x46445025 and uint32(0) != 0xe011cfd0
         and all of ($s*)
+}
+
+rule Aegis_JavaScript_ObfuscatedRedirect : multiformat javascript
+{
+    meta:
+        author = "AegisAV"
+        description = "密集转义和短函数与 Cookie 访问、字符转换、跳转共现"
+        false_positive = "经过混淆的登录跳转或反机器人脚本"
+        version = "1.0.0"
+    strings:
+        $wrapper = "function(){return" ascii wide
+        $escape = /\\x[0-9a-fA-F]{2}/ ascii wide
+        $cookie = ".cookie" ascii wide
+        $convert = "charCodeAt(" ascii wide
+        $redirect = "location.replace(" ascii wide
+        $window = "window." ascii wide
+    condition:
+        filesize <= 64KB and uint16(0) != 0x5a4d and uint32(0) != 0x04034b50 and uint32(0) != 0x46445025 and uint32(0) != 0xe011cfd0
+        and all of them and #wrapper >= 12 and #escape >= 24
 }

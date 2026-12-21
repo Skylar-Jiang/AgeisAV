@@ -184,3 +184,32 @@ rule Aegis_RTF_EmbeddedPackage : multiformat rtf
         filesize <= 16MB and $header at 0
         and $s1 and $s2 and $s3 and ($s4 or $object_hex)
 }
+
+rule Aegis_MIME_AttachedCredentialPost : multiformat mime
+{
+    meta:
+        author = "AegisAV"
+        description = "HTML 附件中密码输入、表单取值与外部 AJAX 提交共现"
+        false_positive = "含交互登录表单的业务邮件附件"
+        version = "1.0.0"
+    strings:
+        $mime = "MIME-Version:" ascii wide nocase
+        $multi = "multipart/" ascii wide nocase
+        $html = "Content-Type: text/html" ascii wide nocase
+        $part = "Content-Disposition: attachment" ascii wide nocase
+        $password = /type=(3D)?["']password["']/ ascii wide nocase
+        $value = ".val(" ascii wide
+        $send = /\.ajax\([^()]{0,128}type\s{0,8}:\s{0,8}["']post["'][^()]{0,128}url\s{0,8}:\s{0,8}["']https?:\/\// ascii wide nocase
+        $next = "Content-Type:" ascii wide nocase
+    condition:
+        filesize <= 512KB and uint16(0) != 0x5a4d and uint32(0) != 0x04034b50 and uint32(0) != 0x46445025 and uint32(0) != 0xe011cfd0
+        and $mime in (0..4096) and $multi in (0..4096)
+        and #send >= 1 and #send <= 32 and #part >= 1 and #part <= 32
+        and for any i in (1..#part) : (
+            $html in (@part[i]-512..@part[i]) and
+            for any j in (1..#send) : (
+                @send[j] > @part[i] and not $next in (@part[i]..@send[j]) and
+                $password in (@part[i]..@send[j]) and $value in (@part[i]..@send[j])
+            )
+        )
+}

@@ -169,5 +169,24 @@
     "\\objdata",
     "\\objclass Package",
     "wscript.exe"
+  ],
+  "Aegis_JavaScript_ObfuscatedRedirect": [
+    "function(){return",
+    "\\x41",
+    ".cookie",
+    "charCodeAt(",
+    "location.replace(",
+    "window."
+  ],
+  "Aegis_MIME_AttachedCredentialPost": [
+    "MIME-Version:",
+    "multipart/",
+    "Content-Type: text/html",
+    "Content-Disposition: attachment",
+    "type=3D\"password\"",
+    ".val(",
+    ".ajax(",
+    "type: \"POST\"",
+    "url: \"https://example.invalid/"
   ]
 }

@@ -22,12 +22,13 @@ def fake_clamd(reply):
             while not command.endswith(b"\0"):
                 command.extend(conn.recv(1))
             assert command == b"zINSTREAM\0"
-            while True:
-                size = struct.unpack("!I", conn.recv(4))[0]
-                if size == 0:
-                    break
-                while len(received) < size:
-                    received.extend(conn.recv(size - len(received)))
+            with conn.makefile("rb") as stream:
+                while True:
+                    size = struct.unpack("!I", stream.read(4))[0]
+                    if size == 0:
+                        break
+                    assert size <= 1024 * 1024
+                    received.extend(stream.read(size))
             conn.sendall(reply)
         listener.close()
 
@@ -45,6 +46,15 @@ def test_clamav_streams_bytes_and_reports_signature(pe_bytes):
     assert result["evidence"][0]["signature"] == "Test.Signature"
 
 
+def test_clamav_streams_multiple_chunks_and_short_tail():
+    data = b"A" * 1048576 + b"B" * 1048576 + b"tail"
+    port, received, thread = fake_clamd(b"stream: OK\0")
+    result = ClamAVEngine(port=port).scan(data)
+    thread.join(timeout=2)
+    assert received == data
+    assert result["status"] == "no_match"
+
+
 def test_clamav_clean_and_unavailable_are_distinct(pe_bytes):
     port, _, thread = fake_clamd(b"stream: OK\0")
     clean = ClamAVEngine(port=port).scan(pe_bytes)
@@ -52,6 +62,40 @@ def test_clamav_clean_and_unavailable_are_distinct(pe_bytes):
     assert clean["status"] == "no_match"
     offline = ClamAVEngine(port=0).scan(pe_bytes)
     assert offline["status"] == "unavailable"
+
+
+def test_offline_timeout_preserves_other_alert_and_needs_retry(monkeypatch, pe_bytes):
+    import io
+    import json
+    from types import SimpleNamespace
+    from unittest.mock import Mock
+    from aegisav import runtime, scan_worker
+    from aegisav.hashes import HashDatabase
+    from aegisav.scanner import StaticScanner, engine_result
+    from vm.zip64_pilot import retryable_row
+
+    engine = ClamAVEngine()
+    monkeypatch.setattr(engine, "probe", lambda: True)
+
+    def stalled(address, timeout):
+        assert timeout == 85
+        raise TimeoutError()
+
+    monkeypatch.setattr(socket, "create_connection", stalled)
+    ml = Mock(artifact_version="test")
+    ml.scan.return_value = engine_result("lightgbm", "matched", engine_version="test", risk_signal="suspicious")
+    scanner = StaticScanner(HashDatabase.from_records([]), clamav_engine=engine, ml_engine=ml)
+    scanner.setup_timings_ms = {}
+    monkeypatch.setattr(runtime, "build_scanner", lambda **kwargs: scanner)
+    monkeypatch.setattr(scan_worker, "contain_worker", lambda: None)
+    output = io.BytesIO()
+    monkeypatch.setattr(scan_worker, "sys", SimpleNamespace(
+        stdin=SimpleNamespace(buffer=io.BytesIO(pe_bytes)), stdout=SimpleNamespace(buffer=output)))
+    scan_worker.main(clamav_timeout=85)
+    report = json.loads(output.getvalue())["report"]
+    assert report["verdict"] == "suspicious"
+    assert report["engines"]["clamav"]["status"] == "timeout"
+    assert retryable_row({"status": "completed", "report": report})
 
 
 def test_clamav_protocol_error_is_not_clean(pe_bytes):

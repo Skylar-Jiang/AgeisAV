@@ -509,10 +509,11 @@ def main():
     def worker_command(defer):
         if args.clamav_only:
             return [sys.executable, '-B', str(Path(__file__).with_name('clamav_baseline.py'))]
-        if args.include_other or args.scan_invalid_pe or defer:
-            return [sys.executable, '-B', '-c', 'from aegisav.scan_worker import main; '
-                    f'main(include_other={args.include_other}, scan_invalid_pe={args.scan_invalid_pe}, defer_ml={defer})']
-        return None
+        # Leave headroom under the 90 s process deadline to report a socket
+        # timeout together with any evidence from the other engines.
+        return [sys.executable, '-B', '-c', 'from aegisav.scan_worker import main; '
+                f'main(include_other={args.include_other}, scan_invalid_pe={args.scan_invalid_pe}, '
+                f'defer_ml={defer}, clamav_timeout=85)']
 
     # Extent seeks share the file descriptor with ZipFile. Avoid stale read-ahead.
     with archive.open("rb", buffering=0 if args.sparse_pin is not None else -1) as source:
