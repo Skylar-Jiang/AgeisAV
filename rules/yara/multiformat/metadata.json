@@ -224,6 +224,20 @@
     "rule_kind": "static_feature"
   },
   {
+    "rule_id": "Aegis_HTML_TinyExternalFrame",
+    "family": "Aegis",
+    "feature_type": "HTML",
+    "scope": "HTML",
+    "author": "AegisAV",
+    "source": "project:rules/yara/multiformat/documents.yar",
+    "version": "1.0.0",
+    "description": "极小明文远程框架伴随脚本解码求值和 ActiveX 标记",
+    "confidence": "experimental; development review only",
+    "false_positive": "含跟踪框架和旧版浏览器兼容库的页面",
+    "rule_origin": "project",
+    "rule_kind": "static_feature"
+  },
+  {
     "rule_id": "Aegis_HTML_CredentialPost",
     "family": "Aegis",
     "feature_type": "HTML",

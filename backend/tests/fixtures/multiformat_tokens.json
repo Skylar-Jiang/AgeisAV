@@ -109,6 +109,13 @@
     "location.replace(",
     "decodeURIComponent("
   ],
+  "Aegis_HTML_TinyExternalFrame": [
+    "<html",
+    "<iframe src='http://example.invalid/' width='1' height='0'>",
+    "ActiveXObject",
+    "unescape(",
+    "eval("
+  ],
   "Aegis_HTML_CredentialPost": [
     "<form",
     "type=\"password\"",

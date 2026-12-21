@@ -18,6 +18,26 @@ rule Aegis_HTML_EncodedRedirect : multiformat html
         and all of ($s*)
 }
 
+rule Aegis_HTML_TinyExternalFrame : multiformat html
+{
+    meta:
+        author = "AegisAV"
+        description = "极小明文远程框架伴随脚本解码求值和 ActiveX 标记"
+        false_positive = "含跟踪框架和旧版浏览器兼容库的页面"
+        version = "1.0.0"
+    strings:
+        $src = /<iframe(\s[^<>]{0,384})?\ssrc\s{0,8}=\s{0,8}["']?http:\/\/[a-z0-9.-]+\// ascii wide nocase
+        $width = /<iframe(\s[^<>]{0,384})?\swidth\s{0,8}=\s{0,8}["']?[01]["'\s>]/ ascii wide nocase
+        $height = /<iframe(\s[^<>]{0,384})?\sheight\s{0,8}=\s{0,8}["']?[01]["'\s>]/ ascii wide nocase
+        $s1 = "ActiveXObject" ascii wide nocase
+        $s2 = "unescape(" ascii wide nocase
+        $s3 = "eval(" ascii wide nocase
+        $s4 = "<html" ascii wide nocase
+    condition:
+        filesize <= 512KB and uint16(0) != 0x5a4d and uint32(0) != 0x04034b50 and uint32(0) != 0x46445025 and uint32(0) != 0xe011cfd0
+        and all of them and for any i in (1..#src) : ($width at @src[i] and $height at @src[i])
+}
+
 rule Aegis_HTML_CredentialPost : multiformat html
 {
     meta:

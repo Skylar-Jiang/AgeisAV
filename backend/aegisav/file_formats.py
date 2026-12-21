@@ -280,6 +280,14 @@ def _lexical_features(text, kind):
     return markers
 
 
+def html_document_hint(data: bytes) -> bool:
+    """Recognize an HTML document without treating ordinary markup as a risk."""
+    prefix = data[:16384].removeprefix(codecs.BOM_UTF8).lstrip()
+    return (b'\0' not in prefix
+            and bool(re.match(rb'(?:<!doctype\s+html\b[^>]{0,512}>\s*)?<html[\s>]', prefix, re.I))
+            and bool(re.search(rb'<(?:head|body)[\s>]', prefix, re.I)))
+
+
 def html_review_signals(data: bytes) -> list[str]:
     """Review only. Never execute script or retain form values."""
     if len(data) > 512 * 1024 or b"\0" in data or data.count(b"<") > 4096:

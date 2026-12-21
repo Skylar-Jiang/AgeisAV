@@ -67,6 +67,21 @@ def test_archive_hint_only_reads_directory(kind, entries, monkeypatch):
         assert report["verdict"] == "undetermined"
 
 
+def test_html_hint_without_review_or_alert():
+    from aegisav.file_formats import html_document_hint
+    from aegisav.hashes import HashDatabase
+    from aegisav.scanner import StaticScanner
+
+    page = b'\xef\xbb\xbf <!DOCTYPE html>\n<HTML lang="en"><head></head><body>Hello</body></HTML>'
+    scanner = StaticScanner(HashDatabase.from_records([]))
+    report = scanner.scan(page, include_other=True)
+    assert report["format_hint"] == "html" and report["verdict"] == "undetermined"
+    assert "review_signals" not in report
+    for invalid in (b"<!--<html><head>-->", b"<html><header>", b"<html>\0<body>",
+                    b"<html>" + b" " * 16384 + b"<body>", b"const demo = '<html><body>'"):
+        assert not html_document_hint(invalid)
+
+
 def test_prefilled_form_requires_one_form_and_keeps_values_private(monkeypatch):
     start = b'<FORM action="https://example.invalid/session" method=POST>'
     email = b'<input value="reader@example.invalid" type=email>'

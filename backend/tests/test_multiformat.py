@@ -47,7 +47,7 @@ def matches(engine, data):
 def test_explicit_profile_and_no_sigma_changes(engine, monkeypatch):
     monkeypatch.delenv("AEGISAV_RULE_PROFILE", raising=False)
     assert not yara_dirs(YARA)
-    assert len(engine.metadata) == 372
+    assert len(engine.metadata) == 373
     assert {rid for rid in engine.metadata if rid.startswith("Aegis_")} == set(CASES)
     with pytest.raises(ValueError):
         profile("multiformat")
@@ -98,6 +98,17 @@ def test_credential_post_requires_same_form_attributes(engine, codec, quote, spa
                      page.replace("type", "data-type"), page.replace("method", "data-method"),
                      page.replace("action", "data-action"), page.replace("atob(", "none")):
         assert not matches(engine, negative.encode(codec))
+
+
+def test_tiny_frame_attributes_must_belong_to_one_remote_frame(engine):
+    rid = "Aegis_HTML_TinyExternalFrame"
+    original = fixture(rid, CASES[rid])
+    for changed in (original.replace(b" width", b"></iframe><iframe width"),
+                    original.replace(b"src=", b"data-src="),
+                    original.replace(b"height='0'", b"height='100'"),
+                    original.replace(b"http://", b"https://"),
+                    original.replace(b"width=", b"data-width=")):
+        assert rid not in matches(engine, changed)
 
 
 def test_rtf_object_hex_is_scoped_to_package_data(engine):
