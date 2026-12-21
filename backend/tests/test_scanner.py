@@ -320,6 +320,32 @@ def test_disposable_pe_overlaps_model_with_clamav_probe(pe_bytes):
     assert not scanner.cache
 
 
+def test_non_pe_worker_loads_rules_during_unavailable_probe():
+    from unittest.mock import Mock
+
+    loading = threading.Event()
+    probed = threading.Event()
+    clam = Mock(artifact_version="fixture", engine_version="fixture")
+
+    def probe():
+        assert loading.wait(2)
+        probed.set()
+        return False
+
+    def load_rules():
+        loading.set()
+        assert probed.wait(2)
+        return None
+
+    clam.probe.side_effect = probe
+    scanner = StaticScanner(HashDatabase.from_records([]), clamav_engine=clam, cache_capacity=0)
+    scanner.worker_yara_loader = load_rules
+    engines = scanner.scan(b"%PDF-1.4\n%%EOF", include_other=True)["engines"]
+    assert engines["clamav"]["status"] == "unavailable"
+    assert engines["lightgbm"]["status"] == "not_applicable"
+    clam.scan.assert_not_called()
+
+
 def test_failed_clamav_probe_abstains_without_streaming_and_retries_next_scan(pe_bytes):
     class RecoveringClam:
         engine_version = "fixture"

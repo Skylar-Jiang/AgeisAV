@@ -117,18 +117,17 @@ rule Aegis_PDF_ExternalSubmit : multiformat pdf
 {
     meta:
         author = "AegisAV"
-        description = "打开动作与外部表单提交"
+        description = "含打开动作，且同一字典中存在表单提交和外部目标"
         false_positive = "交互式在线表单"
-        version = "1.0.0"
+        version = "1.1.0"
     strings:
         $header = "%PDF-"
-        $s1 = "/OpenAction" ascii
-        $s2 = "/SubmitForm" ascii
-        $s3 = "/URI" ascii
-        $s4 = "https://" ascii
+        $open = /\/OpenAction[\s<]/
+        $submit = /<<[^<>]{0,384}\/S\s{0,16}\/SubmitForm[\s\/>]/
+        $target = /<<[^<>]{0,384}\/F\s{0,16}\(https?:\/\/[a-z0-9.-]{1,128}[\/:)]/ nocase
     condition:
         filesize <= 16MB and $header at 0
-        and all of ($s*)
+        and all of them and for any i in (1..#submit) : ($target at @submit[i])
 }
 
 rule Aegis_Office_MacroProcess : multiformat office

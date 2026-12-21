@@ -32,6 +32,12 @@ def probe(engine) -> bool:
         return False
 
 
+def timed_probe(engine) -> tuple[bool, float]:
+    started = time.perf_counter()
+    ready = probe(engine)
+    return ready, (time.perf_counter() - started) * 1000
+
+
 class StaticScanner:
     worker_yara_loader = None
 
@@ -73,7 +79,9 @@ class StaticScanner:
         # Cached scans need the signature version before lookup. Deferred ML
         # must still start its timer after the probe.
         overlap = is_pe and not self.cache_capacity and not defer_ml and self.ml_engine is not None
-        clamav_ready = overlap or probe(self.clamav_engine)
+        # Non-PE workers can verify the bundle while the daemon responds.
+        parallel_probe = not is_pe and not self.cache_capacity and not defer_ml and self.worker_yara_loader is not None
+        clamav_ready = overlap or parallel_probe or probe(self.clamav_engine)
         clamav_probe_ms = (time.perf_counter() - started) * 1000
 
         started = time.perf_counter()
@@ -104,11 +112,15 @@ class StaticScanner:
                 started = time.perf_counter()
                 clamav_ready = probe(self.clamav_engine)
                 clamav_probe_ms = (time.perf_counter() - started) * 1000
+            if parallel_probe:
+                probe_future = pool.submit(timed_probe, self.clamav_engine)
             # Load verified rules while the disposable model process starts.
             # Setup errors must propagate, never become a negative engine result.
             if self.worker_yara_loader is not None:
                 self.yara_engine = self.worker_yara_loader()
                 self.worker_yara_loader = None
+            if parallel_probe:
+                clamav_ready, clamav_probe_ms = probe_future.result()
             configured = [("yara_x", self.yara_engine), ("clamav", self.clamav_engine)]
             if use_ml:
                 configured.append(("lightgbm", self.ml_engine))

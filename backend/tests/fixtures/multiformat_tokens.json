@@ -147,9 +147,8 @@
   ],
   "Aegis_PDF_ExternalSubmit": [
     "/OpenAction",
-    "/SubmitForm",
-    "/URI",
-    "https://"
+    "/S /SubmitForm",
+    "/F (https://example.invalid/)"
   ],
   "Aegis_Office_MacroProcess": [
     "VBA",
