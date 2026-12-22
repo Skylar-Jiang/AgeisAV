@@ -2,9 +2,9 @@
 
 <a id="coverage-v2"></a>
 
-## 2026-12-01 源码：扩展规则与半自动上传
+## 源码规则与离线日志导入
 
-当前资产集为 `sigma-offline-v2`，共 **14 条：12 条项目自编 experimental 规则（MIT），两条原样保留的 SigmaHQ test 规则（DRL-1.1）**。下文提及 `sigma-offline-v1`、两规则及旧结果处均为历史记录；既有 0.2.0 / 0.2.1rc1 ZIP 没有更新。
+当前资产集为 `sigma-offline-v3`，共 **17 条，其中 15 条项目自编 experimental 规则（MIT），两条原样保留的 SigmaHQ test 规则（DRL-1.1）**。下文提及 `sigma-offline-v1`、两规则及旧结果处均为历史记录；既有 0.2.0 / 0.2.1rc1 ZIP 没有更新。
 
 | 检测内容 | Sysmon 事件 | 自编文件前缀 `rules/sigma/aegisav_` |
 | --- | --- | --- |
@@ -20,12 +20,32 @@
 | Run / RunOnce 设置为脚本或用户可写路径 | 13 | `registry_run.yml` |
 | Winlogon Shell / Userinit 设置为可疑路径 | 13 | `registry_winlogon.yml` |
 | 启动目录创建可执行文件、脚本或快捷方式 | 11 | `startup_file.yml` |
+| BITSAdmin 通过 HTTP(S) 传输脚本 | 1 | `bits_script.yml` |
+| 脚本宿主向敏感进程创建远程线程 | 8 | `script_remote_thread.yml` |
+| 进程映像被替换 | 25 | `image_replaced.yml` |
 
 这是基于常见行为特征编写的项目规则，不是对公开规则改名，也不表示已覆盖课程全部样本。条件采用字符串/布尔子集，可被编码、参数变体、重命名或其他持久化方法绕过；合法维护、安装、宏自动化也可能命中。先复核原事件及上下文，不能用单条信号确认恶意性。
 
-匹配器明确映射 Windows `process_creation → 1`、`registry_set → 13`、`file_event → 11`，不会把 Event 12 删除键或 Event 14 重命名误当作值设置，也不会把文件删除当文件创建。其他已解析事件仍可显示为时间线证据，但没有对应检测规则。映射依据 [Microsoft Sysmon 事件定义](https://learn.microsoft.com/en-us/sysinternals/downloads/sysmon)，规则 logsource 与 experimental 状态见 [Sigma 官方规则说明](https://sigmahq.io/docs/basics/rules.html)。
+匹配器明确映射 Windows `process_creation → 1`、`registry_set → 13`、`file_event → 11`、`create_remote_thread → 8`、`process_tampering → 25`，不会把 Event 12 删除键或 Event 14 重命名误当作值设置，也不会把文件删除当文件创建。其他已解析事件仍可显示为时间线证据，但没有对应检测规则。映射依据 [Microsoft Sysmon 事件定义](https://learn.microsoft.com/en-us/sysinternals/downloads/sysmon)，规则 logsource 与 experimental 状态见 [Sigma 官方规则说明](https://sigmahq.io/docs/basics/rules.html)。
 
 报告新增来源类型、规则状态、技术标签、误报说明、适用事件、实际评估事件数及检测覆盖；旧持久报告字段缺失时显示未记录。每份规则按清单摘要校验，逐条保留许可；规则不可用、字段缺失和未观察事件仍与未命中分开。出现 `incomplete` 时仍保留并显示已经命中的信号。静态裁决不变。
+
+### Winlogbeat 与公开日志回放
+
+导入单个 JSON 对象或每行一条的 JSONL / NDJSON，使用顶层 `@timestamp` 和 `winlog` 下的
+`event_id`、`computer_name`、`provider_name`、`record_id`、`event_data`。仅匹配
+`Microsoft-Windows-Sysmon`。事件 8、10 按来源进程关联，兼容 SourceProcessGUID 和
+SourceProcessGuid，字段冲突计入解析错误。试传 `backend/tests/fixtures/sysmon_winlogbeat.jsonl`
+可看到 5 条合成事件和 3 条信号。9 和 18 只提供时间线证据。
+
+固定下文 OTRF 版本和规范化输入，与 3419f9b 默认档对比，注册表查询日志 59 条，
+告警仍为 0，缺字段事件 33 → 0。BITSAdmin 日志 336 条，告警 0 → 1，缺字段事件
+96 → 0。新版受限进程分别耗时约 204 和 219 ms，均正常回收。两份均是开发回放，
+没有逐事件恶意标签。未命中不能证明安全。
+
+Windows 下 500 组进程创建与网络连接交替排列，主机相同，每组 GUID 和 PID 唯一。
+预载规则，预热两轮，新旧交替 10 轮，分析函数中位耗时 256.3 → 198.7 ms。
+事件、进程链和告警相同。未含上传、进程启动和存储。
 
 ### 上传与演示
 
@@ -41,7 +61,7 @@ $SysmonOutput = 'D:\private-evidence\sysmon-new.xml'
 $RecentEvents = Get-WinEvent -FilterHashtable @{
     LogName = 'Microsoft-Windows-Sysmon/Operational'
     StartTime = (Get-Date).AddMinutes(-15)
-    Id = 1,3,5,11,12,13,14,22,23,26,255
+    Id = 1,3,5,6,7,8,9,10,11,12,13,14,17,18,22,23,25,26,255
 } -MaxEvents 500 -ErrorAction Stop
 $SysmonXml = '<Events>' + (($RecentEvents | ForEach-Object { $_.ToXml() }) -join "`n") + '</Events>'
 $SysmonBytes = [System.Text.UTF8Encoding]::new($false).GetBytes($SysmonXml)
@@ -94,7 +114,7 @@ JSON 字段名区分大小写，事件字段值为字符串。时间必须带时
 
 **EVTX、任意 JSONL、其他 EDR 导出格式不直接支持**，必须先在可信工具导出 XML 或转换为此契约；禁止调用日志中的转换命令。公开 OTRF 回放脚本展示一种固定、可审计的 JSONL 转换，而非通用隐式兼容。
 
-语义覆盖：1 创建、3 网络、5 终止、11/23/26 文件、12/13/14 注册表、22 DNS、255 传感器错误。其他事件保留字段并列为 unsupported；255 使报告 incomplete。未观察事件不等于该传感器功能已启用、完整或无行为。
+语义覆盖：1 创建、3 网络、5 终止、6/7 驱动与映像、8 远程线程、9 原始磁盘读取、10 进程访问、17/18 管道、25 进程篡改、11/23/26 文件、12/13/14 注册表、22 DNS、255 传感器错误。其他事件保留字段并列为 unsupported；255 使报告 incomplete。未观察事件不等于该传感器功能已启用、完整或无行为。
 
 ## Sigma 语义与来源
 
@@ -133,12 +153,10 @@ JSON 字段名区分大小写，事件字段值为字符串。时间必须带时
 ## 复现与验证
 
 ```powershell
-.\.venv\Scripts\python.exe -m pytest backend/tests/test_behavior.py backend/tests/test_behavior_api.py backend/tests/test_behavior_cli.py -q
+$env:PYTHONPATH = 'backend'
+.\.venv\Scripts\python.exe -m pytest backend/tests -k behavior -q
 .\.venv\Scripts\python.exe -m experiments.behavior_public_replay artifacts/my-public-replay
-.\.venv\Scripts\python.exe -m experiments.benchmark_behavior artifacts/my-behavior-benchmark
-# Playwright 安装位置通过环境变量指定；仅使用本机已有浏览器
-$env:AEGISAV_PLAYWRIGHT_MODULE='<installed playwright module path>'
-node frontend/scripts/check-behavior.cjs
+.\.venv\Scripts\python.exe -m experiments.behavior_public_replay artifacts/my-bits-replay --log bitsadmin
 ```
 
 公开日志：OTRF Security-Datasets，MIT，固定 `d9d40ef123d2c87d5d3df28c96bcab4f0faccc87` 的 IE 注册表查询回放；只读取 ZIP 中唯一受限 JSON 成员到内存，不解压文件到磁盘。结果保存在忽略的 artifacts；不提交原日志、主机标识或私有报告。保留来源、压缩包/成员/转换后 SHA；排除非 Sysmon 事件数显式报告。此测试既不是执行样本，也不是恶意真值评测。

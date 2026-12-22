@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "version": "sigma-offline-v2",
+  "version": "sigma-offline-v3",
   "upstream_revision": "b7920ed31356fb7f6a9275b34737d8604c65bac3",
   "license": "DRL-1.1",
   "license_source": "https://raw.githubusercontent.com/SigmaHQ/Detection-Rule-License/bcbdc605172d00390572cd774ba395ec9e975dfc/LICENSE.Detection.Rules.md",
@@ -113,6 +113,30 @@
       "file": "aegisav_startup_file.yml",
       "sha256": "63efef4c68933fab792034c7e65b2081c1097dce3f12fb2c837ce8f27a05b2b1",
       "source": "rules/sigma/aegisav_startup_file.yml",
+      "origin": "project",
+      "license": "MIT",
+      "validation": "synthetic_only; course_sample_validation_pending"
+    },
+    {
+      "file": "aegisav_script_remote_thread.yml",
+      "sha256": "efdc4331e0f3170d7ef4274a1c8b49e143bf846a3b8aa0c814a36736176ffabf",
+      "source": "rules/sigma/aegisav_script_remote_thread.yml",
+      "origin": "project",
+      "license": "MIT",
+      "validation": "synthetic_only; course_sample_validation_pending"
+    },
+    {
+      "file": "aegisav_image_replaced.yml",
+      "sha256": "a2b1b1a5cf678a2de3f945908b358975228e4409c1adb3fe6252b55cda8e0d0d",
+      "source": "rules/sigma/aegisav_image_replaced.yml",
+      "origin": "project",
+      "license": "MIT",
+      "validation": "synthetic_only; course_sample_validation_pending"
+    },
+    {
+      "file": "aegisav_bits_script.yml",
+      "sha256": "4935e86e4a2bbf8d5a794c5ef7a8d8dc03b5117584500ff9dec2045c4dedf4e0",
+      "source": "rules/sigma/aegisav_bits_script.yml",
       "origin": "project",
       "license": "MIT",
       "validation": "synthetic_only; course_sample_validation_pending"

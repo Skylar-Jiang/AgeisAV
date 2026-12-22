@@ -20,9 +20,9 @@ def test_course_rule_controls(case,kind,index):
     assert (result['status']=='matched') == (kind=='true_positive')
 
 def test_profiles_and_exact_token():
-    assert len(load_rules())==14
-    assert len(RULES)==29
-    assert len(load_rules(rule_profile='report_candidates'))==44
+    assert len(load_rules())==17
+    assert len(RULES)==32
+    assert len(load_rules(rule_profile='report_candidates'))==47
     case=CASES[0]; event=normalize(case['true_positive'][0]); rule=RULES[case['id']]
     event['fields']['Hashes']+='0'
     assert evaluate_rule(rule,event)['status']=='no_match'

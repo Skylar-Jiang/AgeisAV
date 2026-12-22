@@ -27,8 +27,8 @@ def event_for_rule(rule):
     category=source.get('category')
     return RULE_EVENTS.get(category) if isinstance(category,str) else None
 
-KINDS = {1:'process_create', 3:'network', 5:'process_end', 6:'driver_load', 7:'image_load', 8:'remote_thread',
-         10:'process_access', 11:'file', 12:'registry', 13:'registry', 14:'registry', 17:'pipe',
+KINDS = {1:'process_create', 3:'network', 5:'process_end', 6:'driver_load', 7:'image_load', 8:'remote_thread', 9:'raw_access_read',
+         10:'process_access', 11:'file', 12:'registry', 13:'registry', 14:'registry', 17:'pipe', 18:'pipe_connected',
          22:'dns', 23:'file', 25:'process_tampering', 26:'file', 255:'sensor_error'}
 REQUIRED = {1:['ProcessGuid','ProcessId','Image','CommandLine'], 3:['ProcessGuid','ProcessId','DestinationIp'],
             5:['ProcessGuid','ProcessId'], 7:['ProcessGuid','Image','ImageLoaded','Hashes'], 11:['ProcessGuid','TargetFilename'],
@@ -37,6 +37,7 @@ REQUIRED = {1:['ProcessGuid','ProcessId','Image','CommandLine'], 3:['ProcessGuid
             23:['ProcessGuid','TargetFilename'], 26:['ProcessGuid','TargetFilename'],
             6:['ImageLoaded'], 8:['SourceProcessGuid','SourceImage','TargetImage'],
             10:['SourceProcessGuid','SourceImage','TargetImage','GrantedAccess'],
+            9:['ProcessGuid','Image','Device'], 18:['ProcessGuid','Image','PipeName'],
             17:['ProcessGuid','Image','PipeName'], 25:['ProcessGuid','Image','Type']}
 SIGMA_EVENT_IDS = {category: (identity,) for category, identity in RULE_EVENTS.items()}
 
@@ -225,6 +226,20 @@ def evaluate_rule(rule, event):
     return dict(status='field_incompatible' if value is None else 'matched' if value else 'no_match')
 
 
+def winlog_event(row):
+    if not isinstance(row,dict) or not isinstance(row.get('winlog'),dict) or 'events' in row:
+        raise ValueError('Expected a Winlogbeat object per line')
+    log=row['winlog']
+    fields=log.get('event_data',{})
+    if not isinstance(fields,dict) or len(fields)>64:
+        raise ValueError('Invalid winlog.event_data')
+    record=log.get('record_id')
+    return dict(event_id=log.get('event_id'), computer=log.get('computer_name'),
+                provider=log.get('provider_name'), timestamp=row.get('@timestamp'),
+                record_id=str(record) if type(record) is int else record,
+                fields={k:str(v) if type(v) is int else v for k,v in fields.items()})
+
+
 def parse(data):
     if len(data)>MAX_BYTES:
         raise ValueError('Behavior log exceeds 4 MiB')
@@ -265,14 +280,27 @@ def parse(data):
                     raise ValueError('Duplicate JSON field')
                 result[key]=value
             return result
-        body = json.loads(text, object_pairs_hook=unique)
+        try:
+            body = json.loads(text, object_pairs_hook=unique)
+        except json.JSONDecodeError:
+            rows = []
+            for line in text.split('\n'):
+                if line.strip():
+                    if len(rows)>=MAX_EVENTS:
+                        raise ValueError('Behavior event limit 1000 exceeded')
+                    rows.append(winlog_event(json.loads(line, object_pairs_hook=unique)))
+            if not rows:
+                raise ValueError('Empty behavior log')
+            return rows, 'winlogbeat_jsonl'
+        if isinstance(body,dict) and 'winlog' in body:
+            return [winlog_event(body)], 'winlogbeat_json'
         if not isinstance(body,dict) or set(body)!={'events'} or not isinstance(body['events'],list):
             raise ValueError('Expected normalized JSON object with events array')
         if len(body['events'])>MAX_EVENTS:
             raise ValueError('Behavior event limit 1000 exceeded')
         return body['events'], 'sysmon_json_v1'
     except (UnicodeError, ET.ParseError, RecursionError, json.JSONDecodeError) as error:
-        raise ValueError('Invalid UTF-8 Sysmon XML / normalized JSON; EVTX must be exported first') from error
+        raise ValueError('Invalid UTF-8 Sysmon XML / normalized JSON / Winlogbeat JSONL; EVTX must be exported first') from error
 
 
 def correlate(events):
@@ -283,12 +311,21 @@ def correlate(events):
             nodes.append(dict(id='p'+str(len(nodes)), computer=e['computer'], guid=f.get('ProcessGuid'),
                 pid=f.get('ProcessId'), image=f.get('Image'), start=e['timestamp'], end=None,
                 parent_id=None, event_ids=[e['id']], creation_event=e['id'], hashes=f.get('Hashes','')))
+    by_guid, by_pid = {}, {}
+    for node in nodes:
+        host=node['computer'].casefold()
+        if node['guid']:
+            by_guid.setdefault((host,node['guid'].casefold()),[]).append(node)
+        if node['pid']:
+            by_pid.setdefault((host,node['pid']),[]).append(node)
+
     def candidates(e, guid, pid):
         if not e['computer'] or not e['timestamp']:
             return []
-        return [n for n in nodes if n['computer'].casefold()==e['computer'].casefold() and
-                ((guid and n['guid'] and n['guid'].casefold()==guid.casefold() and (not pid or not n['pid'] or pid==n['pid'])) or
-                 (not guid and pid and n['pid']==pid)) and n['start']<=e['timestamp']]
+        host=e['computer'].casefold()
+        pool=by_guid.get((host,guid.casefold()),()) if guid else by_pid.get((host,pid),())
+        return [n for n in pool if n['start']<=e['timestamp'] and
+                (not pid or not n['pid'] or pid==n['pid'])]
     for e in sorted(events,key=lambda row:row['timestamp'] or ''):
         if e['event_id']==5:
             found = candidates(e,e['fields'].get('ProcessGuid'),e['fields'].get('ProcessId'))
@@ -296,15 +333,17 @@ def correlate(events):
             if len(found)==1:
                 found[0]['end']=e['timestamp']
     for e in events:
-        f=e['fields']; guid=f.get('ProcessGuid')
-        found=candidates(e,guid,f.get('ProcessId'))
+        f=e['fields']
+        prefix='SourceProcess' if e['event_id'] in (8,10) else 'Process'
+        guid=f.get(prefix+'Guid')
+        found=candidates(e,guid,f.get(prefix+'Id'))
         found=[n for n in found if not n['end'] or e['timestamp']<=n['end']]
         if not guid and len(found)==1 and not found[0]['end']:
             found=[]
         e['process_id']=found[0]['id'] if len(found)==1 else None
         if len(found)==1:
             n=found[0]
-            if e['id'] not in n['event_ids']:
+            if e['id'] != n['creation_event']:
                 n['event_ids'].append(e['id'])
             if e['event_id']==1 and f.get('ParentProcessGuid'):
                 parents=candidates(e,f['ParentProcessGuid'],None)
@@ -334,6 +373,12 @@ def analyze(data, rules=None, rule_profile="public"):
             for key in ('computer','provider','record_id','timestamp'):
                 if row.get(key) is not None and (not isinstance(row[key],str) or len(row[key])>256):
                     raise ValueError('Invalid event metadata')
+            if identity in (8,10):
+                for name in ('SourceProcess','TargetProcess'):
+                    if name+'GUID' in fields:
+                        if name+'Guid' in fields:
+                            raise ValueError('Duplicate process GUID field')
+                        fields[name+'Guid']=fields.pop(name+'GUID')
             time=timestamp(row.get('timestamp'))
             missing=[key for key in REQUIRED.get(identity,[]) if not fields.get(key)]
             missing += [key for key in ('computer','provider') if not row.get(key)]
@@ -388,7 +433,7 @@ def analyze(data, rules=None, rule_profile="public"):
                     any(r['status'] in ('unsupported','field_incompatible') for r in results))
     evaluated_ids=sorted({identity for r in results if r['status'] != 'unsupported' for identity in r['applicable_event_ids']})
     status='unavailable' if rules_error else 'incomplete' if incomplete else 'matched' if matches else 'no_match' if set(observed)&set(evaluated_ids) else 'not_observed'
-    return dict(schema=1, parser_version='sysmon-offline-v2', status=status, rule_profile=selected_profile,
+    return dict(schema=1, parser_version='sysmon-offline-v3', status=status, rule_profile=selected_profile,
         source=dict(sha256=hashlib.sha256(data).hexdigest(), size_bytes=len(data), format=source_format),
         static_policy_modified=False, events=events, processes=processes, matches=matches, rules=results,
         rules_error=rules_error, parse_errors=errors,

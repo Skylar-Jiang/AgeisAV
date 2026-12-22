@@ -1,0 +1,33 @@
+title: AegisAV - BITSAdmin Remote Script Transfer
+id: 74cb8b30-d6a0-4a2c-a201-000000000015
+status: experimental
+description: Review the process chain and verify whether the activity was authorized.
+author: AegisAV contributors
+date: 2026-12-22
+references:
+    - https://learn.microsoft.com/en-us/sysinternals/downloads/sysmon
+tags:
+    - attack.t1197
+logsource:
+    category: process_creation
+    product: windows
+detection:
+    selection:
+        Image|endswith: '\bitsadmin.exe'
+        CommandLine|contains:
+            - ' /transfer '
+            - ' /addfile '
+    remote:
+        CommandLine|contains:
+            - 'https://'
+            - 'http://'
+    script:
+        CommandLine|contains:
+            - '.ps1'
+            - '.vbs'
+            - '.hta'
+            - '.cmd'
+    condition: selection and remote and script
+falsepositives:
+    - Authorized software provisioning scripts
+level: medium

@@ -1,0 +1,20 @@
+title: AegisAV - Sysmon Process Image Replaced
+id: 74cb8b30-d6a0-4a2c-a201-000000000014
+status: experimental
+description: Review the process chain and verify whether the activity was authorized.
+author: AegisAV contributors
+date: 2026-12-22
+references:
+    - https://learn.microsoft.com/en-us/sysinternals/downloads/sysmon
+tags:
+    - attack.t1055.012
+logsource:
+    category: process_tampering
+    product: windows
+detection:
+    selection:
+        Type: 'Image is replaced'
+    condition: selection
+falsepositives:
+    - Authorized security testing or endpoint instrumentation
+level: high

@@ -35,6 +35,14 @@ CASES = [
      {'Details': 'explorer.exe'}, 'Details'),
     ('startup_file', 11, {'TargetFilename': r'C:\Users\fixture\AppData\Roaming\Microsoft\Windows\Start Menu\Programs\Startup\inert.vbs'},
      {'TargetFilename': r'C:\Users\fixture\AppData\Roaming\Microsoft\Windows\Start Menu\Programs\Startup\notes.txt'}, 'TargetFilename'),
+    ('script_remote_thread', 8, {'SourceProcessGuid':'{source}', 'SourceImage':r'C:\Windows\wscript.exe',
+                                 'TargetImage':r'C:\Windows\explorer.exe'},
+     {'SourceImage':r'C:\Tools\debugger.exe'}, 'TargetImage'),
+    ('image_replaced', 25, {'Image':r'C:\Windows\app.exe', 'Type':'Image is replaced'},
+     {'Type':'Other'}, 'Type'),
+    ('bits_script', 1, {'Image':r'C:\Windows\bitsadmin.exe',
+                        'CommandLine':'fixture /transfer job https://example.invalid/example.ps1'},
+     {'CommandLine':'fixture /transfer job https://example.invalid/notes.txt'}, 'CommandLine'),
 ]
 
 
@@ -80,9 +88,9 @@ def test_full_pipeline_routes_xml_and_json(name, identity, fields, negative, mis
     assert match['origin'] == 'project' and match['license'] == 'MIT'
     assert match['rule_status'] == 'experimental' and match['tags'] and match['falsepositives']
     assert match['evaluated_events'] == 1
-    assert report['coverage']['rule_count'] == 14
-    assert report['coverage']['project_rule_count'] == 12
-    assert report['coverage']['rule_event_ids'] == [1, 11, 13]
+    assert report['coverage']['rule_count'] == 17
+    assert report['coverage']['project_rule_count'] == 15
+    assert report['coverage']['rule_event_ids'] == [1, 8, 11, 13, 25]
     root = ET.Element('Events')
     node = ET.SubElement(root, 'Event')
     system = ET.SubElement(node, 'System')
@@ -122,7 +130,7 @@ def test_mixed_provenance_integrity_and_unique_ids(tmp_path):
     import shutil
     from aegisav.behavior import RULE_ROOT
     rules = load_rules()
-    assert len({r['id'] for r in rules}) == len(rules) == 14
+    assert len({r['id'] for r in rules}) == len(rules) == 17
     assert len([r for r in rules if r['origin'] == 'upstream' and r['license'] == 'DRL-1.1']) == 2
     assert all(evaluate_rule(r, {'fields': {}})['status'] != 'unsupported' for r in rules)
     root = tmp_path/'rules'
@@ -143,12 +151,13 @@ def test_bundled_demo_upload_is_synthetic_and_hits_multiple_event_types():
     assert {e['event_id'] for e in report['events']} == {1, 11, 13}
 
 
-def test_upload_persists_original_rule_evidence(tmp_path):
+@pytest.mark.parametrize('fixture', ['sysmon_coverage_synthetic.json','sysmon_winlogbeat.jsonl'])
+def test_upload_persists_original_rule_evidence(tmp_path,fixture):
     from fastapi.testclient import TestClient
     from aegisav.api import create_app
     from aegisav.hashes import HashDatabase
     from aegisav.scanner import StaticScanner
-    data = (Path(__file__).parent/'fixtures/sysmon_coverage_synthetic.json').read_bytes()
+    data = (Path(__file__).parent/'fixtures'/fixture).read_bytes()
     db = tmp_path/'tasks.sqlite3'
     with TestClient(create_app(StaticScanner(HashDatabase.from_records([])), db_path=db)) as client:
         response = client.post('/v1/behavior', content=data)
@@ -182,3 +191,27 @@ def test_actual_bounded_cli_exports_multi_event_signals(tmp_path):
     assert run.returncode == 0, run.stderr
     report = json.loads(output.read_bytes())
     assert report['status'] == 'matched' and len(report['matches']) == 3
+
+
+def test_winlogbeat_source_chain_and_provider_boundary():
+    def line(identity, fields, provider='Microsoft-Windows-Sysmon'):
+        return json.dumps({'@timestamp':'2026-12-01T00:00:00Z', 'winlog':dict(
+            provider_name=provider, computer_name='test', event_id=str(identity),
+            record_id=123, event_data=fields)}).encode()
+
+    create=line(1, dict(ProcessGuid='{A}', ProcessId=4, Image=r'C:\wscript.exe',
+                        CommandLine='wscript', ParentImage=r'C:\explorer.exe'))
+    fields=dict(SourceProcessGUID='{a}', SourceProcessId=4, SourceImage=r'C:\wscript.exe',
+                TargetImage=r'C:\explorer.exe', TargetProcessGUID='{B}')
+    thread=line(8, fields)
+    assert analyze(thread)['status']=='matched'
+    report=analyze(b'\n'.join([create, thread, line(10, dict(fields, GrantedAccess='0x10')),
+                              line(8, dict(fields, SourceProcessId=7)), line(8, fields, 'Other')]))
+    assert report['status']=='incomplete'
+    assert report['processes'][0]['event_ids']==['e0','e1','e2']
+    assert report['matches'][0]['event_ids']==['e1','e3']
+    assert report['events'][0]['record_id']=='123'
+    assert analyze(line(8,dict(fields, SourceProcessGuid='{B}')))['parse_errors']
+    for invalid in (thread+b'\n{}', thread+b'\n{', (thread+b'\n')*1001):
+        with pytest.raises(ValueError):
+            analyze(invalid)

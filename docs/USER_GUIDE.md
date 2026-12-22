@@ -28,13 +28,13 @@
 
 ## 行为日志与进程链
 
-打开“行为证据”，选择 UTF-8 Sysmon XML 或标准化 JSON，最多4 MiB、1,000事件。可先导入 `examples/sysmon_harmless.json`：这是6事件、2进程、1条规则信号的人工描述，所有命令从未执行。不要把它当真实恶意检测率证据。
+打开“行为证据”，选择 UTF-8 Sysmon XML、标准化 JSON 或 Winlogbeat Sysmon JSON / JSONL，最多4 MiB、1,000事件。可先导入 `examples/sysmon_harmless.json`：这是6事件、2进程、1条规则信号的人工描述，所有命令从未执行。不要把它当真实恶意检测率证据。
 
 页面展示来源、时间、缺字段、规则作者/版本/级别、进程链及事件原始字段。点击“查看证据”或“查看事件”筛选；每页25事件/50进程，可导出完整行为 JSON。命令行只显示为文本，不执行。
 
-支持创建/终止、网络、文件、注册表及DNS等已声明事件。未支持事件保留并使状态不完整；采集缺失不代表没有发生。原生 EVTX 不支持，请先使用可信工具导出 UTF-8 XML；其他 EDR/JSONL 需显式转换，不能直接假装兼容。
+支持创建/终止、网络、文件、注册表及DNS等已声明事件。未支持事件保留并使状态不完整；采集缺失不代表没有发生。原生 EVTX 不支持，请先使用可信工具导出 UTF-8 XML；其他 EDR 或其他结构的 JSONL 需显式转换，不能直接假装兼容。
 
-2026-12-01 源码包含 14 条 Sigma：12 条项目自编实验规则（MIT）和两条固定 SigmaHQ 测试规则（DRL-1.1），覆盖进程创建、注册表值设置和文件创建。既有便携 ZIP 仍为旧规则集。源码可导入 `backend/tests/fixtures/sysmon_coverage_synthetic.json`，应显示 3 个事件、1 个进程和 3 条信号；这是纯合成描述，不执行命令。当前规则、导出日志和验证步骤见 [行为分析说明](BEHAVIOR_ANALYSIS.md#coverage-v2)。regex、编码变换、聚合和跨事件 Sigma correlation 仍不支持。行为信号需复核，日志真实性、传感器完整性及实际执行均不保证。
+当前默认档包含 17 条 Sigma，其中 15 条项目自编实验规则（MIT）和两条固定 SigmaHQ 测试规则（DRL-1.1），覆盖进程创建、注册表值设置、文件创建、远程线程和进程篡改。既有便携 ZIP 仍为旧规则集。源码可导入 `backend/tests/fixtures/sysmon_coverage_synthetic.json`，应显示 3 个事件、1 个进程和 3 条信号；这是纯合成描述，不执行命令。当前规则、导出日志和验证步骤见 [行为分析说明](BEHAVIOR_ANALYSIS.md#coverage-v2)。regex、编码变换、聚合和跨事件 Sigma correlation 仍不支持。行为信号需复核，日志真实性、传感器完整性及实际执行均不保证。
 
 ## 将行为与静态报告关联
 
@@ -74,7 +74,7 @@
 
 ### 行为证据
 
-离线 Sysmon XML/规范 JSON 回放，没有新增 Windows 执行 VM。当前源码的 14 条规则使用有限语义子集，自编规则尚待课程真实日志验证；旧 ZIP 只有两条 SigmaHQ 规则。支持 process_creation、registry_set、file_event 三类 logsource，EVTX 原生解析及高级 correlation 不支持。未观察或日志不完整不代表安全。进程关联保守，精确 SHA 也只是日志声明，真实性及实际执行未证实。
+离线 Sysmon XML/规范 JSON/Winlogbeat JSONL 回放，没有新增 Windows 执行 VM。当前默认档的 17 条规则使用有限语义子集，自编规则尚待课程真实日志验证；旧 ZIP 只有两条 SigmaHQ 规则。支持 process_creation、registry_set、file_event 三类 logsource，EVTX 原生解析及高级 correlation 不支持。未观察或日志不完整不代表安全。进程关联保守，精确 SHA 也只是日志声明，真实性及实际执行未证实。
 
 ### 产品与平台
 

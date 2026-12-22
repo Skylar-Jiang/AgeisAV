@@ -28,7 +28,7 @@ export function BehaviorWorkspace() {
   async function submit(event: React.FormEvent) {
     event.preventDefault(); setError('');
     if (!selected || selected.size > 4 * 1024 ** 2 || selected.size === 0) {
-      setError('请选择非空的 Sysmon XML 或标准化 JSON，文件不能超过 4 MB。');
+      setError('请选择非空的 Sysmon XML、标准化 JSON 或 Winlogbeat JSONL，文件不能超过 4 MB。');
       requestAnimationFrame(() => errorRef.current?.focus()); return;
     }
     setBusy(true);
@@ -42,8 +42,8 @@ export function BehaviorWorkspace() {
   }
   return <Shell view="behavior" title="行为证据" subtitle="导入 Windows Sysmon 记录，查看 Sigma 规则信号与进程链。离线回放，不执行任何程序。"><section className="product-section behavior-workspace">
     <form className="behavior-import product-panel" onSubmit={submit} aria-busy={busy}>
-      <div><h2><Upload aria-hidden="true"/>导入行为日志</h2><p id="behavior-help">UTF-8 XML 或标准化 JSON · 最多 4 MB / 1,000 个事件。EVTX 请先在可信工具中导出 XML。日志可能包含命令行、用户名与路径，仅在本机分析。</p>{linkQuery && <p>本次尝试关联选定的静态报告；只接受进程创建事件中的精确 SHA-256，不根据文件名推断。</p>}</div>
-      <div className="behavior-upload-controls"><label htmlFor="rule-profile">规则配置</label><select id="rule-profile" value={profile} disabled={busy} onChange={event => setProfile(event.target.value)}><option value="public">公开规则</option><option value="course">课程候选</option><option value="report_candidates">含报告候选（未验收）</option></select><label htmlFor="behavior-file">Sysmon 日志文件</label><input id="behavior-file" type="file" name="behavior-file" accept=".xml,.json" aria-describedby="behavior-help behavior-error" aria-invalid={Boolean(error)} disabled={busy} onChange={event => { setSelected(event.target.files?.[0] ?? null); setError(''); }}/><Button disabled={busy || !selected} type="submit">{busy ? '正在受限进程中分析…' : '分析日志'}</Button></div>
+      <div><h2><Upload aria-hidden="true"/>导入行为日志</h2><p id="behavior-help">UTF-8 XML、标准化 JSON 或 Winlogbeat 的 Sysmon JSON / JSONL · 最多 4 MB / 1,000 个事件。EVTX 请先在可信工具中导出 XML。日志可能包含命令行、用户名与路径，仅在本机分析。</p>{linkQuery && <p>本次尝试关联选定的静态报告；只接受进程创建事件中的精确 SHA-256，不根据文件名推断。</p>}</div>
+      <div className="behavior-upload-controls"><label htmlFor="rule-profile">规则配置</label><select id="rule-profile" value={profile} disabled={busy} onChange={event => setProfile(event.target.value)}><option value="public">公开规则</option><option value="course">课程候选</option><option value="report_candidates">含报告候选（未验收）</option></select><label htmlFor="behavior-file">Sysmon 日志文件</label><input id="behavior-file" type="file" name="behavior-file" accept=".xml,.json,.jsonl,.ndjson" aria-describedby="behavior-help behavior-error" aria-invalid={Boolean(error)} disabled={busy} onChange={event => { setSelected(event.target.files?.[0] ?? null); setError(''); }}/><Button disabled={busy || !selected} type="submit">{busy ? '正在受限进程中分析…' : '分析日志'}</Button></div>
       <p id="behavior-error" ref={errorRef} tabIndex={-1} role="alert">{error}</p>
       <p className="report-limits">原始文件不持久保存；规范化证据和命令行会写入本地私有报告库。单次解析限时 20 秒、内存 256 MB。服务中断时需重新导入。</p>
     </form>

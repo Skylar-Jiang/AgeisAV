@@ -1,0 +1,29 @@
+title: AegisAV - Script Host Creates Remote Thread In Sensitive Process
+id: 74cb8b30-d6a0-4a2c-a201-000000000013
+status: experimental
+description: Review the process chain and verify whether the activity was authorized.
+author: AegisAV contributors
+date: 2026-12-22
+references:
+    - https://learn.microsoft.com/en-us/sysinternals/downloads/sysmon
+tags:
+    - attack.t1055
+logsource:
+    category: create_remote_thread
+    product: windows
+detection:
+    selection:
+        SourceImage|endswith:
+            - '\powershell.exe'
+            - '\pwsh.exe'
+            - '\wscript.exe'
+            - '\cscript.exe'
+            - '\mshta.exe'
+        TargetImage|endswith:
+            - '\explorer.exe'
+            - '\winlogon.exe'
+            - '\lsass.exe'
+    condition: selection
+falsepositives:
+    - Authorized security testing or endpoint instrumentation
+level: high
