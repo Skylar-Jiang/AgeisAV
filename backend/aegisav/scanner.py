@@ -7,7 +7,7 @@ from concurrent.futures import ThreadPoolExecutor, wait
 from importlib.metadata import version
 from threading import Lock
 
-from .file_formats import binary_layout_hint, html_document_hint, html_review_signals, pdf_prominent_link, require_static_format, script_analysis
+from .file_formats import binary_layout_hint, html_document_hint, html_review_signals, html_view, pdf_prominent_link, require_static_format, script_analysis
 from .hashes import HashDatabase, hash_scan
 
 # Installed package versions cannot change inside a running process.
@@ -169,16 +169,16 @@ class StaticScanner:
                 report["review_signals"] = ["pdf_prominent_external_link"]
             elif file_format == "other" and (hint := binary_layout_hint(data)):
                 report["format_hint"] = hint
-            elif file_format == "other" and (signals := html_review_signals(data)):
-                report["format_hint"] = "html"
-                report["review_signals"] = signals
-            elif file_format == "other" and html_document_hint(data):
-                report["format_hint"] = "html"
             elif file_format == "other":
-                kind, signals, details = script_analysis(data)
-                if kind:
-                    report["format_hint"] = kind
-                    report["script_analysis"] = details
+                page = html_view(data)
+                signals = html_review_signals(page)
+                if signals or html_document_hint(page):
+                    report["format_hint"] = "html"
+                else:
+                    kind, signals, details = script_analysis(data)
+                    if kind:
+                        report["format_hint"] = kind
+                        report["script_analysis"] = details
                 if signals:
                     report["review_signals"] = signals
         report["fusion"] = {"policy_id": "evidence-or-v1",

@@ -280,6 +280,17 @@ def test_office_directory_only(root, main, expected):
     assert binary_layout_hint(stream.getvalue()[:-1]) is None
 
 
+@pytest.mark.parametrize("macro", [False, True])
+def test_binary_excel_workbook_layout(macro):
+    stream = io.BytesIO()
+    with zipfile.ZipFile(stream, "w") as archive:
+        archive.writestr("[Content_Types].xml", b"")
+        archive.writestr("xl/workbook.bin", b"")
+        if macro:
+            archive.writestr("xl/vbaProject.bin", b"")
+    assert binary_layout_hint(stream.getvalue()) == ("excel_macro" if macro else "excel")
+
+
 def test_document_signatures():
     header = bytes.fromhex("d0cf11e0a1b11ae1").ljust(28, b"\0") + b"\xfe\xff\x09\0"
     assert binary_layout_hint(header.ljust(512, b"\0")) == "ole"

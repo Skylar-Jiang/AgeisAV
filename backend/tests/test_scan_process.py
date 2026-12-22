@@ -300,3 +300,22 @@ def test_report_tempfile_failure_still_closes_windows_job(monkeypatch):
     with pytest.raises(OSError,match='injected'):
         runner('echo').scan(b'inert',threading.Event(),time.monotonic()+5)
     api.CloseHandle.assert_called_once_with(123)
+
+
+@pytest.mark.parametrize("encoding", ["utf-16-le","utf-16-be"])
+def test_static_unicode_html_keeps_original_hash_and_suppresses_disabled_fields(encoding):
+    import hashlib
+    from aegisav.hashes import HashDatabase
+    from aegisav.scanner import StaticScanner
+
+    scanner=StaticScanner(HashDatabase.from_records([]))
+    page=('\ufeff<html><body><form method=post action="https://example.invalid/">'
+          '<input type=email value="test@example.invalid"><input type=password></form></body></html>')
+    data=page.encode(encoding)
+    report=scanner.scan(data, include_other=True)
+    assert report['sha256']==hashlib.sha256(data).hexdigest()
+    assert report['format_hint']=='html' and report['verdict']=='undetermined'
+    assert report['review_signals']==['prefilled_email_password_post_absolute_url']
+    for kind in ('email','password'):
+        disabled=page.replace('type='+kind, 'disabled type='+kind).encode(encoding)
+        assert 'review_signals' not in scanner.scan(disabled,include_other=True)

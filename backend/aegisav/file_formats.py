@@ -122,6 +122,7 @@ def zip_layout_hint(data: bytes) -> str | None:
         return "apk"
     if b"[Content_Types].xml" in names:
         for marker, kind in ((b"word/document.xml", "word"), (b"xl/workbook.xml", "excel"),
+                             (b"xl/workbook.bin", "excel"),
                              (b"ppt/presentation.xml", "powerpoint")):
             if marker in names:
                 directory = marker.partition(b"/")[0]
@@ -280,6 +281,18 @@ def _lexical_features(text, kind):
     return markers
 
 
+def html_view(data: bytes) -> bytes:
+    """Decode only BOM-marked UTF-16 markup for review. Engines always see original bytes."""
+    if len(data) <= 512 * 1024 and data.startswith((codecs.BOM_UTF16_LE, codecs.BOM_UTF16_BE)):
+        try:
+            text = data.decode("utf-16")
+            if text.lstrip().startswith("<"):
+                return text.encode("utf-8")
+        except UnicodeError:
+            pass
+    return data
+
+
 def html_document_hint(data: bytes) -> bool:
     """Recognize an HTML document without treating ordinary markup as a risk."""
     prefix = data[:16384].removeprefix(codecs.BOM_UTF8).lstrip()
@@ -290,9 +303,11 @@ def html_document_hint(data: bytes) -> bool:
 
 def html_review_signals(data: bytes) -> list[str]:
     """Review only. Never execute script or retain form values."""
-    if len(data) > 512 * 1024 or b"\0" in data or data.count(b"<") > 4096:
+    if len(data) > 512 * 1024 or b"<" not in data[:4096]:
         return []
     if not re.search(rb"<(?:html|form|script)\b", data[:4096], re.I):
+        return []
+    if b"\0" in data or data.count(b"<") > 4096:
         return []
     lower = data.lower()
     check_form = all(token in lower for token in (b"<form", b"password", b"@", b"http"))
@@ -316,7 +331,7 @@ def html_review_signals(data: bytes) -> list[str]:
                 self.email = self.password = False
                 self.active = (fields.get("method", "").lower() == "post" and
                                bool(re.match(r"https?://[^/\s?#]+", fields.get("action", ""), re.I)))
-            elif self.active:
+            elif self.active and "disabled" not in fields:
                 kind = fields.get("type", "text").lower()
                 if kind == "password":
                     self.password = True
