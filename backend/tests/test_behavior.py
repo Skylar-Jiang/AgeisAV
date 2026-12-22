@@ -211,5 +211,10 @@ def test_temporary_script_drop_requires_direct_child_and_same_directory_pair():
     assert not replay(dict(child,timestamp='2026-10-19T00:01:02Z'),script,exe,batch)
     for change in (dict(ParentProcessGuid='X'),dict(CommandLine=r'wscript.exe other.vbs "C:\Temp\Test Demo.vbs"')):
         assert not replay(dict(child,fields={**child['fields'],**change}),script,exe,batch)
+    script['fields']['TargetFilename']=r'C:\temp\test demo.js'
+    child['fields']['CommandLine']=r'wscript.exe //B //NoLogo "C:\Temp\Test Demo.js"'
+    assert replay(child,script,exe,batch)
+    conflict=dict(child,fields={**child['fields'],'ParentImage':'other.exe'})
+    assert not replay(conflict,script,exe,batch)
     batch['fields']['TargetFilename']=r'C:\other\setup.bat'
     assert not replay(child,script,exe,batch)

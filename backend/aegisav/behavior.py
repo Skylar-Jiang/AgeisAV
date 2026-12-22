@@ -371,7 +371,7 @@ def dropped_script_chains(events, nodes):
             folder, _, filename=path.rpartition('\\')
             if not folder:
                 continue
-            if path.endswith('.vbs') and '\\temp\\' in path:
+            if path.endswith(('.vbs','.js','.jse','.vbe')) and '\\temp\\' in path:
                 scripts[pid,path]=e
             elif filename.endswith(('.exe','.bat','.cmd')):
                 kind='exe' if filename.endswith('.exe') else 'batch'
@@ -380,8 +380,10 @@ def dropped_script_chains(events, nodes):
             parent=nodes[pid]['parent_id']
             if parent not in drops or parent in chains:
                 continue
-            # Only the script argument counts, not an arbitrary path in later arguments.
-            match=re.match(r'^\s*(?:"[^"]+"|\S+)\s+(?:"([^"]+\.vbs)"|([^\s"]+\.vbs))(?=\s|$)',
+            if f.get('ParentImage') and f['ParentImage'].casefold()!=(nodes[parent]['image'] or '').casefold():
+                continue
+            # Only the first argument after recognized host switches can be the script.
+            match=re.match(r'^\s*(?:"[^"]+"|\S+)\s+(?://(?:b|nologo|i|u)\s+){0,4}(?:"([^"]+)"|([^\s"]+))(?=\s|$)',
                            f['CommandLine'].casefold())
             script=scripts.get((parent,match[1] or match[2])) if match else None
             if not script:
