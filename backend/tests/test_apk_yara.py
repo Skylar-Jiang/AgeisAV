@@ -64,3 +64,17 @@ def test_nested_members_and_non_apk_fail_closed():
     assert APKYara(Engine()).scan(nested.getvalue())['status']=='error'
     direct=APKYara(Engine()).scan(b'ordinary-inert-control')
     assert direct['status']=='no_match' and 'archive_coverage' not in direct
+
+
+def test_rejected_nested_directory_preserves_later_sibling_evidence():
+    nested=io.BytesIO()
+    with zipfile.ZipFile(nested,'w') as archive:
+        for i in range(513):
+            archive.writestr(str(i),b'fixture-marker')
+    result=APKYara(Engine()).scan(apk([('assets/inner.zip',nested.getvalue()),
+                                       ('assets/later',b'fixture-marker')]))
+    coverage=result['archive_coverage']
+    assert result['status']=='error' and not coverage['complete']
+    assert coverage['failures']==['nested_catalog_rejected']
+    assert coverage['members'][-2]['nested_status']=='catalog_rejected'
+    assert len(result['evidence'])==1 and result['evidence'][0]['member']==coverage['members'][-1]['member']

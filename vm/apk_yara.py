@@ -51,7 +51,14 @@ class APKYara:
         def walk(data, parent, depth):
             if depth > 2:
                 raise ValueError('Nested ZIP depth budget')
-            catalog(data, profile='apk' if depth == 0 else 'zip')
+            if depth:
+                # Reject only this subtree. Global budgets still stop the entire walk.
+                try:
+                    catalog(data, profile='zip')
+                except (ValueError, zipfile.BadZipFile):
+                    coverage[-1]['nested_status'] = 'catalog_rejected'
+                    failures.append('nested_catalog_rejected')
+                    return
             with zipfile.ZipFile(io.BytesIO(data)) as package:
                 for i, entry in enumerate(package.infolist()):
                     if time.monotonic() - started >= self.deadline_seconds:
