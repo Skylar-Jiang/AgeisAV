@@ -61,7 +61,7 @@ $SysmonOutput = 'D:\private-evidence\sysmon-new.xml'
 $RecentEvents = Get-WinEvent -FilterHashtable @{
     LogName = 'Microsoft-Windows-Sysmon/Operational'
     StartTime = (Get-Date).AddMinutes(-15)
-    Id = 1,3,5,6,7,8,9,10,11,12,13,14,17,18,22,23,25,26,255
+    Id = 1,3,5,6,7,8,9,10,11,12,13,14,17,18,22,23,24,25,26,255
 } -MaxEvents 500 -ErrorAction Stop
 $SysmonXml = '<Events>' + (($RecentEvents | ForEach-Object { $_.ToXml() }) -join "`n") + '</Events>'
 $SysmonBytes = [System.Text.UTF8Encoding]::new($false).GetBytes($SysmonXml)
@@ -114,7 +114,7 @@ JSON 字段名区分大小写，事件字段值为字符串。时间必须带时
 
 **EVTX、任意 JSONL、其他 EDR 导出格式不直接支持**，必须先在可信工具导出 XML 或转换为此契约；禁止调用日志中的转换命令。公开 OTRF 回放脚本展示一种固定、可审计的 JSONL 转换，而非通用隐式兼容。
 
-语义覆盖：1 创建、3 网络、5 终止、6/7 驱动与映像、8 远程线程、9 原始磁盘读取、10 进程访问、17/18 管道、25 进程篡改、11/23/26 文件、12/13/14 注册表、22 DNS、255 传感器错误。其他事件保留字段并列为 unsupported；255 使报告 incomplete。未观察事件不等于该传感器功能已启用、完整或无行为。
+语义覆盖：1 创建、3 网络、5 终止、6/7 驱动与映像、8 远程线程、9 原始磁盘读取、10 进程访问、17/18 管道、25 进程篡改、11/23/26 文件、12/13/14 注册表、22 DNS、24 剪贴板变化、255 传感器错误。其他事件保留字段并列为 unsupported；255 使报告 incomplete。未观察事件不等于该传感器功能已启用、完整或无行为。
 
 ## Sigma 语义与来源
 
@@ -128,6 +128,41 @@ JSON 字段名区分大小写，事件字段值为字符串。时间必须带时
 当前支持 Windows process_creation 映射 Event 1、registry_set 映射 Event 13、file_event 映射 Event 11；字段 map 的 AND、list-of-maps 的 OR、字符串值/列表、默认不区分大小写的 Sigma `*` / `?` 与转义、`contains` / `startswith` / `endswith` / `all`；条件为 selector、括号、and/or/not、all/1 of glob/them。字符串匹配不做分词、编码转换或命令执行。
 
 **不支持** regex/re、windash、base64、cidr、fieldref、数值比较、聚合/时间窗、多事件 correlation、其他 logsource、null/非字符串检测值。逐条完整检查，非命中分支中的不支持项也标 unsupported。缺字段使用三值逻辑，`not missing` 不会变成命中。unsupported / field_incompatible / not_observed / unavailable 与 no_match 分开呈现。
+
+## 跨事件与融合回放（sysmon-offline-v4）
+
+这是应用内置的三种关联，独立于单条 Sigma 匹配。报告的 `chains` 列出进程创建与关联事件 ID。
+同主机、同来源进程 GUID、映像一致且生命周期有效才可关联。每个进程每种信号只展示首组。
+前两种需要两项操作相距不超过 60 秒，可同毫秒，不能据此推断执行顺序。
+
+| 信号 | 事件与约束 |
+| --- | --- |
+| 内存写权限与远程线程 | 10、8 的目标 GUID 和映像均相同，目标不能是来源自身 |
+| 敏感进程读取权限与转储 | 10 对 LSASS 有读取权限，11 创建 .dmp。不能确认文件内容 |
+| 登录脚本写入 | 1 创建 reg.exe 后 60 秒内，13 写入对应登录脚本值，要求命令与脚本路径相符 |
+
+网页关联成功后在 `static_link.fusion` 显示原判、静态告警引擎、同进程规则 ID 和行为链类型。
+重复或冲突的 SHA256 字段不建立关联。其他进程、子进程、仅 PID 关联和样本身份规则不作为同文件行为证据。
+`both`、`behavior_only`、`static_only`、`identity_only`、`conflict` 区分两侧信号和冲突。
+日志不完整时仍需核对全局状态，不能把缺少一侧的信号解释成阴性。历史报告不会重新计算。
+
+默认档回放固定 OTRF 版本的 14 份日志，共 3,026 条 Sysmon 事件。按下文命令更换
+`--log` 和输出目录即可复现。TimeCreated 缺失或无时区时，转换器取 Sysmon UtcTime，
+记录 `utc_fallbacks`。通用上传器仍要求带时区。四个未通过单成员或体积检查的包未纳入。
+
+| 输入 | b6c09e3 信号 | 本版信号 |
+| --- | --- | --- |
+| bitsadmin | 1 | 1 条 Sigma |
+| comsvcs、dumpert | 0 | 各 1 条转储关联 |
+| mavinject、logon | 0 | 各 1 条远程线程或登录脚本关联 |
+| registry、image1、image2、service、listener、prompt、sharpview、vault | 0 | 0 |
+| copy | 0 | 0，6 条事件缺少 ProcessId，结果不完整 |
+
+同一批规范化输入预加载规则，预热一次、交替七轮，分析函数处理整批中位数 163.25 → 117.73 ms。
+缓存只存规则模式转换结果。新版单份受限进程回放 P50 218.5 ms，P95 266 ms（最近秩），
+14 份总计约 3.06 s，含启动与写出明细，不含网络下载。无解析失败，进程均已回收。
+公开实验日志是开发证据，含不同场景，缺少独立真值和正常基线。不能将 5/14 当作检出率。
+静态融合通过合成日志与 API 测试验证，没有与这些日志配对的真实二进制。
 
 ## 进程与静态关联
 

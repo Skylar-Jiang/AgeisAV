@@ -3,6 +3,7 @@ from collections import Counter
 from .course_profiles import sigma_dirs, sigma_profile
 from datetime import datetime, timezone
 import fnmatch
+from functools import lru_cache
 import hashlib
 import json
 from pathlib import Path
@@ -29,7 +30,7 @@ def event_for_rule(rule):
 
 KINDS = {1:'process_create', 3:'network', 5:'process_end', 6:'driver_load', 7:'image_load', 8:'remote_thread', 9:'raw_access_read',
          10:'process_access', 11:'file', 12:'registry', 13:'registry', 14:'registry', 17:'pipe', 18:'pipe_connected',
-         22:'dns', 23:'file', 25:'process_tampering', 26:'file', 255:'sensor_error'}
+         22:'dns', 23:'file', 24:'clipboard_change', 25:'process_tampering', 26:'file', 255:'sensor_error'}
 REQUIRED = {1:['ProcessGuid','ProcessId','Image','CommandLine'], 3:['ProcessGuid','ProcessId','DestinationIp'],
             5:['ProcessGuid','ProcessId'], 7:['ProcessGuid','Image','ImageLoaded','Hashes'], 11:['ProcessGuid','TargetFilename'],
             12:['ProcessGuid','TargetObject'], 13:['ProcessGuid','TargetObject'],
@@ -37,6 +38,7 @@ REQUIRED = {1:['ProcessGuid','ProcessId','Image','CommandLine'], 3:['ProcessGuid
             23:['ProcessGuid','TargetFilename'], 26:['ProcessGuid','TargetFilename'],
             6:['ImageLoaded'], 8:['SourceProcessGuid','SourceImage','TargetImage'],
             10:['SourceProcessGuid','SourceImage','TargetImage','GrantedAccess'],
+            24:['ProcessGuid','ProcessId','Image','Session'],
             9:['ProcessGuid','Image','Device'], 18:['ProcessGuid','Image','PipeName'],
             17:['ProcessGuid','Image','PipeName'], 25:['ProcessGuid','Image','Type']}
 SIGMA_EVENT_IDS = {category: (identity,) for category, identity in RULE_EVENTS.items()}
@@ -100,6 +102,7 @@ def combine(values, mode):
     return True if True in values else None if None in values else False
 
 
+@lru_cache(maxsize=512)
 def pattern(value):
     # Only Sigma string wildcards. No user-supplied regex is evaluated.
     out = ''
@@ -354,6 +357,57 @@ def correlate(events):
     return nodes
 
 
+def behavior_chains(events, processes):
+    """One example per process and signal. Equal timestamps imply no ordering."""
+    nodes = {n['id']: n for n in processes}
+    starts = {e['id']: e for e in events if e['event_id']==1}
+    recent, signals = {}, {}
+    for e in sorted(events, key=lambda row: row['timestamp'] or ''):
+        pid, kind, fields = e['process_id'], e['event_id'], e['fields']
+        if not pid or e['missing_fields'] or kind not in (8, 10, 11, 13):
+            continue
+        node = nodes[pid]
+        source = fields.get('Image' if kind in (11,13) else 'SourceImage', '').casefold()
+        if not source or source != (node['image'] or '').casefold() or not node['guid']:
+            continue
+        target = fields.get('TargetProcessGuid', '').casefold()
+        image = fields.get('TargetImage', '').casefold()
+        now = datetime.fromisoformat(e['timestamp'])
+
+        if kind == 13:
+            creation=starts[node['creation_event']]
+            command=creation['fields'].get('CommandLine','').casefold()
+            script=fields.get('Details','').strip().strip('"').casefold()
+            if (source.endswith('\\reg.exe') and ' add ' in command and 'userinitmprlogonscript' in command
+                    and fields['TargetObject'].casefold().endswith('\\environment\\userinitmprlogonscript')
+                    and script.endswith(('.bat','.cmd','.vbs','.ps1','.js')) and (' '+script+' ' in command+' ' or '"'+script+'"' in command)
+                    and (now-datetime.fromisoformat(node['start'])).total_seconds() <= 60):
+                signals.setdefault((pid,'logon_script'),dict(kind='logon_script',process_id=pid,
+                    event_ids=[creation['id'],e['id']]))
+            continue
+
+        def pair(name, side, key):
+            previous = recent.get((pid, name, key, not side))
+            recent[pid, name, key, side] = (now, e['id'])
+            if previous and (now-previous[0]).total_seconds() <= 60:
+                signals.setdefault((pid,name), dict(kind=name, process_id=pid,
+                    event_ids=[node['creation_event'], previous[1], e['id']]))
+
+        if kind == 11:
+            if fields.get('ProcessGuid') and fields['TargetFilename'].casefold().endswith('.dmp'):
+                pair('sensitive_read_dump', False, None)
+        elif target and target != node['guid'].casefold():
+            if kind == 8:
+                pair('memory_write_thread', False, (target, image))
+            elif re.fullmatch(r'0[xX][0-9a-fA-F]{1,8}', fields['GrantedAccess']):
+                mask = int(fields['GrantedAccess'], 16)
+                if mask & 0x20:
+                    pair('memory_write_thread', True, (target, image))
+                if mask & 0x10 and image.endswith('\\lsass.exe'):
+                    pair('sensitive_read_dump', True, None)
+    return list(signals.values())
+
+
 def analyze(data, rules=None, rule_profile="public"):
     selected_profile = sigma_profile(rule_profile)
     rows, source_format = parse(data)
@@ -395,6 +449,7 @@ def analyze(data, rules=None, rule_profile="public"):
             errors.append(dict(index=index, reason=str(error)[:160]))
     sysmon=[e for e in events if e['provider']=='Microsoft-Windows-Sysmon']
     processes=correlate(sysmon)
+    chains=behavior_chains(sysmon, processes)
     matches=[]; results=[]
     try:
         rules=load_rules(rule_profile=selected_profile) if rules is None else rules
@@ -432,10 +487,10 @@ def analyze(data, rules=None, rule_profile="public"):
     incomplete=bool(errors or len(sysmon)!=len(events) or any(e['missing_fields'] or e['kind'] in ('unsupported','sensor_error') for e in events) or
                     any(r['status'] in ('unsupported','field_incompatible') for r in results))
     evaluated_ids=sorted({identity for r in results if r['status'] != 'unsupported' for identity in r['applicable_event_ids']})
-    status='unavailable' if rules_error else 'incomplete' if incomplete else 'matched' if matches else 'no_match' if set(observed)&set(evaluated_ids) else 'not_observed'
-    return dict(schema=1, parser_version='sysmon-offline-v3', status=status, rule_profile=selected_profile,
+    status='unavailable' if rules_error else 'incomplete' if incomplete else 'matched' if matches or chains else 'no_match' if set(observed)&set(evaluated_ids) else 'not_observed'
+    return dict(schema=1, parser_version='sysmon-offline-v4', status=status, rule_profile=selected_profile,
         source=dict(sha256=hashlib.sha256(data).hexdigest(), size_bytes=len(data), format=source_format),
-        static_policy_modified=False, events=events, processes=processes, matches=matches, rules=results,
+        static_policy_modified=False, events=events, processes=processes, chains=chains, matches=matches, rules=results,
         rules_error=rules_error, parse_errors=errors,
         coverage=dict(input_events=len(rows), parsed_events=len(events), sysmon_events=len(sysmon),
             observed_event_ids=observed, unsupported_event_ids=sorted(set(observed)-set(KINDS)),
@@ -445,5 +500,5 @@ def analyze(data, rules=None, rule_profile="public"):
             rule_event_ids=evaluated_ids, unobserved_rule_event_ids=sorted(set(evaluated_ids)-set(observed)),
             sensor_configuration_known=False, completeness_proven=False),
         limits=dict(max_bytes=MAX_BYTES,max_events=MAX_EVENTS,normalized_evidence_bytes=768*1024),
-        correlation_policy='host-guid-time-v1; pid fallback only inside unique explicit closed lifetime',
+        correlation_policy='host-guid-time-v2; chains use GUID and 60s co-occurrence; pid fallback only inside unique explicit closed lifetime',
         interpretation='Rule matches are reviewable behavior signals, not proof of malware; missing events do not prove safety')

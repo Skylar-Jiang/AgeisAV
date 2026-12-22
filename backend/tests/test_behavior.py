@@ -148,3 +148,44 @@ def test_duplicate_fields_and_oversized_normalized_evidence_fail_closed():
     with pytest.raises(OverflowError): analyze(json.dumps({'events':[row]*100}).encode())
     report=analyze(json.dumps({'events':[event(1.5)]}).encode())
     assert report['parse_errors'] and report['status']=='incomplete'
+
+
+def test_same_target_chain_requires_consistent_identity_and_window():
+    create=event(ProcessGuid='A', ProcessId='1', Image='a.exe', ParentImage='parent.exe', CommandLine='fixture')
+    pair=dict(SourceProcessGuid='A', SourceImage='a.exe', TargetProcessGuid='B', TargetImage='b.exe')
+    access=event(10, **pair, GrantedAccess='0x20')
+    thread=event(8, **pair)
+    thread['timestamp']='2026-10-19T00:01:01Z'
+    def replay(*rows):
+        return analyze(json.dumps({'events':[create,*rows]}).encode(),rules=[])
+    report=replay(thread,access,access)
+    assert report['chains']==[dict(kind='memory_write_thread', process_id='p0',event_ids=['e0','e3','e1'])]
+    assert report['status']=='matched' and not report['matches']
+    for changed in (dict(TargetProcessGuid='C'), dict(SourceProcessGuid='D'), dict(SourceImage='other'),
+                    dict(TargetImage='other'), dict(GrantedAccess='0x10'),dict(GrantedAccess='invalid')):
+        assert not replay(dict(access,fields={**access['fields'],**changed}),thread)['chains']
+    for changed in (dict(computer='other'), dict(timestamp='2026-10-19T00:01:01.001Z'),dict(provider='Other')):
+        assert not replay(access,dict(thread,**changed))['chains']
+    assert not replay(create,access,thread)['chains']
+    assert not replay(access, event(5,ProcessGuid='A',ProcessId='1'), thread)['chains']
+
+
+def test_sensitive_read_dump_is_cooccurrence_not_order():
+    create=event(ProcessGuid='A',ProcessId='1',Image='a.exe',CommandLine='fixture')
+    access=event(10,SourceProcessGuid='A',SourceImage='a.exe',TargetProcessGuid='B',
+                 TargetImage=r'C:\Windows\System32\lsass.exe',GrantedAccess='0x1010')
+    dump=event(11,ProcessGuid='A',Image='a.exe',TargetFilename='fixture.DMP')
+    for rows in ([access,dump],[dump,access]):
+        assert analyze(json.dumps({'events':[create,*rows]}).encode())['chains'][0]['kind']=='sensitive_read_dump'
+    dump['fields']['TargetFilename']='notes.txt'
+    assert not analyze(json.dumps({'events':[create,access,dump]}).encode())['chains']
+
+
+def test_logon_chain_binds_command_and_registry_value():
+    create=event(ProcessGuid='A',ProcessId='1',Image=r'C:\Windows\reg.exe',
+                 CommandLine='fixture add UserInitMprLogonScript test.bat')
+    write=event(13,ProcessGuid='A',Image=r'C:\Windows\reg.exe',
+                TargetObject=r'HKU\fixture\Environment\UserInitMprLogonScript',Details='test.bat')
+    assert analyze(json.dumps({'events':[create,write]}).encode())['chains'][0]['kind']=='logon_script'
+    write['fields']['Details']='other.bat'
+    assert not analyze(json.dumps({'events':[create,write]}).encode())['chains']

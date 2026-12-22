@@ -61,7 +61,16 @@ def test_exact_static_link_is_claimed_hash_only(pe_bytes):
         assert report['static_link']['status']=='log_claimed_sha256'
         assert report['static_link']['sha256']==sha
         assert report['static_link']['authenticity_verified'] is False
+        assert report['static_link']['fusion']['state']=='identity_only'
         assert len(client.get('/v1/behavior?sha256='+sha).json()['reports'])==1
+        fields=dict(SourceProcessGuid='{fixture}',SourceImage='fixture.exe',TargetProcessGuid='{other}',TargetImage='other.exe')
+        events=[row,dict(row,event_id=10,fields=dict(fields,GrantedAccess='0x20')),dict(row,event_id=8,fields=fields)]
+        evidence=client.post(url,content=json.dumps({'events':events})).json()
+        assert evidence['static_link']['fusion']['state']=='behavior_only'
+        assert evidence['static_link']['fusion']['chains']==['memory_write_thread']
+        assert client.get('/v1/behavior/'+evidence['id']).json()==evidence
+        row['fields']['Hashes']+=',SHA256='+'f'*64
+        assert client.post(url,content=json.dumps({'events':events})).json()['static_link']['status']=='not_linked'
         assert client.post('/v1/behavior?task=absent',content=b'{"events":[]}').status_code==404
 
 
@@ -117,3 +126,16 @@ def test_behavior_store_corruption_schema_and_permissions(tmp_path):
         assert store.db.execute('PRAGMA journal_mode').fetchone()[0]=='wal'
         if os.name!='nt': assert path.stat().st_mode&0o777==0o600
     finally: store.close()
+
+
+def test_fusion_excludes_unrelated_and_identity_rules():
+    from aegisav.behavior_api import linked_evidence
+    report=dict(events=[dict(id='e1',event_id=1,process_id='p1',fields={'ProcessGuid':'a'}),
+                        dict(id='e2',event_id=1,process_id='p2',fields={'ProcessGuid':'b'})],
+                matches=[dict(rule_id='other',event_ids=['e2']),
+                         dict(rule_id='hash',event_ids=['e1'],rule_kind='sample_identity')])
+    assert linked_evidence(report,dict(verdict='suspicious'),['p1'])['state']=='static_only'
+    report['matches'].append(dict(rule_id='behavior',event_ids=['e1']))
+    for verdict,state in [('benign','conflict'),('suspicious','both'),('malicious','both')]:
+        result=linked_evidence(report,dict(verdict=verdict),['p1'])
+        assert result['state']==state and result['rule_ids']==['behavior']

@@ -18,6 +18,22 @@ from .scan_process import ProcessScanner
 from .tasks import ScanStopped
 
 
+def linked_evidence(report, target, found):
+    """Only attribute direct, GUID-bound evidence to the selected static file."""
+    selected=set(found)
+    ids={e['id'] for e in report['events'] if e['process_id'] in selected and
+         e['fields'].get('SourceProcessGuid' if e['event_id'] in (8,10) else 'ProcessGuid')}
+    rules=[r['rule_id'] for r in report['matches'] if ids.intersection(r['event_ids'])
+           and r.get('rule_kind')!='sample_identity']
+    chains=[c['kind'] for c in report.get('chains',[]) if c['process_id'] in selected]
+    verdict=target['verdict']
+    state='static_only' if verdict in ('malicious','suspicious') else 'identity_only'
+    if chains or rules:
+        state={'malicious':'both','suspicious':'both','benign':'conflict'}.get(verdict,'behavior_only')
+    return dict(state=state, static_verdict=verdict, rule_ids=rules, chains=sorted(set(chains)),
+                positive_engines=target.get('fusion',{}).get('positive_engines',[]))
+
+
 class BehaviorAPI:
     def __init__(self, tasks, runner=None):
         self.tasks=tasks
@@ -76,10 +92,15 @@ class BehaviorAPI:
                 cancel.set()
             link=dict(status='not_linked',reason='No static report selected',authenticity_verified=False)
             if target:
-                found=[p['id'] for p in report['processes'] if target['sha256'].lower() in
-                       [s.lower() for s in re.findall(r'(?:^|[,;])\s*SHA256=([a-fA-F0-9]{64})(?=$|[,;])',p['hashes'],re.I)]]
+                found=[]
+                for process in report['processes']:
+                    hashes=[part.strip().lower() for part in re.split('[,;]',process['hashes'])
+                            if re.match(r'\s*sha256\s*=',part,re.I)]
+                    if hashes==['sha256='+target['sha256'].lower()]:
+                        found.append(process['id'])
                 link=(dict(status='log_claimed_sha256',task_id=task,file_index=file,sha256=target['sha256'],
                            process_ids=found,authenticity_verified=False,
+                           fusion=linked_evidence(report,target,found),
                            reason='Exact hash asserted in imported process-create telemetry; log authenticity not verified') if found else
                       dict(status='not_linked',reason='No matching process-create SHA256 in log; image names are not identity',authenticity_verified=False))
             report.update(id=uuid4().hex,created_at=datetime.now(timezone.utc).isoformat(),

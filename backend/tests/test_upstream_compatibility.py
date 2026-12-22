@@ -49,7 +49,7 @@ def test_new_project_signals_survive_all_profiles(profile):
     old_pairs={(r['rule_id'],tuple(r['event_ids'])) for r in reference['matches']}
     new_pairs={(r['rule_id'],tuple(r['event_ids'])) for r in report['matches'] if r['rule_origin']=='public'}
     assert old_pairs==new_pairs and len(old_pairs)==3
-    assert report['parser_version']=='sysmon-offline-v3' and report['rule_profile']==profile
+    assert report['parser_version']=='sysmon-offline-v4' and report['rule_profile']==profile
     assert report['coverage']['project_rule_count']==15
     assert all('applicable_event_ids' in r and 'evaluated_events' in r for r in report['rules'])
 
