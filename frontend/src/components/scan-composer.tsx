@@ -29,7 +29,13 @@ export function ScanComposer({ limits, cancellation, onSubmitted, onClose, class
     setBusy(true); setFailure(''); setNotice('正在读取文件并提交到本机服务…');
     try {
       submissionKey.current ??= crypto.randomUUID();
-      const created = await api<ScanTask>('/v1/tasks', { method: 'POST', headers: { 'Content-Type': 'application/json', 'Idempotency-Key': submissionKey.current }, body: JSON.stringify(await encodeFiles(selected)) });
+      const single = selected.length === 1 ? selected[0] : undefined;
+      const headers = new Headers({ 'Idempotency-Key': submissionKey.current });
+      headers.set('Content-Type', single ? 'application/octet-stream' : 'application/json');
+      if (single) headers.set('X-Aegis-Filename', encodeURIComponent(single.name));
+      const created = await api<ScanTask>('/v1/tasks', {
+        method: 'POST', headers, body: single ?? JSON.stringify(await encodeFiles(selected)),
+      });
       setActiveId(created.id); setSelected([]); submissionKey.current = null;
       setNotice('任务已提交，进度以服务返回的文件状态为准。'); onSubmitted();
     } catch (error) { setFailure(error instanceof Error ? error.message : '提交失败'); setNotice(''); }

@@ -1,5 +1,6 @@
 import base64
 import time
+from urllib.parse import quote
 
 from fastapi.testclient import TestClient
 from aegisav.api import create_app
@@ -8,6 +9,24 @@ from aegisav.api import create_app
 class Scanner:
     def scan(self, data):
         return {'verdict':'undetermined','engines':{}}
+
+
+def test_binary_upload_matches_json_and_enforces_limits(tmp_path):
+    app = create_app(Scanner(), max_file_bytes=4, db_path=tmp_path/'tasks.sqlite3', access_token='a'*40)
+    name = '测试 + 100%.apk'
+    data = b'\x00\xffab'
+    headers = {'Content-Type':'application/octet-stream', 'X-Aegis-Filename':quote(name)}
+    with TestClient(app,base_url='http://127.0.0.1',client=('127.0.0.1',1)) as client:
+        assert client.post('/v1/tasks',headers=headers,content=data).status_code == 401
+        client.headers.update({'Authorization':'Bearer '+'a'*40, 'Idempotency-Key':'binary-key'})
+        response = client.post('/v1/tasks',headers=headers,content=data)
+        assert response.status_code == 202
+        body = {'files':[{'name':name,'content_base64':base64.b64encode(data).decode()}]}
+        assert client.post('/v1/tasks',json=body).json()['id'] == response.json()['id']
+        assert client.post('/v1/tasks',headers=headers,content=data+b'x').status_code == 413
+        for invalid in ('', 'a'*257, '%FF', '%00', '%xx'):
+            headers['X-Aegis-Filename'] = invalid
+            assert client.post('/v1/tasks',headers=headers,content=data).status_code == 422
 
 
 def test_authenticated_durable_api_replay_conflict_restart_and_limits(tmp_path):
