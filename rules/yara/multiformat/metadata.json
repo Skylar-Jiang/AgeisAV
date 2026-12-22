@@ -376,5 +376,33 @@
     "false_positive": "含交互登录表单的业务邮件附件",
     "rule_origin": "project",
     "rule_kind": "static_feature"
+  },
+  {
+    "rule_id": "Aegis_PDF_HiddenDuplicateLink",
+    "family": "Aegis",
+    "feature_type": "PDF",
+    "scope": "PDF",
+    "author": "AegisAV",
+    "source": "project:rules/yara/multiformat/documents.yar",
+    "version": "1.0.0",
+    "description": "零面积链接与后续外部入口重复，随后出现多份 PDF 链接",
+    "confidence": "experimental; development samples only",
+    "false_positive": "重复索引链接的自动生成文档",
+    "rule_origin": "project",
+    "rule_kind": "static_feature"
+  },
+  {
+    "rule_id": "Aegis_APK_AdminAccessibilitySMS",
+    "family": "Aegis",
+    "feature_type": "APK",
+    "scope": "APK",
+    "author": "AegisAV",
+    "source": "project:rules/yara/multiformat/documents.yar",
+    "version": "1.0.0",
+    "description": "二进制清单同时含设备管理、无障碍、悬浮窗、安装及短信能力标记",
+    "confidence": "experimental; development samples only",
+    "false_positive": "具有远程管理功能的企业设备管理软件",
+    "rule_origin": "project",
+    "rule_kind": "static_feature"
   }
 ]

@@ -13,6 +13,7 @@ from . import rule_cache
 
 
 YARA_VERSION = version("yara-x")
+APK_RULE = "Aegis_APK_AdminAccessibilitySMS"
 REQUIRED = {"rule_id", "family", "feature_type", "description", "author", "source", "version", "confidence", "scope"}
 RULE_NAME = re.compile(r"^(?:[A-Za-z][A-Za-z0-9]*)_[A-Za-z][A-Za-z0-9]*_[A-Za-z][A-Za-z0-9_]*$")
 DECLARATION = re.compile(r"^\s*rule\s+([A-Za-z_][A-Za-z0-9_]*)\b", re.MULTILINE)
@@ -38,6 +39,19 @@ class YaraEngine:
             stream.write(raw)
         return hashlib.sha256(raw).hexdigest()
 
+    def _matches(self, scanner, data, *, walk_manifest):
+        for rule in scanner.scan(data).matching_rules:
+            yield rule, None
+        if not walk_manifest or APK_RULE not in self.metadata or not data.startswith(b"PK\x03\x04"):
+            return
+        from .file_formats import zip_layout_hint
+        if zip_layout_hint(data) != "apk":
+            return
+        manifest = _read_apk_manifest(data)
+        for rule in scanner.scan(manifest).matching_rules:
+            if rule.identifier == APK_RULE:
+                yield rule, "AndroidManifest.xml"
+
     def scan(self, data: bytes, *, _scanner=None) -> dict:
         started = time.perf_counter()
         evidence = []
@@ -46,7 +60,8 @@ class YaraEngine:
             # Ordinary/concurrent calls each retain their own instance.
             scanner = _scanner if _scanner is not None else yara_x.Scanner(self.rules)
             scanner.set_timeout(self.timeout_seconds)
-            for rule in scanner.scan(data).matching_rules:
+            # The explicit APK walker already scans each member separately.
+            for rule, member in self._matches(scanner, data, walk_manifest=_scanner is None):
                 meta = self.metadata[rule.identifier]
                 positions = ({"pattern": p.identifier, "offset": m.offset, "length": m.length}
                              for p in rule.patterns for m in p.matches)
@@ -60,6 +75,7 @@ class YaraEngine:
                     "rule_origin": self.metadata[rule.identifier].get("rule_origin", "public"),
                     "rule_kind": self.metadata[rule.identifier].get("rule_kind", "upstream_feature"),
                     "matches": matches[:limit],
+                    **({"scope": "apk_manifest", "member": member} if member else {}),
                     **({"matches_truncated": True} if limit and len(matches) > limit else {}),
                     **({'informational': True} if self.metadata[rule.identifier].get('rule_kind')
                        in INFORMATIONAL_KINDS else {}),
@@ -67,7 +83,7 @@ class YaraEngine:
             status = "matched" if evidence else "no_match"
         except yara_x.TimeoutError:
             status = "timeout"
-        except yara_x.ScanError:
+        except (yara_x.ScanError, InvalidManifest):
             status = "error"
         informational_only = bool(evidence) and all(item.get('informational') is True for item in evidence)
         return {
@@ -77,6 +93,33 @@ class YaraEngine:
             "risk_signal": "suspicious" if evidence and not informational_only else None, "evidence": evidence,
             **({'informational_only': True} if informational_only else {}),
         }
+
+
+class InvalidManifest(ValueError):
+    pass
+
+
+def _read_apk_manifest(data):
+    """Read one bounded member in memory. Never walk the APK recursively."""
+    import zipfile
+    import zlib
+
+    try:
+        with zipfile.ZipFile(io.BytesIO(data)) as archive:
+            entries = [e for e in archive.infolist() if e.filename == "AndroidManifest.xml"]
+            if len(entries) != 1:
+                raise InvalidManifest
+            entry = entries[0]
+            if (entry.flag_bits & 1 or entry.compress_type not in (zipfile.ZIP_STORED, zipfile.ZIP_DEFLATED)
+                    or not 0 < entry.file_size <= 1024**2 or entry.compress_size > 2 * 1024**2):
+                raise InvalidManifest
+            with archive.open(entry) as stream:
+                manifest = stream.read(entry.file_size + 1)
+            if len(manifest) != entry.file_size:
+                raise InvalidManifest
+            return manifest
+    except (zipfile.BadZipFile, EOFError, OSError, RuntimeError, UnicodeError, zlib.error) as exc:
+        raise InvalidManifest from exc
 
 
 def load_yara_engine(rule_dir: Path, metadata_file: Path, timeout_seconds: int = 2,

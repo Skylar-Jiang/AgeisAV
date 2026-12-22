@@ -213,3 +213,54 @@ rule Aegis_MIME_AttachedCredentialPost : multiformat mime
             )
         )
 }
+
+rule Aegis_PDF_HiddenDuplicateLink : multiformat pdf
+{
+    meta:
+        author = "AegisAV"
+        description = "零面积链接与后续外部入口重复，随后出现多份 PDF 链接"
+        false_positive = "重复索引链接的自动生成文档"
+        version = "1.0.0"
+    strings:
+        $zero = /\/Rect \[[0-9.]{1,12}  [0-9.]{1,12}  [0-9.]{1,12}  [0-9.]{1,12} \]/
+        $entry = /\/URI\s{0,8}\(https?:\/\/[a-zA-Z0-9.-]{3,80}\/[a-zA-Z]{2,10}\/[0-9]{5,12}\/[a-zA-Z0-9-]{16,128}\)/
+        $link = "/Subtype /Link"
+        $pdf = /\/URI\s{0,8}\(https?:\/\/[^()\s]{3,256}\.pdf\)/ nocase
+    condition:
+        filesize <= 1MB and uint32(0) == 0x46445025 and uint8(4) == 0x2d
+        and #entry == 2 and #link >= 12 and #pdf >= 10 and @pdf[1] > @entry[2]
+        and $zero and @zero[1] > @link[1] and @zero[1] - @link[1] < 64
+        and @entry[1] > @zero[1] and @entry[1] - @zero[1] < 256
+        and @link[2] > @entry[1] and @link[2] - @entry[1] < 512
+        and @entry[2] > @link[2] and @entry[2] - @link[2] < 256
+        // Compare both coordinate pairs and both complete destination strings.
+        and (!zero[1] - 11) % 2 == 0
+        and for all i in (0..((!zero[1] - 11) \ 2 - 1)) : (
+            uint8(@zero[1]+7+i) == uint8(@zero[1]+9+(!zero[1]-11) \ 2+i)
+        )
+        and !entry[1] == !entry[2] and for all j in (0..(!entry[1]-1)) : (
+            uint8(@entry[1]+j) == uint8(@entry[2]+j)
+        )
+}
+
+rule Aegis_APK_AdminAccessibilitySMS : multiformat apk
+{
+    meta:
+        author = "AegisAV"
+        description = "二进制清单同时含设备管理、无障碍、悬浮窗、安装及短信能力标记"
+        false_positive = "具有远程管理功能的企业设备管理软件"
+        version = "1.0.0"
+    strings:
+        $s0 = "android.permission.BIND_DEVICE_ADMIN" ascii wide
+        $s1 = "android.permission.BIND_ACCESSIBILITY_SERVICE" ascii wide
+        $s2 = "android.permission.SYSTEM_ALERT_WINDOW" ascii wide
+        $s3 = "android.permission.REQUEST_INSTALL_PACKAGES" ascii wide
+        $s4 = "android.permission.READ_SMS" ascii wide
+        $s5 = "android.permission.SEND_SMS" ascii wide
+        $s6 = "android.provider.Telephony.SMS_RECEIVED" ascii wide
+        $s7 = "android.app.device_admin" ascii wide
+        $s8 = "android.accessibilityservice.AccessibilityService" ascii wide
+    condition:
+        filesize <= 1MB and uint32(0) == 0x00080003 and uint32(4) == filesize
+        and all of them
+}

@@ -60,7 +60,7 @@ def summarize_engine(engine):
         # Rule provenance is needed to separate course-authored and public hits.
         # Export metadata only; omit matched patterns and sample offsets.
         summary["evidence"] = [
-            {key: item[key] for key in ("rule_id", "version", "source", "rule_origin", "rule_kind", "informational")
+            {key: item[key] for key in ("rule_id", "version", "source", "rule_origin", "rule_kind", "informational", "scope")
              if key in item} for item in engine.get("evidence", [])
         ]
     # Keep the resource diagnosis without exporting any signature or sample strings.

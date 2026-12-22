@@ -4,9 +4,17 @@
 
 ## 开启与回退
 
-多格式档含 27 条项目规则。独立审核共 375 条，应用还会载入 5 条仅作分析提示的 PE 规则。
-最近新增的两条规则仅给出可疑提示，见[配对复测](EVALUATION.md)。
+多格式档含 29 条项目规则。独立审核共 377 条，应用还会载入 5 条仅作分析提示的 PE 规则。
+以下规则仅给出可疑提示，见[配对复测](EVALUATION.md)。
 
+- `Aegis_PDF_HiddenDuplicateLink` 检查首个链接的矩形坐标是否重合、相邻两个目标是否相同，
+  并要求特定路径结构和后续多份 PDF 链接。只覆盖明文、特定排版的 PDF，自动生成的目录可能误报。
+- `Aegis_APK_AdminAccessibilitySMS` 检查二进制 Android 清单中的设备管理、无障碍、
+  悬浮窗、安装和短信能力标记。普通多格式扫描仅对识别出的 APK 在内存中读取根清单，
+  只接受单个未加密、存储或 Deflate 格式的清单，压缩前最多 1 MiB，压缩后最多 2 MiB。
+  重复、超限和 CRC 错误记为 YARA 错误。命中位置相对于清单，证据标注 `apk_manifest`。
+  这些字符串不能证明权限已授予或行为已经发生。企业管理软件也可能包含它们。
+  如需复查其他内部文件，参见[独立 APK 扫描实验](APK_STATIC_SCAN.md)。
 - `Aegis_JavaScript_ObfuscatedRedirect` 检查小型脚本中的密集转义、重复短函数、Cookie 访问、
   字符转换和跳转。混淆过的正常登录脚本也可能命中。
 - `Aegis_MIME_AttachedCredentialPost` 检查多部分邮件的 HTML 附件标记、密码框、取值及

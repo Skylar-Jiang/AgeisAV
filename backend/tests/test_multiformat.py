@@ -20,6 +20,14 @@ CASES = json.loads((Path(__file__).parent / "fixtures/multiformat_tokens.json").
 
 def fixture(rid, markers, codec="utf-8"):
     prefix = b""
+    if rid == "Aegis_APK_AdminAccessibilitySMS":
+        body = "\0".join(markers).encode(codec)
+        return b"\x03\x00\x08\x00" + (len(body) + 8).to_bytes(4, "little") + body
+    if rid == "Aegis_PDF_HiddenDuplicateLink":
+        zero, entry, link, pdf = [m if m in markers else "" for m in CASES[rid]]
+        visible = "/Rect [10  20  150  40 ]"
+        return (f"%PDF-1.4\n{link} {zero} {entry}\n{link} {visible} {entry}\n"
+                + f"{link} {visible} {pdf}\n" * 10).encode(codec)
     if rid == "Aegis_JavaScript_ObfuscatedRedirect":
         return " [INERT] ".join(m * n for m, n in zip(CASES[rid], (12, 24, 1, 1, 1, 1))
                                 if m in markers).encode(codec)
@@ -93,10 +101,51 @@ def test_redirect_requires_dense_script_markers(engine):
     assert rid not in matches(engine, data.replace(br"\x41", b"", 1))
 
 
+def test_pdf_duplicate_requires_hidden_rect_and_same_target(engine):
+    rid = "Aegis_PDF_HiddenDuplicateLink"
+    data = fixture(rid, CASES[rid])
+    for control in (
+        data.replace(b"10  20  10  20", b"10  20  15  20"),
+        data.replace(b"example.invalid", b"another.invalid", 1),
+        data.replace(b"/URI", b"/Text", 1),
+        data.replace(b"guide.pdf", b"guide.htm", 1),
+    ):
+        assert rid not in matches(engine, control)
+
+
+def apk_fixture(manifest, compression=zipfile.ZIP_DEFLATED):
+    stream = io.BytesIO()
+    with zipfile.ZipFile(stream, "w", compression=compression) as archive:
+        archive.writestr("AndroidManifest.xml", manifest)
+        archive.writestr("classes.dex", b"inert")
+    return stream.getvalue()
+
+
+@pytest.mark.parametrize("compression", [zipfile.ZIP_DEFLATED, zipfile.ZIP_STORED])
+def test_apk_manifest_scoped_evidence(engine, compression):
+    rid = "Aegis_APK_AdminAccessibilitySMS"
+    result = engine.scan(apk_fixture(fixture(rid, CASES[rid], "utf-16le"), compression))
+    assert result["risk_signal"] == "suspicious"
+    hit, = result["evidence"]
+    assert (hit["rule_id"], hit["scope"], hit["member"]) == (rid, "apk_manifest", "AndroidManifest.xml")
+    assert not matches(engine, apk_fixture(fixture(rid, CASES[rid][:-1]), compression))
+
+
+def test_apk_manifest_failure_is_not_a_negative(engine):
+    oversized = apk_fixture(b"X" * (1024**2 + 1))
+    damaged = apk_fixture(b"ABCDE", zipfile.ZIP_STORED).replace(b"ABCDE", b"abcde")
+    with pytest.warns(UserWarning, match="Duplicate name"):
+        stream = io.BytesIO(apk_fixture(b"first"))
+        with zipfile.ZipFile(stream, "a") as archive:
+            archive.writestr("AndroidManifest.xml", b"second")
+    for invalid in (oversized, damaged, stream.getvalue()):
+        assert engine.scan(invalid)["status"] == "error"
+
+
 def test_explicit_profile_and_no_sigma_changes(engine, monkeypatch):
     monkeypatch.delenv("AEGISAV_RULE_PROFILE", raising=False)
     assert not yara_dirs(YARA)
-    assert len(engine.metadata) == 375
+    assert len(engine.metadata) == 377
     assert {rid for rid in engine.metadata if rid.startswith("Aegis_")} == set(CASES)
     with pytest.raises(ValueError):
         profile("multiformat")

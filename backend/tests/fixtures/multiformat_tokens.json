@@ -188,5 +188,22 @@
     ".ajax(",
     "type: \"POST\"",
     "url: \"https://example.invalid/"
+  ],
+  "Aegis_PDF_HiddenDuplicateLink": [
+    "/Rect [10  20  10  20 ]",
+    "/URI (https://example.invalid/doc/123456/guide-to-library-materials)",
+    "/Subtype /Link",
+    "/URI (https://library.invalid/guide.pdf)"
+  ],
+  "Aegis_APK_AdminAccessibilitySMS": [
+    "android.permission.BIND_DEVICE_ADMIN",
+    "android.permission.BIND_ACCESSIBILITY_SERVICE",
+    "android.permission.SYSTEM_ALERT_WINDOW",
+    "android.permission.REQUEST_INSTALL_PACKAGES",
+    "android.permission.READ_SMS",
+    "android.permission.SEND_SMS",
+    "android.provider.Telephony.SMS_RECEIVED",
+    "android.app.device_admin",
+    "android.accessibilityservice.AccessibilityService"
   ]
 }
