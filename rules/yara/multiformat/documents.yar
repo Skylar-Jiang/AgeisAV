@@ -321,3 +321,43 @@ rule Aegis_HTML_VBScriptHexDrop : multiformat html
             )
         )
 }
+
+rule Aegis_APK_SMSOverlayControl : multiformat apk
+{
+    meta:
+        author = "AegisAV"
+        description = "短信发送、通讯录、悬浮窗、解锁和后台控制权限组合"
+        false_positive = "具备通信和锁屏管理功能的企业设备代理"
+        version = "1.0.0"
+    strings:
+        $send = "android.permission.SEND_SMS" ascii wide
+        $contacts = "android.permission.READ_CONTACTS" ascii wide
+        $overlay = "android.permission.SYSTEM_ALERT_WINDOW" ascii wide
+        $lock = "android.permission.DISABLE_KEYGUARD" ascii wide
+        $boot = "android.permission.RECEIVE_BOOT_COMPLETED" ascii wide
+        $kill = "android.permission.KILL_BACKGROUND_PROCESSES" ascii wide
+        $phone = "android.permission.READ_PHONE_STATE" ascii wide
+        $package = "android.intent.action.PACKAGE_ADDED" ascii wide
+    condition:
+        filesize <= 1MB and uint32(0) == 0x00080003 and uint32(4) == filesize
+        and all of them
+}
+
+rule Aegis_HTML_PasswordBotSubmit : multiformat html
+{
+    meta:
+        author = "AegisAV"
+        description = "密码输入与表单拦截、表单数据收集和聊天机器人消息提交标记共现"
+        false_positive = "展示登录与机器人通知示例的开发文档"
+        version = "1.0.0"
+    strings:
+        $input = /<input(\s[^<>]{0,256})?\stype\s{0,8}=\s{0,8}("password"|'password'|password[\s>])/ ascii wide nocase
+        $script = "<script" ascii wide nocase
+        $stop = ".preventDefault(" ascii wide
+        $data = /new\s{1,8}FormData\s{0,8}\(/ ascii wide
+        $bot = "https://api.telegram.org/bot" ascii wide nocase
+        $message = "/sendMessage" ascii wide
+    condition:
+        filesize <= 512KB and uint16(0) != 0x5a4d and uint32(0) != 0x04034b50 and uint32(0) != 0x46445025 and uint32(0) != 0xe011cfd0
+        and all of them and for any i in (1..#bot) : ($message in (@bot[i] .. @bot[i]+512))
+}

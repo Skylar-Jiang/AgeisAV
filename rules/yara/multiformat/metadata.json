@@ -62,7 +62,7 @@
     "scope": "JavaScript",
     "author": "AegisAV",
     "source": "project:rules/yara/multiformat/scripts.yar",
-    "version": "1.1.0",
+    "version": "1.2.0",
     "description": "独立 eval 调用标记与字符编码转换",
     "confidence": "experimental; synthetic controls only",
     "false_positive": "混淆的前端库",
@@ -430,6 +430,34 @@
     "description": "同一 VBScript 块内出现十六进制 MZ 数据、文件写入及 Shell 启动标记",
     "confidence": "experimental; development samples only",
     "false_positive": "展示完整脚本的安全培训页面",
+    "rule_origin": "project",
+    "rule_kind": "static_feature"
+  },
+  {
+    "rule_id": "Aegis_APK_SMSOverlayControl",
+    "family": "Aegis",
+    "feature_type": "APK",
+    "scope": "APK",
+    "author": "AegisAV",
+    "source": "project:rules/yara/multiformat/documents.yar",
+    "version": "1.0.0",
+    "description": "短信发送、通讯录、悬浮窗、解锁和后台控制权限组合",
+    "confidence": "experimental; synthetic controls only",
+    "false_positive": "具备通信和锁屏管理功能的企业设备代理",
+    "rule_origin": "project",
+    "rule_kind": "static_feature"
+  },
+  {
+    "rule_id": "Aegis_HTML_PasswordBotSubmit",
+    "family": "Aegis",
+    "feature_type": "HTML",
+    "scope": "HTML",
+    "author": "AegisAV",
+    "source": "project:rules/yara/multiformat/documents.yar",
+    "version": "1.0.0",
+    "description": "密码输入与表单拦截、表单数据收集和聊天机器人消息提交标记共现",
+    "confidence": "experimental; synthetic controls only",
+    "false_positive": "展示登录与机器人通知示例的开发文档",
     "rule_origin": "project",
     "rule_kind": "static_feature"
   }

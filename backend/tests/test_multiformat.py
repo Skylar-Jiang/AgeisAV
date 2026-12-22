@@ -96,6 +96,30 @@ def test_encoded_eval_ignores_identifier_suffix(engine, codec):
     assert rid not in matches(engine, fixture(rid, tokens, codec))
 
 
+@pytest.mark.parametrize("codec", ["utf-8", "utf-16le"])
+def test_javascript_literal_module_lookup_is_not_dynamic_eval(engine, codec):
+    rid = "Aegis_JavaScript_EncodedEval"
+    markers = " ".join(CASES[rid]).replace("(", "  (")
+    assert rid in matches(engine, markers.encode(codec))
+    lookup = markers.replace("eval  (", """eval("require") eval ('require.resolve(variable)')""")
+    assert rid not in matches(engine, lookup.encode(codec))
+    assert rid in matches(engine, (lookup + " eval (fixture)").encode(codec))
+
+
+def test_password_bot_message_must_be_close_to_endpoint(engine):
+    rid = "Aegis_HTML_PasswordBotSubmit"
+    page = fixture(rid, CASES[rid])
+    assert rid not in matches(engine, page.replace(b"/sendMessage", b"x"*513 + b"/sendMessage"))
+    assert rid not in matches(engine, page.replace(b'password', b'text'))
+
+
+def test_apk_control_combination_in_compressed_manifest(engine):
+    rid = "Aegis_APK_SMSOverlayControl"
+    tokens = CASES[rid]
+    assert matches(engine, apk_fixture(fixture(rid, tokens, "utf-16le"))) == {rid}
+    assert rid not in matches(engine, apk_fixture(fixture(rid, tokens[:3])))
+
+
 def test_redirect_requires_dense_script_markers(engine):
     rid = "Aegis_JavaScript_ObfuscatedRedirect"
     data = fixture(rid, CASES[rid])
@@ -164,7 +188,7 @@ def test_protected_telephony_requires_a_complete_permission_group(engine):
 def test_explicit_profile_and_no_sigma_changes(engine, monkeypatch):
     monkeypatch.delenv("AEGISAV_RULE_PROFILE", raising=False)
     assert not yara_dirs(YARA)
-    assert len(engine.metadata) == 379
+    assert len(engine.metadata) == 381
     assert {rid for rid in engine.metadata if rid.startswith("Aegis_")} == set(CASES)
     with pytest.raises(ValueError):
         profile("multiformat")

@@ -75,15 +75,17 @@ rule Aegis_JavaScript_EncodedEval : multiformat javascript
         author = "AegisAV"
         description = "独立 eval 调用标记与字符编码转换"
         false_positive = "混淆的前端库"
-        version = "1.1.0"
+        version = "1.2.0"
     strings:
-        $s1 = "String.fromCharCode(" ascii wide
-        $s2 = ".charCodeAt(" ascii wide
-        $s3 = /\beval\(/ ascii wide
-        $s4 = "unescape(" ascii wide
+        $s1 = /String\.fromCharCode\s{0,8}\(/ ascii wide
+        $s2 = /\.charCodeAt\s{0,8}\(/ ascii wide
+        $s3 = /\beval\s{0,8}\(/ ascii wide
+        $s4 = /\bunescape\s{0,8}\(/ ascii wide
+        // Count literal CommonJS lookups separately from dynamic evaluation.
+        $lookup = /\beval\s{0,8}\(\s{0,8}["']require(\.resolve\([a-zA-Z_$][a-zA-Z0-9_$]{0,63}\))?["']\s{0,8}\)/ ascii wide
     condition:
         filesize <= 512KB and uint16(0) != 0x5a4d and uint32(0) != 0x04034b50 and uint32(0) != 0x46445025 and uint32(0) != 0xe011cfd0
-        and all of ($s*)
+        and all of ($s*) and #s3 > #lookup
 }
 
 rule Aegis_JavaScript_ScriptPersistence : multiformat javascript

@@ -227,5 +227,23 @@
     ".Write ",
     ".exe",
     ".Run "
+  ],
+  "Aegis_APK_SMSOverlayControl": [
+    "android.permission.SEND_SMS",
+    "android.permission.READ_CONTACTS",
+    "android.permission.SYSTEM_ALERT_WINDOW",
+    "android.permission.DISABLE_KEYGUARD",
+    "android.permission.RECEIVE_BOOT_COMPLETED",
+    "android.permission.KILL_BACKGROUND_PROCESSES",
+    "android.permission.READ_PHONE_STATE",
+    "android.intent.action.PACKAGE_ADDED"
+  ],
+  "Aegis_HTML_PasswordBotSubmit": [
+    "/sendMessage",
+    "https://api.telegram.org/bot",
+    "new FormData(",
+    ".preventDefault(",
+    "<script>",
+    "<input type=\"password\">"
   ]
 }
