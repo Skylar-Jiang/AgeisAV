@@ -264,3 +264,60 @@ rule Aegis_APK_AdminAccessibilitySMS : multiformat apk
         filesize <= 1MB and uint32(0) == 0x00080003 and uint32(4) == filesize
         and all of them
 }
+
+rule Aegis_APK_ProtectedTelephony : multiformat apk
+{
+    meta:
+        author = "AegisAV"
+        description = "壳入口与开机启动、短信发送、敏感数据读取及通话或短信监控能力标记共现"
+        false_positive = "使用加固服务的旧版通信、备份或设备管理应用"
+        version = "1.0.0"
+    strings:
+        $common0 = "StubApp" ascii wide
+        $common1 = "android.permission.RECEIVE_BOOT_COMPLETED" ascii wide
+        $common2 = "android.permission.SEND_SMS" ascii wide
+        $common3 = "android.permission.READ_CONTACTS" ascii wide
+        $common4 = "android.permission.RECORD_AUDIO" ascii wide
+        $common5 = "android.permission.READ_LOGS" ascii wide
+        $common6 = "android.permission.WRITE_SETTINGS" ascii wide
+        $call0 = "android.permission.READ_CALL_LOG" ascii wide
+        $call1 = "android.permission.PROCESS_OUTGOING_CALLS" ascii wide
+        $call2 = "android.permission.DISABLE_KEYGUARD" ascii wide
+        $sms0 = "android.permission.READ_SMS" ascii wide
+        $sms1 = "android.permission.RECEIVE_SMS" ascii wide
+        $sms2 = "android.permission.SYSTEM_ALERT_WINDOW" ascii wide
+    condition:
+        filesize <= 1MB and uint32(0) == 0x00080003 and uint32(4) == filesize
+        and all of ($common*) and (all of ($call*) or all of ($sms*))
+}
+
+rule Aegis_HTML_VBScriptHexDrop : multiformat html
+{
+    meta:
+        author = "AegisAV"
+        description = "同一 VBScript 块内出现十六进制 MZ 数据、文件写入及 Shell 启动标记"
+        false_positive = "展示完整脚本的安全培训页面"
+        version = "1.0.0"
+    strings:
+        $vb = /<script\s[^<>]{0,160}vbscript[^<>]{0,80}>/ ascii wide nocase
+        $end = "</script" ascii wide nocase
+        $hex = /4[dD]5[aA][a-fA-F0-9]{128}/ ascii wide
+        $fs = "CreateObject(\"Scripting.FileSystemObject\")" ascii wide nocase
+        $shell = "CreateObject(\"WScript.Shell\")" ascii wide nocase
+        $file = ".CreateTextFile" ascii wide nocase
+        $write = /\.write\b/ ascii wide nocase
+        $exe = ".exe" ascii wide nocase
+        $run = /\.run\b/ ascii wide nocase
+    condition:
+        filesize <= 2MB and uint16(0) != 0x5a4d and uint32(0) != 0x04034b50
+        and uint32(0) != 0x46445025 and uint32(0) != 0xe011cfd0
+        and $hex and #vb >= 1 and #vb <= 32 and #run >= 1 and #run <= 64
+        and for any i in (1..#vb) : (
+            for any j in (1..#run) : (
+                @run[j] > @vb[i] and not $end in (@vb[i]..@run[j])
+                and $hex in (@vb[i]..@run[j]) and $fs in (@vb[i]..@run[j])
+                and $shell in (@vb[i]..@run[j]) and $file in (@vb[i]..@run[j])
+                and $write in (@vb[i]..@run[j]) and $exe in (@vb[i]..@run[j])
+            )
+        )
+}

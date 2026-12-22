@@ -20,7 +20,9 @@ CASES = json.loads((Path(__file__).parent / "fixtures/multiformat_tokens.json").
 
 def fixture(rid, markers, codec="utf-8"):
     prefix = b""
-    if rid == "Aegis_APK_AdminAccessibilitySMS":
+    if rid == "Aegis_HTML_VBScriptHexDrop":
+        return (" [INERT] ".join(markers) + "</script>").encode(codec)
+    if rid.startswith("Aegis_APK_"):
         body = "\0".join(markers).encode(codec)
         return b"\x03\x00\x08\x00" + (len(body) + 8).to_bytes(4, "little") + body
     if rid == "Aegis_PDF_HiddenDuplicateLink":
@@ -142,10 +144,27 @@ def test_apk_manifest_failure_is_not_a_negative(engine):
         assert engine.scan(invalid)["status"] == "error"
 
 
+def test_vbscript_hex_drop_rejects_separate_blocks_and_short_data(engine):
+    rid = "Aegis_HTML_VBScriptHexDrop"
+    data = fixture(rid, CASES[rid])
+    assert not matches(engine, data.replace(b".Run", b"</script><script>.Run"))
+    assert not matches(engine, data.replace(b"A" * 128, b"A" * 10))
+    assert not matches(engine, data.replace(b".Run", b".Runtime"))
+
+
+def test_protected_telephony_requires_a_complete_permission_group(engine):
+    rid = "Aegis_APK_ProtectedTelephony"
+    common = CASES[rid][:-3]
+    sms = ["android.permission." + name for name in ("READ_SMS", "RECEIVE_SMS", "SYSTEM_ALERT_WINDOW")]
+    assert matches(engine, apk_fixture(fixture(rid, common + sms, "utf-16le"))) == {rid}
+    for markers in (common, common[1:] + sms, common + sms[:2] + CASES[rid][-1:]):
+        assert not matches(engine, apk_fixture(fixture(rid, markers)))
+
+
 def test_explicit_profile_and_no_sigma_changes(engine, monkeypatch):
     monkeypatch.delenv("AEGISAV_RULE_PROFILE", raising=False)
     assert not yara_dirs(YARA)
-    assert len(engine.metadata) == 377
+    assert len(engine.metadata) == 379
     assert {rid for rid in engine.metadata if rid.startswith("Aegis_")} == set(CASES)
     with pytest.raises(ValueError):
         profile("multiformat")

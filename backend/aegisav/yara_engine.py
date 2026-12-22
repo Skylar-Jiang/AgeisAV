@@ -13,7 +13,7 @@ from . import rule_cache
 
 
 YARA_VERSION = version("yara-x")
-APK_RULE = "Aegis_APK_AdminAccessibilitySMS"
+APK_RULES = {"Aegis_APK_AdminAccessibilitySMS", "Aegis_APK_ProtectedTelephony"}
 REQUIRED = {"rule_id", "family", "feature_type", "description", "author", "source", "version", "confidence", "scope"}
 RULE_NAME = re.compile(r"^(?:[A-Za-z][A-Za-z0-9]*)_[A-Za-z][A-Za-z0-9]*_[A-Za-z][A-Za-z0-9_]*$")
 DECLARATION = re.compile(r"^\s*rule\s+([A-Za-z_][A-Za-z0-9_]*)\b", re.MULTILINE)
@@ -42,14 +42,14 @@ class YaraEngine:
     def _matches(self, scanner, data, *, walk_manifest):
         for rule in scanner.scan(data).matching_rules:
             yield rule, None
-        if not walk_manifest or APK_RULE not in self.metadata or not data.startswith(b"PK\x03\x04"):
+        if not walk_manifest or not data.startswith(b"PK\x03\x04") or APK_RULES.isdisjoint(self.metadata):
             return
         from .file_formats import zip_layout_hint
         if zip_layout_hint(data) != "apk":
             return
         manifest = _read_apk_manifest(data)
         for rule in scanner.scan(manifest).matching_rules:
-            if rule.identifier == APK_RULE:
+            if rule.identifier in APK_RULES:
                 yield rule, "AndroidManifest.xml"
 
     def scan(self, data: bytes, *, _scanner=None) -> dict:

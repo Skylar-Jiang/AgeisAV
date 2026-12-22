@@ -6,7 +6,6 @@ from .clamav_engine import ClamAVEngine
 from .hashes import HashDatabase
 from .scanner import StaticScanner
 from .yara_engine import load_yara_engine
-from .ml_engine import MLEngine
 from .native_ssdeep import select_backend
 from .course_profiles import yara_dirs
 
@@ -38,6 +37,8 @@ def build_scanner(*, use_yara_bundle=False, enable_ml=True, worker_overlap=False
     clamav = ClamAVEngine()
     ml_engine = None
     if enable_ml:
+        from .ml_engine import MLEngine
+
         local_ml_python = ROOT / '.venv-ml' / ('Scripts/python.exe' if os.name == 'nt' else 'bin/python')
         ml_engine = MLEngine(os.environ.get('AEGISAV_MODEL_DIR', str(ROOT / 'models/ember2024')),
                              profile=os.environ.get('AEGISAV_ML_PROFILE', 'general'),

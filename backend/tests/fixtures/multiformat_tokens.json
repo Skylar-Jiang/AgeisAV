@@ -205,5 +205,27 @@
     "android.provider.Telephony.SMS_RECEIVED",
     "android.app.device_admin",
     "android.accessibilityservice.AccessibilityService"
+  ],
+  "Aegis_APK_ProtectedTelephony": [
+    "StubApp",
+    "android.permission.RECEIVE_BOOT_COMPLETED",
+    "android.permission.SEND_SMS",
+    "android.permission.READ_CONTACTS",
+    "android.permission.RECORD_AUDIO",
+    "android.permission.READ_LOGS",
+    "android.permission.WRITE_SETTINGS",
+    "android.permission.READ_CALL_LOG",
+    "android.permission.PROCESS_OUTGOING_CALLS",
+    "android.permission.DISABLE_KEYGUARD"
+  ],
+  "Aegis_HTML_VBScriptHexDrop": [
+    "<script language=\"VBScript\">",
+    "4D5AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+    "CreateObject(\"Scripting.FileSystemObject\")",
+    "CreateObject(\"WScript.Shell\")",
+    ".CreateTextFile(",
+    ".Write ",
+    ".exe",
+    ".Run "
   ]
 }

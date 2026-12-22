@@ -9,7 +9,6 @@ from threading import Lock
 
 from .file_formats import binary_layout_hint, html_document_hint, html_review_signals, pdf_prominent_link, require_static_format, script_analysis
 from .hashes import HashDatabase, hash_scan
-from .pe import validate_pe
 
 # Installed package versions cannot change inside a running process.
 FUZZY_VERSION = f"tlsh-python/{version('tlsh-python')} ppdeep/{version('ppdeep')}"
@@ -66,6 +65,8 @@ class StaticScanner:
         file_format = require_static_format(data, include_other=include_other)
         is_pe = file_format == "pe"
         if is_pe:
+            from .pe import validate_pe
+
             try:
                 validate_pe(data)
             except ValueError:

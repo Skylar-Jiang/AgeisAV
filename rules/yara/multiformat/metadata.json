@@ -404,5 +404,33 @@
     "false_positive": "具有远程管理功能的企业设备管理软件",
     "rule_origin": "project",
     "rule_kind": "static_feature"
+  },
+  {
+    "rule_id": "Aegis_APK_ProtectedTelephony",
+    "family": "Aegis",
+    "feature_type": "APK",
+    "scope": "APK",
+    "author": "AegisAV",
+    "source": "project:rules/yara/multiformat/documents.yar",
+    "version": "1.0.0",
+    "description": "壳入口与开机启动、短信发送、敏感数据读取及通话或短信监控能力标记共现",
+    "confidence": "experimental; development samples only",
+    "false_positive": "使用加固服务的旧版通信、备份或设备管理应用",
+    "rule_origin": "project",
+    "rule_kind": "static_feature"
+  },
+  {
+    "rule_id": "Aegis_HTML_VBScriptHexDrop",
+    "family": "Aegis",
+    "feature_type": "HTML",
+    "scope": "HTML",
+    "author": "AegisAV",
+    "source": "project:rules/yara/multiformat/documents.yar",
+    "version": "1.0.0",
+    "description": "同一 VBScript 块内出现十六进制 MZ 数据、文件写入及 Shell 启动标记",
+    "confidence": "experimental; development samples only",
+    "false_positive": "展示完整脚本的安全培训页面",
+    "rule_origin": "project",
+    "rule_kind": "static_feature"
   }
 ]
