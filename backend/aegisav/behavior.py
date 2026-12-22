@@ -357,12 +357,54 @@ def correlate(events):
     return nodes
 
 
+def dropped_script_chains(events, nodes):
+    """Correlate a temporary script launch with a sibling EXE and batch drop."""
+    scripts, drops, chains = {}, {}, {}
+    for e in events:
+        f, pid = e['fields'], e['process_id']
+        if not pid or e['missing_fields'] or not f.get('ProcessGuid'):
+            continue
+        if e['event_id']==11:
+            if not f.get('Image') or f['Image'].casefold()!=(nodes[pid]['image'] or '').casefold():
+                continue
+            path=f['TargetFilename'].casefold()
+            folder, _, filename=path.rpartition('\\')
+            if not folder:
+                continue
+            if path.endswith('.vbs') and '\\temp\\' in path:
+                scripts[pid,path]=e
+            elif filename.endswith(('.exe','.bat','.cmd')):
+                kind='exe' if filename.endswith('.exe') else 'batch'
+                drops.setdefault(pid,{}).setdefault(folder,{})[kind]=e
+        elif e['event_id']==1 and f['Image'].casefold().endswith(('\\wscript.exe','\\cscript.exe')):
+            parent=nodes[pid]['parent_id']
+            if parent not in drops or parent in chains:
+                continue
+            # Only the script argument counts, not an arbitrary path in later arguments.
+            match=re.match(r'^\s*(?:"[^"]+"|\S+)\s+(?:"([^"]+\.vbs)"|([^\s"]+\.vbs))(?=\s|$)',
+                           f['CommandLine'].casefold())
+            script=scripts.get((parent,match[1] or match[2])) if match else None
+            if not script:
+                continue
+            for pair in drops[parent].values():
+                if len(pair)!=2:
+                    continue
+                evidence=sorted([script,*pair.values()],key=lambda row:row['timestamp'])
+                elapsed=datetime.fromisoformat(e['timestamp'])-datetime.fromisoformat(evidence[0]['timestamp'])
+                if elapsed.total_seconds() <= 60:
+                    chains[parent]=dict(kind='temporary_script_drop',process_id=parent,
+                        event_ids=[nodes[parent]['creation_event'],*[row['id'] for row in evidence],e['id']])
+                    break
+    return list(chains.values())
+
+
 def behavior_chains(events, processes):
     """One example per process and signal. Equal timestamps imply no ordering."""
     nodes = {n['id']: n for n in processes}
     starts = {e['id']: e for e in events if e['event_id']==1}
     recent, signals = {}, {}
-    for e in sorted(events, key=lambda row: row['timestamp'] or ''):
+    ordered=sorted(events, key=lambda row: row['timestamp'] or '')
+    for e in ordered:
         pid, kind, fields = e['process_id'], e['event_id'], e['fields']
         if not pid or e['missing_fields'] or kind not in (8, 10, 11, 13):
             continue
@@ -405,7 +447,7 @@ def behavior_chains(events, processes):
                     pair('memory_write_thread', True, (target, image))
                 if mask & 0x10 and image.endswith('\\lsass.exe'):
                     pair('sensitive_read_dump', True, None)
-    return list(signals.values())
+    return list(signals.values()) + dropped_script_chains(ordered, nodes)
 
 
 def analyze(data, rules=None, rule_profile="public"):

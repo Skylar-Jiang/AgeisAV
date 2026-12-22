@@ -24,7 +24,7 @@ def linked_evidence(report, target, found):
     ids={e['id'] for e in report['events'] if e['process_id'] in selected and
          e['fields'].get('SourceProcessGuid' if e['event_id'] in (8,10) else 'ProcessGuid')}
     rules=[r['rule_id'] for r in report['matches'] if ids.intersection(r['event_ids'])
-           and r.get('rule_kind')!='sample_identity']
+           and r.get('rule_kind') not in ('hash','sample_identity')]
     chains=[c['kind'] for c in report.get('chains',[]) if c['process_id'] in selected]
     verdict=target['verdict']
     state='static_only' if verdict in ('malicious','suspicious') else 'identity_only'

@@ -189,3 +189,27 @@ def test_logon_chain_binds_command_and_registry_value():
     assert analyze(json.dumps({'events':[create,write]}).encode())['chains'][0]['kind']=='logon_script'
     write['fields']['Details']='other.bat'
     assert not analyze(json.dumps({'events':[create,write]}).encode())['chains']
+
+
+def test_temporary_script_drop_requires_direct_child_and_same_directory_pair():
+    source=dict(ProcessGuid='A',ProcessId='1',Image=r'C:\fixture.exe')
+    create=event(1,**source,CommandLine='fixture',ParentImage='parent.exe')
+    script=event(11,**source,TargetFilename=r'C:\Temp\Test Demo.vbs')
+    exe=event(11,**source,TargetFilename=r'C:\app\app.exe')
+    batch=event(11,**source,TargetFilename=r'C:\app\setup.bat')
+    child=event(1,ProcessGuid='B',ProcessId='2',ParentProcessGuid='A',ParentImage=source['Image'],
+                Image=r'C:\Windows\wscript.exe',CommandLine=r'wscript.exe "C:\TEMP\test demo.vbs"')
+    child['timestamp']='2026-10-19T00:00:02Z'
+
+    def replay(*rows):
+        return analyze(json.dumps({'events':[create,*rows]}).encode(),rules=[])['chains']
+
+    assert replay(child,script,exe,batch)==[dict(kind='temporary_script_drop',process_id='p0',
+                                                 event_ids=['e0','e2','e3','e4','e1'])]
+    assert not replay(child,script,exe)
+    assert not replay(dict(child,computer='other'),script,exe,batch)
+    assert not replay(dict(child,timestamp='2026-10-19T00:01:02Z'),script,exe,batch)
+    for change in (dict(ParentProcessGuid='X'),dict(CommandLine=r'wscript.exe other.vbs "C:\Temp\Test Demo.vbs"')):
+        assert not replay(dict(child,fields={**child['fields'],**change}),script,exe,batch)
+    batch['fields']['TargetFilename']=r'C:\other\setup.bat'
+    assert not replay(child,script,exe,batch)

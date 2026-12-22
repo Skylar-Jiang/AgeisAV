@@ -133,6 +133,7 @@ def test_fusion_excludes_unrelated_and_identity_rules():
     report=dict(events=[dict(id='e1',event_id=1,process_id='p1',fields={'ProcessGuid':'a'}),
                         dict(id='e2',event_id=1,process_id='p2',fields={'ProcessGuid':'b'})],
                 matches=[dict(rule_id='other',event_ids=['e2']),
+                         dict(rule_id='course',event_ids=['e1'],rule_kind='hash'),
                          dict(rule_id='hash',event_ids=['e1'],rule_kind='sample_identity')])
     assert linked_evidence(report,dict(verdict='suspicious'),['p1'])['state']=='static_only'
     report['matches'].append(dict(rule_id='behavior',event_ids=['e1']))
