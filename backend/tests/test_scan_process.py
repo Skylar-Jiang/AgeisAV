@@ -88,6 +88,10 @@ def test_prefilled_form_requires_one_form_and_keeps_values_private(monkeypatch):
     password = b'<input type=password>'
     data = start + email + password + b'</form>'
     assert html_review_signals(data) == ["prefilled_email_password_post_absolute_url"]
+    for entity in (b"&#64;", b"&#x40;", b"&commat;"):
+        assert html_review_signals(data.replace(b"@", entity)) == ["prefilled_email_password_post_absolute_url"]
+    assert not html_review_signals(b"<template>" + data + b"</template>")
+    assert not html_review_signals(start + email + b"<textarea>" + password + b"</textarea></form>")
     for negative in (data.replace(email, b'<input type=email>'), data.replace(b'POST', b'get'),
                      data.replace(b'https://example.invalid', b''), b'<!--' + data + b'-->',
                      start + email + b'</form>' + start + password + b'</form>',
@@ -105,6 +109,9 @@ def test_encoded_inline_review_ignores_comments_data_and_separate_blocks():
     literal = b"'" + br"\x41" * 16 + b"'"
     content = markers + literal
     assert html_review_signals(b"<script>" + content + b"</script>") == ["encoded_inline_script_eval"]
+    assert html_review_signals(b"<script>" + content.replace(br"\x41", br"\u0041") + b"</script>") == ["encoded_inline_script_eval"]
+    assert not html_review_signals(b"<script>" + content.replace(br"\x41", br"\\x41") + b"</script>")
+    assert not html_review_signals(b"<template><script>" + content + b"</script></template>")
     for negative in (b"<script>/*" + content + b"*/</script>",
                      b"<script>\"" + content + b"\"</script>",
                      b"<script>\"" + br'\"' * 8000 + content + b"</script>",

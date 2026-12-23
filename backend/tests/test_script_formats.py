@@ -45,6 +45,8 @@ def test_script_prefix_can_end_inside_unicode_but_review_needs_complete_text():
     # Inert, non-executable token sequence for the same lexical check used by HTML.
     markers = b"#!/usr/bin/env node\neval( eval( fromCharCode( charCodeAt( "
     data = markers + b"'" + br"\x41" * 16 + b"'"
+    assert script_hint(data.replace(br"\x41", br"\u0041")) == ("javascript", ["encoded_standalone_script_eval"])
+    assert script_hint(data.replace(br"\x41", br"\\x41")) == ("javascript", [])
     assert script_hint(data + b"/* comment */") == ("javascript", [])
     assert script_hint(data.ljust(16385)) == ("javascript", [])
     scanner = StaticScanner(HashDatabase.from_records([]))

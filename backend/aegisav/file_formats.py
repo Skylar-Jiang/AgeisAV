@@ -139,7 +139,9 @@ def _encoded_script(text: str) -> bool:
 
     def mask(match):
         nonlocal escapes
-        escapes += len(re.findall(r"\\x[0-9a-fA-F]{2}", match[0]))
+        # A pair of backslashes represents a literal slash, not a character escape.
+        literal = match[0].replace("\\\\", " ")
+        escapes += len(re.findall(r"\\(?:x[0-9a-fA-F]{2}|u[0-9a-fA-F]{4})", literal))
         return " "
 
     # Consume unterminated strings through EOF to avoid retrying each escaped quote.
@@ -310,16 +312,29 @@ def html_review_signals(data: bytes) -> list[str]:
     if b"\0" in data or data.count(b"<") > 4096:
         return []
     lower = data.lower()
-    check_form = all(token in lower for token in (b"<form", b"password", b"@", b"http"))
-    check_script = all(token in lower for token in (b"<script", b"\\x", b"eval", b"fromcharcode", b"charcodeat"))
+    # HTMLParser resolves character references in attribute values.
+    check_form = (b"@" in lower or b"&" in lower) and all(
+        token in lower for token in (b"<form", b"password", b"http"))
+    check_script = (b"\\x" in lower or b"\\u" in lower) and all(
+        token in lower for token in (b"<script", b"eval", b"fromcharcode", b"charcodeat"))
     if not check_form and not check_script:
         return []
     from html.parser import HTMLParser
 
     class Page(HTMLParser):
         active = found = inline = encoded = False
+        templates = 0
+        text_only = None
 
         def handle_starttag(self, tag, attrs):
+            if self.text_only:
+                return
+            if tag in ("textarea", "title"):
+                self.text_only = tag
+            if tag == "template":
+                self.templates += 1
+            if self.templates:
+                return
             if tag == "script" and check_script:
                 fields = dict(attrs)
                 self.inline = "src" not in fields and (fields.get("type") or "").strip().lower() in (
@@ -345,6 +360,14 @@ def html_review_signals(data: bytes) -> list[str]:
                 self.encoded = _encoded_script(text)
 
         def handle_endtag(self, tag):
+            if self.text_only:
+                if tag == self.text_only:
+                    self.text_only = None
+                return
+            if self.templates:
+                if tag == "template":
+                    self.templates -= 1
+                return
             if tag == "script":
                 self.inline = False
             if tag == "form" and self.active:
