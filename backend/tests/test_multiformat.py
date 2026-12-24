@@ -139,11 +139,11 @@ def test_pdf_duplicate_requires_hidden_rect_and_same_target(engine):
         assert rid not in matches(engine, control)
 
 
-def apk_fixture(manifest, compression=zipfile.ZIP_DEFLATED):
+def apk_fixture(manifest, compression=zipfile.ZIP_DEFLATED, marker="classes.dex"):
     stream = io.BytesIO()
     with zipfile.ZipFile(stream, "w", compression=compression) as archive:
         archive.writestr("AndroidManifest.xml", manifest)
-        archive.writestr("classes.dex", b"inert")
+        archive.writestr(marker, b"inert")
     return stream.getvalue()
 
 
@@ -155,6 +155,19 @@ def test_apk_manifest_scoped_evidence(engine, compression):
     hit, = result["evidence"]
     assert (hit["rule_id"], hit["scope"], hit["member"]) == (rid, "apk_manifest", "AndroidManifest.xml")
     assert not matches(engine, apk_fixture(fixture(rid, CASES[rid][:-1]), compression))
+
+
+def test_resource_apk_without_dex_requires_root_marker(engine):
+    rid = "Aegis_APK_AdminAccessibilitySMS"
+    manifest = fixture(rid, CASES[rid], "utf-16le")
+    data = apk_fixture(manifest, marker="resources.arsc")
+    assert binary_layout_hint(data) == "apk"
+    hit, = engine.scan(data)["evidence"]
+    assert (hit["rule_id"], hit["scope"]) == (rid, "apk_manifest")
+    assert not matches(engine, apk_fixture(b"inert", marker="resources.arsc"))
+    nested = apk_fixture(manifest, marker="assets/resources.arsc")
+    assert binary_layout_hint(nested) == "zip"
+    assert not matches(engine, nested)
 
 
 def test_apk_manifest_failure_is_not_a_negative(engine):

@@ -37,7 +37,9 @@ HTML 表单复核支持字符引用表示的邮箱分隔符，忽略模板、标
 - `Aegis_PDF_HiddenDuplicateLink` 检查首个链接的矩形坐标是否重合、相邻两个目标是否相同，
   并要求特定路径结构和后续多份 PDF 链接。只覆盖明文、特定排版的 PDF，自动生成的目录可能误报。
 - `Aegis_APK_AdminAccessibilitySMS` 检查二进制 Android 清单中的设备管理、无障碍、
-  悬浮窗、安装和短信能力标记。普通多格式扫描仅对识别出的 APK 在内存中读取根清单，
+  悬浮窗、安装和短信能力标记。根目录同时有 `AndroidManifest.xml` 和
+  `classes.dex` 或 `resources.arsc` 之一时进入 APK 清单扫描，覆盖不含 DEX 的资源包。
+  目录结构本身不触发告警。普通多格式扫描仅对识别出的 APK 在内存中读取根清单，
   只接受单个未加密、存储或 Deflate 格式的清单，压缩前最多 1 MiB，压缩后最多 2 MiB。
   重复、超限和 CRC 错误记为 YARA 错误。命中位置相对于清单，证据标注 `apk_manifest`。
   这些字符串不能证明权限已授予或行为已经发生。企业管理软件也可能包含它们。

@@ -96,6 +96,10 @@ def pdf_prominent_link(data: bytes) -> bool:
     return count >= 12 and len(hosts) >= 8 and len(schemes) == 2 and target not in hosts
 
 
+# Central directory signature and the variable field lengths at offset 28.
+_ZIP_ENTRY = struct.Struct("<4s24x3H12x")
+
+
 def zip_layout_hint(data: bytes) -> str | None:
     """Read bounded classic ZIP directory metadata only. Never use as a verdict."""
     if not data.startswith(b"PK\x03\x04"):
@@ -109,16 +113,22 @@ def zip_layout_hint(data: bytes) -> str | None:
         return None
     names = set()
     for _ in range(count):
-        if pos + 46 > end or not data.startswith(b"PK\x01\x02", pos):
+        if pos + _ZIP_ENTRY.size > end:
             return None
-        length, extra, note = struct.unpack_from("<3H", data, pos + 28)
-        pos += 46
+        signature, length, extra, note = _ZIP_ENTRY.unpack_from(data, pos)
+        if signature != b"PK\x01\x02":
+            return None
+        pos += _ZIP_ENTRY.size
         if 0 < length <= 32:
-            names.add(data[pos:pos + length])
+            name = data[pos:pos + length]
+            if name in {b"AndroidManifest.xml", b"classes.dex", b"resources.arsc", b"META-INF/MANIFEST.MF",
+                        b"[Content_Types].xml", b"word/document.xml", b"xl/workbook.xml", b"xl/workbook.bin",
+                        b"ppt/presentation.xml", b"word/vbaProject.bin", b"xl/vbaProject.bin", b"ppt/vbaProject.bin"}:
+                names.add(name)
         pos += length + extra + note
     if pos != end:
         return None
-    if {b"AndroidManifest.xml", b"classes.dex"} <= names:
+    if b"AndroidManifest.xml" in names and (b"classes.dex" in names or b"resources.arsc" in names):
         return "apk"
     if b"[Content_Types].xml" in names:
         for marker, kind in ((b"word/document.xml", "word"), (b"xl/workbook.xml", "excel"),
