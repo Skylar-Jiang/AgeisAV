@@ -55,6 +55,12 @@ CASES = [
     ('service_script', 1, {'Image':r'C:\Windows\sc.exe',
                            'CommandLine':'fixture config [label] binpath [label] powershell -c [label]'},
      {'CommandLine':'fixture config [label] binpath [label] service.exe'}, 'CommandLine'),
+    ('sensitive_access', 10, {'SourceProcessGuid':'{a}', 'SourceImage':r'C:\Users\Test\tool.exe',
+                              'TargetImage':r'C:\Windows\lsass.exe', 'GrantedAccess':'0x1fffff'},
+     {'GrantedAccess':'0x1000'}, 'TargetImage'),
+    ('mavinject_thread', 8, {'SourceProcessGuid':'{a}', 'SourceImage':r'C:\Windows\mavinject.exe',
+                             'TargetImage':r'C:\Windows\notepad.exe'},
+     {'SourceImage':r'C:\test.exe'}, 'TargetImage'),
 ]
 
 
@@ -100,9 +106,9 @@ def test_full_pipeline_routes_xml_and_json(name, identity, fields, negative, mis
     assert match['origin'] == 'project' and match['license'] == 'MIT'
     assert match['rule_status'] == 'experimental' and match['tags'] and match['falsepositives']
     assert match['evaluated_events'] == 1
-    assert report['coverage']['rule_count'] == 21
-    assert report['coverage']['project_rule_count'] == 19
-    assert report['coverage']['rule_event_ids'] == [1, 8, 11, 13, 25]
+    assert report['coverage']['rule_count'] == 23
+    assert report['coverage']['project_rule_count'] == 21
+    assert report['coverage']['rule_event_ids'] == [1, 8, 10, 11, 13, 25]
     root = ET.Element('Events')
     node = ET.SubElement(root, 'Event')
     system = ET.SubElement(node, 'System')
@@ -142,7 +148,7 @@ def test_mixed_provenance_integrity_and_unique_ids(tmp_path):
     import shutil
     from aegisav.behavior import RULE_ROOT
     rules = load_rules()
-    assert len({r['id'] for r in rules}) == len(rules) == 21
+    assert len({r['id'] for r in rules}) == len(rules) == 23
     assert len([r for r in rules if r['origin'] == 'upstream' and r['license'] == 'DRL-1.1']) == 2
     assert all(evaluate_rule(r, {'fields': {}})['status'] != 'unsupported' for r in rules)
     root = tmp_path/'rules'

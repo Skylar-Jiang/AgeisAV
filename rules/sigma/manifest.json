@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "version": "sigma-offline-v4",
+  "version": "sigma-offline-v5",
   "upstream_revision": "b7920ed31356fb7f6a9275b34737d8604c65bac3",
   "license": "DRL-1.1",
   "license_source": "https://raw.githubusercontent.com/SigmaHQ/Detection-Rule-License/bcbdc605172d00390572cd774ba395ec9e975dfc/LICENSE.Detection.Rules.md",
@@ -169,6 +169,22 @@
       "file": "aegisav_service_script.yml",
       "sha256": "da8c2fb2e80dce9cc24a539293660639f3d3bf9d7a6ad84790a3889409848ede",
       "source": "rules/sigma/aegisav_service_script.yml",
+      "origin": "project",
+      "license": "MIT",
+      "validation": "experimental; development replay only"
+    },
+    {
+      "file": "aegisav_sensitive_access.yml",
+      "sha256": "047a1fadfea0b13e14be1cc6459ce40a2264ad2438c0c024b6db1e5968d0476c",
+      "source": "rules/sigma/aegisav_sensitive_access.yml",
+      "origin": "project",
+      "license": "MIT",
+      "validation": "experimental; development replay only"
+    },
+    {
+      "file": "aegisav_mavinject_thread.yml",
+      "sha256": "4ca2aef6b3583fb798015dcf6b795d5fad9d1f0b02c75f214882aa13feb62330",
+      "source": "rules/sigma/aegisav_mavinject_thread.yml",
       "origin": "project",
       "license": "MIT",
       "validation": "experimental; development replay only"

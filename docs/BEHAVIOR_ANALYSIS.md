@@ -4,7 +4,7 @@
 
 ## 源码规则与离线日志导入
 
-当前资产集为 `sigma-offline-v4`，共 **21 条，其中 19 条项目自编 experimental 规则（MIT），两条原样保留的 SigmaHQ test 规则（DRL-1.1）**。下文提及 `sigma-offline-v1`、两规则及旧结果处均为历史记录；既有 0.2.0 / 0.2.1rc1 ZIP 没有更新。
+当前资产集为 `sigma-offline-v5`，共 **23 条，其中 21 条项目自编 experimental 规则（MIT），两条原样保留的 SigmaHQ test 规则（DRL-1.1）**。下文提及 `sigma-offline-v1`、两规则及旧结果处均为历史记录；既有 0.2.0 / 0.2.1rc1 ZIP 没有更新。
 
 | 检测内容 | Sysmon 事件 | 自编文件前缀 `rules/sigma/aegisav_` |
 | --- | --- | --- |
@@ -27,6 +27,13 @@
 | Mavinject 向运行中进程加载 DLL | 1 | `mavinject_dll.yml` |
 | 注册表工具设置用户登录脚本 | 1 | `logon_script.yml` |
 | 服务程序路径改为 PowerShell 命令 | 1 | `service_script.yml` |
+| Mavinject 向可执行进程创建远程线程 | 8 | `mavinject_thread.yml` |
+| 用户目录、临时目录、ProgramData 或 Rundll32 对 LSASS 请求完全访问 | 10 | `sensitive_access.yml` |
+
+v5 与 v4 在同一批 17 份开发日志（3,694 条事件）上比较，规则命中由 7 次增至 11 次，
+覆盖日志从 7 份增至 8 份。合并原有跨事件关联后均覆盖 8 份，4 条关联结果不变。
+课程档回放 22 份日志（996 条事件）仍命中 32 次，覆盖 22 份。授权诊断工具和应用虚拟化
+可能产生类似事件，需结合进程来源复核。以上为日志回放，不能累加到文件检出率中。
 
 v4 与 v3 使用同一关联逻辑回放 17 份按文件内容去重的开发日志（3,694 条事件）。
 有 Sigma 命中的日志由 1 份增至 7 份，有规则或关联链的由 5 份增至 8 份。

@@ -24,6 +24,16 @@ def fixture(rid, markers, codec="utf-8"):
         body = b"\0".join(m.encode() for m in markers)
         return (b"dex\n035\0".ljust(32, b"\0") + (112+len(body)).to_bytes(4, "little")
                 + (112).to_bytes(4, "little")).ljust(112, b"\0") + body
+    if rid == "Aegis_JavaScript_OpaquePhpJump":
+        jump = r'location.replace("https:\/\/example.invalid\/file.php?inerttoken"'
+        for marker in CASES[rid]:
+            if marker not in markers:
+                jump = jump.replace(marker, "")
+        return (" ".join(markers) + " [INERT] " + jump * 2).encode(codec)
+    if rid == "Aegis_JavaScript_XorEvalLoop":
+        return (" ".join(markers * 4) + r"\x41" * 12).encode(codec)
+    if rid == "Aegis_JavaScript_EscapedRedirect":
+        return (" ".join(markers * 3) + r"\x41" * 32 + " https://example.invalid/path.php?").encode(codec)
     if rid == "Aegis_HTML_RepeatedDecoder":
         return " [INERT] ".join(m*n for m,n in zip(CASES[rid], (2,2,6,8,2)) if m in markers).encode(codec)
     if rid == "Aegis_JavaScript_HexRequestTail":
@@ -245,7 +255,7 @@ def test_protected_telephony_requires_a_complete_permission_group(engine):
 def test_explicit_profile_and_no_sigma_changes(engine, monkeypatch):
     monkeypatch.delenv("AEGISAV_RULE_PROFILE", raising=False)
     assert not yara_dirs(YARA)
-    assert len(engine.metadata) == 385
+    assert len(engine.metadata) == 388
     assert {rid for rid in engine.metadata if rid.startswith("Aegis_")} == set(CASES)
     with pytest.raises(ValueError):
         profile("multiformat")
@@ -399,3 +409,14 @@ def test_isolated_worker_opt_in_and_bundle(monkeypatch, tmp_path):
     assert report["engines"]["yara_x"]["evidence"][0]["rule_id"] == rid
     assert report["verdict"] == "suspicious"
     assert report["engines"]["lightgbm"]["status"] == "not_applicable"
+
+
+def test_redirect_rules_across_size_guards(engine):
+    rid = "Aegis_JavaScript_EscapedRedirect"
+    assert matches(engine, b" " * 210000 + fixture(rid, CASES[rid])) == {rid}
+    rid = "Aegis_JavaScript_OpaquePhpJump"
+    jump = br'function [INERT] location.replace("https:\/\/example.invalid\/file.php?inerttoken"'
+    assert not matches(engine, jump)
+    assert matches(engine, b"setTimeout( [INERT] " + jump) == {rid}
+    assert not matches(engine, jump.replace(b"inerttoken", b"key=ordinary") * 2)
+    assert not matches(engine, jump.replace(br"\/", b"/") * 2)

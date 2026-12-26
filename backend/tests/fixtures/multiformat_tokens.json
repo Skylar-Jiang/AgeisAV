@@ -278,5 +278,28 @@
     "addJavascriptInterface",
     "setJavaScriptEnabled",
     "application/vnd.android.package-archive"
+  ],
+  "Aegis_JavaScript_XorEvalLoop": [
+    "eval(",
+    "charCodeAt(",
+    "String.fromCharCode(",
+    "for(",
+    "^",
+    "0x"
+  ],
+  "Aegis_JavaScript_EscapedRedirect": [
+    "location.replace(",
+    "document.cookie",
+    "eval(",
+    "decodeURIComponent(",
+    "<iframe",
+    ".reverse(",
+    "navigator."
+  ],
+  "Aegis_JavaScript_OpaquePhpJump": [
+    "function",
+    "location.replace(",
+    "https:",
+    ".php?"
   ]
 }

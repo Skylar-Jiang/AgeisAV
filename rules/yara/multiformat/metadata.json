@@ -516,5 +516,47 @@
     "false_positive": "集成短信和动态更新功能的运营商客户端",
     "rule_origin": "project",
     "rule_kind": "static_feature"
+  },
+  {
+    "rule_id": "Aegis_JavaScript_XorEvalLoop",
+    "family": "Aegis",
+    "feature_type": "JavaScript",
+    "scope": "JavaScript",
+    "author": "AegisAV",
+    "source": "project:rules/yara/multiformat/scripts.yar",
+    "version": "1.0.0",
+    "description": "短脚本中多次动态求值、异或、十六进制转义与字符码还原并存",
+    "confidence": "experimental; development replay only",
+    "false_positive": "压缩的脚本保护器和编码练习",
+    "rule_origin": "project",
+    "rule_kind": "static_feature"
+  },
+  {
+    "rule_id": "Aegis_JavaScript_EscapedRedirect",
+    "family": "Aegis",
+    "feature_type": "JavaScript",
+    "scope": "JavaScript",
+    "author": "AegisAV",
+    "source": "project:rules/yara/multiformat/scripts.yar",
+    "version": "1.0.0",
+    "description": "含大量转义、动态求值、Cookie 访问、远程 PHP 链接和多次跳转的脚本",
+    "confidence": "experimental; development replay only",
+    "false_positive": "带旧版浏览器兼容层的广告与跟踪脚本",
+    "rule_origin": "project",
+    "rule_kind": "static_feature"
+  },
+  {
+    "rule_id": "Aegis_JavaScript_OpaquePhpJump",
+    "family": "Aegis",
+    "feature_type": "JavaScript",
+    "scope": "JavaScript",
+    "author": "AegisAV",
+    "source": "project:rules/yara/multiformat/scripts.yar",
+    "version": "1.0.0",
+    "description": "短脚本中重复或定时跳转至转义的外部 PHP 地址并携带无键名令牌",
+    "confidence": "experimental; development replay only",
+    "false_positive": "使用短期令牌和脚本跳转的认证服务",
+    "rule_origin": "project",
+    "rule_kind": "static_feature"
   }
 ]

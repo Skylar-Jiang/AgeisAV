@@ -31,12 +31,12 @@ def test_sigma_candidate_evidence_and_controls(event_id, fields, field, negative
     assert all(r['rule_id'] != hit['rule_id'] for r in analyze(data, rule_profile='course')['rules'])
 
 
-@pytest.mark.parametrize('profile,count', [('public',21),('course',36),('report_candidates',51)])
+@pytest.mark.parametrize('profile,count', [('public',23),('course',38),('report_candidates',53)])
 def test_profiles_retain_upstream_project_and_local_provenance(profile,count):
     rules=load_rules(rule_profile=profile)
     assert len(rules)==count==len({r['id'] for r in rules})
-    assert sum(r['origin']=='project' for r in rules)==19
-    assert sum(r['rule_origin']=='public' for r in rules)==21
+    assert sum(r['origin']=='project' for r in rules)==21
+    assert sum(r['rule_origin']=='public' for r in rules)==23
     assert sum(r['rule_origin']=='course' for r in rules)==(15 if profile!='public' else 0)
     assert sum(r['rule_origin']=='report_candidates' for r in rules)==(15 if profile=='report_candidates' else 0)
 
@@ -50,7 +50,7 @@ def test_new_project_signals_survive_all_profiles(profile):
     new_pairs={(r['rule_id'],tuple(r['event_ids'])) for r in report['matches'] if r['rule_origin']=='public'}
     assert old_pairs==new_pairs and len(old_pairs)==3
     assert report['parser_version']=='sysmon-offline-v4' and report['rule_profile']==profile
-    assert report['coverage']['project_rule_count']==19
+    assert report['coverage']['project_rule_count']==21
     assert all('applicable_event_ids' in r and 'evaluated_events' in r for r in report['rules'])
 
 
@@ -69,7 +69,7 @@ def test_report_identity_and_dns_survive_v2_routing():
     assert matched[identity['id']]['rule_kind']=='sample_identity'
     assert matched[identity['id']]['applicable_event_ids']==[7]
     assert matched[dns['id']]['applicable_event_ids']==[22]
-    assert report['coverage']['rule_event_ids']==[1,7,8,11,13,22,25]
+    assert report['coverage']['rule_event_ids']==[1,7,8,10,11,13,22,25]
     assert report['coverage']['completeness_proven'] is False
 
 
@@ -81,7 +81,7 @@ def test_bad_logsource_is_reported_without_crashing(source):
     assert report['status']=='incomplete' and report['rules'][0]['applicable_event_ids']==[]
 
 
-@pytest.mark.parametrize('profile,count', [('public',21),('course',36),('report_candidates',51)])
+@pytest.mark.parametrize('profile,count', [('public',23),('course',38),('report_candidates',53)])
 def test_api_worker_profile_keeps_both_generations_and_persistence(tmp_path,profile,count):
     from fastapi.testclient import TestClient
     from aegisav.api import create_app
@@ -93,6 +93,6 @@ def test_api_worker_profile_keeps_both_generations_and_persistence(tmp_path,prof
         assert response.status_code==201,response.text
         result=response.json()
         assert result['rule_profile']==profile and len(result['rules'])==count
-        assert result['coverage']['project_rule_count']==19
+        assert result['coverage']['project_rule_count']==21
         assert sum(r['origin']=='project' for r in result['matches'])==3
         assert client.get('/v1/behavior/'+result['id']).json()==result
