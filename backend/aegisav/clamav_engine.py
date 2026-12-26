@@ -4,6 +4,18 @@ import time
 from dataclasses import dataclass
 
 
+def _send_frame(connection, chunk):
+    """Send the length and data together without building a contiguous copy."""
+    header = struct.pack("!I", len(chunk))
+    sent = connection.sendmsg([header, chunk])
+    if sent == 0:
+        raise ConnectionResetError("ClamAV stream closed")
+    if sent < 4:
+        connection.sendall(header[sent:])
+    if sent < 4 + len(chunk):
+        connection.sendall(chunk[max(0, sent - 4):])
+
+
 @dataclass
 class ClamAVEngine:
     host: str = "127.0.0.1"
@@ -50,7 +62,11 @@ class ClamAVEngine:
                 connection.settimeout(self.timeout_seconds)
                 connection.sendall(b"zINSTREAM\0")
                 block = 1024 * 1024
-                if 0 < len(data) <= block:
+                if len(data) >= 64 * 1024 and hasattr(connection, "sendmsg"):
+                    source = memoryview(data)
+                    for offset in range(0, len(data), block):
+                        _send_frame(connection, source[offset:offset + block])
+                elif 0 < len(data) <= block:
                     connection.sendall(struct.pack("!I", len(data)) + data)
                 elif data:
                     # Reuse one framed buffer, including for the short tail.
