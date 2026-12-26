@@ -38,6 +38,14 @@ detection:
     Guard_9: present
   select_Guard_10:
     Guard_10: present
+  select_Guard_11:
+    Guard_11: present
+  select_Guard_12:
+    Guard_12: present
+  select_Guard_13:
+    Guard_13: present
+  select_Guard_14:
+    Guard_14: present
   select_Pattern_game0:
     Pattern_game0: present
   select_Pattern_game1:
@@ -45,9 +53,9 @@ detection:
   select_Pattern_game2:
     Pattern_game2: present
   condition: scope and (select_Guard_0 and select_Guard_1 and select_Guard_2 and select_Guard_3 and select_Guard_4
-    and select_Guard_5 and select_Guard_6 and (select_Guard_7 or select_Guard_8 or select_Guard_9 or select_Guard_10)
-    and ((select_Pattern_game0 and select_Pattern_game1) or (select_Pattern_game0 and select_Pattern_game2) or (select_Pattern_game1
-    and select_Pattern_game2)))
+    and select_Guard_5 and select_Guard_6 and (select_Guard_7 or select_Guard_8 or select_Guard_9 or select_Guard_10
+    or select_Guard_11 or select_Guard_12 or select_Guard_13 or select_Guard_14) and ((select_Pattern_game0 and
+    select_Pattern_game1) or (select_Pattern_game0 and select_Pattern_game2) or (select_Pattern_game1 and select_Pattern_game2)))
 x_aegisav:
   feature_set: Archive_Feature_PdfGameRewardLinks
   rule_kind: heuristic

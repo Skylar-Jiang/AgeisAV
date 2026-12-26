@@ -48,10 +48,12 @@ detection:
     Pattern_mirror4: present
   s16:
     Pattern_mirror5: present
-  condition: s0 and (s1 and s2 and s3 and s4 and s5 and s6 and s7 and s8 and (s9 or s10) and ((s11 and s12) or (s11
-    and s13) or (s11 and s14) or (s11 and s15) or (s11 and s16) or (s12 and s13) or (s12 and s14) or (s12 and s15)
-    or (s12 and s16) or (s13 and s14) or (s13 and s15) or (s13 and s16) or (s14 and s15) or (s14 and s16) or (s15
-    and s16)))
+  s17:
+    Guard_7: present
+  condition: s0 and (s1 and s2 and s3 and s4 and s5 and s6 and s7 and s8 and (s9 or s10) and (((s11 and s12) or
+    (s11 and s13) or (s11 and s14) or (s11 and s15) or (s11 and s16) or (s12 and s13) or (s12 and s14) or (s12 and
+    s15) or (s12 and s16) or (s13 and s14) or (s13 and s15) or (s13 and s16) or (s14 and s15) or (s14 and s16) or
+    (s15 and s16)) or (s10 and s12 and s17)))
 x_aegisav:
   feature_set: Archive_Feature_PdfAwardMirrorLinks
   rule_kind: heuristic

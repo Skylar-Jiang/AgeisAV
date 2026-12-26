@@ -11187,6 +11187,14 @@
           "nocase": false,
           "fullword": false
         },
+        "storage": {
+          "kind": "text",
+          "value": "/URI (https://s3.amazonaws.com/",
+          "ascii": true,
+          "wide": false,
+          "nocase": false,
+          "fullword": false
+        },
         "mirror0": {
           "kind": "text",
           "value": ".pbworks.com/",
@@ -11299,6 +11307,13 @@
             "uri",
             10
           ]
+        },
+        "Guard_7": {
+          "op": "count_ge",
+          "args": [
+            "storage",
+            3
+          ]
         }
       },
       "detection": {
@@ -11353,7 +11368,10 @@
         "s16": {
           "Pattern_mirror5": "present"
         },
-        "condition": "s0 and (s1 and s2 and s3 and s4 and s5 and s6 and s7 and s8 and (s9 or s10) and ((s11 and s12) or (s11 and s13) or (s11 and s14) or (s11 and s15) or (s11 and s16) or (s12 and s13) or (s12 and s14) or (s12 and s15) or (s12 and s16) or (s13 and s14) or (s13 and s15) or (s13 and s16) or (s14 and s15) or (s14 and s16) or (s15 and s16)))"
+        "s17": {
+          "Guard_7": "present"
+        },
+        "condition": "s0 and (s1 and s2 and s3 and s4 and s5 and s6 and s7 and s8 and (s9 or s10) and (((s11 and s12) or (s11 and s13) or (s11 and s14) or (s11 and s15) or (s11 and s16) or (s12 and s13) or (s12 and s14) or (s12 and s15) or (s12 and s16) or (s13 and s14) or (s13 and s15) or (s13 and s16) or (s14 and s15) or (s14 and s16) or (s15 and s16)) or (s10 and s12 and s17)))"
       },
       "rule_kind": "heuristic"
     },
@@ -11412,6 +11430,38 @@
         "app3": {
           "kind": "text",
           "value": "/URI (https://netcdn.online/app/",
+          "ascii": true,
+          "wide": false,
+          "nocase": false,
+          "fullword": false
+        },
+        "app4": {
+          "kind": "text",
+          "value": "/URI (http://netcdn.tw/app/",
+          "ascii": true,
+          "wide": false,
+          "nocase": false,
+          "fullword": false
+        },
+        "app5": {
+          "kind": "text",
+          "value": "/URI (http://netcdn.xyz/app/",
+          "ascii": true,
+          "wide": false,
+          "nocase": false,
+          "fullword": false
+        },
+        "app6": {
+          "kind": "text",
+          "value": "/URI (http://netcdn.co/app/",
+          "ascii": true,
+          "wide": false,
+          "nocase": false,
+          "fullword": false
+        },
+        "app7": {
+          "kind": "text",
+          "value": "/URI (http://netcdn.online/app/",
           "ascii": true,
           "wide": false,
           "nocase": false,
@@ -11533,6 +11583,34 @@
             "app3",
             2
           ]
+        },
+        "Guard_11": {
+          "op": "count_ge",
+          "args": [
+            "app4",
+            2
+          ]
+        },
+        "Guard_12": {
+          "op": "count_ge",
+          "args": [
+            "app5",
+            2
+          ]
+        },
+        "Guard_13": {
+          "op": "count_ge",
+          "args": [
+            "app6",
+            2
+          ]
+        },
+        "Guard_14": {
+          "op": "count_ge",
+          "args": [
+            "app7",
+            2
+          ]
         }
       },
       "detection": {
@@ -11572,6 +11650,18 @@
         "select_Guard_10": {
           "Guard_10": "present"
         },
+        "select_Guard_11": {
+          "Guard_11": "present"
+        },
+        "select_Guard_12": {
+          "Guard_12": "present"
+        },
+        "select_Guard_13": {
+          "Guard_13": "present"
+        },
+        "select_Guard_14": {
+          "Guard_14": "present"
+        },
         "select_Pattern_game0": {
           "Pattern_game0": "present"
         },
@@ -11581,7 +11671,7 @@
         "select_Pattern_game2": {
           "Pattern_game2": "present"
         },
-        "condition": "scope and (select_Guard_0 and select_Guard_1 and select_Guard_2 and select_Guard_3 and select_Guard_4 and select_Guard_5 and select_Guard_6 and (select_Guard_7 or select_Guard_8 or select_Guard_9 or select_Guard_10) and ((select_Pattern_game0 and select_Pattern_game1) or (select_Pattern_game0 and select_Pattern_game2) or (select_Pattern_game1 and select_Pattern_game2)))"
+        "condition": "scope and (select_Guard_0 and select_Guard_1 and select_Guard_2 and select_Guard_3 and select_Guard_4 and select_Guard_5 and select_Guard_6 and (select_Guard_7 or select_Guard_8 or select_Guard_9 or select_Guard_10 or select_Guard_11 or select_Guard_12 or select_Guard_13 or select_Guard_14) and ((select_Pattern_game0 and select_Pattern_game1) or (select_Pattern_game0 and select_Pattern_game2) or (select_Pattern_game1 and select_Pattern_game2)))"
       },
       "rule_kind": "heuristic"
     },
@@ -12402,7 +12492,7 @@
     "rules/yara/archive2025_candidates/zzzzzzzz_reviewed_features_r12.yar": "153c6b82f07f491518ad5a31c4371d67240654739ba894ce015efa433ccbe3f7",
     "rules/yara/archive2025_candidates/zzzzzzzzz_public_features_r12.yar": "011f5c133baf11ffad065fb9cc4444ac9ad883e88009c70aa6259a0eb928bdb2",
     "rules/yara/archive2025_candidates/zzzzzzzzzz_pdf_variants_r13.yar": "5b05fb6f41d26daf6aa8eebd78439fc7e9f85e705490b9546c444cfbec0ba0cd",
-    "rules/yara/archive2025_candidates/zzzzzzzzzzz_missed_r14.yar": "75f5c8d7bc3c7a0c1515832eea89969df87a7cff687097d158ace21dafdf8506",
+    "rules/yara/archive2025_candidates/zzzzzzzzzzz_missed_r14.yar": "3b1acd333b60a76b785349d47a879c7a9ada81e77ae6739c00a9d22e24f81616",
     "rules/yara/batch_candidates/client_features.yar": "5d1638a0a86fe4e94cfc3ede91c0f791dc71369ae2524a37774b374873807056",
     "rules/yara/batch_candidates/launcher_features.yar": "7edf4f6e05bef83a0920d75f7d10d3b09ce82ae9144187e071bad25a05336718",
     "rules/yara/batch_candidates/poker_dns_features.yar": "e8cdf2105a6c2ec1a253cabe429965c55353c8824243c736ee16515eb1f902a3",

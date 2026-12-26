@@ -50,8 +50,19 @@ def test_mirrors_require_route_diversity_and_structure(assets, route, expected):
         check(assets, raw.replace(key, b"absent"))
 
 
-def test_game_link_cluster_requires_two_ids_and_repetition(assets):
-    app = b"https://netcdn.xyz/app/479516143/inert"
+def test_wix_storage_requires_repetition_and_secondary_mirror(assets):
+    route = b"https://inert.ru/wix?keyword=example"
+    mirror = b"https://a.weebly.com/uploads/inert.pdf"
+    storage = [b"https://s3.amazonaws.com/inert/" + bytes([i]) for i in range(65, 68)]
+    check(assets, pdf([route, mirror] + storage), "PdfAwardMirrorLinks")
+    check(assets, pdf([route, mirror] + storage[:2]))
+    check(assets, pdf([route] + storage))
+    check(assets, pdf([mirror] + storage))
+
+
+@pytest.mark.parametrize("scheme", [b"http", b"https"])
+def test_game_link_cluster_requires_two_ids_and_repetition(assets, scheme):
+    app = scheme + b"://netcdn.xyz/app/479516143/inert"
     targets = [app, app, b"https://example.invalid/_GM431946152.pdf",
                b"https://example.invalid/_GM479516143.pdf"]
     check(assets, pdf(targets), "PdfGameRewardLinks")
