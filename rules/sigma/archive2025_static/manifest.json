@@ -896,6 +896,83 @@
       "validation": "original_static_validation_pending"
     },
     {
+      "file": "archive_feature_voidwininitdownload.yml",
+      "sha256": "039be6504754ef753cf8ab41e91288dc128314237af2730be99af86dddc861a5",
+      "source": "archive:Malware2025_1/index4264/r15-static-review; archive:Malware2025_1/index8188/r15-static-review",
+      "kind": "static_candidate",
+      "feature_set": "Archive_Feature_VoidWininitDownload",
+      "samples": [
+        "archive:Malware2025_1/index4264/r15-static-review"
+      ],
+      "validation": "original_static_validation_pending"
+    },
+    {
+      "file": "archive_feature_reflectivekeylogloader.yml",
+      "sha256": "6a0fef2617cb900bb6284a911d175e75f002dfb6617de285bf0d0ac462761ea7",
+      "source": "archive:Malware2025_1/index5624/r15-static-review",
+      "kind": "static_candidate",
+      "feature_set": "Archive_Feature_ReflectiveKeyLogLoader",
+      "samples": [
+        "archive:Malware2025_1/index5624/r15-static-review"
+      ],
+      "validation": "original_static_validation_pending"
+    },
+    {
+      "file": "archive_feature_wifigrabmailtemplate.yml",
+      "sha256": "cd1bb6a144860fbeb833ce4d54ed8407eb4f5d9a43f600aad0c978e2151e9495",
+      "source": "archive:Malware2025_1/index5412/r15-static-review",
+      "kind": "static_candidate",
+      "feature_set": "Archive_Feature_WifiGrabMailTemplate",
+      "samples": [
+        "archive:Malware2025_1/index5412/r15-static-review"
+      ],
+      "validation": "original_static_validation_pending"
+    },
+    {
+      "file": "archive_feature_discordmessagewebhooktemplate.yml",
+      "sha256": "29afbabec35334aac7b68b4f2bd0f4f523463734b67454bcf82629fdc746264b",
+      "source": "archive:Malware2025_1/index5543/r15-static-review; archive:Malware2025_1/index7233/r15-static-review",
+      "kind": "static_candidate",
+      "feature_set": "Archive_Feature_DiscordMessageWebhookTemplate",
+      "samples": [
+        "archive:Malware2025_1/index5543/r15-static-review"
+      ],
+      "validation": "original_static_validation_pending"
+    },
+    {
+      "file": "archive_feature_encodedmailboxtimer.yml",
+      "sha256": "0acbc3a29f16c1f1e4c56a5c3bfe96d8464e03e0af77024ad88baf43e723c257",
+      "source": "archive:Malware2025_1/index35/r15-static-review",
+      "kind": "static_candidate",
+      "feature_set": "Archive_Feature_EncodedMailboxTimer",
+      "samples": [
+        "archive:Malware2025_1/index35/r15-static-review"
+      ],
+      "validation": "original_static_validation_pending"
+    },
+    {
+      "file": "archive_feature_shippingdocumentlogin.yml",
+      "sha256": "9ddeacff43a93d1406433aa30a26eb97d3de26344f0a78cbd64459c3dedf4e8e",
+      "source": "archive:Malware2025_1/index51/r15-static-review",
+      "kind": "static_candidate",
+      "feature_set": "Archive_Feature_ShippingDocumentLogin",
+      "samples": [
+        "archive:Malware2025_1/index51/r15-static-review"
+      ],
+      "validation": "original_static_validation_pending"
+    },
+    {
+      "file": "archive_feature_pdfgamegeneratorcluster.yml",
+      "sha256": "17a9b580374b9bc23910f088c98405f7fb9752a3eebf3c8291d8dc1f88758b1a",
+      "source": "archive:Malware2025_1/index100/r15-static-review; archive:Malware2025_1/index183/r15-static-review; archive:Malware2025_1/index4523/r15-static-review",
+      "kind": "static_candidate",
+      "feature_set": "Archive_Feature_PdfGameGeneratorCluster",
+      "samples": [
+        "archive:Malware2025_1/index100/r15-static-review"
+      ],
+      "validation": "original_static_validation_pending"
+    },
+    {
       "file": "feedback_feature_pingpongclient.yml",
       "sha256": "5e364535ac431f76f21998afc8de175e80ac7c9e2542699d5798682237dfc139",
       "source": "feedback:Malware2023/round-001/development PE index 10",
@@ -940,5 +1017,5 @@
       "validation": "original_static_validation_pending"
     }
   ],
-  "features_sha256": "4a02bf8b02cbcd74a386ef854f7445e0994cb8ad277154fd6e14c08f21349d41"
+  "features_sha256": "9cf66b56ab622d900ec3dc51a2ee77a1ed8538b8b97b6c028d1f1fc1748a2285"
 }

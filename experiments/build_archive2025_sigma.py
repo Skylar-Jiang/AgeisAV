@@ -8,6 +8,16 @@ import uuid
 from experiments.build_static_sigma import recipe
 from experiments.build_archive2025_r13 import NAMES as R13_NAMES
 
+R15_NAMES = {
+    'Archive_Feature_VoidWininitDownload',
+    'Archive_Feature_ReflectiveKeyLogLoader',
+    'Archive_Feature_WifiGrabMailTemplate',
+    'Archive_Feature_DiscordMessageWebhookTemplate',
+    'Archive_Feature_EncodedMailboxTimer',
+    'Archive_Feature_ShippingDocumentLogin',
+    'Archive_Feature_PdfGameGeneratorCluster',
+}
+
 R14_NAMES = {
     'Archive_Feature_PdfPbwMirrorLinks',
     'Archive_Feature_PdfNumericMirrorLinks',
@@ -142,7 +152,7 @@ def build():
                             'Archive_Feature_PdfUplcvFeedproxyLure',
                             'Archive_Feature_ManagedRemoteDeleteProtocol',
                             'Archive_Feature_ManagedRunTaskConfigArtifacts',
-                            'Archive_Feature_LinuxVersionProtocolArtifacts'} | R12_NAMES | R13_NAMES | R14_NAMES == {item['feature_set'] for item in recipes}
+                            'Archive_Feature_LinuxVersionProtocolArtifacts'} | R12_NAMES | R13_NAMES | R14_NAMES | R15_NAMES == {item['feature_set'] for item in recipes}
     catalog = {'schema': 1, 'extractor': 'bounded-literal-named-import-header-v1', 'recipes': recipes,
                'source_assets': {name: hashlib.sha256((ROOT / name).read_bytes()).hexdigest()
                                  for name in sorted({item['source'] for item in recipes})}}

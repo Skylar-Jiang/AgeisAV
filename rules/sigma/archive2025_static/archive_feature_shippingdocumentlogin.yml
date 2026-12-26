@@ -1,0 +1,45 @@
+status: experimental
+author: AegisAV course integration
+references:
+- archive:Malware2025_1/index51/r15-static-review
+level: medium
+falsepositives:
+- Authorized research or legitimate software with the same feature/API combination; corroboration required
+title: AegisAV 2025 Static - Archive_Feature_ShippingDocumentLogin
+id: 8e7bf7e7-20db-5517-81aa-364176c031ec
+description: Non-hash literal and structural predicates, with independently parsed PE imports where required. No
+  YARA matching is invoked and no runtime calls are inferred.
+logsource:
+  product: aegisav
+  category: static_file
+detection:
+  scope:
+    FeatureSet: Archive_Feature_ShippingDocumentLogin
+  select_Guard_0:
+    Guard_0: present
+  select_Guard_1:
+    Guard_1: present
+  select_Pattern_icon:
+    Pattern_icon: present
+  select_Pattern_brand:
+    Pattern_brand: present
+  select_Pattern_lure:
+    Pattern_lure: present
+  select_Pattern_email:
+    Pattern_email: present
+  select_Pattern_field:
+    Pattern_field: present
+  select_Pattern_dialog:
+    Pattern_dialog: present
+  condition: scope and (select_Guard_0 and select_Guard_1 and (select_Pattern_icon and select_Pattern_brand and
+    select_Pattern_lure and select_Pattern_email and select_Pattern_field and select_Pattern_dialog))
+x_aegisav:
+  feature_set: Archive_Feature_ShippingDocumentLogin
+  rule_kind: heuristic
+  samples:
+  - archive:Malware2025_1/index51/r15-static-review
+  runtime_behavior_claim: false
+  automatic_malware_verdict_allowed: false
+  reference_label: unknown
+  validation: original_static_validation_pending
+  rule_origin: project_authored_reviewed_candidate

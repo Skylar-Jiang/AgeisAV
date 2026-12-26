@@ -1,0 +1,47 @@
+status: experimental
+author: AegisAV course integration
+references:
+- archive:Malware2025_1/index5543/r15-static-review; archive:Malware2025_1/index7233/r15-static-review
+level: medium
+falsepositives:
+- Authorized research or legitimate software with the same feature/API combination; corroboration required
+title: AegisAV 2025 Static - Archive_Feature_DiscordMessageWebhookTemplate
+id: 2992051c-dffe-5cb2-94ae-5c91b87353fe
+description: Non-hash literal and structural predicates, with independently parsed PE imports where required. No
+  YARA matching is invoked and no runtime calls are inferred.
+logsource:
+  product: aegisav
+  category: static_file
+detection:
+  scope:
+    FeatureSet: Archive_Feature_DiscordMessageWebhookTemplate
+  select_Guard_0:
+    Guard_0: present
+  select_Guard_1:
+    Guard_1: present
+  select_Pattern_friends:
+    Pattern_friends: present
+  select_Pattern_channels:
+    Pattern_channels: present
+  select_Pattern_message:
+    Pattern_message: present
+  select_Pattern_hook:
+    Pattern_hook: present
+  select_Pattern_api:
+    Pattern_api: present
+  select_Pattern_uuid:
+    Pattern_uuid: present
+  select_Pattern_request:
+    Pattern_request: present
+  condition: scope and (select_Guard_0 and select_Guard_1 and (select_Pattern_friends and select_Pattern_channels
+    and select_Pattern_message and select_Pattern_hook and select_Pattern_api and select_Pattern_uuid and select_Pattern_request))
+x_aegisav:
+  feature_set: Archive_Feature_DiscordMessageWebhookTemplate
+  rule_kind: heuristic
+  samples:
+  - archive:Malware2025_1/index5543/r15-static-review
+  runtime_behavior_claim: false
+  automatic_malware_verdict_allowed: false
+  reference_label: unknown
+  validation: original_static_validation_pending
+  rule_origin: project_authored_reviewed_candidate

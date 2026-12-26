@@ -1,0 +1,43 @@
+status: experimental
+author: AegisAV course integration
+references:
+- archive:Malware2025_1/index35/r15-static-review
+level: medium
+falsepositives:
+- Authorized research or legitimate software with the same feature/API combination; corroboration required
+title: AegisAV 2025 Static - Archive_Feature_EncodedMailboxTimer
+id: 356c4140-01bd-5ed6-a186-e03e4a9d6023
+description: Non-hash literal and structural predicates, with independently parsed PE imports where required. No
+  YARA matching is invoked and no runtime calls are inferred.
+logsource:
+  product: aegisav
+  category: static_file
+detection:
+  scope:
+    FeatureSet: Archive_Feature_EncodedMailboxTimer
+  select_Guard_0:
+    Guard_0: present
+  select_Guard_1:
+    Guard_1: present
+  select_Pattern_title:
+    Pattern_title: present
+  select_Pattern_timer:
+    Pattern_timer: present
+  select_Pattern_field:
+    Pattern_field: present
+  select_Pattern_decode:
+    Pattern_decode: present
+  select_Guard_2:
+    Guard_2: present
+  condition: scope and (select_Guard_0 and select_Guard_1 and (select_Pattern_title and select_Pattern_timer and
+    select_Pattern_field and select_Pattern_decode) and select_Guard_2)
+x_aegisav:
+  feature_set: Archive_Feature_EncodedMailboxTimer
+  rule_kind: heuristic
+  samples:
+  - archive:Malware2025_1/index35/r15-static-review
+  runtime_behavior_claim: false
+  automatic_malware_verdict_allowed: false
+  reference_label: unknown
+  validation: original_static_validation_pending
+  rule_origin: project_authored_reviewed_candidate

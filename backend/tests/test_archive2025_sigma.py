@@ -95,6 +95,6 @@ def test_cli_explicit_profile_counts(capsys):
     from aegisav.course_sigma_cli import main
     assert main(['--profile','archive2025_candidates','validate'])==0
     result=json.loads(capsys.readouterr().out)
-    assert result['static_sigma_rules']==176 and result['runtime_sigma_rules']==93
+    assert result['static_sigma_rules']==183 and result['runtime_sigma_rules']==93
     assert result['web_sigma_rules']==21
     assert result['sysmon_sigma_rules']==81 and result['real_sample_validation']=='not_performed'

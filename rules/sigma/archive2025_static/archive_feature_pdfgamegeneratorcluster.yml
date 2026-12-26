@@ -1,0 +1,62 @@
+status: experimental
+author: AegisAV course integration
+references:
+- archive:Malware2025_1/index100/r15-static-review; archive:Malware2025_1/index183/r15-static-review; archive:Malware2025_1/index4523/r15-static-review
+level: medium
+falsepositives:
+- Authorized research or legitimate software with the same feature/API combination; corroboration required
+title: AegisAV 2025 Static - Archive_Feature_PdfGameGeneratorCluster
+id: f1c5f69f-a651-52dd-940f-77a4c0723747
+description: Non-hash literal and structural predicates, with independently parsed PE imports where required. No
+  YARA matching is invoked and no runtime calls are inferred.
+logsource:
+  product: aegisav
+  category: static_file
+detection:
+  scope:
+    FeatureSet: Archive_Feature_PdfGameGeneratorCluster
+  select_Guard_0:
+    Guard_0: present
+  select_Guard_1:
+    Guard_1: present
+  select_Guard_2:
+    Guard_2: present
+  select_Guard_3:
+    Guard_3: present
+  select_Pattern_target:
+    Pattern_target: present
+  select_Pattern_link:
+    Pattern_link: present
+  select_Pattern_action:
+    Pattern_action: present
+  select_Pattern_doc:
+    Pattern_doc: present
+  select_Pattern_term:
+    Pattern_term: present
+  select_Pattern_suffix:
+    Pattern_suffix: present
+  select_Guard_4:
+    Guard_4: present
+  select_Guard_5:
+    Guard_5: present
+  select_Guard_6:
+    Guard_6: present
+  select_Guard_7:
+    Guard_7: present
+  select_Guard_8:
+    Guard_8: present
+  select_Guard_9:
+    Guard_9: present
+  condition: scope and (select_Guard_0 and select_Guard_1 and select_Guard_2 and select_Guard_3 and (select_Pattern_target
+    and select_Pattern_link and select_Pattern_action and select_Pattern_doc and select_Pattern_term and select_Pattern_suffix)
+    and select_Guard_4 and select_Guard_5 and select_Guard_6 and select_Guard_7 and select_Guard_8 and select_Guard_9)
+x_aegisav:
+  feature_set: Archive_Feature_PdfGameGeneratorCluster
+  rule_kind: heuristic
+  samples:
+  - archive:Malware2025_1/index100/r15-static-review
+  runtime_behavior_claim: false
+  automatic_malware_verdict_allowed: false
+  reference_label: unknown
+  validation: original_static_validation_pending
+  rule_origin: project_authored_reviewed_candidate
