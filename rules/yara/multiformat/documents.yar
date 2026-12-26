@@ -220,11 +220,13 @@ rule Aegis_PDF_HiddenDuplicateLink : multiformat pdf
         author = "AegisAV"
         description = "零面积链接与后续外部入口重复，随后出现多份 PDF 链接"
         false_positive = "重复索引链接的自动生成文档"
-        version = "1.0.0"
+        version = "1.0.1"
     strings:
         $zero = /\/Rect \[[0-9.]{1,12}  [0-9.]{1,12}  [0-9.]{1,12}  [0-9.]{1,12} \]/
         $entry = /\/URI\s{0,8}\(https?:\/\/[a-zA-Z0-9.-]{3,80}\/[a-zA-Z]{2,10}\/[0-9]{5,12}\/[a-zA-Z0-9-]{16,128}\)/
-        $link = "/Subtype /Link"
+        // Keep this fixed expression distinct from the archive rules' literal.
+        // YARA-X 1.20 otherwise applies this rule's 1 MiB limit to their link counts.
+        $link = /\/Subtype \/Link/
         $pdf = /\/URI\s{0,8}\(https?:\/\/[^()\s]{3,256}\.pdf\)/ nocase
     condition:
         filesize <= 1MB and uint32(0) == 0x46445025 and uint8(4) == 0x2d

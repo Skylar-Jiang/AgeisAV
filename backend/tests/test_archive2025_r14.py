@@ -4,6 +4,7 @@ from pathlib import Path
 import pytest
 
 from aegisav import static_sigma
+from aegisav.course_profiles import yara_dirs
 from aegisav.yara_engine import load_yara_engine
 from experiments.build_archive2025_sigma import R14_NAMES
 
@@ -81,3 +82,16 @@ def test_account_artifacts_require_full_context(assets):
     check(assets, raw, "DiscordAccountWebhookScript")
     for marker in markers:
         check(assets, raw.replace(marker, b""))
+
+
+def test_combined_profile_preserves_independent_pdf_size_bounds(assets):
+    base = Path(__file__).resolve().parents[2] / "rules/yara"
+    engine = load_yara_engine(base, base / "metadata.json",
+                              extra_dirs=yara_dirs(base, "archive2025_candidates"))
+    for path, expected in [(b"pbw?utm_term=", "PdfPbwMirrorLinks"),
+                           (b"award?keyword=", "PdfAwardMirrorLinks")]:
+        urls = [b"https://inert.ru/" + path, b"https://a.weebly.com/uploads/",
+                b"https://uploads.strikinglycdn.com/files/"]
+        for size in (2**20, 2**20 + 1):
+            check((engine, assets[1]), pdf(urls, 27).ljust(size), expected)
+            check((engine, assets[1]), pdf(urls, 9).ljust(size))

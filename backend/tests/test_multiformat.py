@@ -151,6 +151,8 @@ def test_redirect_requires_dense_script_markers(engine):
 def test_pdf_duplicate_requires_hidden_rect_and_same_target(engine):
     rid = "Aegis_PDF_HiddenDuplicateLink"
     data = fixture(rid, CASES[rid])
+    assert rid in matches(engine, data.ljust(2**20))
+    assert rid not in matches(engine, data.ljust(2**20 + 1))
     for control in (
         data.replace(b"10  20  10  20", b"10  20  15  20"),
         data.replace(b"example.invalid", b"another.invalid", 1),

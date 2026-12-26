@@ -384,7 +384,7 @@
     "scope": "PDF",
     "author": "AegisAV",
     "source": "project:rules/yara/multiformat/documents.yar",
-    "version": "1.0.0",
+    "version": "1.0.1",
     "description": "零面积链接与后续外部入口重复，随后出现多份 PDF 链接",
     "confidence": "experimental; development samples only",
     "false_positive": "重复索引链接的自动生成文档",
