@@ -9,6 +9,37 @@ import zipfile
 import pytest
 
 from vm.zip64_pilot import archive_unchanged, inspect_archive, read_sample_batches, read_sample_selection, scan_sample
+from vm.plan_archive import partition, plan
+
+
+def test_plan_covers_all_indices_once_without_opening_members(tmp_path, monkeypatch):
+    source = tmp_path/'inert.zip'
+    with zipfile.ZipFile(source, 'w') as archive:
+        for i in range(129):
+            archive.writestr(str(i), b'inert')
+        archive.writestr('empty', b'')
+    monkeypatch.setattr(zipfile.ZipFile, 'open', lambda *a, **kw: pytest.fail('member read'))
+    output = tmp_path/'plan'
+    assert plan(source, output) == dict(entries=130, planned=129, selections=2, exclusions={'empty_member':1})
+    seen = []
+    for path in sorted(output.glob('selection-*.json')):
+        digest, indices, sizes = read_sample_batches([path], range(130))
+        assert digest == hashlib.sha256(source.read_bytes()).hexdigest()
+        assert sum(sizes) == len(indices)
+        seen.extend(indices)
+    assert seen == list(range(129))
+    assert json.loads((output/'plan.json').read_bytes())['excluded'] == {'129':'empty_member'}
+    with pytest.raises(FileExistsError):
+        plan(source, output)
+
+
+def test_plan_respects_byte_budget_and_keeps_exclusion_reasons():
+    entries = [zipfile.ZipInfo(str(i)) for i in range(19)]
+    for entry in entries:
+        entry.file_size = 16 * 1024**2
+    entries[17].file_size += 1
+    entries[18].compress_type = zipfile.ZIP_LZMA
+    assert partition(entries) == ([list(range(16)), [16]], {17:'size_limit', 18:'unsupported_member'})
 
 
 def test_adaptive_ml_uses_recent_pe_alerts_only():

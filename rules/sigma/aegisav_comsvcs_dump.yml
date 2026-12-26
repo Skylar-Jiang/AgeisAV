@@ -1,0 +1,22 @@
+title: AegisAV - Rundll32 COM Services Memory Dump
+id: 74cb8b30-d6a0-4a2c-a201-000000000016
+status: experimental
+description: Review the process creation record and confirm the administrative context.
+author: AegisAV contributors
+date: 2026-12-26
+tags:
+    - attack.t1003.001
+logsource:
+    category: process_creation
+    product: windows
+detection:
+    selection:
+        Image|endswith: '\rundll32.exe'
+        CommandLine|contains|all:
+            - 'comsvcs.dll'
+            - 'minidump'
+            - ' full'
+    condition: selection
+falsepositives:
+    - Authorized diagnostic memory collection
+level: medium

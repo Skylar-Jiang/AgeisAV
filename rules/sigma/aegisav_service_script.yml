@@ -1,0 +1,23 @@
+title: AegisAV - Service Binary Changed To PowerShell Command
+id: 74cb8b30-d6a0-4a2c-a201-000000000019
+status: experimental
+description: Review the process creation record and confirm the administrative context.
+author: AegisAV contributors
+date: 2026-12-26
+tags:
+    - attack.t1543.003
+logsource:
+    category: process_creation
+    product: windows
+detection:
+    selection:
+        Image|endswith: '\sc.exe'
+        CommandLine|contains|all:
+            - ' config '
+            - 'binpath'
+            - 'powershell'
+            - ' -c '
+    condition: selection
+falsepositives:
+    - Administrative service configuration
+level: medium

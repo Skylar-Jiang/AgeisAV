@@ -85,6 +85,27 @@ def test_process_guid_and_host_scope_no_name_or_pid_guessing():
     assert report['events'][3]['process_id'] is None
 
 
+def test_conflicting_image_cannot_end_process_or_attribute_behavior():
+    create = event(ProcessGuid='A', ProcessId='7', Image='first.exe')
+    stop = dict(event(5, ProcessGuid='A', ProcessId='7', Image='other.exe'),
+                timestamp='2026-10-19T00:00:02Z')
+    access = event(10, SourceProcessGuid='A', SourceImage='other.exe', TargetImage='first.exe')
+    later = dict(event(11, ProcessGuid='A', Image='FIRST.EXE'), timestamp='2026-10-19T00:00:03Z')
+    report = analyze(json.dumps({'events':[create, stop, access, later]}).encode(), rules=[])
+    assert report['processes'][0]['end'] is None
+    assert [e['process_id'] for e in report['events']] == ['p0', None, None, 'p0']
+
+
+def test_guid_preserves_sysmon_short_image_and_unknown_exit_but_rejects_other_path():
+    rows = [event(ProcessGuid='A', Image=r'C:\app\first.exe'),
+            event(13, ProcessGuid='A', Image='FIRST.EXE'),
+            event(13, ProcessGuid='A', Image=r'C:\other\first.exe'),
+            event(5, ProcessGuid='A', Image='<unknown process>')]
+    report = analyze(json.dumps({'events':rows}).encode(), rules=[])
+    assert [e['process_id'] for e in report['events']] == ['p0', 'p0', None, 'p0']
+    assert report['processes'][0]['end'] is not None
+
+
 def test_pid_fallback_requires_explicit_creation_termination_window():
     rows = [event(ProcessId='5', Image='harmless.exe'),
             dict(event(5, ProcessId='5'), timestamp='2026-10-19T00:00:03Z'),
@@ -216,5 +237,10 @@ def test_temporary_script_drop_requires_direct_child_and_same_directory_pair():
     assert replay(child,script,exe,batch)
     conflict=dict(child,fields={**child['fields'],'ParentImage':'other.exe'})
     assert not replay(conflict,script,exe,batch)
+    wrong_pid=dict(child,fields={**child['fields'],'ParentProcessId':'9'})
+    assert not replay(wrong_pid,script,exe,batch)
+    for invalid in (conflict,wrong_pid):
+        report=analyze(json.dumps({'events':[create,invalid]}).encode(),rules=[])
+        assert report['processes'][1]['parent_id'] is None
     batch['fields']['TargetFilename']=r'C:\other\setup.bat'
     assert not replay(child,script,exe,batch)

@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "version": "sigma-offline-v3",
+  "version": "sigma-offline-v4",
   "upstream_revision": "b7920ed31356fb7f6a9275b34737d8604c65bac3",
   "license": "DRL-1.1",
   "license_source": "https://raw.githubusercontent.com/SigmaHQ/Detection-Rule-License/bcbdc605172d00390572cd774ba395ec9e975dfc/LICENSE.Detection.Rules.md",
@@ -140,6 +140,38 @@
       "origin": "project",
       "license": "MIT",
       "validation": "synthetic_only; course_sample_validation_pending"
+    },
+    {
+      "file": "aegisav_comsvcs_dump.yml",
+      "sha256": "5654c22436a3a280a63d1c05e7966bce85bb885e4bb406ea86a59990af24f99d",
+      "source": "rules/sigma/aegisav_comsvcs_dump.yml",
+      "origin": "project",
+      "license": "MIT",
+      "validation": "experimental; development replay only"
+    },
+    {
+      "file": "aegisav_mavinject_dll.yml",
+      "sha256": "9fc67f750c99c340c9e80157cbf9228e80b6f4b54d6e5400506736fcc749edb5",
+      "source": "rules/sigma/aegisav_mavinject_dll.yml",
+      "origin": "project",
+      "license": "MIT",
+      "validation": "experimental; development replay only"
+    },
+    {
+      "file": "aegisav_logon_script.yml",
+      "sha256": "aacf9efe6da3d945f27e37fce7330a4c2c9b3a21e7a71a273a52529cc65d7759",
+      "source": "rules/sigma/aegisav_logon_script.yml",
+      "origin": "project",
+      "license": "MIT",
+      "validation": "experimental; development replay only"
+    },
+    {
+      "file": "aegisav_service_script.yml",
+      "sha256": "da8c2fb2e80dce9cc24a539293660639f3d3bf9d7a6ad84790a3889409848ede",
+      "source": "rules/sigma/aegisav_service_script.yml",
+      "origin": "project",
+      "license": "MIT",
+      "validation": "experimental; development replay only"
     }
   ]
 }

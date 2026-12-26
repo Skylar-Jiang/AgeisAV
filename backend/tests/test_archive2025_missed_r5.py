@@ -72,7 +72,7 @@ def test_sysmon_candidates_actual_event_shape_and_each_missing_field(name,event_
   changed={k:v for k,v in fields.items() if k!=key}
   assert behavior.evaluate_rule(rule,{'event_id':event_id,'fields':changed})['status']!='matched'
  assert rule['x_aegisav']['validation']=='unvalidated_on_real_sample_telemetry'
- assert len(behavior.load_rules())==14 and len(behavior.load_rules(rule_profile='textbook'))==68
+ assert len(behavior.load_rules())==21 and len(behavior.load_rules(rule_profile='textbook'))==75
 @pytest.mark.parametrize('name,url,method,fields',[
  ('Archive_Feature_MailUpgradeFields','https://example.invalid/path/mailb.php','POST',['TYRdgbkNLKBIJgyfcXHBK','HGFDSwrtbczyFGDFSfgh']),
  ('Archive_Feature_FarmtechCredentialPost','http://farmtechsuppliesnorth.co.uk/wp-admin/includes/image-edt.php','POST',['email','password']),

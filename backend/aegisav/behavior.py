@@ -6,6 +6,7 @@ import fnmatch
 from functools import lru_cache
 import hashlib
 import json
+import ntpath
 from pathlib import Path
 import re
 import xml.etree.ElementTree as ET
@@ -329,11 +330,21 @@ def correlate(events):
         pool=by_guid.get((host,guid.casefold()),()) if guid else by_pid.get((host,pid),())
         return [n for n in pool if n['start']<=e['timestamp'] and
                 (not pid or not n['pid'] or pid==n['pid'])]
+    def image_conflict(node, image, guid):
+        # Reject contradictory evidence only after resolving a unique lifetime.
+        if not image or not node['image']:
+            return False
+        actual, expected = image.casefold(), node['image'].casefold()
+        # Some GUID-bound Sysmon records contain only the basename or a placeholder.
+        if guid and (actual=='<unknown process>' or actual==ntpath.basename(expected)):
+            return False
+        return actual!=expected
+
     for e in sorted(events,key=lambda row:row['timestamp'] or ''):
         if e['event_id']==5:
             found = candidates(e,e['fields'].get('ProcessGuid'),e['fields'].get('ProcessId'))
             found = [n for n in found if n['end'] is None]
-            if len(found)==1:
+            if len(found)==1 and not image_conflict(found[0],e['fields'].get('Image'),e['fields'].get('ProcessGuid')):
                 found[0]['end']=e['timestamp']
     for e in events:
         f=e['fields']
@@ -341,6 +352,8 @@ def correlate(events):
         guid=f.get(prefix+'Guid')
         found=candidates(e,guid,f.get(prefix+'Id'))
         found=[n for n in found if not n['end'] or e['timestamp']<=n['end']]
+        if len(found)==1 and image_conflict(found[0],f.get('SourceImage' if prefix=='SourceProcess' else 'Image'),guid):
+            found=[]
         if not guid and len(found)==1 and not found[0]['end']:
             found=[]
         e['process_id']=found[0]['id'] if len(found)==1 else None
@@ -352,7 +365,9 @@ def correlate(events):
                 parents=candidates(e,f['ParentProcessGuid'],None)
                 parents=[p for p in parents if p is not n and p['start']<n['start'] and
                          (not p['end'] or n['start']<=p['end'])]
-                if len(parents)==1:
+                parent_pid=f.get('ParentProcessId')
+                if (len(parents)==1 and not image_conflict(parents[0],f.get('ParentImage'),False)
+                        and (not parent_pid or not parents[0]['pid'] or parent_pid==parents[0]['pid'])):
                     n['parent_id']=parents[0]['id']
     return nodes
 
@@ -379,8 +394,6 @@ def dropped_script_chains(events, nodes):
         elif e['event_id']==1 and f['Image'].casefold().endswith(('\\wscript.exe','\\cscript.exe')):
             parent=nodes[pid]['parent_id']
             if parent not in drops or parent in chains:
-                continue
-            if f.get('ParentImage') and f['ParentImage'].casefold()!=(nodes[parent]['image'] or '').casefold():
                 continue
             # Only the first argument after recognized host switches can be the script.
             match=re.match(r'^\s*(?:"[^"]+"|\S+)\s+(?://(?:b|nologo|i|u)\s+){0,4}(?:"([^"]+)"|([^\s"]+))(?=\s|$)',
@@ -544,5 +557,5 @@ def analyze(data, rules=None, rule_profile="public"):
             rule_event_ids=evaluated_ids, unobserved_rule_event_ids=sorted(set(evaluated_ids)-set(observed)),
             sensor_configuration_known=False, completeness_proven=False),
         limits=dict(max_bytes=MAX_BYTES,max_events=MAX_EVENTS,normalized_evidence_bytes=768*1024),
-        correlation_policy='host-guid-time-v2; chains use GUID and 60s co-occurrence; pid fallback only inside unique explicit closed lifetime',
+        correlation_policy='host-guid-time-v3; reject conflicting images and parent PID; chains use GUID and 60s co-occurrence; pid fallback only inside unique explicit closed lifetime',
         interpretation='Rule matches are reviewable behavior signals, not proof of malware; missing events do not prove safety')

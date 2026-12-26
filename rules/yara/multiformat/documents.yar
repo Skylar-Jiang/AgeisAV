@@ -361,3 +361,45 @@ rule Aegis_HTML_PasswordBotSubmit : multiformat html
         filesize <= 512KB and uint16(0) != 0x5a4d and uint32(0) != 0x04034b50 and uint32(0) != 0x46445025 and uint32(0) != 0xe011cfd0
         and all of them and for any i in (1..#bot) : ($message in (@bot[i] .. @bot[i]+512))
 }
+
+rule Aegis_HTML_RepeatedDecoder : multiformat html
+{
+    meta:
+        author = "AegisAV"
+        description = "页面内多组 Base64 字母表、字符还原和动态求值"
+        false_positive = "重复嵌入自定义解码库的开发页面"
+        version = "1.0.0"
+    strings:
+        $s0 = "<script" ascii wide
+        $s1 = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/" ascii wide
+        $s2 = "String.fromCharCode(" ascii wide
+        $s3 = ".charAt(" ascii wide
+        $s4 = "eval(" ascii wide
+    condition:
+        filesize <= 1MB and uint16(0) != 0x5a4d and uint32(0) != 0x04034b50 and uint32(0) != 0x46445025 and uint32(0) != 0xe011cfd0
+        and for all of them : ( # >= 2 ) and #s2 >= 6 and #s3 >= 8
+}
+
+rule Aegis_DEX_TelephonyLoader : multiformat dex
+{
+    meta:
+        author = "AegisAV"
+        description = "DEX 同时具备短信发送、设备标识收集、动态加载和网页接口标记"
+        false_positive = "集成短信和动态更新功能的运营商客户端"
+        version = "1.0.0"
+    strings:
+        $s0 = "Landroid/telephony/SmsManager;"
+        $s1 = "sendTextMessage"
+        $s2 = "getSubscriberId"
+        $s3 = "getDeviceId"
+        $s4 = "getLine1Number"
+        $s5 = "getInstalledPackages"
+        $s6 = "Ldalvik/system/DexClassLoader;"
+        $s7 = "Ldalvik/system/DexFile;"
+        $s8 = "addJavascriptInterface"
+        $s9 = "setJavaScriptEnabled"
+        $s10 = "application/vnd.android.package-archive"
+    condition:
+        filesize >= 112 and filesize <= 8MB and uint32(0) == 0x0a786564 and uint32(32) == filesize
+        and uint32(36) == 112 and all of them
+}

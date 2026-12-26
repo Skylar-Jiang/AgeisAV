@@ -86,7 +86,8 @@ def test_explicit_profile_includes_candidates_without_changing_default(candidate
  monkeypatch.delenv('AEGISAV_RULE_PROFILE',raising=False)
  assert yara_dirs(root)==()
  selected=load_yara_engine(root,root/'metadata.json',extra_dirs=yara_dirs(root,'archive2025_candidates'))
- assert len(selected.metadata)==452
+ assert len(selected.metadata)==389 + len(candidate.metadata)
+ assert 'Aegis_DEX_TelephonyLoader' in selected.metadata
  assert set(candidate.metadata)<=set(selected.metadata)
  assert 'Archive_Feature_BuddyTransfer' in selected.metadata
  assert 'Feedback_Feature_PdfRedirectLinkFarm' not in selected.metadata

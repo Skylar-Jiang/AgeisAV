@@ -14,6 +14,7 @@ from . import rule_cache
 
 YARA_VERSION = version("yara-x")
 APK_RULES = {"Aegis_APK_AdminAccessibilitySMS", "Aegis_APK_ProtectedTelephony", "Aegis_APK_SMSOverlayControl"}
+DEX_RULE = "Aegis_DEX_TelephonyLoader"
 REQUIRED = {"rule_id", "family", "feature_type", "description", "author", "source", "version", "confidence", "scope"}
 RULE_NAME = re.compile(r"^(?:[A-Za-z][A-Za-z0-9]*)_[A-Za-z][A-Za-z0-9]*_[A-Za-z][A-Za-z0-9_]*$")
 DECLARATION = re.compile(r"^\s*rule\s+([A-Za-z_][A-Za-z0-9_]*)\b", re.MULTILINE)
@@ -47,10 +48,11 @@ class YaraEngine:
         from .file_formats import zip_layout_hint
         if zip_layout_hint(data) != "apk":
             return
-        manifest = _read_apk_manifest(data)
-        for rule in scanner.scan(manifest).matching_rules:
-            if rule.identifier in APK_RULES:
-                yield rule, "AndroidManifest.xml"
+        for member, payload in _apk_members(data, DEX_RULE in self.metadata):
+            allowed = APK_RULES if member == "AndroidManifest.xml" else {DEX_RULE}
+            for rule in scanner.scan(payload).matching_rules:
+                if rule.identifier in allowed:
+                    yield rule, member
 
     def scan(self, data: bytes, *, _scanner=None) -> dict:
         started = time.perf_counter()
@@ -75,7 +77,7 @@ class YaraEngine:
                     "rule_origin": self.metadata[rule.identifier].get("rule_origin", "public"),
                     "rule_kind": self.metadata[rule.identifier].get("rule_kind", "upstream_feature"),
                     "matches": matches[:limit],
-                    **({"scope": "apk_manifest", "member": member} if member else {}),
+                    **({"scope": "apk_dex" if member == "classes.dex" else "apk_manifest", "member": member} if member else {}),
                     **({"matches_truncated": True} if limit and len(matches) > limit else {}),
                     **({'informational': True} if self.metadata[rule.identifier].get('rule_kind')
                        in INFORMATIONAL_KINDS else {}),
@@ -99,25 +101,37 @@ class InvalidManifest(ValueError):
     pass
 
 
-def _read_apk_manifest(data):
-    """Read one bounded member in memory. Never walk the APK recursively."""
+def _apk_members(data, inspect_dex):
+    """Inspect the root manifest and at most one primary DEX, without recursion."""
     import zipfile
     import zlib
 
+    def read(archive, name, limit):
+        entries = [e for e in archive.infolist() if e.filename == name]
+        if len(entries) != 1:
+            raise InvalidManifest
+        entry = entries[0]
+        if (entry.flag_bits & 1 or entry.compress_type not in (zipfile.ZIP_STORED, zipfile.ZIP_DEFLATED)
+                or not 0 < entry.file_size <= limit or entry.compress_size > limit + 1024**2):
+            raise InvalidManifest
+        with archive.open(entry) as stream:
+            payload = stream.read(entry.file_size + 1)
+        if len(payload) != entry.file_size:
+            raise InvalidManifest
+        return payload
+
     try:
         with zipfile.ZipFile(io.BytesIO(data)) as archive:
-            entries = [e for e in archive.infolist() if e.filename == "AndroidManifest.xml"]
-            if len(entries) != 1:
-                raise InvalidManifest
-            entry = entries[0]
-            if (entry.flag_bits & 1 or entry.compress_type not in (zipfile.ZIP_STORED, zipfile.ZIP_DEFLATED)
-                    or not 0 < entry.file_size <= 1024**2 or entry.compress_size > 2 * 1024**2):
-                raise InvalidManifest
-            with archive.open(entry) as stream:
-                manifest = stream.read(entry.file_size + 1)
-            if len(manifest) != entry.file_size:
-                raise InvalidManifest
-            return manifest
+            manifest = read(archive, "AndroidManifest.xml", 1024**2)
+            yield "AndroidManifest.xml", manifest
+            if not inspect_dex or "classes.dex" not in archive.NameToInfo:
+                return
+            # Only pay for DEX scanning when installer and phone-state markers coexist.
+            markers = ("android.permission.REQUEST_INSTALL_PACKAGES", "android.permission.READ_PHONE_STATE",
+                       "android.intent.action.DOWNLOAD_COMPLETE", "android.intent.action.PACKAGE_ADDED")
+            if (manifest.startswith(b"\x03\x00\x08\x00") and int.from_bytes(manifest[4:8], "little") == len(manifest)
+                    and all(m.encode() in manifest or m.encode("utf-16le") in manifest for m in markers)):
+                yield "classes.dex", read(archive, "classes.dex", 8 * 1024**2)
     except (zipfile.BadZipFile, EOFError, OSError, RuntimeError, UnicodeError, zlib.error) as exc:
         raise InvalidManifest from exc
 
