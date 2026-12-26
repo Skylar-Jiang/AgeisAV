@@ -841,6 +841,61 @@
       "validation": "original_static_validation_pending"
     },
     {
+      "file": "archive_feature_pdfpbwmirrorlinks.yml",
+      "sha256": "8b69d7dab6abe6ba3ddd5fcb0be3b1fd739953255bc4de9cbe2678313a0ffc63",
+      "source": "archive:Malware2025_1/index131/r14-metadata-review; archive:Malware2025_1/index144/r14-metadata-review; archive:Malware2025_2/index51463/r14-metadata-review; archive:Malware2025_2/index33412/r14-metadata-review",
+      "kind": "static_candidate",
+      "feature_set": "Archive_Feature_PdfPbwMirrorLinks",
+      "samples": [
+        "archive:Malware2025_1/index131/r14-metadata-review"
+      ],
+      "validation": "original_static_validation_pending"
+    },
+    {
+      "file": "archive_feature_pdfnumericmirrorlinks.yml",
+      "sha256": "37322dcadf9dbb562d11319fa6dbf142f7dfedb5be6f7bfea9ac089036650950",
+      "source": "archive:Malware2025_1/index33/r14-metadata-review; archive:Malware2025_1/index5380/r14-metadata-review; archive:Malware2025_1/index6448/r14-metadata-review; archive:Malware2025_2/index34133/r14-metadata-review; archive:Malware2025_2/index58167/r14-metadata-review",
+      "kind": "static_candidate",
+      "feature_set": "Archive_Feature_PdfNumericMirrorLinks",
+      "samples": [
+        "archive:Malware2025_1/index33/r14-metadata-review"
+      ],
+      "validation": "original_static_validation_pending"
+    },
+    {
+      "file": "archive_feature_pdfawardmirrorlinks.yml",
+      "sha256": "214c6648029177181519083ec50ed13802cce9de72fa3ad79053b74db92cbd8f",
+      "source": "archive:Malware2025_1/index56/r14-metadata-review; archive:Malware2025_1/index463/r14-metadata-review; archive:Malware2025_1/index2746/r14-metadata-review; archive:Malware2025_1/index2935/r14-metadata-review",
+      "kind": "static_candidate",
+      "feature_set": "Archive_Feature_PdfAwardMirrorLinks",
+      "samples": [
+        "archive:Malware2025_1/index56/r14-metadata-review"
+      ],
+      "validation": "original_static_validation_pending"
+    },
+    {
+      "file": "archive_feature_pdfgamerewardlinks.yml",
+      "sha256": "eebe439d5288ca76254f0c469bb284fa5ae2e8d5c45d7d05531d4d1931cb8ab8",
+      "source": "archive:Malware2025_1/index112/r14-metadata-review; archive:Malware2025_1/index212/r14-metadata-review; archive:Malware2025_1/index324/r14-metadata-review; archive:Malware2025_2/index44793/r14-metadata-review; archive:Malware2025_2/index58145/r14-metadata-review",
+      "kind": "static_candidate",
+      "feature_set": "Archive_Feature_PdfGameRewardLinks",
+      "samples": [
+        "archive:Malware2025_1/index112/r14-metadata-review"
+      ],
+      "validation": "original_static_validation_pending"
+    },
+    {
+      "file": "archive_feature_discordaccountwebhookscript.yml",
+      "sha256": "f1a598df6dac6d2a50e87f254028a9a0478ab546e6bdfc3ce93edaa81a7cf646",
+      "source": "archive:Malware2025_1/index632/r14-metadata-review",
+      "kind": "static_candidate",
+      "feature_set": "Archive_Feature_DiscordAccountWebhookScript",
+      "samples": [
+        "archive:Malware2025_1/index632/r14-metadata-review"
+      ],
+      "validation": "original_static_validation_pending"
+    },
+    {
       "file": "feedback_feature_pingpongclient.yml",
       "sha256": "5e364535ac431f76f21998afc8de175e80ac7c9e2542699d5798682237dfc139",
       "source": "feedback:Malware2023/round-001/development PE index 10",
@@ -885,5 +940,5 @@
       "validation": "original_static_validation_pending"
     }
   ],
-  "features_sha256": "3cf65950b06157a44e29f987d80ec10eed8b6e8b1330b3a12aa6aaed53a48cac"
+  "features_sha256": "177a9eec70db41e9ae9d35ce25807bcd6eb7fecb8463fbad178bc7ff24513f00"
 }

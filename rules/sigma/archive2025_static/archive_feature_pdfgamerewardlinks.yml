@@ -1,0 +1,60 @@
+status: experimental
+author: AegisAV course integration
+references:
+- archive:Malware2025_1/index112/r14-metadata-review; archive:Malware2025_1/index212/r14-metadata-review; archive:Malware2025_1/index324/r14-metadata-review;
+  archive:Malware2025_2/index44793/r14-metadata-review; archive:Malware2025_2/index58145/r14-metadata-review
+level: medium
+falsepositives:
+- Authorized research or legitimate software with the same feature/API combination; corroboration required
+title: AegisAV 2025 Static - Archive_Feature_PdfGameRewardLinks
+id: 6173db53-ace1-5bd5-89f7-359282a379c9
+description: Non-hash literal and structural predicates, with independently parsed PE imports where required. No
+  YARA matching is invoked and no runtime calls are inferred.
+logsource:
+  product: aegisav
+  category: static_file
+detection:
+  scope:
+    FeatureSet: Archive_Feature_PdfGameRewardLinks
+  select_Guard_0:
+    Guard_0: present
+  select_Guard_1:
+    Guard_1: present
+  select_Guard_2:
+    Guard_2: present
+  select_Guard_3:
+    Guard_3: present
+  select_Guard_4:
+    Guard_4: present
+  select_Guard_5:
+    Guard_5: present
+  select_Guard_6:
+    Guard_6: present
+  select_Guard_7:
+    Guard_7: present
+  select_Guard_8:
+    Guard_8: present
+  select_Guard_9:
+    Guard_9: present
+  select_Guard_10:
+    Guard_10: present
+  select_Pattern_game0:
+    Pattern_game0: present
+  select_Pattern_game1:
+    Pattern_game1: present
+  select_Pattern_game2:
+    Pattern_game2: present
+  condition: scope and (select_Guard_0 and select_Guard_1 and select_Guard_2 and select_Guard_3 and select_Guard_4
+    and select_Guard_5 and select_Guard_6 and (select_Guard_7 or select_Guard_8 or select_Guard_9 or select_Guard_10)
+    and ((select_Pattern_game0 and select_Pattern_game1) or (select_Pattern_game0 and select_Pattern_game2) or (select_Pattern_game1
+    and select_Pattern_game2)))
+x_aegisav:
+  feature_set: Archive_Feature_PdfGameRewardLinks
+  rule_kind: heuristic
+  samples:
+  - archive:Malware2025_1/index112/r14-metadata-review
+  runtime_behavior_claim: false
+  automatic_malware_verdict_allowed: false
+  reference_label: unknown
+  validation: original_static_validation_pending
+  rule_origin: project_authored_reviewed_candidate

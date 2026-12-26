@@ -8,6 +8,14 @@ import uuid
 from experiments.build_static_sigma import recipe
 from experiments.build_archive2025_r13 import NAMES as R13_NAMES
 
+R14_NAMES = {
+    'Archive_Feature_PdfPbwMirrorLinks',
+    'Archive_Feature_PdfNumericMirrorLinks',
+    'Archive_Feature_PdfAwardMirrorLinks',
+    'Archive_Feature_PdfGameRewardLinks',
+    'Archive_Feature_DiscordAccountWebhookScript',
+}
+
 ROOT = Path(__file__).resolve().parents[1]
 R12_SPECS = json.loads((ROOT / 'experiments/archive2025_r12_specs.json').read_bytes())
 R12_NAMES = {row['name'] for row in R12_SPECS}
@@ -134,7 +142,7 @@ def build():
                             'Archive_Feature_PdfUplcvFeedproxyLure',
                             'Archive_Feature_ManagedRemoteDeleteProtocol',
                             'Archive_Feature_ManagedRunTaskConfigArtifacts',
-                            'Archive_Feature_LinuxVersionProtocolArtifacts'} | R12_NAMES | R13_NAMES == {item['feature_set'] for item in recipes}
+                            'Archive_Feature_LinuxVersionProtocolArtifacts'} | R12_NAMES | R13_NAMES | R14_NAMES == {item['feature_set'] for item in recipes}
     catalog = {'schema': 1, 'extractor': 'bounded-literal-named-import-header-v1', 'recipes': recipes,
                'source_assets': {name: hashlib.sha256((ROOT / name).read_bytes()).hexdigest()
                                  for name in sorted({item['source'] for item in recipes})}}

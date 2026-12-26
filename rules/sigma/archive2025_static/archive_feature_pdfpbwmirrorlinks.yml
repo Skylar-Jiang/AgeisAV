@@ -1,0 +1,68 @@
+status: experimental
+author: AegisAV course integration
+references:
+- archive:Malware2025_1/index131/r14-metadata-review; archive:Malware2025_1/index144/r14-metadata-review; archive:Malware2025_2/index51463/r14-metadata-review;
+  archive:Malware2025_2/index33412/r14-metadata-review
+level: medium
+falsepositives:
+- Authorized research or legitimate software with the same feature/API combination; corroboration required
+title: AegisAV 2025 Static - Archive_Feature_PdfPbwMirrorLinks
+id: 039b348a-5b46-5225-a738-192c56874a06
+description: Non-hash literal and structural predicates, with independently parsed PE imports where required. No
+  YARA matching is invoked and no runtime calls are inferred.
+logsource:
+  product: aegisav
+  category: static_file
+detection:
+  scope:
+    FeatureSet: Archive_Feature_PdfPbwMirrorLinks
+  select_Guard_0:
+    Guard_0: present
+  select_Guard_1:
+    Guard_1: present
+  select_Guard_2:
+    Guard_2: present
+  select_Guard_3:
+    Guard_3: present
+  select_Guard_4:
+    Guard_4: present
+  select_Guard_5:
+    Guard_5: present
+  select_Guard_6:
+    Guard_6: present
+  select_Pattern_image:
+    Pattern_image: present
+  select_Pattern_route0:
+    Pattern_route0: present
+  select_Pattern_mirror0:
+    Pattern_mirror0: present
+  select_Pattern_mirror1:
+    Pattern_mirror1: present
+  select_Pattern_mirror2:
+    Pattern_mirror2: present
+  select_Pattern_mirror3:
+    Pattern_mirror3: present
+  select_Pattern_mirror4:
+    Pattern_mirror4: present
+  select_Pattern_mirror5:
+    Pattern_mirror5: present
+  condition: scope and (select_Guard_0 and select_Guard_1 and select_Guard_2 and select_Guard_3 and select_Guard_4
+    and select_Guard_5 and select_Guard_6 and select_Pattern_image and select_Pattern_route0 and ((select_Pattern_mirror0
+    and select_Pattern_mirror1) or (select_Pattern_mirror0 and select_Pattern_mirror2) or (select_Pattern_mirror0
+    and select_Pattern_mirror3) or (select_Pattern_mirror0 and select_Pattern_mirror4) or (select_Pattern_mirror0
+    and select_Pattern_mirror5) or (select_Pattern_mirror1 and select_Pattern_mirror2) or (select_Pattern_mirror1
+    and select_Pattern_mirror3) or (select_Pattern_mirror1 and select_Pattern_mirror4) or (select_Pattern_mirror1
+    and select_Pattern_mirror5) or (select_Pattern_mirror2 and select_Pattern_mirror3) or (select_Pattern_mirror2
+    and select_Pattern_mirror4) or (select_Pattern_mirror2 and select_Pattern_mirror5) or (select_Pattern_mirror3
+    and select_Pattern_mirror4) or (select_Pattern_mirror3 and select_Pattern_mirror5) or (select_Pattern_mirror4
+    and select_Pattern_mirror5)))
+x_aegisav:
+  feature_set: Archive_Feature_PdfPbwMirrorLinks
+  rule_kind: heuristic
+  samples:
+  - archive:Malware2025_1/index131/r14-metadata-review
+  runtime_behavior_claim: false
+  automatic_malware_verdict_allowed: false
+  reference_label: unknown
+  validation: original_static_validation_pending
+  rule_origin: project_authored_reviewed_candidate

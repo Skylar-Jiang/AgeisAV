@@ -1,0 +1,64 @@
+status: experimental
+author: AegisAV course integration
+references:
+- archive:Malware2025_1/index56/r14-metadata-review; archive:Malware2025_1/index463/r14-metadata-review; archive:Malware2025_1/index2746/r14-metadata-review;
+  archive:Malware2025_1/index2935/r14-metadata-review
+level: medium
+falsepositives:
+- Authorized research or legitimate software with the same feature/API combination; corroboration required
+title: AegisAV 2025 Static - Archive_Feature_PdfAwardMirrorLinks
+id: 1fa2a45f-6d25-5447-abf1-17919fa733e7
+description: Non-hash literal and structural predicates, with independently parsed PE imports where required. No
+  YARA matching is invoked and no runtime calls are inferred.
+logsource:
+  product: aegisav
+  category: static_file
+detection:
+  s0:
+    FeatureSet: Archive_Feature_PdfAwardMirrorLinks
+  s1:
+    Guard_0: present
+  s2:
+    Guard_1: present
+  s3:
+    Guard_2: present
+  s4:
+    Guard_3: present
+  s5:
+    Guard_4: present
+  s6:
+    Guard_5: present
+  s7:
+    Guard_6: present
+  s8:
+    Pattern_image: present
+  s9:
+    Pattern_route0: present
+  s10:
+    Pattern_route1: present
+  s11:
+    Pattern_mirror0: present
+  s12:
+    Pattern_mirror1: present
+  s13:
+    Pattern_mirror2: present
+  s14:
+    Pattern_mirror3: present
+  s15:
+    Pattern_mirror4: present
+  s16:
+    Pattern_mirror5: present
+  condition: s0 and (s1 and s2 and s3 and s4 and s5 and s6 and s7 and s8 and (s9 or s10) and ((s11 and s12) or (s11
+    and s13) or (s11 and s14) or (s11 and s15) or (s11 and s16) or (s12 and s13) or (s12 and s14) or (s12 and s15)
+    or (s12 and s16) or (s13 and s14) or (s13 and s15) or (s13 and s16) or (s14 and s15) or (s14 and s16) or (s15
+    and s16)))
+x_aegisav:
+  feature_set: Archive_Feature_PdfAwardMirrorLinks
+  rule_kind: heuristic
+  samples:
+  - archive:Malware2025_1/index56/r14-metadata-review
+  runtime_behavior_claim: false
+  automatic_malware_verdict_allowed: false
+  reference_label: unknown
+  validation: original_static_validation_pending
+  rule_origin: project_authored_reviewed_candidate
