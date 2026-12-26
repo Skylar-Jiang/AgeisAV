@@ -12602,6 +12602,1528 @@
       "rule_kind": "heuristic"
     },
     {
+      "feature_set": "Archive_Feature_WalletDocumentUpload",
+      "source": "rules/yara/archive2025_candidates/zzzzzzzzzzzzz_missed_r16.yar",
+      "patterns": {
+        "wallet": {
+          "kind": "text",
+          "value": "wallet.dat",
+          "ascii": true,
+          "wide": true,
+          "nocase": true,
+          "fullword": false
+        },
+        "firefox": {
+          "kind": "text",
+          "value": "key4.db",
+          "ascii": true,
+          "wide": true,
+          "nocase": true,
+          "fullword": false
+        },
+        "chat": {
+          "kind": "text",
+          "value": "Discord\\Local Storage",
+          "ascii": true,
+          "wide": true,
+          "nocase": true,
+          "fullword": false
+        },
+        "decrypt": {
+          "kind": "text",
+          "value": "CryptUnprotectData",
+          "ascii": true,
+          "wide": true,
+          "nocase": true,
+          "fullword": false
+        },
+        "api": {
+          "kind": "text",
+          "value": "/sendDocument",
+          "ascii": true,
+          "wide": true,
+          "nocase": true,
+          "fullword": false
+        },
+        "upload": {
+          "kind": "text",
+          "value": "UploadData",
+          "ascii": true,
+          "wide": true,
+          "nocase": true,
+          "fullword": false
+        },
+        "screen": {
+          "kind": "text",
+          "value": "CopyFromScreen",
+          "ascii": true,
+          "wide": true,
+          "nocase": true,
+          "fullword": false
+        }
+      },
+      "predicates": {
+        "Guard_0": {
+          "op": "ge",
+          "args": [
+            {
+              "op": "size"
+            },
+            256
+          ]
+        },
+        "Guard_1": {
+          "op": "le",
+          "args": [
+            {
+              "op": "size"
+            },
+            50331648
+          ]
+        },
+        "Guard_2": {
+          "op": "pe_is_pe"
+        }
+      },
+      "detection": {
+        "scope": {
+          "FeatureSet": "Archive_Feature_WalletDocumentUpload"
+        },
+        "select_Guard_0": {
+          "Guard_0": "present"
+        },
+        "select_Guard_1": {
+          "Guard_1": "present"
+        },
+        "select_Guard_2": {
+          "Guard_2": "present"
+        },
+        "select_Pattern_wallet": {
+          "Pattern_wallet": "present"
+        },
+        "select_Pattern_firefox": {
+          "Pattern_firefox": "present"
+        },
+        "select_Pattern_chat": {
+          "Pattern_chat": "present"
+        },
+        "select_Pattern_decrypt": {
+          "Pattern_decrypt": "present"
+        },
+        "select_Pattern_api": {
+          "Pattern_api": "present"
+        },
+        "select_Pattern_upload": {
+          "Pattern_upload": "present"
+        },
+        "select_Pattern_screen": {
+          "Pattern_screen": "present"
+        },
+        "condition": "scope and (select_Guard_0 and select_Guard_1 and select_Guard_2 and (select_Pattern_wallet and select_Pattern_firefox and select_Pattern_chat and select_Pattern_decrypt and select_Pattern_api and select_Pattern_upload and select_Pattern_screen))"
+      },
+      "rule_kind": "heuristic"
+    },
+    {
+      "feature_set": "Archive_Feature_BrowserPasswordStaging",
+      "source": "rules/yara/archive2025_candidates/zzzzzzzzzzzzz_missed_r16.yar",
+      "patterns": {
+        "steal": {
+          "kind": "text",
+          "value": "StealPasswords",
+          "ascii": true,
+          "wide": true,
+          "nocase": true,
+          "fullword": false
+        },
+        "db": {
+          "kind": "text",
+          "value": "Login Data",
+          "ascii": true,
+          "wide": true,
+          "nocase": true,
+          "fullword": false
+        },
+        "state": {
+          "kind": "text",
+          "value": "Local State",
+          "ascii": true,
+          "wide": true,
+          "nocase": true,
+          "fullword": false
+        },
+        "output": {
+          "kind": "text",
+          "value": "passwords.txt",
+          "ascii": true,
+          "wide": true,
+          "nocase": true,
+          "fullword": false
+        },
+        "screen": {
+          "kind": "text",
+          "value": "CopyFromScreen",
+          "ascii": true,
+          "wide": true,
+          "nocase": true,
+          "fullword": false
+        },
+        "form": {
+          "kind": "text",
+          "value": "Content-Disposition",
+          "ascii": true,
+          "wide": true,
+          "nocase": true,
+          "fullword": false
+        },
+        "service": {
+          "kind": "text",
+          "value": "discordapp.com/api/v",
+          "ascii": true,
+          "wide": true,
+          "nocase": true,
+          "fullword": false
+        }
+      },
+      "predicates": {
+        "Guard_0": {
+          "op": "ge",
+          "args": [
+            {
+              "op": "size"
+            },
+            256
+          ]
+        },
+        "Guard_1": {
+          "op": "le",
+          "args": [
+            {
+              "op": "size"
+            },
+            50331648
+          ]
+        },
+        "Guard_2": {
+          "op": "pe_is_pe"
+        }
+      },
+      "detection": {
+        "scope": {
+          "FeatureSet": "Archive_Feature_BrowserPasswordStaging"
+        },
+        "select_Guard_0": {
+          "Guard_0": "present"
+        },
+        "select_Guard_1": {
+          "Guard_1": "present"
+        },
+        "select_Guard_2": {
+          "Guard_2": "present"
+        },
+        "select_Pattern_steal": {
+          "Pattern_steal": "present"
+        },
+        "select_Pattern_db": {
+          "Pattern_db": "present"
+        },
+        "select_Pattern_state": {
+          "Pattern_state": "present"
+        },
+        "select_Pattern_output": {
+          "Pattern_output": "present"
+        },
+        "select_Pattern_screen": {
+          "Pattern_screen": "present"
+        },
+        "select_Pattern_form": {
+          "Pattern_form": "present"
+        },
+        "select_Pattern_service": {
+          "Pattern_service": "present"
+        },
+        "condition": "scope and (select_Guard_0 and select_Guard_1 and select_Guard_2 and (select_Pattern_steal and select_Pattern_db and select_Pattern_state and select_Pattern_output and select_Pattern_screen and select_Pattern_form and select_Pattern_service))"
+      },
+      "rule_kind": "heuristic"
+    },
+    {
+      "feature_set": "Archive_Feature_DualBrowserGrabHook",
+      "source": "rules/yara/archive2025_candidates/zzzzzzzzzzzzz_missed_r16.yar",
+      "patterns": {
+        "chrome": {
+          "kind": "text",
+          "value": "GrabChrome",
+          "ascii": true,
+          "wide": true,
+          "nocase": true,
+          "fullword": false
+        },
+        "firefox": {
+          "kind": "text",
+          "value": "GrabFirefox",
+          "ascii": true,
+          "wide": true,
+          "nocase": true,
+          "fullword": false
+        },
+        "decrypt": {
+          "kind": "text",
+          "value": "CryptUnprotectData",
+          "ascii": true,
+          "wide": true,
+          "nocase": true,
+          "fullword": false
+        },
+        "keys": {
+          "kind": "text",
+          "value": "Keylogger",
+          "ascii": true,
+          "wide": true,
+          "nocase": true,
+          "fullword": false
+        },
+        "ftp": {
+          "kind": "text",
+          "value": "FileZilla",
+          "ascii": true,
+          "wide": true,
+          "nocase": true,
+          "fullword": false
+        },
+        "thread": {
+          "kind": "text",
+          "value": "CreateRemoteThread",
+          "ascii": true,
+          "wide": true,
+          "nocase": true,
+          "fullword": false
+        },
+        "state": {
+          "kind": "text",
+          "value": "GetAsyncKeyState",
+          "ascii": true,
+          "wide": true,
+          "nocase": true,
+          "fullword": false
+        }
+      },
+      "predicates": {
+        "Guard_0": {
+          "op": "ge",
+          "args": [
+            {
+              "op": "size"
+            },
+            256
+          ]
+        },
+        "Guard_1": {
+          "op": "le",
+          "args": [
+            {
+              "op": "size"
+            },
+            50331648
+          ]
+        },
+        "Guard_2": {
+          "op": "pe_is_pe"
+        }
+      },
+      "detection": {
+        "scope": {
+          "FeatureSet": "Archive_Feature_DualBrowserGrabHook"
+        },
+        "select_Guard_0": {
+          "Guard_0": "present"
+        },
+        "select_Guard_1": {
+          "Guard_1": "present"
+        },
+        "select_Guard_2": {
+          "Guard_2": "present"
+        },
+        "select_Pattern_chrome": {
+          "Pattern_chrome": "present"
+        },
+        "select_Pattern_firefox": {
+          "Pattern_firefox": "present"
+        },
+        "select_Pattern_decrypt": {
+          "Pattern_decrypt": "present"
+        },
+        "select_Pattern_keys": {
+          "Pattern_keys": "present"
+        },
+        "select_Pattern_ftp": {
+          "Pattern_ftp": "present"
+        },
+        "select_Pattern_thread": {
+          "Pattern_thread": "present"
+        },
+        "select_Pattern_state": {
+          "Pattern_state": "present"
+        },
+        "condition": "scope and (select_Guard_0 and select_Guard_1 and select_Guard_2 and (select_Pattern_chrome and select_Pattern_firefox and select_Pattern_decrypt and select_Pattern_keys and select_Pattern_ftp and select_Pattern_thread and select_Pattern_state))"
+      },
+      "rule_kind": "heuristic"
+    },
+    {
+      "feature_set": "Archive_Feature_TokenCardCollector",
+      "source": "rules/yara/archive2025_candidates/zzzzzzzzzzzzz_missed_r16.yar",
+      "patterns": {
+        "token": {
+          "kind": "text",
+          "value": "DiscordTokens",
+          "ascii": true,
+          "wide": true,
+          "nocase": true,
+          "fullword": false
+        },
+        "chat": {
+          "kind": "text",
+          "value": "Discord\\Local Storage",
+          "ascii": true,
+          "wide": true,
+          "nocase": true,
+          "fullword": false
+        },
+        "db": {
+          "kind": "text",
+          "value": "password_value",
+          "ascii": true,
+          "wide": true,
+          "nocase": true,
+          "fullword": false
+        },
+        "cards": {
+          "kind": "text",
+          "value": "credit cards",
+          "ascii": true,
+          "wide": true,
+          "nocase": true,
+          "fullword": false
+        },
+        "keys": {
+          "kind": "text",
+          "value": "Keylogger",
+          "ascii": true,
+          "wide": true,
+          "nocase": true,
+          "fullword": false
+        },
+        "upload": {
+          "kind": "text",
+          "value": "UploadFile",
+          "ascii": true,
+          "wide": true,
+          "nocase": true,
+          "fullword": false
+        },
+        "screen": {
+          "kind": "text",
+          "value": "Screenshot",
+          "ascii": true,
+          "wide": true,
+          "nocase": true,
+          "fullword": false
+        }
+      },
+      "predicates": {
+        "Guard_0": {
+          "op": "ge",
+          "args": [
+            {
+              "op": "size"
+            },
+            256
+          ]
+        },
+        "Guard_1": {
+          "op": "le",
+          "args": [
+            {
+              "op": "size"
+            },
+            50331648
+          ]
+        },
+        "Guard_2": {
+          "op": "pe_is_pe"
+        }
+      },
+      "detection": {
+        "scope": {
+          "FeatureSet": "Archive_Feature_TokenCardCollector"
+        },
+        "select_Guard_0": {
+          "Guard_0": "present"
+        },
+        "select_Guard_1": {
+          "Guard_1": "present"
+        },
+        "select_Guard_2": {
+          "Guard_2": "present"
+        },
+        "select_Pattern_token": {
+          "Pattern_token": "present"
+        },
+        "select_Pattern_chat": {
+          "Pattern_chat": "present"
+        },
+        "select_Pattern_db": {
+          "Pattern_db": "present"
+        },
+        "select_Pattern_cards": {
+          "Pattern_cards": "present"
+        },
+        "select_Pattern_keys": {
+          "Pattern_keys": "present"
+        },
+        "select_Pattern_upload": {
+          "Pattern_upload": "present"
+        },
+        "select_Pattern_screen": {
+          "Pattern_screen": "present"
+        },
+        "condition": "scope and (select_Guard_0 and select_Guard_1 and select_Guard_2 and (select_Pattern_token and select_Pattern_chat and select_Pattern_db and select_Pattern_cards and select_Pattern_keys and select_Pattern_upload and select_Pattern_screen))"
+      },
+      "rule_kind": "heuristic"
+    },
+    {
+      "feature_set": "Archive_Feature_RemoteKeylogRansom",
+      "source": "rules/yara/archive2025_candidates/zzzzzzzzzzzzz_missed_r16.yar",
+      "patterns": {
+        "start": {
+          "kind": "text",
+          "value": "StartKeylogger",
+          "ascii": true,
+          "wide": true,
+          "nocase": true,
+          "fullword": false
+        },
+        "stop": {
+          "kind": "text",
+          "value": "StopKeylogger",
+          "ascii": true,
+          "wide": true,
+          "nocase": true,
+          "fullword": false
+        },
+        "screen": {
+          "kind": "text",
+          "value": "CopyFromScreen",
+          "ascii": true,
+          "wide": true,
+          "nocase": true,
+          "fullword": false
+        },
+        "remote": {
+          "kind": "text",
+          "value": "RemoteDesktop",
+          "ascii": true,
+          "wide": true,
+          "nocase": true,
+          "fullword": false
+        },
+        "ransom": {
+          "kind": "text",
+          "value": "Ransomware",
+          "ascii": true,
+          "wide": true,
+          "nocase": true,
+          "fullword": false
+        },
+        "boot": {
+          "kind": "text",
+          "value": "BCDEdit",
+          "ascii": true,
+          "wide": true,
+          "nocase": true,
+          "fullword": false
+        },
+        "socket": {
+          "kind": "text",
+          "value": "TcpClient",
+          "ascii": true,
+          "wide": true,
+          "nocase": true,
+          "fullword": false
+        },
+        "autorun": {
+          "kind": "text",
+          "value": "CurrentVersion\\Run",
+          "ascii": true,
+          "wide": true,
+          "nocase": true,
+          "fullword": false
+        }
+      },
+      "predicates": {
+        "Guard_0": {
+          "op": "ge",
+          "args": [
+            {
+              "op": "size"
+            },
+            256
+          ]
+        },
+        "Guard_1": {
+          "op": "le",
+          "args": [
+            {
+              "op": "size"
+            },
+            50331648
+          ]
+        },
+        "Guard_2": {
+          "op": "pe_is_pe"
+        }
+      },
+      "detection": {
+        "scope": {
+          "FeatureSet": "Archive_Feature_RemoteKeylogRansom"
+        },
+        "select_Guard_0": {
+          "Guard_0": "present"
+        },
+        "select_Guard_1": {
+          "Guard_1": "present"
+        },
+        "select_Guard_2": {
+          "Guard_2": "present"
+        },
+        "select_Pattern_start": {
+          "Pattern_start": "present"
+        },
+        "select_Pattern_stop": {
+          "Pattern_stop": "present"
+        },
+        "select_Pattern_screen": {
+          "Pattern_screen": "present"
+        },
+        "select_Pattern_remote": {
+          "Pattern_remote": "present"
+        },
+        "select_Pattern_ransom": {
+          "Pattern_ransom": "present"
+        },
+        "select_Pattern_boot": {
+          "Pattern_boot": "present"
+        },
+        "select_Pattern_socket": {
+          "Pattern_socket": "present"
+        },
+        "select_Pattern_autorun": {
+          "Pattern_autorun": "present"
+        },
+        "condition": "scope and (select_Guard_0 and select_Guard_1 and select_Guard_2 and (select_Pattern_start and select_Pattern_stop and select_Pattern_screen and select_Pattern_remote and select_Pattern_ransom and select_Pattern_boot and select_Pattern_socket and select_Pattern_autorun))"
+      },
+      "rule_kind": "heuristic"
+    },
+    {
+      "feature_set": "Archive_Feature_MailHookCapture",
+      "source": "rules/yara/archive2025_candidates/zzzzzzzzzzzzz_missed_r16.yar",
+      "patterns": {
+        "keys": {
+          "kind": "text",
+          "value": "Keylogger",
+          "ascii": true,
+          "wide": true,
+          "nocase": true,
+          "fullword": false
+        },
+        "hook": {
+          "kind": "text",
+          "value": "SetWindowsHookEx",
+          "ascii": true,
+          "wide": true,
+          "nocase": true,
+          "fullword": false
+        },
+        "event": {
+          "kind": "text",
+          "value": "KeyDown",
+          "ascii": true,
+          "wide": true,
+          "nocase": true,
+          "fullword": false
+        },
+        "screen": {
+          "kind": "text",
+          "value": "CopyFromScreen",
+          "ascii": true,
+          "wide": true,
+          "nocase": true,
+          "fullword": false
+        },
+        "mail": {
+          "kind": "text",
+          "value": "SmtpClient",
+          "ascii": true,
+          "wide": true,
+          "nocase": true,
+          "fullword": false
+        },
+        "auth": {
+          "kind": "text",
+          "value": "NetworkCredential",
+          "ascii": true,
+          "wide": true,
+          "nocase": true,
+          "fullword": false
+        },
+        "file": {
+          "kind": "text",
+          "value": "Attachment",
+          "ascii": true,
+          "wide": true,
+          "nocase": true,
+          "fullword": false
+        },
+        "message": {
+          "kind": "text",
+          "value": "MailMessage",
+          "ascii": true,
+          "wide": true,
+          "nocase": true,
+          "fullword": false
+        }
+      },
+      "predicates": {
+        "Guard_0": {
+          "op": "ge",
+          "args": [
+            {
+              "op": "size"
+            },
+            256
+          ]
+        },
+        "Guard_1": {
+          "op": "le",
+          "args": [
+            {
+              "op": "size"
+            },
+            50331648
+          ]
+        },
+        "Guard_2": {
+          "op": "pe_is_pe"
+        }
+      },
+      "detection": {
+        "scope": {
+          "FeatureSet": "Archive_Feature_MailHookCapture"
+        },
+        "select_Guard_0": {
+          "Guard_0": "present"
+        },
+        "select_Guard_1": {
+          "Guard_1": "present"
+        },
+        "select_Guard_2": {
+          "Guard_2": "present"
+        },
+        "select_Pattern_keys": {
+          "Pattern_keys": "present"
+        },
+        "select_Pattern_hook": {
+          "Pattern_hook": "present"
+        },
+        "select_Pattern_event": {
+          "Pattern_event": "present"
+        },
+        "select_Pattern_screen": {
+          "Pattern_screen": "present"
+        },
+        "select_Pattern_mail": {
+          "Pattern_mail": "present"
+        },
+        "select_Pattern_auth": {
+          "Pattern_auth": "present"
+        },
+        "select_Pattern_file": {
+          "Pattern_file": "present"
+        },
+        "select_Pattern_message": {
+          "Pattern_message": "present"
+        },
+        "condition": "scope and (select_Guard_0 and select_Guard_1 and select_Guard_2 and (select_Pattern_keys and select_Pattern_hook and select_Pattern_event and select_Pattern_screen and select_Pattern_mail and select_Pattern_auth and select_Pattern_file and select_Pattern_message))"
+      },
+      "rule_kind": "heuristic"
+    },
+    {
+      "feature_set": "Archive_Feature_BrowserWebhookCapture",
+      "source": "rules/yara/archive2025_candidates/zzzzzzzzzzzzz_missed_r16.yar",
+      "patterns": {
+        "db": {
+          "kind": "text",
+          "value": "Login Data",
+          "ascii": true,
+          "wide": true,
+          "nocase": true,
+          "fullword": false
+        },
+        "browser": {
+          "kind": "text",
+          "value": "Chrome\\user data",
+          "ascii": true,
+          "wide": true,
+          "nocase": true,
+          "fullword": false
+        },
+        "firefox": {
+          "kind": "text",
+          "value": "Mozilla\\Firefox",
+          "ascii": true,
+          "wide": true,
+          "nocase": true,
+          "fullword": false
+        },
+        "level": {
+          "kind": "text",
+          "value": "Local Storage\\leveldb",
+          "ascii": true,
+          "wide": true,
+          "nocase": true,
+          "fullword": false
+        },
+        "screen": {
+          "kind": "text",
+          "value": "CopyFromScreen",
+          "ascii": true,
+          "wide": true,
+          "nocase": true,
+          "fullword": false
+        },
+        "service": {
+          "kind": "text",
+          "value": "discord.com/api/webhooks/",
+          "ascii": true,
+          "wide": true,
+          "nocase": true,
+          "fullword": false
+        },
+        "form": {
+          "kind": "text",
+          "value": "multipart/form-data",
+          "ascii": true,
+          "wide": true,
+          "nocase": true,
+          "fullword": false
+        },
+        "field": {
+          "kind": "text",
+          "value": "Content-Disposition",
+          "ascii": true,
+          "wide": true,
+          "nocase": true,
+          "fullword": false
+        }
+      },
+      "predicates": {
+        "Guard_0": {
+          "op": "ge",
+          "args": [
+            {
+              "op": "size"
+            },
+            256
+          ]
+        },
+        "Guard_1": {
+          "op": "le",
+          "args": [
+            {
+              "op": "size"
+            },
+            50331648
+          ]
+        },
+        "Guard_2": {
+          "op": "pe_is_pe"
+        }
+      },
+      "detection": {
+        "scope": {
+          "FeatureSet": "Archive_Feature_BrowserWebhookCapture"
+        },
+        "select_Guard_0": {
+          "Guard_0": "present"
+        },
+        "select_Guard_1": {
+          "Guard_1": "present"
+        },
+        "select_Guard_2": {
+          "Guard_2": "present"
+        },
+        "select_Pattern_db": {
+          "Pattern_db": "present"
+        },
+        "select_Pattern_browser": {
+          "Pattern_browser": "present"
+        },
+        "select_Pattern_firefox": {
+          "Pattern_firefox": "present"
+        },
+        "select_Pattern_level": {
+          "Pattern_level": "present"
+        },
+        "select_Pattern_screen": {
+          "Pattern_screen": "present"
+        },
+        "select_Pattern_service": {
+          "Pattern_service": "present"
+        },
+        "select_Pattern_form": {
+          "Pattern_form": "present"
+        },
+        "select_Pattern_field": {
+          "Pattern_field": "present"
+        },
+        "condition": "scope and (select_Guard_0 and select_Guard_1 and select_Guard_2 and (select_Pattern_db and select_Pattern_browser and select_Pattern_firefox and select_Pattern_level and select_Pattern_screen and select_Pattern_service and select_Pattern_form and select_Pattern_field))"
+      },
+      "rule_kind": "heuristic"
+    },
+    {
+      "feature_set": "Archive_Feature_TaskDdosClient",
+      "source": "rules/yara/archive2025_candidates/zzzzzzzzzzzzz_missed_r16.yar",
+      "patterns": {
+        "attack": {
+          "kind": "text",
+          "value": "StartDDos",
+          "ascii": true,
+          "wide": true,
+          "nocase": true,
+          "fullword": false
+        },
+        "task": {
+          "kind": "text",
+          "value": "schtasks",
+          "ascii": true,
+          "wide": true,
+          "nocase": true,
+          "fullword": false
+        },
+        "trigger": {
+          "kind": "text",
+          "value": "/sc onlogon",
+          "ascii": true,
+          "wide": true,
+          "nocase": true,
+          "fullword": false
+        },
+        "taskname": {
+          "kind": "text",
+          "value": "/TN ",
+          "ascii": true,
+          "wide": true,
+          "nocase": true,
+          "fullword": false
+        },
+        "fetch": {
+          "kind": "text",
+          "value": "DownloadString",
+          "ascii": true,
+          "wide": true,
+          "nocase": true,
+          "fullword": false
+        },
+        "download": {
+          "kind": "text",
+          "value": "DownloadFile",
+          "ascii": true,
+          "wide": true,
+          "nocase": true,
+          "fullword": false
+        },
+        "hidden": {
+          "kind": "text",
+          "value": "CreateNoWindow",
+          "ascii": true,
+          "wide": true,
+          "nocase": true,
+          "fullword": false
+        },
+        "process": {
+          "kind": "text",
+          "value": "ProcessStartInfo",
+          "ascii": true,
+          "wide": true,
+          "nocase": true,
+          "fullword": false
+        }
+      },
+      "predicates": {
+        "Guard_0": {
+          "op": "ge",
+          "args": [
+            {
+              "op": "size"
+            },
+            256
+          ]
+        },
+        "Guard_1": {
+          "op": "le",
+          "args": [
+            {
+              "op": "size"
+            },
+            50331648
+          ]
+        },
+        "Guard_2": {
+          "op": "pe_is_pe"
+        }
+      },
+      "detection": {
+        "scope": {
+          "FeatureSet": "Archive_Feature_TaskDdosClient"
+        },
+        "select_Guard_0": {
+          "Guard_0": "present"
+        },
+        "select_Guard_1": {
+          "Guard_1": "present"
+        },
+        "select_Guard_2": {
+          "Guard_2": "present"
+        },
+        "select_Pattern_attack": {
+          "Pattern_attack": "present"
+        },
+        "select_Pattern_task": {
+          "Pattern_task": "present"
+        },
+        "select_Pattern_trigger": {
+          "Pattern_trigger": "present"
+        },
+        "select_Pattern_taskname": {
+          "Pattern_taskname": "present"
+        },
+        "select_Pattern_fetch": {
+          "Pattern_fetch": "present"
+        },
+        "select_Pattern_download": {
+          "Pattern_download": "present"
+        },
+        "select_Pattern_hidden": {
+          "Pattern_hidden": "present"
+        },
+        "select_Pattern_process": {
+          "Pattern_process": "present"
+        },
+        "condition": "scope and (select_Guard_0 and select_Guard_1 and select_Guard_2 and (select_Pattern_attack and select_Pattern_task and select_Pattern_trigger and select_Pattern_taskname and select_Pattern_fetch and select_Pattern_download and select_Pattern_hidden and select_Pattern_process))"
+      },
+      "rule_kind": "heuristic"
+    },
+    {
+      "feature_set": "Archive_Feature_HollowingDebugProject",
+      "source": "rules/yara/archive2025_candidates/zzzzzzzzzzzzz_missed_r16.yar",
+      "patterns": {
+        "project": {
+          "kind": "text",
+          "value": "ProcessHollowing.pdb",
+          "ascii": true,
+          "wide": true,
+          "nocase": true,
+          "fullword": false
+        },
+        "guard": {
+          "kind": "text",
+          "value": "AntiDebug",
+          "ascii": true,
+          "wide": true,
+          "nocase": true,
+          "fullword": false
+        },
+        "debug": {
+          "kind": "text",
+          "value": "IsDebuggerPresent",
+          "ascii": true,
+          "wide": true,
+          "nocase": true,
+          "fullword": false
+        },
+        "create": {
+          "kind": "text",
+          "value": "CreateProcessA",
+          "ascii": true,
+          "wide": true,
+          "nocase": true,
+          "fullword": false
+        },
+        "remove": {
+          "kind": "text",
+          "value": "NtUnmapViewOfSection",
+          "ascii": true,
+          "wide": true,
+          "nocase": true,
+          "fullword": false
+        },
+        "alloc": {
+          "kind": "text",
+          "value": "VirtualAllocEx",
+          "ascii": true,
+          "wide": true,
+          "nocase": true,
+          "fullword": false
+        },
+        "write": {
+          "kind": "text",
+          "value": "WriteProcessMemory",
+          "ascii": true,
+          "wide": true,
+          "nocase": true,
+          "fullword": false
+        },
+        "context": {
+          "kind": "text",
+          "value": "SetThreadContext",
+          "ascii": true,
+          "wide": true,
+          "nocase": true,
+          "fullword": false
+        },
+        "resume": {
+          "kind": "text",
+          "value": "ResumeThread",
+          "ascii": true,
+          "wide": true,
+          "nocase": true,
+          "fullword": false
+        }
+      },
+      "predicates": {
+        "Guard_0": {
+          "op": "ge",
+          "args": [
+            {
+              "op": "size"
+            },
+            256
+          ]
+        },
+        "Guard_1": {
+          "op": "le",
+          "args": [
+            {
+              "op": "size"
+            },
+            50331648
+          ]
+        },
+        "Guard_2": {
+          "op": "pe_is_pe"
+        }
+      },
+      "detection": {
+        "scope": {
+          "FeatureSet": "Archive_Feature_HollowingDebugProject"
+        },
+        "select_Guard_0": {
+          "Guard_0": "present"
+        },
+        "select_Guard_1": {
+          "Guard_1": "present"
+        },
+        "select_Guard_2": {
+          "Guard_2": "present"
+        },
+        "select_Pattern_project": {
+          "Pattern_project": "present"
+        },
+        "select_Pattern_guard": {
+          "Pattern_guard": "present"
+        },
+        "select_Pattern_debug": {
+          "Pattern_debug": "present"
+        },
+        "select_Pattern_create": {
+          "Pattern_create": "present"
+        },
+        "select_Pattern_remove": {
+          "Pattern_remove": "present"
+        },
+        "select_Pattern_alloc": {
+          "Pattern_alloc": "present"
+        },
+        "select_Pattern_write": {
+          "Pattern_write": "present"
+        },
+        "select_Pattern_context": {
+          "Pattern_context": "present"
+        },
+        "select_Pattern_resume": {
+          "Pattern_resume": "present"
+        },
+        "condition": "scope and (select_Guard_0 and select_Guard_1 and select_Guard_2 and (select_Pattern_project and select_Pattern_guard and select_Pattern_debug and select_Pattern_create and select_Pattern_remove and select_Pattern_alloc and select_Pattern_write and select_Pattern_context and select_Pattern_resume))"
+      },
+      "rule_kind": "heuristic"
+    },
+    {
+      "feature_set": "Archive_Feature_VbaAutoRemoteThread",
+      "source": "rules/yara/archive2025_candidates/zzzzzzzzzzzzz_missed_r16.yar",
+      "patterns": {
+        "entry": {
+          "kind": "text",
+          "value": "Sub Auto_Open",
+          "ascii": true,
+          "wide": true,
+          "nocase": true,
+          "fullword": false
+        },
+        "sub": {
+          "kind": "text",
+          "value": "End Sub",
+          "ascii": true,
+          "wide": true,
+          "nocase": true,
+          "fullword": false
+        },
+        "vba": {
+          "kind": "text",
+          "value": "#If VBA7",
+          "ascii": true,
+          "wide": true,
+          "nocase": true,
+          "fullword": false
+        },
+        "declare": {
+          "kind": "text",
+          "value": "Declare PtrSafe",
+          "ascii": true,
+          "wide": true,
+          "nocase": true,
+          "fullword": false
+        },
+        "lib": {
+          "kind": "text",
+          "value": "Lib \"kernel32\"",
+          "ascii": true,
+          "wide": true,
+          "nocase": true,
+          "fullword": false
+        },
+        "process": {
+          "kind": "text",
+          "value": "CreateProcessA",
+          "ascii": true,
+          "wide": true,
+          "nocase": true,
+          "fullword": false
+        },
+        "alloc": {
+          "kind": "text",
+          "value": "VirtualAllocEx",
+          "ascii": true,
+          "wide": true,
+          "nocase": true,
+          "fullword": false
+        },
+        "write": {
+          "kind": "text",
+          "value": "WriteProcessMemory",
+          "ascii": true,
+          "wide": true,
+          "nocase": true,
+          "fullword": false
+        },
+        "thread": {
+          "kind": "text",
+          "value": "CreateRemoteThread",
+          "ascii": true,
+          "wide": true,
+          "nocase": true,
+          "fullword": false
+        },
+        "document": {
+          "kind": "text",
+          "value": "ThisDocument",
+          "ascii": true,
+          "wide": true,
+          "nocase": true,
+          "fullword": false
+        }
+      },
+      "predicates": {
+        "Guard_0": {
+          "op": "ge",
+          "args": [
+            {
+              "op": "size"
+            },
+            256
+          ]
+        },
+        "Guard_1": {
+          "op": "le",
+          "args": [
+            {
+              "op": "size"
+            },
+            131072
+          ]
+        },
+        "Guard_2": {
+          "op": "ne",
+          "args": [
+            {
+              "op": "uint16",
+              "args": [
+                0
+              ]
+            },
+            23117
+          ]
+        },
+        "Guard_3": {
+          "op": "ne",
+          "args": [
+            {
+              "op": "uint32",
+              "args": [
+                0
+              ]
+            },
+            1178882085
+          ]
+        }
+      },
+      "detection": {
+        "scope": {
+          "FeatureSet": "Archive_Feature_VbaAutoRemoteThread"
+        },
+        "select_Guard_0": {
+          "Guard_0": "present"
+        },
+        "select_Guard_1": {
+          "Guard_1": "present"
+        },
+        "select_Guard_2": {
+          "Guard_2": "present"
+        },
+        "select_Guard_3": {
+          "Guard_3": "present"
+        },
+        "select_Pattern_entry": {
+          "Pattern_entry": "present"
+        },
+        "select_Pattern_sub": {
+          "Pattern_sub": "present"
+        },
+        "select_Pattern_vba": {
+          "Pattern_vba": "present"
+        },
+        "select_Pattern_declare": {
+          "Pattern_declare": "present"
+        },
+        "select_Pattern_lib": {
+          "Pattern_lib": "present"
+        },
+        "select_Pattern_process": {
+          "Pattern_process": "present"
+        },
+        "select_Pattern_alloc": {
+          "Pattern_alloc": "present"
+        },
+        "select_Pattern_write": {
+          "Pattern_write": "present"
+        },
+        "select_Pattern_thread": {
+          "Pattern_thread": "present"
+        },
+        "select_Pattern_document": {
+          "Pattern_document": "present"
+        },
+        "condition": "scope and (select_Guard_0 and select_Guard_1 and select_Guard_2 and select_Guard_3 and (select_Pattern_entry and select_Pattern_sub and select_Pattern_vba and select_Pattern_declare and select_Pattern_lib and select_Pattern_process and select_Pattern_alloc and select_Pattern_write and select_Pattern_thread and select_Pattern_document))"
+      },
+      "rule_kind": "heuristic"
+    },
+    {
+      "feature_set": "Archive_Feature_TokenBillingWebhook",
+      "source": "rules/yara/archive2025_candidates/zzzzzzzzzzzzz_missed_r16.yar",
+      "patterns": {
+        "function": {
+          "kind": "text",
+          "value": "gettokens(",
+          "ascii": true,
+          "wide": true,
+          "nocase": true,
+          "fullword": false
+        },
+        "store": {
+          "kind": "text",
+          "value": "Local Storage",
+          "ascii": true,
+          "wide": true,
+          "nocase": true,
+          "fullword": false
+        },
+        "db": {
+          "kind": "text",
+          "value": "leveldb",
+          "ascii": true,
+          "wide": true,
+          "nocase": true,
+          "fullword": false
+        },
+        "browser": {
+          "kind": "text",
+          "value": "BraveSoftware",
+          "ascii": true,
+          "wide": true,
+          "nocase": true,
+          "fullword": false
+        },
+        "auth": {
+          "kind": "text",
+          "value": "Authorization",
+          "ascii": true,
+          "wide": true,
+          "nocase": true,
+          "fullword": false
+        },
+        "me": {
+          "kind": "text",
+          "value": "users/@me",
+          "ascii": true,
+          "wide": true,
+          "nocase": true,
+          "fullword": false
+        },
+        "billing": {
+          "kind": "text",
+          "value": "billing/payment-sources",
+          "ascii": true,
+          "wide": true,
+          "nocase": true,
+          "fullword": false
+        },
+        "hook": {
+          "kind": "text",
+          "value": "discord.com/api/webhooks/",
+          "ascii": true,
+          "wide": true,
+          "nocase": true,
+          "fullword": false
+        },
+        "label": {
+          "kind": "text",
+          "value": "grabber",
+          "ascii": true,
+          "wide": true,
+          "nocase": true,
+          "fullword": false
+        },
+        "language": {
+          "kind": "text",
+          "value": "import ",
+          "ascii": true,
+          "wide": true,
+          "nocase": true,
+          "fullword": false
+        }
+      },
+      "predicates": {
+        "Guard_0": {
+          "op": "ge",
+          "args": [
+            {
+              "op": "size"
+            },
+            256
+          ]
+        },
+        "Guard_1": {
+          "op": "le",
+          "args": [
+            {
+              "op": "size"
+            },
+            131072
+          ]
+        },
+        "Guard_2": {
+          "op": "ne",
+          "args": [
+            {
+              "op": "uint16",
+              "args": [
+                0
+              ]
+            },
+            23117
+          ]
+        },
+        "Guard_3": {
+          "op": "ne",
+          "args": [
+            {
+              "op": "uint32",
+              "args": [
+                0
+              ]
+            },
+            1178882085
+          ]
+        }
+      },
+      "detection": {
+        "scope": {
+          "FeatureSet": "Archive_Feature_TokenBillingWebhook"
+        },
+        "select_Guard_0": {
+          "Guard_0": "present"
+        },
+        "select_Guard_1": {
+          "Guard_1": "present"
+        },
+        "select_Guard_2": {
+          "Guard_2": "present"
+        },
+        "select_Guard_3": {
+          "Guard_3": "present"
+        },
+        "select_Pattern_function": {
+          "Pattern_function": "present"
+        },
+        "select_Pattern_store": {
+          "Pattern_store": "present"
+        },
+        "select_Pattern_db": {
+          "Pattern_db": "present"
+        },
+        "select_Pattern_browser": {
+          "Pattern_browser": "present"
+        },
+        "select_Pattern_auth": {
+          "Pattern_auth": "present"
+        },
+        "select_Pattern_me": {
+          "Pattern_me": "present"
+        },
+        "select_Pattern_billing": {
+          "Pattern_billing": "present"
+        },
+        "select_Pattern_hook": {
+          "Pattern_hook": "present"
+        },
+        "select_Pattern_label": {
+          "Pattern_label": "present"
+        },
+        "select_Pattern_language": {
+          "Pattern_language": "present"
+        },
+        "condition": "scope and (select_Guard_0 and select_Guard_1 and select_Guard_2 and select_Guard_3 and (select_Pattern_function and select_Pattern_store and select_Pattern_db and select_Pattern_browser and select_Pattern_auth and select_Pattern_me and select_Pattern_billing and select_Pattern_hook and select_Pattern_label and select_Pattern_language))"
+      },
+      "rule_kind": "heuristic"
+    },
+    {
       "feature_set": "Feedback_Feature_PingPongClient",
       "source": "rules/yara/batch_candidates/client_features.yar",
       "patterns": {
@@ -13315,6 +14837,7 @@
     "rules/yara/archive2025_candidates/zzzzzzzzzz_pdf_variants_r13.yar": "5b05fb6f41d26daf6aa8eebd78439fc7e9f85e705490b9546c444cfbec0ba0cd",
     "rules/yara/archive2025_candidates/zzzzzzzzzzz_missed_r14.yar": "3b1acd333b60a76b785349d47a879c7a9ada81e77ae6739c00a9d22e24f81616",
     "rules/yara/archive2025_candidates/zzzzzzzzzzzz_missed_r15.yar": "742b34401bed05ab46085abe0bb5ba3cbcb78d02077331fbec43f6f7081c778a",
+    "rules/yara/archive2025_candidates/zzzzzzzzzzzzz_missed_r16.yar": "7bb15ca2f847a8fc228bc48219de1c6b051ec63b460e4910b9550996e9a506e5",
     "rules/yara/batch_candidates/client_features.yar": "5d1638a0a86fe4e94cfc3ede91c0f791dc71369ae2524a37774b374873807056",
     "rules/yara/batch_candidates/launcher_features.yar": "7edf4f6e05bef83a0920d75f7d10d3b09ce82ae9144187e071bad25a05336718",
     "rules/yara/batch_candidates/poker_dns_features.yar": "e8cdf2105a6c2ec1a253cabe429965c55353c8824243c736ee16515eb1f902a3",

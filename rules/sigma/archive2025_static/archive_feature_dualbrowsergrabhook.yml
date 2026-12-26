@@ -1,0 +1,49 @@
+status: experimental
+author: AegisAV course integration
+references:
+- archive:Malware2025_2/index62317/r16-static-review
+level: medium
+falsepositives:
+- Authorized research or legitimate software with the same feature/API combination; corroboration required
+title: AegisAV 2025 Static - Archive_Feature_DualBrowserGrabHook
+id: 6ce084c0-beec-5bf9-ad59-f2294233188f
+description: Non-hash literal and structural predicates, with independently parsed PE imports where required. No
+  YARA matching is invoked and no runtime calls are inferred.
+logsource:
+  product: aegisav
+  category: static_file
+detection:
+  scope:
+    FeatureSet: Archive_Feature_DualBrowserGrabHook
+  select_Guard_0:
+    Guard_0: present
+  select_Guard_1:
+    Guard_1: present
+  select_Guard_2:
+    Guard_2: present
+  select_Pattern_chrome:
+    Pattern_chrome: present
+  select_Pattern_firefox:
+    Pattern_firefox: present
+  select_Pattern_decrypt:
+    Pattern_decrypt: present
+  select_Pattern_keys:
+    Pattern_keys: present
+  select_Pattern_ftp:
+    Pattern_ftp: present
+  select_Pattern_thread:
+    Pattern_thread: present
+  select_Pattern_state:
+    Pattern_state: present
+  condition: scope and (select_Guard_0 and select_Guard_1 and select_Guard_2 and (select_Pattern_chrome and select_Pattern_firefox
+    and select_Pattern_decrypt and select_Pattern_keys and select_Pattern_ftp and select_Pattern_thread and select_Pattern_state))
+x_aegisav:
+  feature_set: Archive_Feature_DualBrowserGrabHook
+  rule_kind: heuristic
+  samples:
+  - archive:Malware2025_2/index62317/r16-static-review
+  runtime_behavior_claim: false
+  automatic_malware_verdict_allowed: false
+  reference_label: unknown
+  validation: original_static_validation_pending
+  rule_origin: project_authored_reviewed_candidate

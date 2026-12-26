@@ -1,0 +1,52 @@
+status: experimental
+author: AegisAV course integration
+references:
+- archive:Malware2025_2/index863/r16-static-review
+level: medium
+falsepositives:
+- Authorized research or legitimate software with the same feature/API combination; corroboration required
+title: AegisAV 2025 Static - Archive_Feature_TaskDdosClient
+id: da2bfbff-3522-55f7-9b70-72241cc72724
+description: Non-hash literal and structural predicates, with independently parsed PE imports where required. No
+  YARA matching is invoked and no runtime calls are inferred.
+logsource:
+  product: aegisav
+  category: static_file
+detection:
+  scope:
+    FeatureSet: Archive_Feature_TaskDdosClient
+  select_Guard_0:
+    Guard_0: present
+  select_Guard_1:
+    Guard_1: present
+  select_Guard_2:
+    Guard_2: present
+  select_Pattern_attack:
+    Pattern_attack: present
+  select_Pattern_task:
+    Pattern_task: present
+  select_Pattern_trigger:
+    Pattern_trigger: present
+  select_Pattern_taskname:
+    Pattern_taskname: present
+  select_Pattern_fetch:
+    Pattern_fetch: present
+  select_Pattern_download:
+    Pattern_download: present
+  select_Pattern_hidden:
+    Pattern_hidden: present
+  select_Pattern_process:
+    Pattern_process: present
+  condition: scope and (select_Guard_0 and select_Guard_1 and select_Guard_2 and (select_Pattern_attack and select_Pattern_task
+    and select_Pattern_trigger and select_Pattern_taskname and select_Pattern_fetch and select_Pattern_download
+    and select_Pattern_hidden and select_Pattern_process))
+x_aegisav:
+  feature_set: Archive_Feature_TaskDdosClient
+  rule_kind: heuristic
+  samples:
+  - archive:Malware2025_2/index863/r16-static-review
+  runtime_behavior_claim: false
+  automatic_malware_verdict_allowed: false
+  reference_label: unknown
+  validation: original_static_validation_pending
+  rule_origin: project_authored_reviewed_candidate

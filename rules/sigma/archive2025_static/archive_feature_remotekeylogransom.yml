@@ -1,0 +1,52 @@
+status: experimental
+author: AegisAV course integration
+references:
+- archive:Malware2025_2/index14843/r16-static-review
+level: medium
+falsepositives:
+- Authorized research or legitimate software with the same feature/API combination; corroboration required
+title: AegisAV 2025 Static - Archive_Feature_RemoteKeylogRansom
+id: 919ef061-1213-5325-a8ec-f9b14504f9ae
+description: Non-hash literal and structural predicates, with independently parsed PE imports where required. No
+  YARA matching is invoked and no runtime calls are inferred.
+logsource:
+  product: aegisav
+  category: static_file
+detection:
+  scope:
+    FeatureSet: Archive_Feature_RemoteKeylogRansom
+  select_Guard_0:
+    Guard_0: present
+  select_Guard_1:
+    Guard_1: present
+  select_Guard_2:
+    Guard_2: present
+  select_Pattern_start:
+    Pattern_start: present
+  select_Pattern_stop:
+    Pattern_stop: present
+  select_Pattern_screen:
+    Pattern_screen: present
+  select_Pattern_remote:
+    Pattern_remote: present
+  select_Pattern_ransom:
+    Pattern_ransom: present
+  select_Pattern_boot:
+    Pattern_boot: present
+  select_Pattern_socket:
+    Pattern_socket: present
+  select_Pattern_autorun:
+    Pattern_autorun: present
+  condition: scope and (select_Guard_0 and select_Guard_1 and select_Guard_2 and (select_Pattern_start and select_Pattern_stop
+    and select_Pattern_screen and select_Pattern_remote and select_Pattern_ransom and select_Pattern_boot and select_Pattern_socket
+    and select_Pattern_autorun))
+x_aegisav:
+  feature_set: Archive_Feature_RemoteKeylogRansom
+  rule_kind: heuristic
+  samples:
+  - archive:Malware2025_2/index14843/r16-static-review
+  runtime_behavior_claim: false
+  automatic_malware_verdict_allowed: false
+  reference_label: unknown
+  validation: original_static_validation_pending
+  rule_origin: project_authored_reviewed_candidate

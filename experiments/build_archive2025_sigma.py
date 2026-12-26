@@ -8,6 +8,20 @@ import uuid
 from experiments.build_static_sigma import recipe
 from experiments.build_archive2025_r13 import NAMES as R13_NAMES
 
+R16_NAMES = {
+    'Archive_Feature_WalletDocumentUpload',
+    'Archive_Feature_BrowserPasswordStaging',
+    'Archive_Feature_DualBrowserGrabHook',
+    'Archive_Feature_TokenCardCollector',
+    'Archive_Feature_RemoteKeylogRansom',
+    'Archive_Feature_MailHookCapture',
+    'Archive_Feature_BrowserWebhookCapture',
+    'Archive_Feature_TaskDdosClient',
+    'Archive_Feature_VbaAutoRemoteThread',
+    'Archive_Feature_TokenBillingWebhook',
+    'Archive_Feature_HollowingDebugProject',
+}
+
 R15_NAMES = {
     'Archive_Feature_VoidWininitDownload',
     'Archive_Feature_ReflectiveKeyLogLoader',
@@ -152,7 +166,7 @@ def build():
                             'Archive_Feature_PdfUplcvFeedproxyLure',
                             'Archive_Feature_ManagedRemoteDeleteProtocol',
                             'Archive_Feature_ManagedRunTaskConfigArtifacts',
-                            'Archive_Feature_LinuxVersionProtocolArtifacts'} | R12_NAMES | R13_NAMES | R14_NAMES | R15_NAMES == {item['feature_set'] for item in recipes}
+                            'Archive_Feature_LinuxVersionProtocolArtifacts'} | R12_NAMES | R13_NAMES | R14_NAMES | R15_NAMES | R16_NAMES == {item['feature_set'] for item in recipes}
     catalog = {'schema': 1, 'extractor': 'bounded-literal-named-import-header-v1', 'recipes': recipes,
                'source_assets': {name: hashlib.sha256((ROOT / name).read_bytes()).hexdigest()
                                  for name in sorted({item['source'] for item in recipes})}}

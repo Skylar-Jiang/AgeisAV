@@ -1,0 +1,52 @@
+status: experimental
+author: AegisAV course integration
+references:
+- archive:Malware2025_2/index1497/r16-static-review
+level: medium
+falsepositives:
+- Authorized research or legitimate software with the same feature/API combination; corroboration required
+title: AegisAV 2025 Static - Archive_Feature_MailHookCapture
+id: 1111a25e-7c6a-5946-92a6-12cb56536ddf
+description: Non-hash literal and structural predicates, with independently parsed PE imports where required. No
+  YARA matching is invoked and no runtime calls are inferred.
+logsource:
+  product: aegisav
+  category: static_file
+detection:
+  scope:
+    FeatureSet: Archive_Feature_MailHookCapture
+  select_Guard_0:
+    Guard_0: present
+  select_Guard_1:
+    Guard_1: present
+  select_Guard_2:
+    Guard_2: present
+  select_Pattern_keys:
+    Pattern_keys: present
+  select_Pattern_hook:
+    Pattern_hook: present
+  select_Pattern_event:
+    Pattern_event: present
+  select_Pattern_screen:
+    Pattern_screen: present
+  select_Pattern_mail:
+    Pattern_mail: present
+  select_Pattern_auth:
+    Pattern_auth: present
+  select_Pattern_file:
+    Pattern_file: present
+  select_Pattern_message:
+    Pattern_message: present
+  condition: scope and (select_Guard_0 and select_Guard_1 and select_Guard_2 and (select_Pattern_keys and select_Pattern_hook
+    and select_Pattern_event and select_Pattern_screen and select_Pattern_mail and select_Pattern_auth and select_Pattern_file
+    and select_Pattern_message))
+x_aegisav:
+  feature_set: Archive_Feature_MailHookCapture
+  rule_kind: heuristic
+  samples:
+  - archive:Malware2025_2/index1497/r16-static-review
+  runtime_behavior_claim: false
+  automatic_malware_verdict_allowed: false
+  reference_label: unknown
+  validation: original_static_validation_pending
+  rule_origin: project_authored_reviewed_candidate

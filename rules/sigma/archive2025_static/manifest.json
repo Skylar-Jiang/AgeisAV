@@ -973,6 +973,127 @@
       "validation": "original_static_validation_pending"
     },
     {
+      "file": "archive_feature_walletdocumentupload.yml",
+      "sha256": "1c161c4ea21bff62d82da0115190bc7876d8d25bf29d89510b791e836ad1a467",
+      "source": "archive:Malware2025_2/index10327/r16-static-review",
+      "kind": "static_candidate",
+      "feature_set": "Archive_Feature_WalletDocumentUpload",
+      "samples": [
+        "archive:Malware2025_2/index10327/r16-static-review"
+      ],
+      "validation": "original_static_validation_pending"
+    },
+    {
+      "file": "archive_feature_browserpasswordstaging.yml",
+      "sha256": "333e0cc2fcc90090080df6edcbcc1147335d1f925fa73936683c6333e5609959",
+      "source": "archive:Malware2025_2/index58146/r16-static-review",
+      "kind": "static_candidate",
+      "feature_set": "Archive_Feature_BrowserPasswordStaging",
+      "samples": [
+        "archive:Malware2025_2/index58146/r16-static-review"
+      ],
+      "validation": "original_static_validation_pending"
+    },
+    {
+      "file": "archive_feature_dualbrowsergrabhook.yml",
+      "sha256": "4eaa80a871fd90d641f0d549e250fc0c8709d8cb9e31c7753a28c6a459440547",
+      "source": "archive:Malware2025_2/index62317/r16-static-review",
+      "kind": "static_candidate",
+      "feature_set": "Archive_Feature_DualBrowserGrabHook",
+      "samples": [
+        "archive:Malware2025_2/index62317/r16-static-review"
+      ],
+      "validation": "original_static_validation_pending"
+    },
+    {
+      "file": "archive_feature_tokencardcollector.yml",
+      "sha256": "711f3c58a0d118c3cf9a9a44ac4923e4a100daa65c40df263fc32b06b7924a6b",
+      "source": "archive:Malware2025_2/index59908/r16-static-review",
+      "kind": "static_candidate",
+      "feature_set": "Archive_Feature_TokenCardCollector",
+      "samples": [
+        "archive:Malware2025_2/index59908/r16-static-review"
+      ],
+      "validation": "original_static_validation_pending"
+    },
+    {
+      "file": "archive_feature_remotekeylogransom.yml",
+      "sha256": "d11056757ae3e4aadf212819d9c2cae6f049f6189fde803b1a8a4befc2db8844",
+      "source": "archive:Malware2025_2/index14843/r16-static-review",
+      "kind": "static_candidate",
+      "feature_set": "Archive_Feature_RemoteKeylogRansom",
+      "samples": [
+        "archive:Malware2025_2/index14843/r16-static-review"
+      ],
+      "validation": "original_static_validation_pending"
+    },
+    {
+      "file": "archive_feature_mailhookcapture.yml",
+      "sha256": "27d8c32a7574a42534d8c210f76ec910639f14849cf1b2136f662bf55d05f2ea",
+      "source": "archive:Malware2025_2/index1497/r16-static-review",
+      "kind": "static_candidate",
+      "feature_set": "Archive_Feature_MailHookCapture",
+      "samples": [
+        "archive:Malware2025_2/index1497/r16-static-review"
+      ],
+      "validation": "original_static_validation_pending"
+    },
+    {
+      "file": "archive_feature_browserwebhookcapture.yml",
+      "sha256": "b71d38ef9050f26f85c72dd29881cdfdb162bc41022572d1c3cc2e6ad7eaa986",
+      "source": "archive:Malware2025_2/index4632/r16-static-review",
+      "kind": "static_candidate",
+      "feature_set": "Archive_Feature_BrowserWebhookCapture",
+      "samples": [
+        "archive:Malware2025_2/index4632/r16-static-review"
+      ],
+      "validation": "original_static_validation_pending"
+    },
+    {
+      "file": "archive_feature_taskddosclient.yml",
+      "sha256": "7ce0f8c2ad0dcfbe6ec8a3b801504ec2b3c8d07d27dc012f9c2a55dd53312788",
+      "source": "archive:Malware2025_2/index863/r16-static-review",
+      "kind": "static_candidate",
+      "feature_set": "Archive_Feature_TaskDdosClient",
+      "samples": [
+        "archive:Malware2025_2/index863/r16-static-review"
+      ],
+      "validation": "original_static_validation_pending"
+    },
+    {
+      "file": "archive_feature_hollowingdebugproject.yml",
+      "sha256": "5e1cc2e27431e67c21fa18862da74ed3ba4ab83eca54de47199f492a11371ceb",
+      "source": "archive:Malware2025_2/index3773/r16-static-review",
+      "kind": "static_candidate",
+      "feature_set": "Archive_Feature_HollowingDebugProject",
+      "samples": [
+        "archive:Malware2025_2/index3773/r16-static-review"
+      ],
+      "validation": "original_static_validation_pending"
+    },
+    {
+      "file": "archive_feature_vbaautoremotethread.yml",
+      "sha256": "5f17a4261bce4621a3ae3b001b1c02293dc61173648c311df7580d5a0bf01a9d",
+      "source": "archive:Malware2025_2/index326/r16-static-review",
+      "kind": "static_candidate",
+      "feature_set": "Archive_Feature_VbaAutoRemoteThread",
+      "samples": [
+        "archive:Malware2025_2/index326/r16-static-review"
+      ],
+      "validation": "original_static_validation_pending"
+    },
+    {
+      "file": "archive_feature_tokenbillingwebhook.yml",
+      "sha256": "3d4ad09e68259796c404f974ba761e9c5ec0ccd305e1dc84888d35f4b0e2f2bc",
+      "source": "archive:Malware2025_2/index8045/r16-static-review",
+      "kind": "static_candidate",
+      "feature_set": "Archive_Feature_TokenBillingWebhook",
+      "samples": [
+        "archive:Malware2025_2/index8045/r16-static-review"
+      ],
+      "validation": "original_static_validation_pending"
+    },
+    {
       "file": "feedback_feature_pingpongclient.yml",
       "sha256": "5e364535ac431f76f21998afc8de175e80ac7c9e2542699d5798682237dfc139",
       "source": "feedback:Malware2023/round-001/development PE index 10",
@@ -1017,5 +1138,5 @@
       "validation": "original_static_validation_pending"
     }
   ],
-  "features_sha256": "9cf66b56ab622d900ec3dc51a2ee77a1ed8538b8b97b6c028d1f1fc1748a2285"
+  "features_sha256": "25f8c76d9a481ebac71fb6c3a4e30c6d9155f5d6390659885a9486c390c53326"
 }

@@ -14,7 +14,7 @@ def assets():
     root = Path(__file__).resolve().parents[2] / "rules"
     base = root / "yara/archive2025_candidates"
     engine = load_yara_engine(base, base / "metadata.json")
-    assert len(engine.metadata) == 88
+    assert len(engine.metadata) == 99
     return engine, static_sigma.load_assets(root / "sigma/archive2025_static")
 
 
