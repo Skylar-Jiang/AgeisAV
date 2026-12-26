@@ -43,6 +43,18 @@ CASES = [
     ('bits_script', 1, {'Image':r'C:\Windows\bitsadmin.exe',
                         'CommandLine':'fixture /transfer job https://example.invalid/example.ps1'},
      {'CommandLine':'fixture /transfer job https://example.invalid/notes.txt'}, 'CommandLine'),
+    ('comsvcs_dump', 1, {'Image':r'C:\Windows\rundll32.exe',
+                         'CommandLine':'fixture comsvcs.dll [label] MiniDump [label] full'},
+     {'CommandLine':'fixture comsvcs.dll [label] Register'}, 'CommandLine'),
+    ('mavinject_dll', 1, {'Image':r'C:\Windows\mavinject.exe',
+                          'CommandLine':'fixture /INJECTRUNNING [label] inert.dll'},
+     {'CommandLine':'fixture /help inert.dll'}, 'CommandLine'),
+    ('logon_script', 1, {'Image':r'C:\Windows\reg.exe',
+                         'CommandLine':r'fixture add [label]\Environment /v UserInitMprLogonScript /d [label]'},
+     {'CommandLine':r'fixture query [label]\Environment /v UserInitMprLogonScript'}, 'CommandLine'),
+    ('service_script', 1, {'Image':r'C:\Windows\sc.exe',
+                           'CommandLine':'fixture config [label] binpath [label] powershell -c [label]'},
+     {'CommandLine':'fixture config [label] binpath [label] service.exe'}, 'CommandLine'),
 ]
 
 
@@ -88,8 +100,8 @@ def test_full_pipeline_routes_xml_and_json(name, identity, fields, negative, mis
     assert match['origin'] == 'project' and match['license'] == 'MIT'
     assert match['rule_status'] == 'experimental' and match['tags'] and match['falsepositives']
     assert match['evaluated_events'] == 1
-    assert report['coverage']['rule_count'] == 17
-    assert report['coverage']['project_rule_count'] == 15
+    assert report['coverage']['rule_count'] == 21
+    assert report['coverage']['project_rule_count'] == 19
     assert report['coverage']['rule_event_ids'] == [1, 8, 11, 13, 25]
     root = ET.Element('Events')
     node = ET.SubElement(root, 'Event')
@@ -130,7 +142,7 @@ def test_mixed_provenance_integrity_and_unique_ids(tmp_path):
     import shutil
     from aegisav.behavior import RULE_ROOT
     rules = load_rules()
-    assert len({r['id'] for r in rules}) == len(rules) == 17
+    assert len({r['id'] for r in rules}) == len(rules) == 21
     assert len([r for r in rules if r['origin'] == 'upstream' and r['license'] == 'DRL-1.1']) == 2
     assert all(evaluate_rule(r, {'fields': {}})['status'] != 'unsupported' for r in rules)
     root = tmp_path/'rules'

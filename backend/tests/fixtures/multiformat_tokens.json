@@ -245,5 +245,38 @@
     ".preventDefault(",
     "<script>",
     "<input type=\"password\">"
+  ],
+  "Aegis_HTML_RepeatedDecoder": [
+    "<script",
+    "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/",
+    "String.fromCharCode(",
+    ".charAt(",
+    "eval("
+  ],
+  "Aegis_JavaScript_HexRequestTail": [
+    "XMLHttpRequest",
+    "function("
+  ],
+  "Aegis_JavaScript_CookieExecutableRedirect": [
+    "document.cookie",
+    "XMLHttpRequest",
+    "responseText",
+    "location.href",
+    "decodeURIComponent(",
+    "https://",
+    ".php?"
+  ],
+  "Aegis_DEX_TelephonyLoader": [
+    "Landroid/telephony/SmsManager;",
+    "sendTextMessage",
+    "getSubscriberId",
+    "getDeviceId",
+    "getLine1Number",
+    "getInstalledPackages",
+    "Ldalvik/system/DexClassLoader;",
+    "Ldalvik/system/DexFile;",
+    "addJavascriptInterface",
+    "setJavaScriptEnabled",
+    "application/vnd.android.package-archive"
   ]
 }

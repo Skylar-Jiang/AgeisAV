@@ -149,6 +149,22 @@ PDF 报告中 LightGBM 状态为 `not_applicable`。
 成功取得报告时记录 `file_format=invalid_pe` 及 `report.pe_validation=failed`，LightGBM 显示不适用。
 统计时将其单列，不能归入有效 PE。默认仍拒绝无效 PE，配置错误和 Worker 故障仍走原有失败路径。
 
+### 按归档目录规划覆盖
+
+`python -m vm.plan_archive /absolute/path/input.zip /absolute/path/new-plan` 只解析目录并计算归档摘要。
+无需密码，不解压成员。输出目录必须不存在。每个 `selection-*.json` 最多包含四批，每批最多 32 项，
+合计解压预算不超过 256 MiB。空项、超限项和不支持项在 `plan.json` 中按索引列出，不导出文件名。
+目录检查不能验证密码、CRC 或实际可读性。规划数量不计入已扫数量。
+
+只有在既有隔离 VM 中持有摘要一致的完整归档时，才能直接使用该选择文件。例如：
+
+```bash
+AEGISAV_RULE_PROFILE=multiformat PYTHONPATH=backend python -B -m vm.zip64_pilot /absolute/path/input.zip /absolute/path/new-results-0000.jsonl --indices-file /absolute/path/new-plan/selection-0000.json --include-other --scan-invalid-pe --workers 2
+```
+
+只传输了部分密文的稀疏投影有自己的摘要，必须按该投影实际包含的索引另行生成选择文件。
+保留原归档摘要与索引映射，不能将完整归档的选择文件或校验凭据套用到投影。
+
 配对复测可将上一份 JSONL 的首行保存成独立 JSON，并以 `--indices-file` 重放同一顺序。
 单批重放会核对归档 SHA-256，支持 1–32 个有效且互异的文件索引，使用新的输出路径。
 

@@ -4,7 +4,7 @@
 
 ## 源码规则与离线日志导入
 
-当前资产集为 `sigma-offline-v3`，共 **17 条，其中 15 条项目自编 experimental 规则（MIT），两条原样保留的 SigmaHQ test 规则（DRL-1.1）**。下文提及 `sigma-offline-v1`、两规则及旧结果处均为历史记录；既有 0.2.0 / 0.2.1rc1 ZIP 没有更新。
+当前资产集为 `sigma-offline-v4`，共 **21 条，其中 19 条项目自编 experimental 规则（MIT），两条原样保留的 SigmaHQ test 规则（DRL-1.1）**。下文提及 `sigma-offline-v1`、两规则及旧结果处均为历史记录；既有 0.2.0 / 0.2.1rc1 ZIP 没有更新。
 
 | 检测内容 | Sysmon 事件 | 自编文件前缀 `rules/sigma/aegisav_` |
 | --- | --- | --- |
@@ -23,6 +23,15 @@
 | BITSAdmin 通过 HTTP(S) 传输脚本 | 1 | `bits_script.yml` |
 | 脚本宿主向敏感进程创建远程线程 | 8 | `script_remote_thread.yml` |
 | 进程映像被替换 | 25 | `image_replaced.yml` |
+| Rundll32 调用 COM 服务转储功能 | 1 | `comsvcs_dump.yml` |
+| Mavinject 向运行中进程加载 DLL | 1 | `mavinject_dll.yml` |
+| 注册表工具设置用户登录脚本 | 1 | `logon_script.yml` |
+| 服务程序路径改为 PowerShell 命令 | 1 | `service_script.yml` |
+
+v4 与 v3 使用同一关联逻辑回放 17 份按文件内容去重的开发日志（3,694 条事件）。
+有 Sigma 命中的日志由 1 份增至 7 份，有规则或关联链的由 5 份增至 8 份。
+部分日志来自同一场景的不同导出，不能视为独立样本。另 22 份课程 XML（996 条事件）
+均保留原有命中，没有新增。四条新规则仅观察命令行意图，不能证明操作成功。
 
 这是基于常见行为特征编写的项目规则，不是对公开规则改名，也不表示已覆盖课程全部样本。条件采用字符串/布尔子集，可被编码、参数变体、重命名或其他持久化方法绕过；合法维护、安装、宏自动化也可能命中。先复核原事件及上下文，不能用单条信号确认恶意性。
 

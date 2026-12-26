@@ -1,0 +1,24 @@
+title: AegisAV - Logon Script Value Written By Registry Utility
+id: 74cb8b30-d6a0-4a2c-a201-000000000018
+status: experimental
+description: Review the process creation record and confirm the administrative context.
+author: AegisAV contributors
+date: 2026-12-26
+tags:
+    - attack.t1037.001
+logsource:
+    category: process_creation
+    product: windows
+detection:
+    selection:
+        Image|endswith: '\reg.exe'
+        CommandLine|contains|all:
+            - ' add '
+            - '\environment'
+            - 'userinitmprlogonscript'
+            - ' /v '
+            - ' /d '
+    condition: selection
+falsepositives:
+    - Managed user logon scripts
+level: medium

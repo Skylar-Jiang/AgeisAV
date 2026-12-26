@@ -41,8 +41,8 @@ def test_every_rule_is_non_hash_and_separate_from_sysmon(runtime_rules, static_a
         assert 'hash' not in json.dumps(rule['detection']).casefold()
         assert rule['logsource']['product'] == 'aegisav'
         assert rule['x_aegisav']['automatic_malware_verdict_allowed'] is False
-    assert len(behavior.load_rules(rule_profile='textbook')) == 71
-    assert len(behavior.load_rules()) == 17
+    assert len(behavior.load_rules(rule_profile='textbook')) == 75
+    assert len(behavior.load_rules()) == 21
 
 
 @pytest.mark.parametrize('sample', [row['samples'][0] for row in json.loads((ROOT / 'rules/sigma/textbook_runtime/manifest.json').read_bytes())['rules']])

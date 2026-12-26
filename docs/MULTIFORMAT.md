@@ -19,9 +19,17 @@ HTML 表单复核支持字符引用表示的邮箱分隔符，忽略模板、标
 
 ## 开启与回退
 
-多格式档含 33 条项目规则。独立审核共 381 条，应用还会载入 5 条仅作分析提示的 PE 规则。
+多格式档新增 37 条项目规则。独立审核共 385 条，应用还会载入 5 条仅作分析提示的 PE 规则。
 以下规则仅给出可疑提示，见[配对复测](EVALUATION.md)。
 
+- `Aegis_DEX_TelephonyLoader` 检查主 DEX 中短信、设备标识、动态加载和网页接口的组合。
+  APK 必须先在二进制清单中同时出现安装请求、手机状态、下载完成和包新增标记，才额外读取
+  根目录唯一的 `classes.dex`（最大 8 MiB）。重复或超限记为引擎错误。证据标为 `apk_dex`，
+  偏移相对于该成员。独立 DEX 可直接匹配。没有遍历次级 DEX 或执行任何代码。
+- `Aegis_HTML_RepeatedDecoder` 要求同一页面重复出现编码表、字符还原、动态求值和脚本标记。
+  `Aegis_JavaScript_HexRequestTail` 关注末尾 4 KiB 的密集数值转换与请求，
+  `Aegis_JavaScript_CookieExecutableRedirect` 关注末尾 2 KiB 的 Cookie、请求、跳转与可执行文件标记。
+  三者都只检查静态共现，正常下载页、前端库和受保护的应用也可能命中。
 - `Aegis_APK_SMSOverlayControl` 要求二进制清单共同出现短信、通讯录、悬浮窗、锁屏、
   开机、后台进程、电话状态及安装通知标记。标记不等于权限已获批，企业设备代理也可能满足条件。
 - `Aegis_HTML_PasswordBotSubmit` 检查密码输入框、脚本、表单收集与拦截标记，并要求机器人 API 地址

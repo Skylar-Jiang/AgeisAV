@@ -288,3 +288,48 @@ rule Aegis_JavaScript_ObfuscatedRedirect : multiformat javascript
         filesize <= 64KB and uint16(0) != 0x5a4d and uint32(0) != 0x04034b50 and uint32(0) != 0x46445025 and uint32(0) != 0xe011cfd0
         and all of them and #wrapper >= 12 and #escape >= 24
 }
+
+rule Aegis_JavaScript_HexRequestTail : multiformat javascript
+{
+    meta:
+        author = "AegisAV"
+        description = "脚本末尾集中出现十六进制索引数值解码和网络请求"
+        false_positive = "受保护的前端通信库"
+        version = "1.0.0"
+    strings:
+        $s0 = "XMLHttpRequest" ascii wide
+        $s1 = "function(" ascii wide
+        $decode = /parseInt\([^)]{0,60}0x[0-9a-fA-F]+/ ascii wide
+    condition:
+        filesize <= 1MB and uint16(0) != 0x5a4d and uint32(0) != 0x04034b50 and uint32(0) != 0x46445025 and uint32(0) != 0xe011cfd0
+        and filesize >= 4096 and $s0 in (filesize-4096..filesize) and #s1 in (filesize-4096..filesize) >= 4
+        and #decode in (filesize-4096..filesize) >= 8
+}
+
+rule Aegis_JavaScript_CookieExecutableRedirect : multiformat javascript
+{
+    meta:
+        author = "AegisAV"
+        description = "脚本末尾同时读写 Cookie、请求远程响应并跳转到可执行文件相关地址"
+        false_positive = "带 Cookie 和下载统计的安装程序页面"
+        version = "1.0.0"
+    strings:
+        $s0 = "document.cookie" ascii wide
+        $s1 = "XMLHttpRequest" ascii wide nocase
+        $s2 = "responseText" ascii wide
+        $s3 = "location.href" ascii wide
+        $s4 = "decodeURIComponent(" ascii wide
+        $s5 = "https://" ascii wide
+        $s6 = ".php?" ascii wide
+        $exe = /\.exe\b/ ascii wide nocase
+    condition:
+        filesize <= 1MB and uint16(0) != 0x5a4d and uint32(0) != 0x04034b50 and uint32(0) != 0x46445025 and uint32(0) != 0xe011cfd0
+        and filesize >= 2048 and $s0 in (filesize-2048..filesize)
+        and $s1 in (filesize-2048..filesize)
+        and $s2 in (filesize-2048..filesize)
+        and $s4 in (filesize-2048..filesize)
+        and $s5 in (filesize-2048..filesize)
+        and $s6 in (filesize-2048..filesize)
+        and $exe in (filesize-2048..filesize)
+        and #s3 in (filesize-2048..filesize) >= 2
+}

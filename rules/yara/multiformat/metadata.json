@@ -460,5 +460,61 @@
     "false_positive": "展示登录与机器人通知示例的开发文档",
     "rule_origin": "project",
     "rule_kind": "static_feature"
+  },
+  {
+    "rule_id": "Aegis_HTML_RepeatedDecoder",
+    "family": "Aegis",
+    "feature_type": "HTML",
+    "scope": "HTML",
+    "author": "AegisAV",
+    "source": "project:rules/yara/multiformat/documents.yar",
+    "version": "1.0.0",
+    "description": "页面内多组 Base64 字母表、字符还原和动态求值",
+    "confidence": "experimental; development replay only",
+    "false_positive": "重复嵌入自定义解码库的开发页面",
+    "rule_origin": "project",
+    "rule_kind": "static_feature"
+  },
+  {
+    "rule_id": "Aegis_JavaScript_HexRequestTail",
+    "family": "Aegis",
+    "feature_type": "JavaScript",
+    "scope": "JavaScript",
+    "author": "AegisAV",
+    "source": "project:rules/yara/multiformat/scripts.yar",
+    "version": "1.0.0",
+    "description": "脚本末尾集中出现十六进制索引数值解码和网络请求",
+    "confidence": "experimental; development replay only",
+    "false_positive": "受保护的前端通信库",
+    "rule_origin": "project",
+    "rule_kind": "static_feature"
+  },
+  {
+    "rule_id": "Aegis_JavaScript_CookieExecutableRedirect",
+    "family": "Aegis",
+    "feature_type": "JavaScript",
+    "scope": "JavaScript",
+    "author": "AegisAV",
+    "source": "project:rules/yara/multiformat/scripts.yar",
+    "version": "1.0.0",
+    "description": "脚本末尾同时读写 Cookie、请求远程响应并跳转到可执行文件相关地址",
+    "confidence": "experimental; development replay only",
+    "false_positive": "带 Cookie 和下载统计的安装程序页面",
+    "rule_origin": "project",
+    "rule_kind": "static_feature"
+  },
+  {
+    "rule_id": "Aegis_DEX_TelephonyLoader",
+    "family": "Aegis",
+    "feature_type": "DEX",
+    "scope": "DEX",
+    "author": "AegisAV",
+    "source": "project:rules/yara/multiformat/documents.yar",
+    "version": "1.0.0",
+    "description": "DEX 同时具备短信发送、设备标识收集、动态加载和网页接口标记",
+    "confidence": "experimental; development replay only",
+    "false_positive": "集成短信和动态更新功能的运营商客户端",
+    "rule_origin": "project",
+    "rule_kind": "static_feature"
   }
 ]

@@ -20,6 +20,17 @@ CASES = json.loads((Path(__file__).parent / "fixtures/multiformat_tokens.json").
 
 def fixture(rid, markers, codec="utf-8"):
     prefix = b""
+    if rid == "Aegis_DEX_TelephonyLoader":
+        body = b"\0".join(m.encode() for m in markers)
+        return (b"dex\n035\0".ljust(32, b"\0") + (112+len(body)).to_bytes(4, "little")
+                + (112).to_bytes(4, "little")).ljust(112, b"\0") + body
+    if rid == "Aegis_HTML_RepeatedDecoder":
+        return " [INERT] ".join(m*n for m,n in zip(CASES[rid], (2,2,6,8,2)) if m in markers).encode(codec)
+    if rid == "Aegis_JavaScript_HexRequestTail":
+        tail = " ".join(markers * 4 + ["parseInt(INERT(0x1)"] * 8)
+        return (" " * 4096 + tail).encode(codec)
+    if rid == "Aegis_JavaScript_CookieExecutableRedirect":
+        return (" " * 2048 + " ".join(markers * 2 + ["inert.exe "])).encode(codec)
     if rid == "Aegis_HTML_VBScriptHexDrop":
         return (" [INERT] ".join(markers) + "</script>").encode(codec)
     if rid.startswith("Aegis_APK_"):
@@ -120,6 +131,16 @@ def test_apk_control_combination_in_compressed_manifest(engine):
     assert rid not in matches(engine, apk_fixture(fixture(rid, tokens[:3])))
 
 
+def test_new_web_signals_require_repetition_and_locality(engine):
+    rid = "Aegis_HTML_RepeatedDecoder"
+    page = fixture(rid, CASES[rid])
+    assert not matches(engine, page.replace(b"eval(", b"", 1))
+    for rid in ("Aegis_JavaScript_HexRequestTail", "Aegis_JavaScript_CookieExecutableRedirect"):
+        script = fixture(rid, CASES[rid])
+        assert not matches(engine, script + b" " * 4096)
+        assert not matches(engine, script.replace(b"parseInt(", b"", 1).replace(b".exe ", b".exec "))
+
+
 def test_redirect_requires_dense_script_markers(engine):
     rid = "Aegis_JavaScript_ObfuscatedRedirect"
     data = fixture(rid, CASES[rid])
@@ -139,11 +160,11 @@ def test_pdf_duplicate_requires_hidden_rect_and_same_target(engine):
         assert rid not in matches(engine, control)
 
 
-def apk_fixture(manifest, compression=zipfile.ZIP_DEFLATED, marker="classes.dex"):
+def apk_fixture(manifest, compression=zipfile.ZIP_DEFLATED, marker="classes.dex", payload=b"inert"):
     stream = io.BytesIO()
     with zipfile.ZipFile(stream, "w", compression=compression) as archive:
         archive.writestr("AndroidManifest.xml", manifest)
-        archive.writestr(marker, b"inert")
+        archive.writestr(marker, payload)
     return stream.getvalue()
 
 
@@ -168,6 +189,29 @@ def test_resource_apk_without_dex_requires_root_marker(engine):
     nested = apk_fixture(manifest, marker="assets/resources.arsc")
     assert binary_layout_hint(nested) == "zip"
     assert not matches(engine, nested)
+
+
+@pytest.mark.parametrize("codec", ["utf-8", "utf-16le"])
+def test_primary_dex_scan_requires_installer_context_and_reports_relative_offsets(engine, codec):
+    markers = ["android.permission.REQUEST_INSTALL_PACKAGES", "android.permission.READ_PHONE_STATE",
+               "android.intent.action.DOWNLOAD_COMPLETE", "android.intent.action.PACKAGE_ADDED"]
+    manifest = fixture("Aegis_APK_context", markers, codec)
+    rid = "Aegis_DEX_TelephonyLoader"
+    dex = fixture(rid, CASES[rid])
+    hit, = engine.scan(apk_fixture(manifest, payload=dex))["evidence"]
+    assert (hit["scope"], hit["member"], hit["rule_id"]) == ("apk_dex", "classes.dex", rid)
+    assert hit["matches"][0]["offset"] == 112
+    for i in range(len(markers)):
+        incomplete = fixture("Aegis_APK_context", markers[:i]+markers[i+1:], codec)
+        assert not matches(engine, apk_fixture(incomplete, payload=dex))
+    assert not matches(engine, apk_fixture(manifest, payload=dex[:-1]))
+    assert not matches(engine, apk_fixture(manifest, marker="resources.arsc", payload=dex))
+    assert engine.scan(apk_fixture(manifest, payload=b"x"*(8*1024**2+1)))["status"] == "error"
+    with pytest.warns(UserWarning, match="Duplicate name"):
+        duplicate = io.BytesIO(apk_fixture(manifest, payload=dex))
+        with zipfile.ZipFile(duplicate, "a") as archive:
+            archive.writestr("classes.dex", b"inert")
+    assert engine.scan(duplicate.getvalue())["status"] == "error"
 
 
 def test_apk_manifest_failure_is_not_a_negative(engine):
@@ -201,7 +245,7 @@ def test_protected_telephony_requires_a_complete_permission_group(engine):
 def test_explicit_profile_and_no_sigma_changes(engine, monkeypatch):
     monkeypatch.delenv("AEGISAV_RULE_PROFILE", raising=False)
     assert not yara_dirs(YARA)
-    assert len(engine.metadata) == 381
+    assert len(engine.metadata) == 385
     assert {rid for rid in engine.metadata if rid.startswith("Aegis_")} == set(CASES)
     with pytest.raises(ValueError):
         profile("multiformat")
@@ -217,7 +261,7 @@ def test_positive_and_each_missing_marker(engine, rid):
     assert matches(engine, fixture(rid, tokens)) == {rid}
     for i in range(len(tokens)):
         assert not matches(engine, fixture(rid, tokens[:i] + tokens[i+1:]))
-    if "_PDF_" in rid or "_Office_" in rid or "_RTF_" in rid:
+    if "_PDF_" in rid or "_Office_" in rid or "_RTF_" in rid or "_DEX_" in rid:
         assert not matches(engine, b"wrong" + fixture(rid, tokens))
     else:
         assert matches(engine, fixture(rid, tokens, "utf-16")) == {rid}
