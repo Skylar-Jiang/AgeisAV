@@ -1,0 +1,54 @@
+status: experimental
+author: AegisAV course integration
+references:
+- archive:Malware2023/index14473/r17-static-review
+level: medium
+falsepositives:
+- Authorized research or legitimate software with the same feature/API combination; corroboration required
+title: AegisAV 2025 Static - Archive_Feature_WalletClipUpload
+id: 6cce7751-242c-565a-93a8-2a1f508d4143
+description: Non-hash literal and structural predicates, with independently parsed PE imports where required. No
+  YARA matching is invoked and no runtime calls are inferred.
+logsource:
+  product: aegisav
+  category: static_file
+detection:
+  scope:
+    FeatureSet: Archive_Feature_WalletClipUpload
+  select_Guard_0:
+    Guard_0: present
+  select_Guard_1:
+    Guard_1: present
+  select_Guard_2:
+    Guard_2: present
+  select_Pattern_s1_clipper:
+    Pattern_s1_clipper: present
+  select_Pattern_s2_stealer:
+    Pattern_s2_stealer: present
+  select_Pattern_s3_wallet_dat:
+    Pattern_s3_wallet_dat: present
+  select_Pattern_s4_cryptunprotectdata:
+    Pattern_s4_cryptunprotectdata: present
+  select_Pattern_s5_copyfromscreen:
+    Pattern_s5_copyfromscreen: present
+  select_Pattern_s6_login_data:
+    Pattern_s6_login_data: present
+  select_Pattern_s7_setclipboard:
+    Pattern_s7_setclipboard: present
+  select_Pattern_s8_uploadfile:
+    Pattern_s8_uploadfile: present
+  select_Pattern_s9_recentservers_xml:
+    Pattern_s9_recentservers_xml: present
+  condition: scope and (select_Guard_0 and select_Guard_1 and select_Guard_2 and (select_Pattern_s1_clipper and
+    select_Pattern_s2_stealer and select_Pattern_s3_wallet_dat and select_Pattern_s4_cryptunprotectdata and select_Pattern_s5_copyfromscreen
+    and select_Pattern_s6_login_data and select_Pattern_s7_setclipboard and select_Pattern_s8_uploadfile and select_Pattern_s9_recentservers_xml))
+x_aegisav:
+  feature_set: Archive_Feature_WalletClipUpload
+  rule_kind: heuristic
+  samples:
+  - archive:Malware2023/index14473/r17-static-review
+  runtime_behavior_claim: false
+  automatic_malware_verdict_allowed: false
+  reference_label: unknown
+  validation: original_static_validation_pending
+  rule_origin: project_authored_reviewed_candidate

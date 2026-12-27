@@ -1,0 +1,60 @@
+status: experimental
+author: AegisAV course integration
+references:
+- archive:Malware2023/index27147/r17-static-review; archive:Malware2024/index12278/r17-static-review; archive:Malware2025_1/index1457/r17-static-review;
+  archive:Malware2025_2/index2784/r17-static-review
+level: medium
+falsepositives:
+- Authorized research or legitimate software with the same feature/API combination; corroboration required
+title: AegisAV 2025 Static - Archive_Feature_ChromeShellMail
+id: b0a26158-af13-550e-8d7e-be870d5231fd
+description: Non-hash literal and structural predicates, with independently parsed PE imports where required. No
+  YARA matching is invoked and no runtime calls are inferred.
+logsource:
+  product: aegisav
+  category: static_file
+detection:
+  scope:
+    FeatureSet: Archive_Feature_ChromeShellMail
+  select_Guard_0:
+    Guard_0: present
+  select_Guard_1:
+    Guard_1: present
+  select_Guard_2:
+    Guard_2: present
+  select_Pattern_s1_getchrome:
+    Pattern_s1_getchrome: present
+  select_Pattern_s2_chrome_user_data:
+    Pattern_s2_chrome_user_data: present
+  select_Pattern_s3_local_state:
+    Pattern_s3_local_state: present
+  select_Pattern_s4_passwords:
+    Pattern_s4_passwords: present
+  select_Pattern_s5_shellcode:
+    Pattern_s5_shellcode: present
+  select_Pattern_s6_sendmail:
+    Pattern_s6_sendmail: present
+  select_Pattern_s7_fileupload:
+    Pattern_s7_fileupload: present
+  select_Pattern_s8_multipart_form_data:
+    Pattern_s8_multipart_form_data: present
+  select_Pattern_s9_sedebugprivilege:
+    Pattern_s9_sedebugprivilege: present
+  select_Pattern_s10_currentversion_run:
+    Pattern_s10_currentversion_run: present
+  select_Pattern_s11_hidefile:
+    Pattern_s11_hidefile: present
+  condition: scope and (select_Guard_0 and select_Guard_1 and select_Guard_2 and (select_Pattern_s1_getchrome and
+    select_Pattern_s2_chrome_user_data and select_Pattern_s3_local_state and select_Pattern_s4_passwords and select_Pattern_s5_shellcode
+    and select_Pattern_s6_sendmail and select_Pattern_s7_fileupload and select_Pattern_s8_multipart_form_data and
+    select_Pattern_s9_sedebugprivilege and select_Pattern_s10_currentversion_run and select_Pattern_s11_hidefile))
+x_aegisav:
+  feature_set: Archive_Feature_ChromeShellMail
+  rule_kind: heuristic
+  samples:
+  - archive:Malware2023/index27147/r17-static-review
+  runtime_behavior_claim: false
+  automatic_malware_verdict_allowed: false
+  reference_label: unknown
+  validation: original_static_validation_pending
+  rule_origin: project_authored_reviewed_candidate

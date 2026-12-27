@@ -1,0 +1,54 @@
+status: experimental
+author: AegisAV course integration
+references:
+- archive:Malware2023/index3427/r17-static-review; archive:Malware2024/index3688/r17-static-review; archive:Malware2025_1/index17071/r17-static-review
+level: medium
+falsepositives:
+- Authorized research or legitimate software with the same feature/API combination; corroboration required
+title: AegisAV 2025 Static - Archive_Feature_ElfBotCommandFetch
+id: df934c3a-e41a-5afd-9ae5-a38c73c3c019
+description: Non-hash literal and structural predicates, with independently parsed PE imports where required. No
+  YARA matching is invoked and no runtime calls are inferred.
+logsource:
+  product: aegisav
+  category: static_file
+detection:
+  scope:
+    FeatureSet: Archive_Feature_ElfBotCommandFetch
+  select_Guard_0:
+    Guard_0: present
+  select_Guard_1:
+    Guard_1: present
+  select_Guard_2:
+    Guard_2: present
+  select_Pattern_s1_botkiller:
+    Pattern_s1_botkiller: present
+  select_Pattern_s2_mutex:
+    Pattern_s2_mutex: present
+  select_Pattern_s3_botnet:
+    Pattern_s3_botnet: present
+  select_Pattern_s4_processcmd:
+    Pattern_s4_processcmd: present
+  select_Pattern_s5_passwords:
+    Pattern_s5_passwords: present
+  select_Pattern_s6_chmod_777:
+    Pattern_s6_chmod_777: present
+  select_Pattern_s7_proc_cpuinfo:
+    Pattern_s7_proc_cpuinfo: present
+  select_Pattern_s8_wget_http:
+    Pattern_s8_wget_http: present
+  select_Pattern_s9_bin_sh:
+    Pattern_s9_bin_sh: present
+  condition: scope and (select_Guard_0 and select_Guard_1 and select_Guard_2 and (select_Pattern_s1_botkiller and
+    select_Pattern_s2_mutex and select_Pattern_s3_botnet and select_Pattern_s4_processcmd and select_Pattern_s5_passwords
+    and select_Pattern_s6_chmod_777 and select_Pattern_s7_proc_cpuinfo and select_Pattern_s8_wget_http and select_Pattern_s9_bin_sh))
+x_aegisav:
+  feature_set: Archive_Feature_ElfBotCommandFetch
+  rule_kind: heuristic
+  samples:
+  - archive:Malware2023/index3427/r17-static-review
+  runtime_behavior_claim: false
+  automatic_malware_verdict_allowed: false
+  reference_label: unknown
+  validation: original_static_validation_pending
+  rule_origin: project_authored_reviewed_candidate

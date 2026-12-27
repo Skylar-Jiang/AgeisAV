@@ -1,0 +1,57 @@
+status: experimental
+author: AegisAV course integration
+references:
+- archive:Malware2024/index6459/r17-static-review
+level: medium
+falsepositives:
+- Authorized research or legitimate software with the same feature/API combination; corroboration required
+title: AegisAV 2025 Static - Archive_Feature_ClipperCookieHook
+id: 0a7aff58-76d8-5387-a0aa-d9696540fe8e
+description: Non-hash literal and structural predicates, with independently parsed PE imports where required. No
+  YARA matching is invoked and no runtime calls are inferred.
+logsource:
+  product: aegisav
+  category: static_file
+detection:
+  scope:
+    FeatureSet: Archive_Feature_ClipperCookieHook
+  select_Guard_0:
+    Guard_0: present
+  select_Guard_1:
+    Guard_1: present
+  select_Guard_2:
+    Guard_2: present
+  select_Pattern_s1_clipper:
+    Pattern_s1_clipper: present
+  select_Pattern_s2_getcookies:
+    Pattern_s2_getcookies: present
+  select_Pattern_s3_copyfromscreen:
+    Pattern_s3_copyfromscreen: present
+  select_Pattern_s4_webhookurl:
+    Pattern_s4_webhookurl: present
+  select_Pattern_s5_taskkill:
+    Pattern_s5_taskkill: present
+  select_Pattern_s6_f_im:
+    Pattern_s6_f_im: present
+  select_Pattern_s7_firefox_exe:
+    Pattern_s7_firefox_exe: present
+  select_Pattern_s8_chrome_exe:
+    Pattern_s8_chrome_exe: present
+  select_Pattern_s9_ziparchive:
+    Pattern_s9_ziparchive: present
+  select_Pattern_s10_socks5:
+    Pattern_s10_socks5: present
+  condition: scope and (select_Guard_0 and select_Guard_1 and select_Guard_2 and (select_Pattern_s1_clipper and
+    select_Pattern_s2_getcookies and select_Pattern_s3_copyfromscreen and select_Pattern_s4_webhookurl and select_Pattern_s5_taskkill
+    and select_Pattern_s6_f_im and select_Pattern_s7_firefox_exe and select_Pattern_s8_chrome_exe and select_Pattern_s9_ziparchive
+    and select_Pattern_s10_socks5))
+x_aegisav:
+  feature_set: Archive_Feature_ClipperCookieHook
+  rule_kind: heuristic
+  samples:
+  - archive:Malware2024/index6459/r17-static-review
+  runtime_behavior_claim: false
+  automatic_malware_verdict_allowed: false
+  reference_label: unknown
+  validation: original_static_validation_pending
+  rule_origin: project_authored_reviewed_candidate

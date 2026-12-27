@@ -1,0 +1,55 @@
+status: experimental
+author: AegisAV course integration
+references:
+- archive:Malware2023/index46832/r17-static-review
+level: medium
+falsepositives:
+- Authorized research or legitimate software with the same feature/API combination; corroboration required
+title: AegisAV 2025 Static - Archive_Feature_WebhookBrowserDumps
+id: 14790fc6-fe9b-5cd5-ad24-04d59de181e1
+description: Non-hash literal and structural predicates, with independently parsed PE imports where required. No
+  YARA matching is invoked and no runtime calls are inferred.
+logsource:
+  product: aegisav
+  category: static_file
+detection:
+  scope:
+    FeatureSet: Archive_Feature_WebhookBrowserDumps
+  select_Guard_0:
+    Guard_0: present
+  select_Guard_1:
+    Guard_1: present
+  select_Guard_2:
+    Guard_2: present
+  select_Pattern_s1_passwords_txt:
+    Pattern_s1_passwords_txt: present
+  select_Pattern_s2_cookies_txt:
+    Pattern_s2_cookies_txt: present
+  select_Pattern_s3_login_data:
+    Pattern_s3_login_data: present
+  select_Pattern_s4_encrypted_key:
+    Pattern_s4_encrypted_key: present
+  select_Pattern_s5_local_storage_leveldb:
+    Pattern_s5_local_storage_leveldb: present
+  select_Pattern_s6_discord_com_api_webhooks:
+    Pattern_s6_discord_com_api_webhooks: present
+  select_Pattern_s7_multipart_form_data:
+    Pattern_s7_multipart_form_data: present
+  select_Pattern_s8_copyfromscreen:
+    Pattern_s8_copyfromscreen: present
+  select_Pattern_s9_grabber:
+    Pattern_s9_grabber: present
+  condition: scope and (select_Guard_0 and select_Guard_1 and select_Guard_2 and (select_Pattern_s1_passwords_txt
+    and select_Pattern_s2_cookies_txt and select_Pattern_s3_login_data and select_Pattern_s4_encrypted_key and select_Pattern_s5_local_storage_leveldb
+    and select_Pattern_s6_discord_com_api_webhooks and select_Pattern_s7_multipart_form_data and select_Pattern_s8_copyfromscreen
+    and select_Pattern_s9_grabber))
+x_aegisav:
+  feature_set: Archive_Feature_WebhookBrowserDumps
+  rule_kind: heuristic
+  samples:
+  - archive:Malware2023/index46832/r17-static-review
+  runtime_behavior_claim: false
+  automatic_malware_verdict_allowed: false
+  reference_label: unknown
+  validation: original_static_validation_pending
+  rule_origin: project_authored_reviewed_candidate

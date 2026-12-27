@@ -1094,6 +1094,259 @@
       "validation": "original_static_validation_pending"
     },
     {
+      "file": "archive_feature_elfwatchdogfetch.yml",
+      "sha256": "e0db6b96a0d1ca0094fbf49d959be5cad04e7dc950703b63c0e277a9bb364e28",
+      "source": "archive:Malware2023/index1434/r17-static-review; archive:Malware2024/index927/r17-static-review; archive:Malware2025_1/index2364/r17-static-review; archive:Malware2025_2/index4911/r17-static-review",
+      "kind": "static_candidate",
+      "feature_set": "Archive_Feature_ElfWatchdogFetch",
+      "samples": [
+        "archive:Malware2023/index1434/r17-static-review"
+      ],
+      "validation": "original_static_validation_pending"
+    },
+    {
+      "file": "archive_feature_elfbotcommandfetch.yml",
+      "sha256": "11c948a12a855706b3825e12df57a3b6ad8b46d2abeaf6d824fa9809350ef5eb",
+      "source": "archive:Malware2023/index3427/r17-static-review; archive:Malware2024/index3688/r17-static-review; archive:Malware2025_1/index17071/r17-static-review",
+      "kind": "static_candidate",
+      "feature_set": "Archive_Feature_ElfBotCommandFetch",
+      "samples": [
+        "archive:Malware2023/index3427/r17-static-review"
+      ],
+      "validation": "original_static_validation_pending"
+    },
+    {
+      "file": "archive_feature_multistoregrabloader.yml",
+      "sha256": "a00b44815ad9db3e973d53ca11fa8286baa333b4d6435ae6b2e9768a48983fee",
+      "source": "archive:Malware2023/index1479/r17-static-review; archive:Malware2025_1/index19537/r17-static-review; archive:Malware2025_2/index54789/r17-static-review",
+      "kind": "static_candidate",
+      "feature_set": "Archive_Feature_MultiStoreGrabLoader",
+      "samples": [
+        "archive:Malware2023/index1479/r17-static-review"
+      ],
+      "validation": "original_static_validation_pending"
+    },
+    {
+      "file": "archive_feature_hookbotreport.yml",
+      "sha256": "a759b829fc0a0219602a8ccf041a27f38982e3ba992d1c82a5c68ae5d4c8adda",
+      "source": "archive:Malware2023/index19001/r17-static-review; archive:Malware2024/index34933/r17-static-review; archive:Malware2025_1/index21710/r17-static-review; archive:Malware2025_2/index972/r17-static-review",
+      "kind": "static_candidate",
+      "feature_set": "Archive_Feature_HookBotReport",
+      "samples": [
+        "archive:Malware2023/index19001/r17-static-review"
+      ],
+      "validation": "original_static_validation_pending"
+    },
+    {
+      "file": "archive_feature_ransomtaskpolicy.yml",
+      "sha256": "957a8b46b908d02d3cd1f1de40cabd108458967630902ff14554eb99b93e8b30",
+      "source": "archive:Malware2023/index3083/r17-static-review",
+      "kind": "static_candidate",
+      "feature_set": "Archive_Feature_RansomTaskPolicy",
+      "samples": [
+        "archive:Malware2023/index3083/r17-static-review"
+      ],
+      "validation": "original_static_validation_pending"
+    },
+    {
+      "file": "archive_feature_walletclipupload.yml",
+      "sha256": "136aa1e6a7834ca2d6cd8bfd7158c8f0532dab23efd026a3ce0d83614124fdae",
+      "source": "archive:Malware2023/index14473/r17-static-review",
+      "kind": "static_candidate",
+      "feature_set": "Archive_Feature_WalletClipUpload",
+      "samples": [
+        "archive:Malware2023/index14473/r17-static-review"
+      ],
+      "validation": "original_static_validation_pending"
+    },
+    {
+      "file": "archive_feature_ratanalysistask.yml",
+      "sha256": "54699e9c3b78de24df1b0cea6cfc8a2560df2380f7f11f4ffadaf156d50f57e2",
+      "source": "archive:Malware2023/index3369/r17-static-review; archive:Malware2024/index20102/r17-static-review",
+      "kind": "static_candidate",
+      "feature_set": "Archive_Feature_RatAnalysisTask",
+      "samples": [
+        "archive:Malware2023/index3369/r17-static-review"
+      ],
+      "validation": "original_static_validation_pending"
+    },
+    {
+      "file": "archive_feature_shadowcatalogransom.yml",
+      "sha256": "64f81d234504ed88a3ff38d1195831015f89ccb5019708930aa66206bbee7109",
+      "source": "archive:Malware2023/index38612/r17-static-review; archive:Malware2025_1/index63085/r17-static-review",
+      "kind": "static_candidate",
+      "feature_set": "Archive_Feature_ShadowCatalogRansom",
+      "samples": [
+        "archive:Malware2023/index38612/r17-static-review"
+      ],
+      "validation": "original_static_validation_pending"
+    },
+    {
+      "file": "archive_feature_loghookpasswordbot.yml",
+      "sha256": "0433542ccd1291eb21af108535551c0d009da5d7a34f3bab4f566e3087a22cc7",
+      "source": "archive:Malware2023/index46363/r17-static-review",
+      "kind": "static_candidate",
+      "feature_set": "Archive_Feature_LogHookPasswordBot",
+      "samples": [
+        "archive:Malware2023/index46363/r17-static-review"
+      ],
+      "validation": "original_static_validation_pending"
+    },
+    {
+      "file": "archive_feature_webhookbrowserdumps.yml",
+      "sha256": "b24559ee86445ef303c92bf80dae285a3608e6854cbc47a70b6755950c72557f",
+      "source": "archive:Malware2023/index46832/r17-static-review",
+      "kind": "static_candidate",
+      "feature_set": "Archive_Feature_WebhookBrowserDumps",
+      "samples": [
+        "archive:Malware2023/index46832/r17-static-review"
+      ],
+      "validation": "original_static_validation_pending"
+    },
+    {
+      "file": "archive_feature_stealerprotectiontask.yml",
+      "sha256": "b34544d3b51542afbcc4062309506f42eaa3a257abac7e0fe8a5f32882e253b9",
+      "source": "archive:Malware2024/index10233/r17-static-review",
+      "kind": "static_candidate",
+      "feature_set": "Archive_Feature_StealerProtectionTask",
+      "samples": [
+        "archive:Malware2024/index10233/r17-static-review"
+      ],
+      "validation": "original_static_validation_pending"
+    },
+    {
+      "file": "archive_feature_hookcapturetransfer.yml",
+      "sha256": "c0e1f3b8fc2ebfd5d9832ad3ff7356134b4079a3d2ba5de9ccc193bafa2880b5",
+      "source": "archive:Malware2023/index19119/r17-static-review; archive:Malware2024/index8103/r17-static-review",
+      "kind": "static_candidate",
+      "feature_set": "Archive_Feature_HookCaptureTransfer",
+      "samples": [
+        "archive:Malware2023/index19119/r17-static-review"
+      ],
+      "validation": "original_static_validation_pending"
+    },
+    {
+      "file": "archive_feature_clippercookiehook.yml",
+      "sha256": "d844c5f2ec56894bc471d44650495db0286ff0fb29f371276b5378167a515b1c",
+      "source": "archive:Malware2024/index6459/r17-static-review",
+      "kind": "static_candidate",
+      "feature_set": "Archive_Feature_ClipperCookieHook",
+      "samples": [
+        "archive:Malware2024/index6459/r17-static-review"
+      ],
+      "validation": "original_static_validation_pending"
+    },
+    {
+      "file": "archive_feature_reflectiveremotecapture.yml",
+      "sha256": "39b5c70b688ee1919ce33693adefcf65f499a5b64e8d8d9699f7575548b345cf",
+      "source": "archive:Malware2023/index56/r17-static-review; archive:Malware2024/index11829/r17-static-review",
+      "kind": "static_candidate",
+      "feature_set": "Archive_Feature_ReflectiveRemoteCapture",
+      "samples": [
+        "archive:Malware2023/index56/r17-static-review"
+      ],
+      "validation": "original_static_validation_pending"
+    },
+    {
+      "file": "archive_feature_remotecardsandbox.yml",
+      "sha256": "f917ef1774ec7aac811270f0d231e57ecb15df07579fb6feaf56f185126bc4c5",
+      "source": "archive:Malware2023/index5760/r17-static-review; archive:Malware2024/index692/r17-static-review; archive:Malware2025_1/index58623/r17-static-review",
+      "kind": "static_candidate",
+      "feature_set": "Archive_Feature_RemoteCardSandbox",
+      "samples": [
+        "archive:Malware2023/index5760/r17-static-review"
+      ],
+      "validation": "original_static_validation_pending"
+    },
+    {
+      "file": "archive_feature_vaultstealerupload.yml",
+      "sha256": "ecb34cc8d4b7138444ae8206ff768e35d606330fea61a4ee6eb50d922a8b0bdf",
+      "source": "archive:Malware2024/index6484/r17-static-review",
+      "kind": "static_candidate",
+      "feature_set": "Archive_Feature_VaultStealerUpload",
+      "samples": [
+        "archive:Malware2024/index6484/r17-static-review"
+      ],
+      "validation": "original_static_validation_pending"
+    },
+    {
+      "file": "archive_feature_vaulthookexclusions.yml",
+      "sha256": "dc076e3b118c9d5d8fcf0bb64fa2d979e741600c5adce7d5a315fa97fcac249f",
+      "source": "archive:Malware2025_1/index15135/r17-static-review",
+      "kind": "static_candidate",
+      "feature_set": "Archive_Feature_VaultHookExclusions",
+      "samples": [
+        "archive:Malware2025_1/index15135/r17-static-review"
+      ],
+      "validation": "original_static_validation_pending"
+    },
+    {
+      "file": "archive_feature_chromeshellmail.yml",
+      "sha256": "2f6a8a76acc0b7f33e96d3061fc24e7936a8afd7cd3ca359f86f4856282cee61",
+      "source": "archive:Malware2023/index27147/r17-static-review; archive:Malware2024/index12278/r17-static-review; archive:Malware2025_1/index1457/r17-static-review; archive:Malware2025_2/index2784/r17-static-review",
+      "kind": "static_candidate",
+      "feature_set": "Archive_Feature_ChromeShellMail",
+      "samples": [
+        "archive:Malware2023/index27147/r17-static-review"
+      ],
+      "validation": "original_static_validation_pending"
+    },
+    {
+      "file": "archive_feature_browsermailattachment.yml",
+      "sha256": "0524763d331b12ac22c95dc70e9c4dad1159d8ef89ccdf4fbb1185e6939c0a55",
+      "source": "archive:Malware2025_1/index34303/r17-static-review",
+      "kind": "static_candidate",
+      "feature_set": "Archive_Feature_BrowserMailAttachment",
+      "samples": [
+        "archive:Malware2025_1/index34303/r17-static-review"
+      ],
+      "validation": "original_static_validation_pending"
+    },
+    {
+      "file": "archive_feature_browserkeywebhook.yml",
+      "sha256": "3c4c059511dc471ab9d955a8df5a3050b58aa028a6a4a702affbc990ac18d43b",
+      "source": "archive:Malware2024/index35443/r17-static-review; archive:Malware2025_1/index17556/r17-static-review",
+      "kind": "static_candidate",
+      "feature_set": "Archive_Feature_BrowserKeyWebhook",
+      "samples": [
+        "archive:Malware2024/index35443/r17-static-review"
+      ],
+      "validation": "original_static_validation_pending"
+    },
+    {
+      "file": "archive_feature_dualdecryptremotelog.yml",
+      "sha256": "a09d7a0ac48b3052253335a2801baa341d618af82e565dd7ed0c184d4fee09cd",
+      "source": "archive:Malware2025_2/index1036/r17-static-review",
+      "kind": "static_candidate",
+      "feature_set": "Archive_Feature_DualDecryptRemoteLog",
+      "samples": [
+        "archive:Malware2025_2/index1036/r17-static-review"
+      ],
+      "validation": "original_static_validation_pending"
+    },
+    {
+      "file": "archive_feature_hollowingshellcontext.yml",
+      "sha256": "22c72ab27f8d8e631581890435b70575432c4977f03dc6d64b1d905b8be344c8",
+      "source": "archive:Malware2025_2/index12494/r17-static-review",
+      "kind": "static_candidate",
+      "feature_set": "Archive_Feature_HollowingShellContext",
+      "samples": [
+        "archive:Malware2025_2/index12494/r17-static-review"
+      ],
+      "validation": "original_static_validation_pending"
+    },
+    {
+      "file": "archive_feature_tokenwalletflood.yml",
+      "sha256": "76a1a36ab8244e36451a6a3b1e49b7709e81cd03dc7489f1aaaa8c60c80d7feb",
+      "source": "archive:Malware2025_2/index7549/r17-static-review",
+      "kind": "static_candidate",
+      "feature_set": "Archive_Feature_TokenWalletFlood",
+      "samples": [
+        "archive:Malware2025_2/index7549/r17-static-review"
+      ],
+      "validation": "original_static_validation_pending"
+    },
+    {
       "file": "feedback_feature_pingpongclient.yml",
       "sha256": "5e364535ac431f76f21998afc8de175e80ac7c9e2542699d5798682237dfc139",
       "source": "feedback:Malware2023/round-001/development PE index 10",
@@ -1138,5 +1391,5 @@
       "validation": "original_static_validation_pending"
     }
   ],
-  "features_sha256": "25f8c76d9a481ebac71fb6c3a4e30c6d9155f5d6390659885a9486c390c53326"
+  "features_sha256": "9207e8c7fc2046af00ede4c2f5fbc59f45f208605103cadcb840c7c6058e0797"
 }

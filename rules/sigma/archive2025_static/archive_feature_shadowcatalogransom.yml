@@ -1,0 +1,53 @@
+status: experimental
+author: AegisAV course integration
+references:
+- archive:Malware2023/index38612/r17-static-review; archive:Malware2025_1/index63085/r17-static-review
+level: medium
+falsepositives:
+- Authorized research or legitimate software with the same feature/API combination; corroboration required
+title: AegisAV 2025 Static - Archive_Feature_ShadowCatalogRansom
+id: c8ad7311-5ed5-505b-9df1-538e42a3fb9c
+description: Non-hash literal and structural predicates, with independently parsed PE imports where required. No
+  YARA matching is invoked and no runtime calls are inferred.
+logsource:
+  product: aegisav
+  category: static_file
+detection:
+  scope:
+    FeatureSet: Archive_Feature_ShadowCatalogRansom
+  select_Guard_0:
+    Guard_0: present
+  select_Guard_1:
+    Guard_1: present
+  select_Guard_2:
+    Guard_2: present
+  select_Pattern_s1_your_files_have_been_encrypted:
+    Pattern_s1_your_files_have_been_encrypted: present
+  select_Pattern_s2_encryptdirectory:
+    Pattern_s2_encryptdirectory: present
+  select_Pattern_s3_createencryptor:
+    Pattern_s3_createencryptor: present
+  select_Pattern_s4_vssadmin_delete_shadows:
+    Pattern_s4_vssadmin_delete_shadows: present
+  select_Pattern_s5_wmic_shadowcopy_delete:
+    Pattern_s5_wmic_shadowcopy_delete: present
+  select_Pattern_s6_recoveryenabled_no:
+    Pattern_s6_recoveryenabled_no: present
+  select_Pattern_s7_ignoreallfailures:
+    Pattern_s7_ignoreallfailures: present
+  select_Pattern_s8_wbadmin_delete:
+    Pattern_s8_wbadmin_delete: present
+  condition: scope and (select_Guard_0 and select_Guard_1 and select_Guard_2 and (select_Pattern_s1_your_files_have_been_encrypted
+    and select_Pattern_s2_encryptdirectory and select_Pattern_s3_createencryptor and select_Pattern_s4_vssadmin_delete_shadows
+    and select_Pattern_s5_wmic_shadowcopy_delete and select_Pattern_s6_recoveryenabled_no and select_Pattern_s7_ignoreallfailures
+    and select_Pattern_s8_wbadmin_delete))
+x_aegisav:
+  feature_set: Archive_Feature_ShadowCatalogRansom
+  rule_kind: heuristic
+  samples:
+  - archive:Malware2023/index38612/r17-static-review
+  runtime_behavior_claim: false
+  automatic_malware_verdict_allowed: false
+  reference_label: unknown
+  validation: original_static_validation_pending
+  rule_origin: project_authored_reviewed_candidate

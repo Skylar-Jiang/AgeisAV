@@ -1,0 +1,55 @@
+status: experimental
+author: AegisAV course integration
+references:
+- archive:Malware2023/index3083/r17-static-review
+level: medium
+falsepositives:
+- Authorized research or legitimate software with the same feature/API combination; corroboration required
+title: AegisAV 2025 Static - Archive_Feature_RansomTaskPolicy
+id: b015f735-37f1-5c11-bbee-dc5d7ef9d90b
+description: Non-hash literal and structural predicates, with independently parsed PE imports where required. No
+  YARA matching is invoked and no runtime calls are inferred.
+logsource:
+  product: aegisav
+  category: static_file
+detection:
+  scope:
+    FeatureSet: Archive_Feature_RansomTaskPolicy
+  select_Guard_0:
+    Guard_0: present
+  select_Guard_1:
+    Guard_1: present
+  select_Guard_2:
+    Guard_2: present
+  select_Pattern_s1_ransomware:
+    Pattern_s1_ransomware: present
+  select_Pattern_s2_fileencrypt:
+    Pattern_s2_fileencrypt: present
+  select_Pattern_s3_encryptfile:
+    Pattern_s3_encryptfile: present
+  select_Pattern_s4_createencryptor:
+    Pattern_s4_createencryptor: present
+  select_Pattern_s5_rijndaelmanaged:
+    Pattern_s5_rijndaelmanaged: present
+  select_Pattern_s6_disabletaskmgr:
+    Pattern_s6_disabletaskmgr: present
+  select_Pattern_s7_currentversion_policies:
+    Pattern_s7_currentversion_policies: present
+  select_Pattern_s8_explorer_exe:
+    Pattern_s8_explorer_exe: present
+  select_Pattern_s9_corexemain:
+    Pattern_s9_corexemain: present
+  condition: scope and (select_Guard_0 and select_Guard_1 and select_Guard_2 and (select_Pattern_s1_ransomware and
+    select_Pattern_s2_fileencrypt and select_Pattern_s3_encryptfile and select_Pattern_s4_createencryptor and select_Pattern_s5_rijndaelmanaged
+    and select_Pattern_s6_disabletaskmgr and select_Pattern_s7_currentversion_policies and select_Pattern_s8_explorer_exe
+    and select_Pattern_s9_corexemain))
+x_aegisav:
+  feature_set: Archive_Feature_RansomTaskPolicy
+  rule_kind: heuristic
+  samples:
+  - archive:Malware2023/index3083/r17-static-review
+  runtime_behavior_claim: false
+  automatic_malware_verdict_allowed: false
+  reference_label: unknown
+  validation: original_static_validation_pending
+  rule_origin: project_authored_reviewed_candidate

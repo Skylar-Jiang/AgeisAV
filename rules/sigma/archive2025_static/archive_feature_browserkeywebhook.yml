@@ -1,0 +1,57 @@
+status: experimental
+author: AegisAV course integration
+references:
+- archive:Malware2024/index35443/r17-static-review; archive:Malware2025_1/index17556/r17-static-review
+level: medium
+falsepositives:
+- Authorized research or legitimate software with the same feature/API combination; corroboration required
+title: AegisAV 2025 Static - Archive_Feature_BrowserKeyWebhook
+id: c793901b-1e4d-500b-84e9-47fac83987bf
+description: Non-hash literal and structural predicates, with independently parsed PE imports where required. No
+  YARA matching is invoked and no runtime calls are inferred.
+logsource:
+  product: aegisav
+  category: static_file
+detection:
+  scope:
+    FeatureSet: Archive_Feature_BrowserKeyWebhook
+  select_Guard_0:
+    Guard_0: present
+  select_Guard_1:
+    Guard_1: present
+  select_Guard_2:
+    Guard_2: present
+  select_Pattern_s1_password_value:
+    Pattern_s1_password_value: present
+  select_Pattern_s2_webhookurl:
+    Pattern_s2_webhookurl: present
+  select_Pattern_s3_copyfromscreen:
+    Pattern_s3_copyfromscreen: present
+  select_Pattern_s4_checkremotedebuggerpresent:
+    Pattern_s4_checkremotedebuggerpresent: present
+  select_Pattern_s5_local_state:
+    Pattern_s5_local_state: present
+  select_Pattern_s6_login_data:
+    Pattern_s6_login_data: present
+  select_Pattern_s7_protecteddata:
+    Pattern_s7_protecteddata: present
+  select_Pattern_s8_yandexbrowser:
+    Pattern_s8_yandexbrowser: present
+  select_Pattern_s9_bravesoftware:
+    Pattern_s9_bravesoftware: present
+  select_Pattern_s10_chrome_user_data:
+    Pattern_s10_chrome_user_data: present
+  condition: scope and (select_Guard_0 and select_Guard_1 and select_Guard_2 and (select_Pattern_s1_password_value
+    and select_Pattern_s2_webhookurl and select_Pattern_s3_copyfromscreen and select_Pattern_s4_checkremotedebuggerpresent
+    and select_Pattern_s5_local_state and select_Pattern_s6_login_data and select_Pattern_s7_protecteddata and select_Pattern_s8_yandexbrowser
+    and select_Pattern_s9_bravesoftware and select_Pattern_s10_chrome_user_data))
+x_aegisav:
+  feature_set: Archive_Feature_BrowserKeyWebhook
+  rule_kind: heuristic
+  samples:
+  - archive:Malware2024/index35443/r17-static-review
+  runtime_behavior_claim: false
+  automatic_malware_verdict_allowed: false
+  reference_label: unknown
+  validation: original_static_validation_pending
+  rule_origin: project_authored_reviewed_candidate

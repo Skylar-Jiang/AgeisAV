@@ -1,0 +1,56 @@
+status: experimental
+author: AegisAV course integration
+references:
+- archive:Malware2023/index1434/r17-static-review; archive:Malware2024/index927/r17-static-review; archive:Malware2025_1/index2364/r17-static-review;
+  archive:Malware2025_2/index4911/r17-static-review
+level: medium
+falsepositives:
+- Authorized research or legitimate software with the same feature/API combination; corroboration required
+title: AegisAV 2025 Static - Archive_Feature_ElfWatchdogFetch
+id: 3fa29fe5-92ab-5d37-b59f-6067d97a00c3
+description: Non-hash literal and structural predicates, with independently parsed PE imports where required. No
+  YARA matching is invoked and no runtime calls are inferred.
+logsource:
+  product: aegisav
+  category: static_file
+detection:
+  scope:
+    FeatureSet: Archive_Feature_ElfWatchdogFetch
+  select_Guard_0:
+    Guard_0: present
+  select_Guard_1:
+    Guard_1: present
+  select_Guard_2:
+    Guard_2: present
+  select_Pattern_s1_dev_misc_watchdog:
+    Pattern_s1_dev_misc_watchdog: present
+  select_Pattern_s2_dev_watchdog:
+    Pattern_s2_dev_watchdog: present
+  select_Pattern_s3_proc_net_tcp:
+    Pattern_s3_proc_net_tcp: present
+  select_Pattern_s4_busybox_wget:
+    Pattern_s4_busybox_wget: present
+  select_Pattern_s5_chmod_777:
+    Pattern_s5_chmod_777: present
+  select_Pattern_s6_killall:
+    Pattern_s6_killall: present
+  select_Pattern_s7_curl:
+    Pattern_s7_curl: present
+  select_Pattern_s8_wget_http:
+    Pattern_s8_wget_http: present
+  select_Pattern_s9_bin_busybox:
+    Pattern_s9_bin_busybox: present
+  condition: scope and (select_Guard_0 and select_Guard_1 and select_Guard_2 and (select_Pattern_s1_dev_misc_watchdog
+    and select_Pattern_s2_dev_watchdog and select_Pattern_s3_proc_net_tcp and select_Pattern_s4_busybox_wget and
+    select_Pattern_s5_chmod_777 and select_Pattern_s6_killall and select_Pattern_s7_curl and select_Pattern_s8_wget_http
+    and select_Pattern_s9_bin_busybox))
+x_aegisav:
+  feature_set: Archive_Feature_ElfWatchdogFetch
+  rule_kind: heuristic
+  samples:
+  - archive:Malware2023/index1434/r17-static-review
+  runtime_behavior_claim: false
+  automatic_malware_verdict_allowed: false
+  reference_label: unknown
+  validation: original_static_validation_pending
+  rule_origin: project_authored_reviewed_candidate

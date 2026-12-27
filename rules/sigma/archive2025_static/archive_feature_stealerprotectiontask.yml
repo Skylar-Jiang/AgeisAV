@@ -1,0 +1,55 @@
+status: experimental
+author: AegisAV course integration
+references:
+- archive:Malware2024/index10233/r17-static-review
+level: medium
+falsepositives:
+- Authorized research or legitimate software with the same feature/API combination; corroboration required
+title: AegisAV 2025 Static - Archive_Feature_StealerProtectionTask
+id: e457bc7f-8738-56c9-935c-ec5a6934091f
+description: Non-hash literal and structural predicates, with independently parsed PE imports where required. No
+  YARA matching is invoked and no runtime calls are inferred.
+logsource:
+  product: aegisav
+  category: static_file
+detection:
+  scope:
+    FeatureSet: Archive_Feature_StealerProtectionTask
+  select_Guard_0:
+    Guard_0: present
+  select_Guard_1:
+    Guard_1: present
+  select_Guard_2:
+    Guard_2: present
+  select_Pattern_s1_stealer_exe:
+    Pattern_s1_stealer_exe: present
+  select_Pattern_s2_discordtoken:
+    Pattern_s2_discordtoken: present
+  select_Pattern_s3_antivm:
+    Pattern_s3_antivm: present
+  select_Pattern_s4_uploadfile:
+    Pattern_s4_uploadfile: present
+  select_Pattern_s5_copyfromscreen:
+    Pattern_s5_copyfromscreen: present
+  select_Pattern_s6_set_mppreference_disablerealtime:
+    Pattern_s6_set_mppreference_disablerealtime: present
+  select_Pattern_s7_set_mppreference_disablebehavior:
+    Pattern_s7_set_mppreference_disablebehavior: present
+  select_Pattern_s8_add_mppreference_exclusionpath:
+    Pattern_s8_add_mppreference_exclusionpath: present
+  select_Pattern_s9_tamperprotection:
+    Pattern_s9_tamperprotection: present
+  condition: scope and (select_Guard_0 and select_Guard_1 and select_Guard_2 and (select_Pattern_s1_stealer_exe
+    and select_Pattern_s2_discordtoken and select_Pattern_s3_antivm and select_Pattern_s4_uploadfile and select_Pattern_s5_copyfromscreen
+    and select_Pattern_s6_set_mppreference_disablerealtime and select_Pattern_s7_set_mppreference_disablebehavior
+    and select_Pattern_s8_add_mppreference_exclusionpath and select_Pattern_s9_tamperprotection))
+x_aegisav:
+  feature_set: Archive_Feature_StealerProtectionTask
+  rule_kind: heuristic
+  samples:
+  - archive:Malware2024/index10233/r17-static-review
+  runtime_behavior_claim: false
+  automatic_malware_verdict_allowed: false
+  reference_label: unknown
+  validation: original_static_validation_pending
+  rule_origin: project_authored_reviewed_candidate

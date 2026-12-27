@@ -1,0 +1,59 @@
+status: experimental
+author: AegisAV course integration
+references:
+- archive:Malware2023/index5760/r17-static-review; archive:Malware2024/index692/r17-static-review; archive:Malware2025_1/index58623/r17-static-review
+level: medium
+falsepositives:
+- Authorized research or legitimate software with the same feature/API combination; corroboration required
+title: AegisAV 2025 Static - Archive_Feature_RemoteCardSandbox
+id: 3947a7f6-6b58-5b12-8665-9dee7e177128
+description: Non-hash literal and structural predicates, with independently parsed PE imports where required. No
+  YARA matching is invoked and no runtime calls are inferred.
+logsource:
+  product: aegisav
+  category: static_file
+detection:
+  scope:
+    FeatureSet: Archive_Feature_RemoteCardSandbox
+  select_Guard_0:
+    Guard_0: present
+  select_Guard_1:
+    Guard_1: present
+  select_Guard_2:
+    Guard_2: present
+  select_Pattern_s1_remoteclient:
+    Pattern_s1_remoteclient: present
+  select_Pattern_s2_issandbox:
+    Pattern_s2_issandbox: present
+  select_Pattern_s3_getchrome:
+    Pattern_s3_getchrome: present
+  select_Pattern_s4_credit_cards:
+    Pattern_s4_credit_cards: present
+  select_Pattern_s5_browserdata:
+    Pattern_s5_browserdata: present
+  select_Pattern_s6_takescreenshot:
+    Pattern_s6_takescreenshot: present
+  select_Pattern_s7_document_open:
+    Pattern_s7_document_open: present
+  select_Pattern_s8_rtlcreateuserthread:
+    Pattern_s8_rtlcreateuserthread: present
+  select_Pattern_s9_writeprocessmemory:
+    Pattern_s9_writeprocessmemory: present
+  select_Pattern_s10_ntunmapviewofsection:
+    Pattern_s10_ntunmapviewofsection: present
+  select_Pattern_s11_desktopcapture:
+    Pattern_s11_desktopcapture: present
+  condition: scope and (select_Guard_0 and select_Guard_1 and select_Guard_2 and (select_Pattern_s1_remoteclient
+    and select_Pattern_s2_issandbox and select_Pattern_s3_getchrome and select_Pattern_s4_credit_cards and select_Pattern_s5_browserdata
+    and select_Pattern_s6_takescreenshot and select_Pattern_s7_document_open and select_Pattern_s8_rtlcreateuserthread
+    and select_Pattern_s9_writeprocessmemory and select_Pattern_s10_ntunmapviewofsection and select_Pattern_s11_desktopcapture))
+x_aegisav:
+  feature_set: Archive_Feature_RemoteCardSandbox
+  rule_kind: heuristic
+  samples:
+  - archive:Malware2023/index5760/r17-static-review
+  runtime_behavior_claim: false
+  automatic_malware_verdict_allowed: false
+  reference_label: unknown
+  validation: original_static_validation_pending
+  rule_origin: project_authored_reviewed_candidate

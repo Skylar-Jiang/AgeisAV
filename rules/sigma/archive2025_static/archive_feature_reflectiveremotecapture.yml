@@ -1,0 +1,59 @@
+status: experimental
+author: AegisAV course integration
+references:
+- archive:Malware2023/index56/r17-static-review; archive:Malware2024/index11829/r17-static-review
+level: medium
+falsepositives:
+- Authorized research or legitimate software with the same feature/API combination; corroboration required
+title: AegisAV 2025 Static - Archive_Feature_ReflectiveRemoteCapture
+id: 2d16abe6-3c44-55ac-b5ca-3e04dd2e496a
+description: Non-hash literal and structural predicates, with independently parsed PE imports where required. No
+  YARA matching is invoked and no runtime calls are inferred.
+logsource:
+  product: aegisav
+  category: static_file
+detection:
+  scope:
+    FeatureSet: Archive_Feature_ReflectiveRemoteCapture
+  select_Guard_0:
+    Guard_0: present
+  select_Guard_1:
+    Guard_1: present
+  select_Guard_2:
+    Guard_2: present
+  select_Pattern_s1_orcus:
+    Pattern_s1_orcus: present
+  select_Pattern_s2_reflectiveloader:
+    Pattern_s2_reflectiveloader: present
+  select_Pattern_s3_create_suspended:
+    Pattern_s3_create_suspended: present
+  select_Pattern_s4_ntunmapviewofsection:
+    Pattern_s4_ntunmapviewofsection: present
+  select_Pattern_s5_ntwritevirtualmemory:
+    Pattern_s5_ntwritevirtualmemory: present
+  select_Pattern_s6_setthreadcontext:
+    Pattern_s6_setthreadcontext: present
+  select_Pattern_s7_getasynckeystate:
+    Pattern_s7_getasynckeystate: present
+  select_Pattern_s8_setwindowshookex:
+    Pattern_s8_setwindowshookex: present
+  select_Pattern_s9_copyfromscreen:
+    Pattern_s9_copyfromscreen: present
+  select_Pattern_s10_uploadfile:
+    Pattern_s10_uploadfile: present
+  select_Pattern_s11_sedebugprivilege:
+    Pattern_s11_sedebugprivilege: present
+  condition: scope and (select_Guard_0 and select_Guard_1 and select_Guard_2 and (select_Pattern_s1_orcus and select_Pattern_s2_reflectiveloader
+    and select_Pattern_s3_create_suspended and select_Pattern_s4_ntunmapviewofsection and select_Pattern_s5_ntwritevirtualmemory
+    and select_Pattern_s6_setthreadcontext and select_Pattern_s7_getasynckeystate and select_Pattern_s8_setwindowshookex
+    and select_Pattern_s9_copyfromscreen and select_Pattern_s10_uploadfile and select_Pattern_s11_sedebugprivilege))
+x_aegisav:
+  feature_set: Archive_Feature_ReflectiveRemoteCapture
+  rule_kind: heuristic
+  samples:
+  - archive:Malware2023/index56/r17-static-review
+  runtime_behavior_claim: false
+  automatic_malware_verdict_allowed: false
+  reference_label: unknown
+  validation: original_static_validation_pending
+  rule_origin: project_authored_reviewed_candidate

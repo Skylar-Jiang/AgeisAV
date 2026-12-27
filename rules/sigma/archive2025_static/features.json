@@ -14124,6 +14124,3490 @@
       "rule_kind": "heuristic"
     },
     {
+      "feature_set": "Archive_Feature_ElfWatchdogFetch",
+      "source": "rules/yara/archive2025_candidates/zzzzzzzzzzzzzz_missed_r17.yar",
+      "patterns": {
+        "s1_dev_misc_watchdog": {
+          "kind": "text",
+          "value": "/dev/misc/watchdog",
+          "ascii": true,
+          "wide": true,
+          "nocase": true,
+          "fullword": false
+        },
+        "s2_dev_watchdog": {
+          "kind": "text",
+          "value": "/dev/watchdog",
+          "ascii": true,
+          "wide": true,
+          "nocase": true,
+          "fullword": false
+        },
+        "s3_proc_net_tcp": {
+          "kind": "text",
+          "value": "/proc/net/tcp",
+          "ascii": true,
+          "wide": true,
+          "nocase": true,
+          "fullword": false
+        },
+        "s4_busybox_wget": {
+          "kind": "text",
+          "value": "busybox wget",
+          "ascii": true,
+          "wide": true,
+          "nocase": true,
+          "fullword": false
+        },
+        "s5_chmod_777": {
+          "kind": "text",
+          "value": "chmod 777",
+          "ascii": true,
+          "wide": true,
+          "nocase": true,
+          "fullword": false
+        },
+        "s6_killall": {
+          "kind": "text",
+          "value": "killall",
+          "ascii": true,
+          "wide": true,
+          "nocase": true,
+          "fullword": false
+        },
+        "s7_curl": {
+          "kind": "text",
+          "value": "curl -",
+          "ascii": true,
+          "wide": true,
+          "nocase": true,
+          "fullword": false
+        },
+        "s8_wget_http": {
+          "kind": "text",
+          "value": "wget http",
+          "ascii": true,
+          "wide": true,
+          "nocase": true,
+          "fullword": false
+        },
+        "s9_bin_busybox": {
+          "kind": "text",
+          "value": "/bin/busybox",
+          "ascii": true,
+          "wide": true,
+          "nocase": true,
+          "fullword": false
+        }
+      },
+      "predicates": {
+        "Guard_0": {
+          "op": "ge",
+          "args": [
+            {
+              "op": "size"
+            },
+            256
+          ]
+        },
+        "Guard_1": {
+          "op": "le",
+          "args": [
+            {
+              "op": "size"
+            },
+            50331648
+          ]
+        },
+        "Guard_2": {
+          "op": "eq",
+          "args": [
+            {
+              "op": "uint32",
+              "args": [
+                0
+              ]
+            },
+            1179403647
+          ]
+        }
+      },
+      "detection": {
+        "scope": {
+          "FeatureSet": "Archive_Feature_ElfWatchdogFetch"
+        },
+        "select_Guard_0": {
+          "Guard_0": "present"
+        },
+        "select_Guard_1": {
+          "Guard_1": "present"
+        },
+        "select_Guard_2": {
+          "Guard_2": "present"
+        },
+        "select_Pattern_s1_dev_misc_watchdog": {
+          "Pattern_s1_dev_misc_watchdog": "present"
+        },
+        "select_Pattern_s2_dev_watchdog": {
+          "Pattern_s2_dev_watchdog": "present"
+        },
+        "select_Pattern_s3_proc_net_tcp": {
+          "Pattern_s3_proc_net_tcp": "present"
+        },
+        "select_Pattern_s4_busybox_wget": {
+          "Pattern_s4_busybox_wget": "present"
+        },
+        "select_Pattern_s5_chmod_777": {
+          "Pattern_s5_chmod_777": "present"
+        },
+        "select_Pattern_s6_killall": {
+          "Pattern_s6_killall": "present"
+        },
+        "select_Pattern_s7_curl": {
+          "Pattern_s7_curl": "present"
+        },
+        "select_Pattern_s8_wget_http": {
+          "Pattern_s8_wget_http": "present"
+        },
+        "select_Pattern_s9_bin_busybox": {
+          "Pattern_s9_bin_busybox": "present"
+        },
+        "condition": "scope and (select_Guard_0 and select_Guard_1 and select_Guard_2 and (select_Pattern_s1_dev_misc_watchdog and select_Pattern_s2_dev_watchdog and select_Pattern_s3_proc_net_tcp and select_Pattern_s4_busybox_wget and select_Pattern_s5_chmod_777 and select_Pattern_s6_killall and select_Pattern_s7_curl and select_Pattern_s8_wget_http and select_Pattern_s9_bin_busybox))"
+      },
+      "rule_kind": "heuristic"
+    },
+    {
+      "feature_set": "Archive_Feature_ElfBotCommandFetch",
+      "source": "rules/yara/archive2025_candidates/zzzzzzzzzzzzzz_missed_r17.yar",
+      "patterns": {
+        "s1_botkiller": {
+          "kind": "text",
+          "value": "BotKiller",
+          "ascii": true,
+          "wide": true,
+          "nocase": true,
+          "fullword": false
+        },
+        "s2_mutex": {
+          "kind": "text",
+          "value": "Mutex",
+          "ascii": true,
+          "wide": true,
+          "nocase": true,
+          "fullword": false
+        },
+        "s3_botnet": {
+          "kind": "text",
+          "value": "botnet",
+          "ascii": true,
+          "wide": true,
+          "nocase": true,
+          "fullword": false
+        },
+        "s4_processcmd": {
+          "kind": "text",
+          "value": "ProcessCmd",
+          "ascii": true,
+          "wide": true,
+          "nocase": true,
+          "fullword": false
+        },
+        "s5_passwords": {
+          "kind": "text",
+          "value": "Passwords",
+          "ascii": true,
+          "wide": true,
+          "nocase": true,
+          "fullword": false
+        },
+        "s6_chmod_777": {
+          "kind": "text",
+          "value": "chmod 777",
+          "ascii": true,
+          "wide": true,
+          "nocase": true,
+          "fullword": false
+        },
+        "s7_proc_cpuinfo": {
+          "kind": "text",
+          "value": "/proc/cpuinfo",
+          "ascii": true,
+          "wide": true,
+          "nocase": true,
+          "fullword": false
+        },
+        "s8_wget_http": {
+          "kind": "text",
+          "value": "wget http",
+          "ascii": true,
+          "wide": true,
+          "nocase": true,
+          "fullword": false
+        },
+        "s9_bin_sh": {
+          "kind": "text",
+          "value": "/bin/sh",
+          "ascii": true,
+          "wide": true,
+          "nocase": true,
+          "fullword": false
+        }
+      },
+      "predicates": {
+        "Guard_0": {
+          "op": "ge",
+          "args": [
+            {
+              "op": "size"
+            },
+            256
+          ]
+        },
+        "Guard_1": {
+          "op": "le",
+          "args": [
+            {
+              "op": "size"
+            },
+            50331648
+          ]
+        },
+        "Guard_2": {
+          "op": "eq",
+          "args": [
+            {
+              "op": "uint32",
+              "args": [
+                0
+              ]
+            },
+            1179403647
+          ]
+        }
+      },
+      "detection": {
+        "scope": {
+          "FeatureSet": "Archive_Feature_ElfBotCommandFetch"
+        },
+        "select_Guard_0": {
+          "Guard_0": "present"
+        },
+        "select_Guard_1": {
+          "Guard_1": "present"
+        },
+        "select_Guard_2": {
+          "Guard_2": "present"
+        },
+        "select_Pattern_s1_botkiller": {
+          "Pattern_s1_botkiller": "present"
+        },
+        "select_Pattern_s2_mutex": {
+          "Pattern_s2_mutex": "present"
+        },
+        "select_Pattern_s3_botnet": {
+          "Pattern_s3_botnet": "present"
+        },
+        "select_Pattern_s4_processcmd": {
+          "Pattern_s4_processcmd": "present"
+        },
+        "select_Pattern_s5_passwords": {
+          "Pattern_s5_passwords": "present"
+        },
+        "select_Pattern_s6_chmod_777": {
+          "Pattern_s6_chmod_777": "present"
+        },
+        "select_Pattern_s7_proc_cpuinfo": {
+          "Pattern_s7_proc_cpuinfo": "present"
+        },
+        "select_Pattern_s8_wget_http": {
+          "Pattern_s8_wget_http": "present"
+        },
+        "select_Pattern_s9_bin_sh": {
+          "Pattern_s9_bin_sh": "present"
+        },
+        "condition": "scope and (select_Guard_0 and select_Guard_1 and select_Guard_2 and (select_Pattern_s1_botkiller and select_Pattern_s2_mutex and select_Pattern_s3_botnet and select_Pattern_s4_processcmd and select_Pattern_s5_passwords and select_Pattern_s6_chmod_777 and select_Pattern_s7_proc_cpuinfo and select_Pattern_s8_wget_http and select_Pattern_s9_bin_sh))"
+      },
+      "rule_kind": "heuristic"
+    },
+    {
+      "feature_set": "Archive_Feature_MultiStoreGrabLoader",
+      "source": "rules/yara/archive2025_candidates/zzzzzzzzzzzzzz_missed_r17.yar",
+      "patterns": {
+        "s1_filegrabber": {
+          "kind": "text",
+          "value": "FileGrabber",
+          "ascii": true,
+          "wide": true,
+          "nocase": true,
+          "fullword": false
+        },
+        "s2_gettokens": {
+          "kind": "text",
+          "value": "GetTokens",
+          "ascii": true,
+          "wide": true,
+          "nocase": true,
+          "fullword": false
+        },
+        "s3_wallets": {
+          "kind": "text",
+          "value": "Wallets",
+          "ascii": true,
+          "wide": true,
+          "nocase": true,
+          "fullword": false
+        },
+        "s4_filezilla": {
+          "kind": "text",
+          "value": "FileZilla",
+          "ascii": true,
+          "wide": true,
+          "nocase": true,
+          "fullword": false
+        },
+        "s5_discord_local_storage": {
+          "kind": "text",
+          "value": "Discord\\Local Storage",
+          "ascii": true,
+          "wide": true,
+          "nocase": true,
+          "fullword": false
+        },
+        "s6_encrypted_key": {
+          "kind": "text",
+          "value": "encrypted_key",
+          "ascii": true,
+          "wide": true,
+          "nocase": true,
+          "fullword": false
+        },
+        "s7_runpe": {
+          "kind": "text",
+          "value": "RunPE",
+          "ascii": true,
+          "wide": true,
+          "nocase": true,
+          "fullword": false
+        },
+        "s8_copyfromscreen": {
+          "kind": "text",
+          "value": "CopyFromScreen",
+          "ascii": true,
+          "wide": true,
+          "nocase": true,
+          "fullword": false
+        },
+        "s9_downloadandexecute": {
+          "kind": "text",
+          "value": "DownloadAndExecute",
+          "ascii": true,
+          "wide": true,
+          "nocase": true,
+          "fullword": false
+        },
+        "s10_shadowcopy": {
+          "kind": "text",
+          "value": "shadowcopy",
+          "ascii": true,
+          "wide": true,
+          "nocase": true,
+          "fullword": false
+        }
+      },
+      "predicates": {
+        "Guard_0": {
+          "op": "ge",
+          "args": [
+            {
+              "op": "size"
+            },
+            256
+          ]
+        },
+        "Guard_1": {
+          "op": "le",
+          "args": [
+            {
+              "op": "size"
+            },
+            50331648
+          ]
+        },
+        "Guard_2": {
+          "op": "pe_is_pe"
+        }
+      },
+      "detection": {
+        "scope": {
+          "FeatureSet": "Archive_Feature_MultiStoreGrabLoader"
+        },
+        "select_Guard_0": {
+          "Guard_0": "present"
+        },
+        "select_Guard_1": {
+          "Guard_1": "present"
+        },
+        "select_Guard_2": {
+          "Guard_2": "present"
+        },
+        "select_Pattern_s1_filegrabber": {
+          "Pattern_s1_filegrabber": "present"
+        },
+        "select_Pattern_s2_gettokens": {
+          "Pattern_s2_gettokens": "present"
+        },
+        "select_Pattern_s3_wallets": {
+          "Pattern_s3_wallets": "present"
+        },
+        "select_Pattern_s4_filezilla": {
+          "Pattern_s4_filezilla": "present"
+        },
+        "select_Pattern_s5_discord_local_storage": {
+          "Pattern_s5_discord_local_storage": "present"
+        },
+        "select_Pattern_s6_encrypted_key": {
+          "Pattern_s6_encrypted_key": "present"
+        },
+        "select_Pattern_s7_runpe": {
+          "Pattern_s7_runpe": "present"
+        },
+        "select_Pattern_s8_copyfromscreen": {
+          "Pattern_s8_copyfromscreen": "present"
+        },
+        "select_Pattern_s9_downloadandexecute": {
+          "Pattern_s9_downloadandexecute": "present"
+        },
+        "select_Pattern_s10_shadowcopy": {
+          "Pattern_s10_shadowcopy": "present"
+        },
+        "condition": "scope and (select_Guard_0 and select_Guard_1 and select_Guard_2 and (select_Pattern_s1_filegrabber and select_Pattern_s2_gettokens and select_Pattern_s3_wallets and select_Pattern_s4_filezilla and select_Pattern_s5_discord_local_storage and select_Pattern_s6_encrypted_key and select_Pattern_s7_runpe and select_Pattern_s8_copyfromscreen and select_Pattern_s9_downloadandexecute and select_Pattern_s10_shadowcopy))"
+      },
+      "rule_kind": "heuristic"
+    },
+    {
+      "feature_set": "Archive_Feature_HookBotReport",
+      "source": "rules/yara/archive2025_candidates/zzzzzzzzzzzzzz_missed_r17.yar",
+      "patterns": {
+        "s1_form_grabber": {
+          "kind": "text",
+          "value": "FORM_GRABBER",
+          "ascii": true,
+          "wide": true,
+          "nocase": true,
+          "fullword": false
+        },
+        "s2_passwords_report": {
+          "kind": "text",
+          "value": "PASSWORDS_REPORT",
+          "ascii": true,
+          "wide": true,
+          "nocase": true,
+          "fullword": false
+        },
+        "s3_setwindowshookex": {
+          "kind": "text",
+          "value": "SETWINDOWSHOOKEX",
+          "ascii": true,
+          "wide": true,
+          "nocase": true,
+          "fullword": false
+        },
+        "s4_getasynckeystate": {
+          "kind": "text",
+          "value": "GETASYNCKEYSTATE",
+          "ascii": true,
+          "wide": true,
+          "nocase": true,
+          "fullword": false
+        },
+        "s5_webcamcapture": {
+          "kind": "text",
+          "value": "WEBCAMCAPTURE",
+          "ascii": true,
+          "wide": true,
+          "nocase": true,
+          "fullword": false
+        },
+        "s6_botkiller": {
+          "kind": "text",
+          "value": "BOTKILLER",
+          "ascii": true,
+          "wide": true,
+          "nocase": true,
+          "fullword": false
+        },
+        "s7_ddos": {
+          "kind": "text",
+          "value": "DDOS",
+          "ascii": true,
+          "wide": true,
+          "nocase": true,
+          "fullword": false
+        },
+        "s8_multipart_form_data": {
+          "kind": "text",
+          "value": "MULTIPART/FORM-DATA",
+          "ascii": true,
+          "wide": true,
+          "nocase": true,
+          "fullword": false
+        }
+      },
+      "predicates": {
+        "Guard_0": {
+          "op": "ge",
+          "args": [
+            {
+              "op": "size"
+            },
+            256
+          ]
+        },
+        "Guard_1": {
+          "op": "le",
+          "args": [
+            {
+              "op": "size"
+            },
+            50331648
+          ]
+        },
+        "Guard_2": {
+          "op": "pe_is_pe"
+        }
+      },
+      "detection": {
+        "scope": {
+          "FeatureSet": "Archive_Feature_HookBotReport"
+        },
+        "select_Guard_0": {
+          "Guard_0": "present"
+        },
+        "select_Guard_1": {
+          "Guard_1": "present"
+        },
+        "select_Guard_2": {
+          "Guard_2": "present"
+        },
+        "select_Pattern_s1_form_grabber": {
+          "Pattern_s1_form_grabber": "present"
+        },
+        "select_Pattern_s2_passwords_report": {
+          "Pattern_s2_passwords_report": "present"
+        },
+        "select_Pattern_s3_setwindowshookex": {
+          "Pattern_s3_setwindowshookex": "present"
+        },
+        "select_Pattern_s4_getasynckeystate": {
+          "Pattern_s4_getasynckeystate": "present"
+        },
+        "select_Pattern_s5_webcamcapture": {
+          "Pattern_s5_webcamcapture": "present"
+        },
+        "select_Pattern_s6_botkiller": {
+          "Pattern_s6_botkiller": "present"
+        },
+        "select_Pattern_s7_ddos": {
+          "Pattern_s7_ddos": "present"
+        },
+        "select_Pattern_s8_multipart_form_data": {
+          "Pattern_s8_multipart_form_data": "present"
+        },
+        "condition": "scope and (select_Guard_0 and select_Guard_1 and select_Guard_2 and (select_Pattern_s1_form_grabber and select_Pattern_s2_passwords_report and select_Pattern_s3_setwindowshookex and select_Pattern_s4_getasynckeystate and select_Pattern_s5_webcamcapture and select_Pattern_s6_botkiller and select_Pattern_s7_ddos and select_Pattern_s8_multipart_form_data))"
+      },
+      "rule_kind": "heuristic"
+    },
+    {
+      "feature_set": "Archive_Feature_RansomTaskPolicy",
+      "source": "rules/yara/archive2025_candidates/zzzzzzzzzzzzzz_missed_r17.yar",
+      "patterns": {
+        "s1_ransomware": {
+          "kind": "text",
+          "value": "Ransomware",
+          "ascii": true,
+          "wide": true,
+          "nocase": true,
+          "fullword": false
+        },
+        "s2_fileencrypt": {
+          "kind": "text",
+          "value": "FileEncrypt",
+          "ascii": true,
+          "wide": true,
+          "nocase": true,
+          "fullword": false
+        },
+        "s3_encryptfile": {
+          "kind": "text",
+          "value": "EncryptFile",
+          "ascii": true,
+          "wide": true,
+          "nocase": true,
+          "fullword": false
+        },
+        "s4_createencryptor": {
+          "kind": "text",
+          "value": "CreateEncryptor",
+          "ascii": true,
+          "wide": true,
+          "nocase": true,
+          "fullword": false
+        },
+        "s5_rijndaelmanaged": {
+          "kind": "text",
+          "value": "RijndaelManaged",
+          "ascii": true,
+          "wide": true,
+          "nocase": true,
+          "fullword": false
+        },
+        "s6_disabletaskmgr": {
+          "kind": "text",
+          "value": "DisableTaskMgr",
+          "ascii": true,
+          "wide": true,
+          "nocase": true,
+          "fullword": false
+        },
+        "s7_currentversion_policies": {
+          "kind": "text",
+          "value": "CurrentVersion\\Policies",
+          "ascii": true,
+          "wide": true,
+          "nocase": true,
+          "fullword": false
+        },
+        "s8_explorer_exe": {
+          "kind": "text",
+          "value": "explorer.exe",
+          "ascii": true,
+          "wide": true,
+          "nocase": true,
+          "fullword": false
+        },
+        "s9_corexemain": {
+          "kind": "text",
+          "value": "_CorExeMain",
+          "ascii": true,
+          "wide": true,
+          "nocase": true,
+          "fullword": false
+        }
+      },
+      "predicates": {
+        "Guard_0": {
+          "op": "ge",
+          "args": [
+            {
+              "op": "size"
+            },
+            256
+          ]
+        },
+        "Guard_1": {
+          "op": "le",
+          "args": [
+            {
+              "op": "size"
+            },
+            50331648
+          ]
+        },
+        "Guard_2": {
+          "op": "pe_is_pe"
+        }
+      },
+      "detection": {
+        "scope": {
+          "FeatureSet": "Archive_Feature_RansomTaskPolicy"
+        },
+        "select_Guard_0": {
+          "Guard_0": "present"
+        },
+        "select_Guard_1": {
+          "Guard_1": "present"
+        },
+        "select_Guard_2": {
+          "Guard_2": "present"
+        },
+        "select_Pattern_s1_ransomware": {
+          "Pattern_s1_ransomware": "present"
+        },
+        "select_Pattern_s2_fileencrypt": {
+          "Pattern_s2_fileencrypt": "present"
+        },
+        "select_Pattern_s3_encryptfile": {
+          "Pattern_s3_encryptfile": "present"
+        },
+        "select_Pattern_s4_createencryptor": {
+          "Pattern_s4_createencryptor": "present"
+        },
+        "select_Pattern_s5_rijndaelmanaged": {
+          "Pattern_s5_rijndaelmanaged": "present"
+        },
+        "select_Pattern_s6_disabletaskmgr": {
+          "Pattern_s6_disabletaskmgr": "present"
+        },
+        "select_Pattern_s7_currentversion_policies": {
+          "Pattern_s7_currentversion_policies": "present"
+        },
+        "select_Pattern_s8_explorer_exe": {
+          "Pattern_s8_explorer_exe": "present"
+        },
+        "select_Pattern_s9_corexemain": {
+          "Pattern_s9_corexemain": "present"
+        },
+        "condition": "scope and (select_Guard_0 and select_Guard_1 and select_Guard_2 and (select_Pattern_s1_ransomware and select_Pattern_s2_fileencrypt and select_Pattern_s3_encryptfile and select_Pattern_s4_createencryptor and select_Pattern_s5_rijndaelmanaged and select_Pattern_s6_disabletaskmgr and select_Pattern_s7_currentversion_policies and select_Pattern_s8_explorer_exe and select_Pattern_s9_corexemain))"
+      },
+      "rule_kind": "heuristic"
+    },
+    {
+      "feature_set": "Archive_Feature_WalletClipUpload",
+      "source": "rules/yara/archive2025_candidates/zzzzzzzzzzzzzz_missed_r17.yar",
+      "patterns": {
+        "s1_clipper": {
+          "kind": "text",
+          "value": "Clipper",
+          "ascii": true,
+          "wide": true,
+          "nocase": true,
+          "fullword": false
+        },
+        "s2_stealer": {
+          "kind": "text",
+          "value": "stealer",
+          "ascii": true,
+          "wide": true,
+          "nocase": true,
+          "fullword": false
+        },
+        "s3_wallet_dat": {
+          "kind": "text",
+          "value": "wallet.dat",
+          "ascii": true,
+          "wide": true,
+          "nocase": true,
+          "fullword": false
+        },
+        "s4_cryptunprotectdata": {
+          "kind": "text",
+          "value": "CryptUnprotectData",
+          "ascii": true,
+          "wide": true,
+          "nocase": true,
+          "fullword": false
+        },
+        "s5_copyfromscreen": {
+          "kind": "text",
+          "value": "CopyFromScreen",
+          "ascii": true,
+          "wide": true,
+          "nocase": true,
+          "fullword": false
+        },
+        "s6_login_data": {
+          "kind": "text",
+          "value": "Login Data",
+          "ascii": true,
+          "wide": true,
+          "nocase": true,
+          "fullword": false
+        },
+        "s7_setclipboard": {
+          "kind": "text",
+          "value": "SetClipboard",
+          "ascii": true,
+          "wide": true,
+          "nocase": true,
+          "fullword": false
+        },
+        "s8_uploadfile": {
+          "kind": "text",
+          "value": "UploadFile",
+          "ascii": true,
+          "wide": true,
+          "nocase": true,
+          "fullword": false
+        },
+        "s9_recentservers_xml": {
+          "kind": "text",
+          "value": "recentservers.xml",
+          "ascii": true,
+          "wide": true,
+          "nocase": true,
+          "fullword": false
+        }
+      },
+      "predicates": {
+        "Guard_0": {
+          "op": "ge",
+          "args": [
+            {
+              "op": "size"
+            },
+            256
+          ]
+        },
+        "Guard_1": {
+          "op": "le",
+          "args": [
+            {
+              "op": "size"
+            },
+            50331648
+          ]
+        },
+        "Guard_2": {
+          "op": "pe_is_pe"
+        }
+      },
+      "detection": {
+        "scope": {
+          "FeatureSet": "Archive_Feature_WalletClipUpload"
+        },
+        "select_Guard_0": {
+          "Guard_0": "present"
+        },
+        "select_Guard_1": {
+          "Guard_1": "present"
+        },
+        "select_Guard_2": {
+          "Guard_2": "present"
+        },
+        "select_Pattern_s1_clipper": {
+          "Pattern_s1_clipper": "present"
+        },
+        "select_Pattern_s2_stealer": {
+          "Pattern_s2_stealer": "present"
+        },
+        "select_Pattern_s3_wallet_dat": {
+          "Pattern_s3_wallet_dat": "present"
+        },
+        "select_Pattern_s4_cryptunprotectdata": {
+          "Pattern_s4_cryptunprotectdata": "present"
+        },
+        "select_Pattern_s5_copyfromscreen": {
+          "Pattern_s5_copyfromscreen": "present"
+        },
+        "select_Pattern_s6_login_data": {
+          "Pattern_s6_login_data": "present"
+        },
+        "select_Pattern_s7_setclipboard": {
+          "Pattern_s7_setclipboard": "present"
+        },
+        "select_Pattern_s8_uploadfile": {
+          "Pattern_s8_uploadfile": "present"
+        },
+        "select_Pattern_s9_recentservers_xml": {
+          "Pattern_s9_recentservers_xml": "present"
+        },
+        "condition": "scope and (select_Guard_0 and select_Guard_1 and select_Guard_2 and (select_Pattern_s1_clipper and select_Pattern_s2_stealer and select_Pattern_s3_wallet_dat and select_Pattern_s4_cryptunprotectdata and select_Pattern_s5_copyfromscreen and select_Pattern_s6_login_data and select_Pattern_s7_setclipboard and select_Pattern_s8_uploadfile and select_Pattern_s9_recentservers_xml))"
+      },
+      "rule_kind": "heuristic"
+    },
+    {
+      "feature_set": "Archive_Feature_RatAnalysisTask",
+      "source": "rules/yara/archive2025_candidates/zzzzzzzzzzzzzz_missed_r17.yar",
+      "patterns": {
+        "s1_dcrat": {
+          "kind": "text",
+          "value": "DcRat",
+          "ascii": true,
+          "wide": true,
+          "nocase": true,
+          "fullword": false
+        },
+        "s2_antianalysis": {
+          "kind": "text",
+          "value": "AntiAnalysis",
+          "ascii": true,
+          "wide": true,
+          "nocase": true,
+          "fullword": false
+        },
+        "s3_antiprocess": {
+          "kind": "text",
+          "value": "AntiProcess",
+          "ascii": true,
+          "wide": true,
+          "nocase": true,
+          "fullword": false
+        },
+        "s4_amsiscanbuffer": {
+          "kind": "text",
+          "value": "AmsiScanBuffer",
+          "ascii": true,
+          "wide": true,
+          "nocase": true,
+          "fullword": false
+        },
+        "s5_sc_onlogon": {
+          "kind": "text",
+          "value": "/sc onlogon",
+          "ascii": true,
+          "wide": true,
+          "nocase": true,
+          "fullword": false
+        },
+        "s6_clientsocket": {
+          "kind": "text",
+          "value": "ClientSocket",
+          "ascii": true,
+          "wide": true,
+          "nocase": true,
+          "fullword": false
+        },
+        "s7_networkstream": {
+          "kind": "text",
+          "value": "NetworkStream",
+          "ascii": true,
+          "wide": true,
+          "nocase": true,
+          "fullword": false
+        },
+        "s8_currentversion_run": {
+          "kind": "text",
+          "value": "CurrentVersion\\Run",
+          "ascii": true,
+          "wide": true,
+          "nocase": true,
+          "fullword": false
+        },
+        "s9_createnowindow": {
+          "kind": "text",
+          "value": "CreateNoWindow",
+          "ascii": true,
+          "wide": true,
+          "nocase": true,
+          "fullword": false
+        }
+      },
+      "predicates": {
+        "Guard_0": {
+          "op": "ge",
+          "args": [
+            {
+              "op": "size"
+            },
+            256
+          ]
+        },
+        "Guard_1": {
+          "op": "le",
+          "args": [
+            {
+              "op": "size"
+            },
+            50331648
+          ]
+        },
+        "Guard_2": {
+          "op": "pe_is_pe"
+        }
+      },
+      "detection": {
+        "scope": {
+          "FeatureSet": "Archive_Feature_RatAnalysisTask"
+        },
+        "select_Guard_0": {
+          "Guard_0": "present"
+        },
+        "select_Guard_1": {
+          "Guard_1": "present"
+        },
+        "select_Guard_2": {
+          "Guard_2": "present"
+        },
+        "select_Pattern_s1_dcrat": {
+          "Pattern_s1_dcrat": "present"
+        },
+        "select_Pattern_s2_antianalysis": {
+          "Pattern_s2_antianalysis": "present"
+        },
+        "select_Pattern_s3_antiprocess": {
+          "Pattern_s3_antiprocess": "present"
+        },
+        "select_Pattern_s4_amsiscanbuffer": {
+          "Pattern_s4_amsiscanbuffer": "present"
+        },
+        "select_Pattern_s5_sc_onlogon": {
+          "Pattern_s5_sc_onlogon": "present"
+        },
+        "select_Pattern_s6_clientsocket": {
+          "Pattern_s6_clientsocket": "present"
+        },
+        "select_Pattern_s7_networkstream": {
+          "Pattern_s7_networkstream": "present"
+        },
+        "select_Pattern_s8_currentversion_run": {
+          "Pattern_s8_currentversion_run": "present"
+        },
+        "select_Pattern_s9_createnowindow": {
+          "Pattern_s9_createnowindow": "present"
+        },
+        "condition": "scope and (select_Guard_0 and select_Guard_1 and select_Guard_2 and (select_Pattern_s1_dcrat and select_Pattern_s2_antianalysis and select_Pattern_s3_antiprocess and select_Pattern_s4_amsiscanbuffer and select_Pattern_s5_sc_onlogon and select_Pattern_s6_clientsocket and select_Pattern_s7_networkstream and select_Pattern_s8_currentversion_run and select_Pattern_s9_createnowindow))"
+      },
+      "rule_kind": "heuristic"
+    },
+    {
+      "feature_set": "Archive_Feature_ShadowCatalogRansom",
+      "source": "rules/yara/archive2025_candidates/zzzzzzzzzzzzzz_missed_r17.yar",
+      "patterns": {
+        "s1_your_files_have_been_encrypted": {
+          "kind": "text",
+          "value": "your files have been encrypted",
+          "ascii": true,
+          "wide": true,
+          "nocase": true,
+          "fullword": false
+        },
+        "s2_encryptdirectory": {
+          "kind": "text",
+          "value": "EncryptDirectory",
+          "ascii": true,
+          "wide": true,
+          "nocase": true,
+          "fullword": false
+        },
+        "s3_createencryptor": {
+          "kind": "text",
+          "value": "CreateEncryptor",
+          "ascii": true,
+          "wide": true,
+          "nocase": true,
+          "fullword": false
+        },
+        "s4_vssadmin_delete_shadows": {
+          "kind": "text",
+          "value": "vssadmin delete shadows",
+          "ascii": true,
+          "wide": true,
+          "nocase": true,
+          "fullword": false
+        },
+        "s5_wmic_shadowcopy_delete": {
+          "kind": "text",
+          "value": "wmic shadowcopy delete",
+          "ascii": true,
+          "wide": true,
+          "nocase": true,
+          "fullword": false
+        },
+        "s6_recoveryenabled_no": {
+          "kind": "text",
+          "value": "recoveryenabled no",
+          "ascii": true,
+          "wide": true,
+          "nocase": true,
+          "fullword": false
+        },
+        "s7_ignoreallfailures": {
+          "kind": "text",
+          "value": "ignoreallfailures",
+          "ascii": true,
+          "wide": true,
+          "nocase": true,
+          "fullword": false
+        },
+        "s8_wbadmin_delete": {
+          "kind": "text",
+          "value": "wbadmin delete",
+          "ascii": true,
+          "wide": true,
+          "nocase": true,
+          "fullword": false
+        }
+      },
+      "predicates": {
+        "Guard_0": {
+          "op": "ge",
+          "args": [
+            {
+              "op": "size"
+            },
+            256
+          ]
+        },
+        "Guard_1": {
+          "op": "le",
+          "args": [
+            {
+              "op": "size"
+            },
+            50331648
+          ]
+        },
+        "Guard_2": {
+          "op": "pe_is_pe"
+        }
+      },
+      "detection": {
+        "scope": {
+          "FeatureSet": "Archive_Feature_ShadowCatalogRansom"
+        },
+        "select_Guard_0": {
+          "Guard_0": "present"
+        },
+        "select_Guard_1": {
+          "Guard_1": "present"
+        },
+        "select_Guard_2": {
+          "Guard_2": "present"
+        },
+        "select_Pattern_s1_your_files_have_been_encrypted": {
+          "Pattern_s1_your_files_have_been_encrypted": "present"
+        },
+        "select_Pattern_s2_encryptdirectory": {
+          "Pattern_s2_encryptdirectory": "present"
+        },
+        "select_Pattern_s3_createencryptor": {
+          "Pattern_s3_createencryptor": "present"
+        },
+        "select_Pattern_s4_vssadmin_delete_shadows": {
+          "Pattern_s4_vssadmin_delete_shadows": "present"
+        },
+        "select_Pattern_s5_wmic_shadowcopy_delete": {
+          "Pattern_s5_wmic_shadowcopy_delete": "present"
+        },
+        "select_Pattern_s6_recoveryenabled_no": {
+          "Pattern_s6_recoveryenabled_no": "present"
+        },
+        "select_Pattern_s7_ignoreallfailures": {
+          "Pattern_s7_ignoreallfailures": "present"
+        },
+        "select_Pattern_s8_wbadmin_delete": {
+          "Pattern_s8_wbadmin_delete": "present"
+        },
+        "condition": "scope and (select_Guard_0 and select_Guard_1 and select_Guard_2 and (select_Pattern_s1_your_files_have_been_encrypted and select_Pattern_s2_encryptdirectory and select_Pattern_s3_createencryptor and select_Pattern_s4_vssadmin_delete_shadows and select_Pattern_s5_wmic_shadowcopy_delete and select_Pattern_s6_recoveryenabled_no and select_Pattern_s7_ignoreallfailures and select_Pattern_s8_wbadmin_delete))"
+      },
+      "rule_kind": "heuristic"
+    },
+    {
+      "feature_set": "Archive_Feature_LogHookPasswordBot",
+      "source": "rules/yara/archive2025_candidates/zzzzzzzzzzzzzz_missed_r17.yar",
+      "patterns": {
+        "s1_sendlogs": {
+          "kind": "text",
+          "value": "SENDLOGS",
+          "ascii": true,
+          "wide": true,
+          "nocase": true,
+          "fullword": false
+        },
+        "s2_password_value": {
+          "kind": "text",
+          "value": "PASSWORD_VALUE",
+          "ascii": true,
+          "wide": true,
+          "nocase": true,
+          "fullword": false
+        },
+        "s3_cryptunprotectdata": {
+          "kind": "text",
+          "value": "CRYPTUNPROTECTDATA",
+          "ascii": true,
+          "wide": true,
+          "nocase": true,
+          "fullword": false
+        },
+        "s4_setwindowshookex": {
+          "kind": "text",
+          "value": "SETWINDOWSHOOKEX",
+          "ascii": true,
+          "wide": true,
+          "nocase": true,
+          "fullword": false
+        },
+        "s5_keylogger": {
+          "kind": "text",
+          "value": "KEYLOGGER",
+          "ascii": true,
+          "wide": true,
+          "nocase": true,
+          "fullword": false
+        },
+        "s6_botkiller": {
+          "kind": "text",
+          "value": "BOTKILLER",
+          "ascii": true,
+          "wide": true,
+          "nocase": true,
+          "fullword": false
+        },
+        "s7_runpe": {
+          "kind": "text",
+          "value": "RUNPE",
+          "ascii": true,
+          "wide": true,
+          "nocase": true,
+          "fullword": false
+        },
+        "s8_antivm": {
+          "kind": "text",
+          "value": "ANTIVM",
+          "ascii": true,
+          "wide": true,
+          "nocase": true,
+          "fullword": false
+        },
+        "s9_uploadstring": {
+          "kind": "text",
+          "value": "UPLOADSTRING",
+          "ascii": true,
+          "wide": true,
+          "nocase": true,
+          "fullword": false
+        }
+      },
+      "predicates": {
+        "Guard_0": {
+          "op": "ge",
+          "args": [
+            {
+              "op": "size"
+            },
+            256
+          ]
+        },
+        "Guard_1": {
+          "op": "le",
+          "args": [
+            {
+              "op": "size"
+            },
+            50331648
+          ]
+        },
+        "Guard_2": {
+          "op": "pe_is_pe"
+        }
+      },
+      "detection": {
+        "scope": {
+          "FeatureSet": "Archive_Feature_LogHookPasswordBot"
+        },
+        "select_Guard_0": {
+          "Guard_0": "present"
+        },
+        "select_Guard_1": {
+          "Guard_1": "present"
+        },
+        "select_Guard_2": {
+          "Guard_2": "present"
+        },
+        "select_Pattern_s1_sendlogs": {
+          "Pattern_s1_sendlogs": "present"
+        },
+        "select_Pattern_s2_password_value": {
+          "Pattern_s2_password_value": "present"
+        },
+        "select_Pattern_s3_cryptunprotectdata": {
+          "Pattern_s3_cryptunprotectdata": "present"
+        },
+        "select_Pattern_s4_setwindowshookex": {
+          "Pattern_s4_setwindowshookex": "present"
+        },
+        "select_Pattern_s5_keylogger": {
+          "Pattern_s5_keylogger": "present"
+        },
+        "select_Pattern_s6_botkiller": {
+          "Pattern_s6_botkiller": "present"
+        },
+        "select_Pattern_s7_runpe": {
+          "Pattern_s7_runpe": "present"
+        },
+        "select_Pattern_s8_antivm": {
+          "Pattern_s8_antivm": "present"
+        },
+        "select_Pattern_s9_uploadstring": {
+          "Pattern_s9_uploadstring": "present"
+        },
+        "condition": "scope and (select_Guard_0 and select_Guard_1 and select_Guard_2 and (select_Pattern_s1_sendlogs and select_Pattern_s2_password_value and select_Pattern_s3_cryptunprotectdata and select_Pattern_s4_setwindowshookex and select_Pattern_s5_keylogger and select_Pattern_s6_botkiller and select_Pattern_s7_runpe and select_Pattern_s8_antivm and select_Pattern_s9_uploadstring))"
+      },
+      "rule_kind": "heuristic"
+    },
+    {
+      "feature_set": "Archive_Feature_WebhookBrowserDumps",
+      "source": "rules/yara/archive2025_candidates/zzzzzzzzzzzzzz_missed_r17.yar",
+      "patterns": {
+        "s1_passwords_txt": {
+          "kind": "text",
+          "value": "passwords.txt",
+          "ascii": true,
+          "wide": true,
+          "nocase": true,
+          "fullword": false
+        },
+        "s2_cookies_txt": {
+          "kind": "text",
+          "value": "cookies.txt",
+          "ascii": true,
+          "wide": true,
+          "nocase": true,
+          "fullword": false
+        },
+        "s3_login_data": {
+          "kind": "text",
+          "value": "Login Data",
+          "ascii": true,
+          "wide": true,
+          "nocase": true,
+          "fullword": false
+        },
+        "s4_encrypted_key": {
+          "kind": "text",
+          "value": "encrypted_key",
+          "ascii": true,
+          "wide": true,
+          "nocase": true,
+          "fullword": false
+        },
+        "s5_local_storage_leveldb": {
+          "kind": "text",
+          "value": "Local Storage\\leveldb",
+          "ascii": true,
+          "wide": true,
+          "nocase": true,
+          "fullword": false
+        },
+        "s6_discord_com_api_webhooks": {
+          "kind": "text",
+          "value": "discord.com/api/webhooks/",
+          "ascii": true,
+          "wide": true,
+          "nocase": true,
+          "fullword": false
+        },
+        "s7_multipart_form_data": {
+          "kind": "text",
+          "value": "multipart/form-data",
+          "ascii": true,
+          "wide": true,
+          "nocase": true,
+          "fullword": false
+        },
+        "s8_copyfromscreen": {
+          "kind": "text",
+          "value": "CopyFromScreen",
+          "ascii": true,
+          "wide": true,
+          "nocase": true,
+          "fullword": false
+        },
+        "s9_grabber": {
+          "kind": "text",
+          "value": "Grabber",
+          "ascii": true,
+          "wide": true,
+          "nocase": true,
+          "fullword": false
+        }
+      },
+      "predicates": {
+        "Guard_0": {
+          "op": "ge",
+          "args": [
+            {
+              "op": "size"
+            },
+            256
+          ]
+        },
+        "Guard_1": {
+          "op": "le",
+          "args": [
+            {
+              "op": "size"
+            },
+            50331648
+          ]
+        },
+        "Guard_2": {
+          "op": "pe_is_pe"
+        }
+      },
+      "detection": {
+        "scope": {
+          "FeatureSet": "Archive_Feature_WebhookBrowserDumps"
+        },
+        "select_Guard_0": {
+          "Guard_0": "present"
+        },
+        "select_Guard_1": {
+          "Guard_1": "present"
+        },
+        "select_Guard_2": {
+          "Guard_2": "present"
+        },
+        "select_Pattern_s1_passwords_txt": {
+          "Pattern_s1_passwords_txt": "present"
+        },
+        "select_Pattern_s2_cookies_txt": {
+          "Pattern_s2_cookies_txt": "present"
+        },
+        "select_Pattern_s3_login_data": {
+          "Pattern_s3_login_data": "present"
+        },
+        "select_Pattern_s4_encrypted_key": {
+          "Pattern_s4_encrypted_key": "present"
+        },
+        "select_Pattern_s5_local_storage_leveldb": {
+          "Pattern_s5_local_storage_leveldb": "present"
+        },
+        "select_Pattern_s6_discord_com_api_webhooks": {
+          "Pattern_s6_discord_com_api_webhooks": "present"
+        },
+        "select_Pattern_s7_multipart_form_data": {
+          "Pattern_s7_multipart_form_data": "present"
+        },
+        "select_Pattern_s8_copyfromscreen": {
+          "Pattern_s8_copyfromscreen": "present"
+        },
+        "select_Pattern_s9_grabber": {
+          "Pattern_s9_grabber": "present"
+        },
+        "condition": "scope and (select_Guard_0 and select_Guard_1 and select_Guard_2 and (select_Pattern_s1_passwords_txt and select_Pattern_s2_cookies_txt and select_Pattern_s3_login_data and select_Pattern_s4_encrypted_key and select_Pattern_s5_local_storage_leveldb and select_Pattern_s6_discord_com_api_webhooks and select_Pattern_s7_multipart_form_data and select_Pattern_s8_copyfromscreen and select_Pattern_s9_grabber))"
+      },
+      "rule_kind": "heuristic"
+    },
+    {
+      "feature_set": "Archive_Feature_StealerProtectionTask",
+      "source": "rules/yara/archive2025_candidates/zzzzzzzzzzzzzz_missed_r17.yar",
+      "patterns": {
+        "s1_stealer_exe": {
+          "kind": "text",
+          "value": "Stealer.exe",
+          "ascii": true,
+          "wide": true,
+          "nocase": true,
+          "fullword": false
+        },
+        "s2_discordtoken": {
+          "kind": "text",
+          "value": "discordtoken",
+          "ascii": true,
+          "wide": true,
+          "nocase": true,
+          "fullword": false
+        },
+        "s3_antivm": {
+          "kind": "text",
+          "value": "AntiVM",
+          "ascii": true,
+          "wide": true,
+          "nocase": true,
+          "fullword": false
+        },
+        "s4_uploadfile": {
+          "kind": "text",
+          "value": "UploadFile",
+          "ascii": true,
+          "wide": true,
+          "nocase": true,
+          "fullword": false
+        },
+        "s5_copyfromscreen": {
+          "kind": "text",
+          "value": "CopyFromScreen",
+          "ascii": true,
+          "wide": true,
+          "nocase": true,
+          "fullword": false
+        },
+        "s6_set_mppreference_disablerealtime": {
+          "kind": "text",
+          "value": "Set-MpPreference -DisableRealtimeMonitoring $true",
+          "ascii": true,
+          "wide": true,
+          "nocase": true,
+          "fullword": false
+        },
+        "s7_set_mppreference_disablebehavior": {
+          "kind": "text",
+          "value": "Set-MpPreference -DisableBehaviorMonitoring",
+          "ascii": true,
+          "wide": true,
+          "nocase": true,
+          "fullword": false
+        },
+        "s8_add_mppreference_exclusionpath": {
+          "kind": "text",
+          "value": "Add-MpPreference -ExclusionPath",
+          "ascii": true,
+          "wide": true,
+          "nocase": true,
+          "fullword": false
+        },
+        "s9_tamperprotection": {
+          "kind": "text",
+          "value": "TamperProtection",
+          "ascii": true,
+          "wide": true,
+          "nocase": true,
+          "fullword": false
+        }
+      },
+      "predicates": {
+        "Guard_0": {
+          "op": "ge",
+          "args": [
+            {
+              "op": "size"
+            },
+            256
+          ]
+        },
+        "Guard_1": {
+          "op": "le",
+          "args": [
+            {
+              "op": "size"
+            },
+            50331648
+          ]
+        },
+        "Guard_2": {
+          "op": "pe_is_pe"
+        }
+      },
+      "detection": {
+        "scope": {
+          "FeatureSet": "Archive_Feature_StealerProtectionTask"
+        },
+        "select_Guard_0": {
+          "Guard_0": "present"
+        },
+        "select_Guard_1": {
+          "Guard_1": "present"
+        },
+        "select_Guard_2": {
+          "Guard_2": "present"
+        },
+        "select_Pattern_s1_stealer_exe": {
+          "Pattern_s1_stealer_exe": "present"
+        },
+        "select_Pattern_s2_discordtoken": {
+          "Pattern_s2_discordtoken": "present"
+        },
+        "select_Pattern_s3_antivm": {
+          "Pattern_s3_antivm": "present"
+        },
+        "select_Pattern_s4_uploadfile": {
+          "Pattern_s4_uploadfile": "present"
+        },
+        "select_Pattern_s5_copyfromscreen": {
+          "Pattern_s5_copyfromscreen": "present"
+        },
+        "select_Pattern_s6_set_mppreference_disablerealtime": {
+          "Pattern_s6_set_mppreference_disablerealtime": "present"
+        },
+        "select_Pattern_s7_set_mppreference_disablebehavior": {
+          "Pattern_s7_set_mppreference_disablebehavior": "present"
+        },
+        "select_Pattern_s8_add_mppreference_exclusionpath": {
+          "Pattern_s8_add_mppreference_exclusionpath": "present"
+        },
+        "select_Pattern_s9_tamperprotection": {
+          "Pattern_s9_tamperprotection": "present"
+        },
+        "condition": "scope and (select_Guard_0 and select_Guard_1 and select_Guard_2 and (select_Pattern_s1_stealer_exe and select_Pattern_s2_discordtoken and select_Pattern_s3_antivm and select_Pattern_s4_uploadfile and select_Pattern_s5_copyfromscreen and select_Pattern_s6_set_mppreference_disablerealtime and select_Pattern_s7_set_mppreference_disablebehavior and select_Pattern_s8_add_mppreference_exclusionpath and select_Pattern_s9_tamperprotection))"
+      },
+      "rule_kind": "heuristic"
+    },
+    {
+      "feature_set": "Archive_Feature_HookCaptureTransfer",
+      "source": "rules/yara/archive2025_candidates/zzzzzzzzzzzzzz_missed_r17.yar",
+      "patterns": {
+        "s1_keylogger": {
+          "kind": "text",
+          "value": "Keylogger",
+          "ascii": true,
+          "wide": true,
+          "nocase": true,
+          "fullword": false
+        },
+        "s2_ftpupload": {
+          "kind": "text",
+          "value": "FtpUpload",
+          "ascii": true,
+          "wide": true,
+          "nocase": true,
+          "fullword": false
+        },
+        "s3_ddos": {
+          "kind": "text",
+          "value": "DDoS",
+          "ascii": true,
+          "wide": true,
+          "nocase": true,
+          "fullword": false
+        },
+        "s4_disabletaskmgr": {
+          "kind": "text",
+          "value": "DisableTaskMgr",
+          "ascii": true,
+          "wide": true,
+          "nocase": true,
+          "fullword": false
+        },
+        "s5_createremotethread": {
+          "kind": "text",
+          "value": "CreateRemoteThread",
+          "ascii": true,
+          "wide": true,
+          "nocase": true,
+          "fullword": false
+        },
+        "s6_writeprocessmemory": {
+          "kind": "text",
+          "value": "WriteProcessMemory",
+          "ascii": true,
+          "wide": true,
+          "nocase": true,
+          "fullword": false
+        },
+        "s7_ntunmapviewofsection": {
+          "kind": "text",
+          "value": "NtUnmapViewOfSection",
+          "ascii": true,
+          "wide": true,
+          "nocase": true,
+          "fullword": false
+        },
+        "s8_uploadfile": {
+          "kind": "text",
+          "value": "UploadFile",
+          "ascii": true,
+          "wide": true,
+          "nocase": true,
+          "fullword": false
+        },
+        "s9_grabber": {
+          "kind": "text",
+          "value": "Grabber",
+          "ascii": true,
+          "wide": true,
+          "nocase": true,
+          "fullword": false
+        }
+      },
+      "predicates": {
+        "Guard_0": {
+          "op": "ge",
+          "args": [
+            {
+              "op": "size"
+            },
+            256
+          ]
+        },
+        "Guard_1": {
+          "op": "le",
+          "args": [
+            {
+              "op": "size"
+            },
+            50331648
+          ]
+        },
+        "Guard_2": {
+          "op": "pe_is_pe"
+        }
+      },
+      "detection": {
+        "scope": {
+          "FeatureSet": "Archive_Feature_HookCaptureTransfer"
+        },
+        "select_Guard_0": {
+          "Guard_0": "present"
+        },
+        "select_Guard_1": {
+          "Guard_1": "present"
+        },
+        "select_Guard_2": {
+          "Guard_2": "present"
+        },
+        "select_Pattern_s1_keylogger": {
+          "Pattern_s1_keylogger": "present"
+        },
+        "select_Pattern_s2_ftpupload": {
+          "Pattern_s2_ftpupload": "present"
+        },
+        "select_Pattern_s3_ddos": {
+          "Pattern_s3_ddos": "present"
+        },
+        "select_Pattern_s4_disabletaskmgr": {
+          "Pattern_s4_disabletaskmgr": "present"
+        },
+        "select_Pattern_s5_createremotethread": {
+          "Pattern_s5_createremotethread": "present"
+        },
+        "select_Pattern_s6_writeprocessmemory": {
+          "Pattern_s6_writeprocessmemory": "present"
+        },
+        "select_Pattern_s7_ntunmapviewofsection": {
+          "Pattern_s7_ntunmapviewofsection": "present"
+        },
+        "select_Pattern_s8_uploadfile": {
+          "Pattern_s8_uploadfile": "present"
+        },
+        "select_Pattern_s9_grabber": {
+          "Pattern_s9_grabber": "present"
+        },
+        "condition": "scope and (select_Guard_0 and select_Guard_1 and select_Guard_2 and (select_Pattern_s1_keylogger and select_Pattern_s2_ftpupload and select_Pattern_s3_ddos and select_Pattern_s4_disabletaskmgr and select_Pattern_s5_createremotethread and select_Pattern_s6_writeprocessmemory and select_Pattern_s7_ntunmapviewofsection and select_Pattern_s8_uploadfile and select_Pattern_s9_grabber))"
+      },
+      "rule_kind": "heuristic"
+    },
+    {
+      "feature_set": "Archive_Feature_ClipperCookieHook",
+      "source": "rules/yara/archive2025_candidates/zzzzzzzzzzzzzz_missed_r17.yar",
+      "patterns": {
+        "s1_clipper": {
+          "kind": "text",
+          "value": "Clipper",
+          "ascii": true,
+          "wide": true,
+          "nocase": true,
+          "fullword": false
+        },
+        "s2_getcookies": {
+          "kind": "text",
+          "value": "GetCookies",
+          "ascii": true,
+          "wide": true,
+          "nocase": true,
+          "fullword": false
+        },
+        "s3_copyfromscreen": {
+          "kind": "text",
+          "value": "CopyFromScreen",
+          "ascii": true,
+          "wide": true,
+          "nocase": true,
+          "fullword": false
+        },
+        "s4_webhookurl": {
+          "kind": "text",
+          "value": "WebhookURL",
+          "ascii": true,
+          "wide": true,
+          "nocase": true,
+          "fullword": false
+        },
+        "s5_taskkill": {
+          "kind": "text",
+          "value": "taskkill",
+          "ascii": true,
+          "wide": true,
+          "nocase": true,
+          "fullword": false
+        },
+        "s6_f_im": {
+          "kind": "text",
+          "value": "/F /IM",
+          "ascii": true,
+          "wide": true,
+          "nocase": true,
+          "fullword": false
+        },
+        "s7_firefox_exe": {
+          "kind": "text",
+          "value": "Firefox.exe",
+          "ascii": true,
+          "wide": true,
+          "nocase": true,
+          "fullword": false
+        },
+        "s8_chrome_exe": {
+          "kind": "text",
+          "value": "Chrome.exe",
+          "ascii": true,
+          "wide": true,
+          "nocase": true,
+          "fullword": false
+        },
+        "s9_ziparchive": {
+          "kind": "text",
+          "value": "ZipArchive",
+          "ascii": true,
+          "wide": true,
+          "nocase": true,
+          "fullword": false
+        },
+        "s10_socks5": {
+          "kind": "text",
+          "value": "socks5",
+          "ascii": true,
+          "wide": true,
+          "nocase": true,
+          "fullword": false
+        }
+      },
+      "predicates": {
+        "Guard_0": {
+          "op": "ge",
+          "args": [
+            {
+              "op": "size"
+            },
+            256
+          ]
+        },
+        "Guard_1": {
+          "op": "le",
+          "args": [
+            {
+              "op": "size"
+            },
+            50331648
+          ]
+        },
+        "Guard_2": {
+          "op": "pe_is_pe"
+        }
+      },
+      "detection": {
+        "scope": {
+          "FeatureSet": "Archive_Feature_ClipperCookieHook"
+        },
+        "select_Guard_0": {
+          "Guard_0": "present"
+        },
+        "select_Guard_1": {
+          "Guard_1": "present"
+        },
+        "select_Guard_2": {
+          "Guard_2": "present"
+        },
+        "select_Pattern_s1_clipper": {
+          "Pattern_s1_clipper": "present"
+        },
+        "select_Pattern_s2_getcookies": {
+          "Pattern_s2_getcookies": "present"
+        },
+        "select_Pattern_s3_copyfromscreen": {
+          "Pattern_s3_copyfromscreen": "present"
+        },
+        "select_Pattern_s4_webhookurl": {
+          "Pattern_s4_webhookurl": "present"
+        },
+        "select_Pattern_s5_taskkill": {
+          "Pattern_s5_taskkill": "present"
+        },
+        "select_Pattern_s6_f_im": {
+          "Pattern_s6_f_im": "present"
+        },
+        "select_Pattern_s7_firefox_exe": {
+          "Pattern_s7_firefox_exe": "present"
+        },
+        "select_Pattern_s8_chrome_exe": {
+          "Pattern_s8_chrome_exe": "present"
+        },
+        "select_Pattern_s9_ziparchive": {
+          "Pattern_s9_ziparchive": "present"
+        },
+        "select_Pattern_s10_socks5": {
+          "Pattern_s10_socks5": "present"
+        },
+        "condition": "scope and (select_Guard_0 and select_Guard_1 and select_Guard_2 and (select_Pattern_s1_clipper and select_Pattern_s2_getcookies and select_Pattern_s3_copyfromscreen and select_Pattern_s4_webhookurl and select_Pattern_s5_taskkill and select_Pattern_s6_f_im and select_Pattern_s7_firefox_exe and select_Pattern_s8_chrome_exe and select_Pattern_s9_ziparchive and select_Pattern_s10_socks5))"
+      },
+      "rule_kind": "heuristic"
+    },
+    {
+      "feature_set": "Archive_Feature_ReflectiveRemoteCapture",
+      "source": "rules/yara/archive2025_candidates/zzzzzzzzzzzzzz_missed_r17.yar",
+      "patterns": {
+        "s1_orcus": {
+          "kind": "text",
+          "value": "Orcus",
+          "ascii": true,
+          "wide": true,
+          "nocase": true,
+          "fullword": false
+        },
+        "s2_reflectiveloader": {
+          "kind": "text",
+          "value": "ReflectiveLoader",
+          "ascii": true,
+          "wide": true,
+          "nocase": true,
+          "fullword": false
+        },
+        "s3_create_suspended": {
+          "kind": "text",
+          "value": "CREATE_SUSPENDED",
+          "ascii": true,
+          "wide": true,
+          "nocase": true,
+          "fullword": false
+        },
+        "s4_ntunmapviewofsection": {
+          "kind": "text",
+          "value": "NtUnmapViewOfSection",
+          "ascii": true,
+          "wide": true,
+          "nocase": true,
+          "fullword": false
+        },
+        "s5_ntwritevirtualmemory": {
+          "kind": "text",
+          "value": "NtWriteVirtualMemory",
+          "ascii": true,
+          "wide": true,
+          "nocase": true,
+          "fullword": false
+        },
+        "s6_setthreadcontext": {
+          "kind": "text",
+          "value": "SetThreadContext",
+          "ascii": true,
+          "wide": true,
+          "nocase": true,
+          "fullword": false
+        },
+        "s7_getasynckeystate": {
+          "kind": "text",
+          "value": "GetAsyncKeyState",
+          "ascii": true,
+          "wide": true,
+          "nocase": true,
+          "fullword": false
+        },
+        "s8_setwindowshookex": {
+          "kind": "text",
+          "value": "SetWindowsHookEx",
+          "ascii": true,
+          "wide": true,
+          "nocase": true,
+          "fullword": false
+        },
+        "s9_copyfromscreen": {
+          "kind": "text",
+          "value": "CopyFromScreen",
+          "ascii": true,
+          "wide": true,
+          "nocase": true,
+          "fullword": false
+        },
+        "s10_uploadfile": {
+          "kind": "text",
+          "value": "UploadFile",
+          "ascii": true,
+          "wide": true,
+          "nocase": true,
+          "fullword": false
+        },
+        "s11_sedebugprivilege": {
+          "kind": "text",
+          "value": "SeDebugPrivilege",
+          "ascii": true,
+          "wide": true,
+          "nocase": true,
+          "fullword": false
+        }
+      },
+      "predicates": {
+        "Guard_0": {
+          "op": "ge",
+          "args": [
+            {
+              "op": "size"
+            },
+            256
+          ]
+        },
+        "Guard_1": {
+          "op": "le",
+          "args": [
+            {
+              "op": "size"
+            },
+            50331648
+          ]
+        },
+        "Guard_2": {
+          "op": "pe_is_pe"
+        }
+      },
+      "detection": {
+        "scope": {
+          "FeatureSet": "Archive_Feature_ReflectiveRemoteCapture"
+        },
+        "select_Guard_0": {
+          "Guard_0": "present"
+        },
+        "select_Guard_1": {
+          "Guard_1": "present"
+        },
+        "select_Guard_2": {
+          "Guard_2": "present"
+        },
+        "select_Pattern_s1_orcus": {
+          "Pattern_s1_orcus": "present"
+        },
+        "select_Pattern_s2_reflectiveloader": {
+          "Pattern_s2_reflectiveloader": "present"
+        },
+        "select_Pattern_s3_create_suspended": {
+          "Pattern_s3_create_suspended": "present"
+        },
+        "select_Pattern_s4_ntunmapviewofsection": {
+          "Pattern_s4_ntunmapviewofsection": "present"
+        },
+        "select_Pattern_s5_ntwritevirtualmemory": {
+          "Pattern_s5_ntwritevirtualmemory": "present"
+        },
+        "select_Pattern_s6_setthreadcontext": {
+          "Pattern_s6_setthreadcontext": "present"
+        },
+        "select_Pattern_s7_getasynckeystate": {
+          "Pattern_s7_getasynckeystate": "present"
+        },
+        "select_Pattern_s8_setwindowshookex": {
+          "Pattern_s8_setwindowshookex": "present"
+        },
+        "select_Pattern_s9_copyfromscreen": {
+          "Pattern_s9_copyfromscreen": "present"
+        },
+        "select_Pattern_s10_uploadfile": {
+          "Pattern_s10_uploadfile": "present"
+        },
+        "select_Pattern_s11_sedebugprivilege": {
+          "Pattern_s11_sedebugprivilege": "present"
+        },
+        "condition": "scope and (select_Guard_0 and select_Guard_1 and select_Guard_2 and (select_Pattern_s1_orcus and select_Pattern_s2_reflectiveloader and select_Pattern_s3_create_suspended and select_Pattern_s4_ntunmapviewofsection and select_Pattern_s5_ntwritevirtualmemory and select_Pattern_s6_setthreadcontext and select_Pattern_s7_getasynckeystate and select_Pattern_s8_setwindowshookex and select_Pattern_s9_copyfromscreen and select_Pattern_s10_uploadfile and select_Pattern_s11_sedebugprivilege))"
+      },
+      "rule_kind": "heuristic"
+    },
+    {
+      "feature_set": "Archive_Feature_RemoteCardSandbox",
+      "source": "rules/yara/archive2025_candidates/zzzzzzzzzzzzzz_missed_r17.yar",
+      "patterns": {
+        "s1_remoteclient": {
+          "kind": "text",
+          "value": "RemoteClient",
+          "ascii": true,
+          "wide": true,
+          "nocase": true,
+          "fullword": false
+        },
+        "s2_issandbox": {
+          "kind": "text",
+          "value": "IsSandbox",
+          "ascii": true,
+          "wide": true,
+          "nocase": true,
+          "fullword": false
+        },
+        "s3_getchrome": {
+          "kind": "text",
+          "value": "GetChrome",
+          "ascii": true,
+          "wide": true,
+          "nocase": true,
+          "fullword": false
+        },
+        "s4_credit_cards": {
+          "kind": "text",
+          "value": "credit cards",
+          "ascii": true,
+          "wide": true,
+          "nocase": true,
+          "fullword": false
+        },
+        "s5_browserdata": {
+          "kind": "text",
+          "value": "browserdata",
+          "ascii": true,
+          "wide": true,
+          "nocase": true,
+          "fullword": false
+        },
+        "s6_takescreenshot": {
+          "kind": "text",
+          "value": "TakeScreenshot",
+          "ascii": true,
+          "wide": true,
+          "nocase": true,
+          "fullword": false
+        },
+        "s7_document_open": {
+          "kind": "text",
+          "value": "Document_Open",
+          "ascii": true,
+          "wide": true,
+          "nocase": true,
+          "fullword": false
+        },
+        "s8_rtlcreateuserthread": {
+          "kind": "text",
+          "value": "RtlCreateUserThread",
+          "ascii": true,
+          "wide": true,
+          "nocase": true,
+          "fullword": false
+        },
+        "s9_writeprocessmemory": {
+          "kind": "text",
+          "value": "WriteProcessMemory",
+          "ascii": true,
+          "wide": true,
+          "nocase": true,
+          "fullword": false
+        },
+        "s10_ntunmapviewofsection": {
+          "kind": "text",
+          "value": "NtUnmapViewOfSection",
+          "ascii": true,
+          "wide": true,
+          "nocase": true,
+          "fullword": false
+        },
+        "s11_desktopcapture": {
+          "kind": "text",
+          "value": "DesktopCapture",
+          "ascii": true,
+          "wide": true,
+          "nocase": true,
+          "fullword": false
+        }
+      },
+      "predicates": {
+        "Guard_0": {
+          "op": "ge",
+          "args": [
+            {
+              "op": "size"
+            },
+            256
+          ]
+        },
+        "Guard_1": {
+          "op": "le",
+          "args": [
+            {
+              "op": "size"
+            },
+            50331648
+          ]
+        },
+        "Guard_2": {
+          "op": "pe_is_pe"
+        }
+      },
+      "detection": {
+        "scope": {
+          "FeatureSet": "Archive_Feature_RemoteCardSandbox"
+        },
+        "select_Guard_0": {
+          "Guard_0": "present"
+        },
+        "select_Guard_1": {
+          "Guard_1": "present"
+        },
+        "select_Guard_2": {
+          "Guard_2": "present"
+        },
+        "select_Pattern_s1_remoteclient": {
+          "Pattern_s1_remoteclient": "present"
+        },
+        "select_Pattern_s2_issandbox": {
+          "Pattern_s2_issandbox": "present"
+        },
+        "select_Pattern_s3_getchrome": {
+          "Pattern_s3_getchrome": "present"
+        },
+        "select_Pattern_s4_credit_cards": {
+          "Pattern_s4_credit_cards": "present"
+        },
+        "select_Pattern_s5_browserdata": {
+          "Pattern_s5_browserdata": "present"
+        },
+        "select_Pattern_s6_takescreenshot": {
+          "Pattern_s6_takescreenshot": "present"
+        },
+        "select_Pattern_s7_document_open": {
+          "Pattern_s7_document_open": "present"
+        },
+        "select_Pattern_s8_rtlcreateuserthread": {
+          "Pattern_s8_rtlcreateuserthread": "present"
+        },
+        "select_Pattern_s9_writeprocessmemory": {
+          "Pattern_s9_writeprocessmemory": "present"
+        },
+        "select_Pattern_s10_ntunmapviewofsection": {
+          "Pattern_s10_ntunmapviewofsection": "present"
+        },
+        "select_Pattern_s11_desktopcapture": {
+          "Pattern_s11_desktopcapture": "present"
+        },
+        "condition": "scope and (select_Guard_0 and select_Guard_1 and select_Guard_2 and (select_Pattern_s1_remoteclient and select_Pattern_s2_issandbox and select_Pattern_s3_getchrome and select_Pattern_s4_credit_cards and select_Pattern_s5_browserdata and select_Pattern_s6_takescreenshot and select_Pattern_s7_document_open and select_Pattern_s8_rtlcreateuserthread and select_Pattern_s9_writeprocessmemory and select_Pattern_s10_ntunmapviewofsection and select_Pattern_s11_desktopcapture))"
+      },
+      "rule_kind": "heuristic"
+    },
+    {
+      "feature_set": "Archive_Feature_VaultStealerUpload",
+      "source": "rules/yara/archive2025_candidates/zzzzzzzzzzzzzz_missed_r17.yar",
+      "patterns": {
+        "s1_stealer_exe": {
+          "kind": "text",
+          "value": "Stealer.exe",
+          "ascii": true,
+          "wide": true,
+          "nocase": true,
+          "fullword": false
+        },
+        "s2_copyfromscreen": {
+          "kind": "text",
+          "value": "CopyFromScreen",
+          "ascii": true,
+          "wide": true,
+          "nocase": true,
+          "fullword": false
+        },
+        "s3_credenumerate": {
+          "kind": "text",
+          "value": "CredEnumerate",
+          "ascii": true,
+          "wide": true,
+          "nocase": true,
+          "fullword": false
+        },
+        "s4_vaultenumeratevaults": {
+          "kind": "text",
+          "value": "VaultEnumerateVaults",
+          "ascii": true,
+          "wide": true,
+          "nocase": true,
+          "fullword": false
+        },
+        "s5_vaultgetitem": {
+          "kind": "text",
+          "value": "VaultGetItem",
+          "ascii": true,
+          "wide": true,
+          "nocase": true,
+          "fullword": false
+        },
+        "s6_uploaddata": {
+          "kind": "text",
+          "value": "UploadData",
+          "ascii": true,
+          "wide": true,
+          "nocase": true,
+          "fullword": false
+        },
+        "s7_uploadfile": {
+          "kind": "text",
+          "value": "UploadFile",
+          "ascii": true,
+          "wide": true,
+          "nocase": true,
+          "fullword": false
+        },
+        "s8_autofill": {
+          "kind": "text",
+          "value": "autofill",
+          "ascii": true,
+          "wide": true,
+          "nocase": true,
+          "fullword": false
+        },
+        "s9_checkremotedebuggerpresent": {
+          "kind": "text",
+          "value": "CheckRemoteDebuggerPresent",
+          "ascii": true,
+          "wide": true,
+          "nocase": true,
+          "fullword": false
+        }
+      },
+      "predicates": {
+        "Guard_0": {
+          "op": "ge",
+          "args": [
+            {
+              "op": "size"
+            },
+            256
+          ]
+        },
+        "Guard_1": {
+          "op": "le",
+          "args": [
+            {
+              "op": "size"
+            },
+            50331648
+          ]
+        },
+        "Guard_2": {
+          "op": "pe_is_pe"
+        }
+      },
+      "detection": {
+        "scope": {
+          "FeatureSet": "Archive_Feature_VaultStealerUpload"
+        },
+        "select_Guard_0": {
+          "Guard_0": "present"
+        },
+        "select_Guard_1": {
+          "Guard_1": "present"
+        },
+        "select_Guard_2": {
+          "Guard_2": "present"
+        },
+        "select_Pattern_s1_stealer_exe": {
+          "Pattern_s1_stealer_exe": "present"
+        },
+        "select_Pattern_s2_copyfromscreen": {
+          "Pattern_s2_copyfromscreen": "present"
+        },
+        "select_Pattern_s3_credenumerate": {
+          "Pattern_s3_credenumerate": "present"
+        },
+        "select_Pattern_s4_vaultenumeratevaults": {
+          "Pattern_s4_vaultenumeratevaults": "present"
+        },
+        "select_Pattern_s5_vaultgetitem": {
+          "Pattern_s5_vaultgetitem": "present"
+        },
+        "select_Pattern_s6_uploaddata": {
+          "Pattern_s6_uploaddata": "present"
+        },
+        "select_Pattern_s7_uploadfile": {
+          "Pattern_s7_uploadfile": "present"
+        },
+        "select_Pattern_s8_autofill": {
+          "Pattern_s8_autofill": "present"
+        },
+        "select_Pattern_s9_checkremotedebuggerpresent": {
+          "Pattern_s9_checkremotedebuggerpresent": "present"
+        },
+        "condition": "scope and (select_Guard_0 and select_Guard_1 and select_Guard_2 and (select_Pattern_s1_stealer_exe and select_Pattern_s2_copyfromscreen and select_Pattern_s3_credenumerate and select_Pattern_s4_vaultenumeratevaults and select_Pattern_s5_vaultgetitem and select_Pattern_s6_uploaddata and select_Pattern_s7_uploadfile and select_Pattern_s8_autofill and select_Pattern_s9_checkremotedebuggerpresent))"
+      },
+      "rule_kind": "heuristic"
+    },
+    {
+      "feature_set": "Archive_Feature_VaultHookExclusions",
+      "source": "rules/yara/archive2025_candidates/zzzzzzzzzzzzzz_missed_r17.yar",
+      "patterns": {
+        "s1_keylogger": {
+          "kind": "text",
+          "value": "Keylogger",
+          "ascii": true,
+          "wide": true,
+          "nocase": true,
+          "fullword": false
+        },
+        "s2_stealer": {
+          "kind": "text",
+          "value": "stealer",
+          "ascii": true,
+          "wide": true,
+          "nocase": true,
+          "fullword": false
+        },
+        "s3_onion": {
+          "kind": "text",
+          "value": ".onion",
+          "ascii": true,
+          "wide": true,
+          "nocase": true,
+          "fullword": false
+        },
+        "s4_credenumerate": {
+          "kind": "text",
+          "value": "CredEnumerate",
+          "ascii": true,
+          "wide": true,
+          "nocase": true,
+          "fullword": false
+        },
+        "s5_from_cookies": {
+          "kind": "text",
+          "value": "FROM cookies",
+          "ascii": true,
+          "wide": true,
+          "nocase": true,
+          "fullword": false
+        },
+        "s6_cryptunprotectdata": {
+          "kind": "text",
+          "value": "CryptUnprotectData",
+          "ascii": true,
+          "wide": true,
+          "nocase": true,
+          "fullword": false
+        },
+        "s7_filezilla": {
+          "kind": "text",
+          "value": "FileZilla",
+          "ascii": true,
+          "wide": true,
+          "nocase": true,
+          "fullword": false
+        },
+        "s8_add_mppreference_exclusionpath": {
+          "kind": "text",
+          "value": "Add-MpPreference -ExclusionPath",
+          "ascii": true,
+          "wide": true,
+          "nocase": true,
+          "fullword": false
+        },
+        "s9_createremotethread": {
+          "kind": "text",
+          "value": "CreateRemoteThread",
+          "ascii": true,
+          "wide": true,
+          "nocase": true,
+          "fullword": false
+        },
+        "s10_writeprocessmemory": {
+          "kind": "text",
+          "value": "WriteProcessMemory",
+          "ascii": true,
+          "wide": true,
+          "nocase": true,
+          "fullword": false
+        }
+      },
+      "predicates": {
+        "Guard_0": {
+          "op": "ge",
+          "args": [
+            {
+              "op": "size"
+            },
+            256
+          ]
+        },
+        "Guard_1": {
+          "op": "le",
+          "args": [
+            {
+              "op": "size"
+            },
+            50331648
+          ]
+        },
+        "Guard_2": {
+          "op": "pe_is_pe"
+        }
+      },
+      "detection": {
+        "scope": {
+          "FeatureSet": "Archive_Feature_VaultHookExclusions"
+        },
+        "select_Guard_0": {
+          "Guard_0": "present"
+        },
+        "select_Guard_1": {
+          "Guard_1": "present"
+        },
+        "select_Guard_2": {
+          "Guard_2": "present"
+        },
+        "select_Pattern_s1_keylogger": {
+          "Pattern_s1_keylogger": "present"
+        },
+        "select_Pattern_s2_stealer": {
+          "Pattern_s2_stealer": "present"
+        },
+        "select_Pattern_s3_onion": {
+          "Pattern_s3_onion": "present"
+        },
+        "select_Pattern_s4_credenumerate": {
+          "Pattern_s4_credenumerate": "present"
+        },
+        "select_Pattern_s5_from_cookies": {
+          "Pattern_s5_from_cookies": "present"
+        },
+        "select_Pattern_s6_cryptunprotectdata": {
+          "Pattern_s6_cryptunprotectdata": "present"
+        },
+        "select_Pattern_s7_filezilla": {
+          "Pattern_s7_filezilla": "present"
+        },
+        "select_Pattern_s8_add_mppreference_exclusionpath": {
+          "Pattern_s8_add_mppreference_exclusionpath": "present"
+        },
+        "select_Pattern_s9_createremotethread": {
+          "Pattern_s9_createremotethread": "present"
+        },
+        "select_Pattern_s10_writeprocessmemory": {
+          "Pattern_s10_writeprocessmemory": "present"
+        },
+        "condition": "scope and (select_Guard_0 and select_Guard_1 and select_Guard_2 and (select_Pattern_s1_keylogger and select_Pattern_s2_stealer and select_Pattern_s3_onion and select_Pattern_s4_credenumerate and select_Pattern_s5_from_cookies and select_Pattern_s6_cryptunprotectdata and select_Pattern_s7_filezilla and select_Pattern_s8_add_mppreference_exclusionpath and select_Pattern_s9_createremotethread and select_Pattern_s10_writeprocessmemory))"
+      },
+      "rule_kind": "heuristic"
+    },
+    {
+      "feature_set": "Archive_Feature_ChromeShellMail",
+      "source": "rules/yara/archive2025_candidates/zzzzzzzzzzzzzz_missed_r17.yar",
+      "patterns": {
+        "s1_getchrome": {
+          "kind": "text",
+          "value": "GETCHROME",
+          "ascii": true,
+          "wide": true,
+          "nocase": true,
+          "fullword": false
+        },
+        "s2_chrome_user_data": {
+          "kind": "text",
+          "value": "CHROME\\USER DATA",
+          "ascii": true,
+          "wide": true,
+          "nocase": true,
+          "fullword": false
+        },
+        "s3_local_state": {
+          "kind": "text",
+          "value": "LOCAL STATE",
+          "ascii": true,
+          "wide": true,
+          "nocase": true,
+          "fullword": false
+        },
+        "s4_passwords": {
+          "kind": "text",
+          "value": "PASSWORDS",
+          "ascii": true,
+          "wide": true,
+          "nocase": true,
+          "fullword": false
+        },
+        "s5_shellcode": {
+          "kind": "text",
+          "value": "SHELLCODE",
+          "ascii": true,
+          "wide": true,
+          "nocase": true,
+          "fullword": false
+        },
+        "s6_sendmail": {
+          "kind": "text",
+          "value": "SENDMAIL",
+          "ascii": true,
+          "wide": true,
+          "nocase": true,
+          "fullword": false
+        },
+        "s7_fileupload": {
+          "kind": "text",
+          "value": "FILEUPLOAD",
+          "ascii": true,
+          "wide": true,
+          "nocase": true,
+          "fullword": false
+        },
+        "s8_multipart_form_data": {
+          "kind": "text",
+          "value": "MULTIPART/FORM-DATA",
+          "ascii": true,
+          "wide": true,
+          "nocase": true,
+          "fullword": false
+        },
+        "s9_sedebugprivilege": {
+          "kind": "text",
+          "value": "SEDEBUGPRIVILEGE",
+          "ascii": true,
+          "wide": true,
+          "nocase": true,
+          "fullword": false
+        },
+        "s10_currentversion_run": {
+          "kind": "text",
+          "value": "CURRENTVERSION\\RUN",
+          "ascii": true,
+          "wide": true,
+          "nocase": true,
+          "fullword": false
+        },
+        "s11_hidefile": {
+          "kind": "text",
+          "value": "HIDEFILE",
+          "ascii": true,
+          "wide": true,
+          "nocase": true,
+          "fullword": false
+        }
+      },
+      "predicates": {
+        "Guard_0": {
+          "op": "ge",
+          "args": [
+            {
+              "op": "size"
+            },
+            256
+          ]
+        },
+        "Guard_1": {
+          "op": "le",
+          "args": [
+            {
+              "op": "size"
+            },
+            50331648
+          ]
+        },
+        "Guard_2": {
+          "op": "pe_is_pe"
+        }
+      },
+      "detection": {
+        "scope": {
+          "FeatureSet": "Archive_Feature_ChromeShellMail"
+        },
+        "select_Guard_0": {
+          "Guard_0": "present"
+        },
+        "select_Guard_1": {
+          "Guard_1": "present"
+        },
+        "select_Guard_2": {
+          "Guard_2": "present"
+        },
+        "select_Pattern_s1_getchrome": {
+          "Pattern_s1_getchrome": "present"
+        },
+        "select_Pattern_s2_chrome_user_data": {
+          "Pattern_s2_chrome_user_data": "present"
+        },
+        "select_Pattern_s3_local_state": {
+          "Pattern_s3_local_state": "present"
+        },
+        "select_Pattern_s4_passwords": {
+          "Pattern_s4_passwords": "present"
+        },
+        "select_Pattern_s5_shellcode": {
+          "Pattern_s5_shellcode": "present"
+        },
+        "select_Pattern_s6_sendmail": {
+          "Pattern_s6_sendmail": "present"
+        },
+        "select_Pattern_s7_fileupload": {
+          "Pattern_s7_fileupload": "present"
+        },
+        "select_Pattern_s8_multipart_form_data": {
+          "Pattern_s8_multipart_form_data": "present"
+        },
+        "select_Pattern_s9_sedebugprivilege": {
+          "Pattern_s9_sedebugprivilege": "present"
+        },
+        "select_Pattern_s10_currentversion_run": {
+          "Pattern_s10_currentversion_run": "present"
+        },
+        "select_Pattern_s11_hidefile": {
+          "Pattern_s11_hidefile": "present"
+        },
+        "condition": "scope and (select_Guard_0 and select_Guard_1 and select_Guard_2 and (select_Pattern_s1_getchrome and select_Pattern_s2_chrome_user_data and select_Pattern_s3_local_state and select_Pattern_s4_passwords and select_Pattern_s5_shellcode and select_Pattern_s6_sendmail and select_Pattern_s7_fileupload and select_Pattern_s8_multipart_form_data and select_Pattern_s9_sedebugprivilege and select_Pattern_s10_currentversion_run and select_Pattern_s11_hidefile))"
+      },
+      "rule_kind": "heuristic"
+    },
+    {
+      "feature_set": "Archive_Feature_BrowserMailAttachment",
+      "source": "rules/yara/archive2025_candidates/zzzzzzzzzzzzzz_missed_r17.yar",
+      "patterns": {
+        "s1_moz_logins": {
+          "kind": "text",
+          "value": "moz_logins",
+          "ascii": true,
+          "wide": true,
+          "nocase": true,
+          "fullword": false
+        },
+        "s2_password_value": {
+          "kind": "text",
+          "value": "password_value",
+          "ascii": true,
+          "wide": true,
+          "nocase": true,
+          "fullword": false
+        },
+        "s3_pk11sdr_decrypt": {
+          "kind": "text",
+          "value": "PK11SDR_Decrypt",
+          "ascii": true,
+          "wide": true,
+          "nocase": true,
+          "fullword": false
+        },
+        "s4_cryptunprotectdata": {
+          "kind": "text",
+          "value": "CryptUnprotectData",
+          "ascii": true,
+          "wide": true,
+          "nocase": true,
+          "fullword": false
+        },
+        "s5_login_data": {
+          "kind": "text",
+          "value": "Login Data",
+          "ascii": true,
+          "wide": true,
+          "nocase": true,
+          "fullword": false
+        },
+        "s6_screenshot": {
+          "kind": "text",
+          "value": "Screenshot",
+          "ascii": true,
+          "wide": true,
+          "nocase": true,
+          "fullword": false
+        },
+        "s7_smtpclient": {
+          "kind": "text",
+          "value": "SmtpClient",
+          "ascii": true,
+          "wide": true,
+          "nocase": true,
+          "fullword": false
+        },
+        "s8_mailmessage": {
+          "kind": "text",
+          "value": "MailMessage",
+          "ascii": true,
+          "wide": true,
+          "nocase": true,
+          "fullword": false
+        },
+        "s9_networkcredential": {
+          "kind": "text",
+          "value": "NetworkCredential",
+          "ascii": true,
+          "wide": true,
+          "nocase": true,
+          "fullword": false
+        },
+        "s10_attachment": {
+          "kind": "text",
+          "value": "Attachment",
+          "ascii": true,
+          "wide": true,
+          "nocase": true,
+          "fullword": false
+        }
+      },
+      "predicates": {
+        "Guard_0": {
+          "op": "ge",
+          "args": [
+            {
+              "op": "size"
+            },
+            256
+          ]
+        },
+        "Guard_1": {
+          "op": "le",
+          "args": [
+            {
+              "op": "size"
+            },
+            50331648
+          ]
+        },
+        "Guard_2": {
+          "op": "pe_is_pe"
+        }
+      },
+      "detection": {
+        "scope": {
+          "FeatureSet": "Archive_Feature_BrowserMailAttachment"
+        },
+        "select_Guard_0": {
+          "Guard_0": "present"
+        },
+        "select_Guard_1": {
+          "Guard_1": "present"
+        },
+        "select_Guard_2": {
+          "Guard_2": "present"
+        },
+        "select_Pattern_s1_moz_logins": {
+          "Pattern_s1_moz_logins": "present"
+        },
+        "select_Pattern_s2_password_value": {
+          "Pattern_s2_password_value": "present"
+        },
+        "select_Pattern_s3_pk11sdr_decrypt": {
+          "Pattern_s3_pk11sdr_decrypt": "present"
+        },
+        "select_Pattern_s4_cryptunprotectdata": {
+          "Pattern_s4_cryptunprotectdata": "present"
+        },
+        "select_Pattern_s5_login_data": {
+          "Pattern_s5_login_data": "present"
+        },
+        "select_Pattern_s6_screenshot": {
+          "Pattern_s6_screenshot": "present"
+        },
+        "select_Pattern_s7_smtpclient": {
+          "Pattern_s7_smtpclient": "present"
+        },
+        "select_Pattern_s8_mailmessage": {
+          "Pattern_s8_mailmessage": "present"
+        },
+        "select_Pattern_s9_networkcredential": {
+          "Pattern_s9_networkcredential": "present"
+        },
+        "select_Pattern_s10_attachment": {
+          "Pattern_s10_attachment": "present"
+        },
+        "condition": "scope and (select_Guard_0 and select_Guard_1 and select_Guard_2 and (select_Pattern_s1_moz_logins and select_Pattern_s2_password_value and select_Pattern_s3_pk11sdr_decrypt and select_Pattern_s4_cryptunprotectdata and select_Pattern_s5_login_data and select_Pattern_s6_screenshot and select_Pattern_s7_smtpclient and select_Pattern_s8_mailmessage and select_Pattern_s9_networkcredential and select_Pattern_s10_attachment))"
+      },
+      "rule_kind": "heuristic"
+    },
+    {
+      "feature_set": "Archive_Feature_BrowserKeyWebhook",
+      "source": "rules/yara/archive2025_candidates/zzzzzzzzzzzzzz_missed_r17.yar",
+      "patterns": {
+        "s1_password_value": {
+          "kind": "text",
+          "value": "PASSWORD_VALUE",
+          "ascii": true,
+          "wide": true,
+          "nocase": true,
+          "fullword": false
+        },
+        "s2_webhookurl": {
+          "kind": "text",
+          "value": "WEBHOOKURL",
+          "ascii": true,
+          "wide": true,
+          "nocase": true,
+          "fullword": false
+        },
+        "s3_copyfromscreen": {
+          "kind": "text",
+          "value": "COPYFROMSCREEN",
+          "ascii": true,
+          "wide": true,
+          "nocase": true,
+          "fullword": false
+        },
+        "s4_checkremotedebuggerpresent": {
+          "kind": "text",
+          "value": "CHECKREMOTEDEBUGGERPRESENT",
+          "ascii": true,
+          "wide": true,
+          "nocase": true,
+          "fullword": false
+        },
+        "s5_local_state": {
+          "kind": "text",
+          "value": "LOCAL STATE",
+          "ascii": true,
+          "wide": true,
+          "nocase": true,
+          "fullword": false
+        },
+        "s6_login_data": {
+          "kind": "text",
+          "value": "LOGIN DATA",
+          "ascii": true,
+          "wide": true,
+          "nocase": true,
+          "fullword": false
+        },
+        "s7_protecteddata": {
+          "kind": "text",
+          "value": "PROTECTEDDATA",
+          "ascii": true,
+          "wide": true,
+          "nocase": true,
+          "fullword": false
+        },
+        "s8_yandexbrowser": {
+          "kind": "text",
+          "value": "YANDEXBROWSER",
+          "ascii": true,
+          "wide": true,
+          "nocase": true,
+          "fullword": false
+        },
+        "s9_bravesoftware": {
+          "kind": "text",
+          "value": "BRAVESOFTWARE",
+          "ascii": true,
+          "wide": true,
+          "nocase": true,
+          "fullword": false
+        },
+        "s10_chrome_user_data": {
+          "kind": "text",
+          "value": "CHROME\\USER DATA",
+          "ascii": true,
+          "wide": true,
+          "nocase": true,
+          "fullword": false
+        }
+      },
+      "predicates": {
+        "Guard_0": {
+          "op": "ge",
+          "args": [
+            {
+              "op": "size"
+            },
+            256
+          ]
+        },
+        "Guard_1": {
+          "op": "le",
+          "args": [
+            {
+              "op": "size"
+            },
+            50331648
+          ]
+        },
+        "Guard_2": {
+          "op": "pe_is_pe"
+        }
+      },
+      "detection": {
+        "scope": {
+          "FeatureSet": "Archive_Feature_BrowserKeyWebhook"
+        },
+        "select_Guard_0": {
+          "Guard_0": "present"
+        },
+        "select_Guard_1": {
+          "Guard_1": "present"
+        },
+        "select_Guard_2": {
+          "Guard_2": "present"
+        },
+        "select_Pattern_s1_password_value": {
+          "Pattern_s1_password_value": "present"
+        },
+        "select_Pattern_s2_webhookurl": {
+          "Pattern_s2_webhookurl": "present"
+        },
+        "select_Pattern_s3_copyfromscreen": {
+          "Pattern_s3_copyfromscreen": "present"
+        },
+        "select_Pattern_s4_checkremotedebuggerpresent": {
+          "Pattern_s4_checkremotedebuggerpresent": "present"
+        },
+        "select_Pattern_s5_local_state": {
+          "Pattern_s5_local_state": "present"
+        },
+        "select_Pattern_s6_login_data": {
+          "Pattern_s6_login_data": "present"
+        },
+        "select_Pattern_s7_protecteddata": {
+          "Pattern_s7_protecteddata": "present"
+        },
+        "select_Pattern_s8_yandexbrowser": {
+          "Pattern_s8_yandexbrowser": "present"
+        },
+        "select_Pattern_s9_bravesoftware": {
+          "Pattern_s9_bravesoftware": "present"
+        },
+        "select_Pattern_s10_chrome_user_data": {
+          "Pattern_s10_chrome_user_data": "present"
+        },
+        "condition": "scope and (select_Guard_0 and select_Guard_1 and select_Guard_2 and (select_Pattern_s1_password_value and select_Pattern_s2_webhookurl and select_Pattern_s3_copyfromscreen and select_Pattern_s4_checkremotedebuggerpresent and select_Pattern_s5_local_state and select_Pattern_s6_login_data and select_Pattern_s7_protecteddata and select_Pattern_s8_yandexbrowser and select_Pattern_s9_bravesoftware and select_Pattern_s10_chrome_user_data))"
+      },
+      "rule_kind": "heuristic"
+    },
+    {
+      "feature_set": "Archive_Feature_DualDecryptRemoteLog",
+      "source": "rules/yara/archive2025_candidates/zzzzzzzzzzzzzz_missed_r17.yar",
+      "patterns": {
+        "s1_keylogger": {
+          "kind": "text",
+          "value": "Keylogger",
+          "ascii": true,
+          "wide": true,
+          "nocase": true,
+          "fullword": false
+        },
+        "s2_onion": {
+          "kind": "text",
+          "value": ".onion",
+          "ascii": true,
+          "wide": true,
+          "nocase": true,
+          "fullword": false
+        },
+        "s3_bitblt": {
+          "kind": "text",
+          "value": "BitBlt",
+          "ascii": true,
+          "wide": true,
+          "nocase": true,
+          "fullword": false
+        },
+        "s4_pk11sdr_decrypt": {
+          "kind": "text",
+          "value": "PK11SDR_Decrypt",
+          "ascii": true,
+          "wide": true,
+          "nocase": true,
+          "fullword": false
+        },
+        "s5_cryptunprotectdata": {
+          "kind": "text",
+          "value": "CryptUnprotectData",
+          "ascii": true,
+          "wide": true,
+          "nocase": true,
+          "fullword": false
+        },
+        "s6_nss_init": {
+          "kind": "text",
+          "value": "NSS_Init",
+          "ascii": true,
+          "wide": true,
+          "nocase": true,
+          "fullword": false
+        },
+        "s7_ntwritevirtualmemory": {
+          "kind": "text",
+          "value": "NtWriteVirtualMemory",
+          "ascii": true,
+          "wide": true,
+          "nocase": true,
+          "fullword": false
+        },
+        "s8_rtlcreateuserthread": {
+          "kind": "text",
+          "value": "RtlCreateUserThread",
+          "ascii": true,
+          "wide": true,
+          "nocase": true,
+          "fullword": false
+        },
+        "s9_createremotethread": {
+          "kind": "text",
+          "value": "CreateRemoteThread",
+          "ascii": true,
+          "wide": true,
+          "nocase": true,
+          "fullword": false
+        },
+        "s10_chrome_user_data": {
+          "kind": "text",
+          "value": "Chrome\\user data",
+          "ascii": true,
+          "wide": true,
+          "nocase": true,
+          "fullword": false
+        }
+      },
+      "predicates": {
+        "Guard_0": {
+          "op": "ge",
+          "args": [
+            {
+              "op": "size"
+            },
+            256
+          ]
+        },
+        "Guard_1": {
+          "op": "le",
+          "args": [
+            {
+              "op": "size"
+            },
+            50331648
+          ]
+        },
+        "Guard_2": {
+          "op": "pe_is_pe"
+        }
+      },
+      "detection": {
+        "scope": {
+          "FeatureSet": "Archive_Feature_DualDecryptRemoteLog"
+        },
+        "select_Guard_0": {
+          "Guard_0": "present"
+        },
+        "select_Guard_1": {
+          "Guard_1": "present"
+        },
+        "select_Guard_2": {
+          "Guard_2": "present"
+        },
+        "select_Pattern_s1_keylogger": {
+          "Pattern_s1_keylogger": "present"
+        },
+        "select_Pattern_s2_onion": {
+          "Pattern_s2_onion": "present"
+        },
+        "select_Pattern_s3_bitblt": {
+          "Pattern_s3_bitblt": "present"
+        },
+        "select_Pattern_s4_pk11sdr_decrypt": {
+          "Pattern_s4_pk11sdr_decrypt": "present"
+        },
+        "select_Pattern_s5_cryptunprotectdata": {
+          "Pattern_s5_cryptunprotectdata": "present"
+        },
+        "select_Pattern_s6_nss_init": {
+          "Pattern_s6_nss_init": "present"
+        },
+        "select_Pattern_s7_ntwritevirtualmemory": {
+          "Pattern_s7_ntwritevirtualmemory": "present"
+        },
+        "select_Pattern_s8_rtlcreateuserthread": {
+          "Pattern_s8_rtlcreateuserthread": "present"
+        },
+        "select_Pattern_s9_createremotethread": {
+          "Pattern_s9_createremotethread": "present"
+        },
+        "select_Pattern_s10_chrome_user_data": {
+          "Pattern_s10_chrome_user_data": "present"
+        },
+        "condition": "scope and (select_Guard_0 and select_Guard_1 and select_Guard_2 and (select_Pattern_s1_keylogger and select_Pattern_s2_onion and select_Pattern_s3_bitblt and select_Pattern_s4_pk11sdr_decrypt and select_Pattern_s5_cryptunprotectdata and select_Pattern_s6_nss_init and select_Pattern_s7_ntwritevirtualmemory and select_Pattern_s8_rtlcreateuserthread and select_Pattern_s9_createremotethread and select_Pattern_s10_chrome_user_data))"
+      },
+      "rule_kind": "heuristic"
+    },
+    {
+      "feature_set": "Archive_Feature_HollowingShellContext",
+      "source": "rules/yara/archive2025_candidates/zzzzzzzzzzzzzz_missed_r17.yar",
+      "patterns": {
+        "s1_processhollowing_pdb": {
+          "kind": "text",
+          "value": "ProcessHollowing.pdb",
+          "ascii": true,
+          "wide": true,
+          "nocase": true,
+          "fullword": false
+        },
+        "s2_comspec": {
+          "kind": "text",
+          "value": "comspec",
+          "ascii": true,
+          "wide": true,
+          "nocase": true,
+          "fullword": false
+        },
+        "s3_cmd_exe": {
+          "kind": "text",
+          "value": "cmd.exe",
+          "ascii": true,
+          "wide": true,
+          "nocase": true,
+          "fullword": false
+        },
+        "s4_isdebuggerpresent": {
+          "kind": "text",
+          "value": "IsDebuggerPresent",
+          "ascii": true,
+          "wide": true,
+          "nocase": true,
+          "fullword": false
+        },
+        "s5_createprocessa": {
+          "kind": "text",
+          "value": "CreateProcessA",
+          "ascii": true,
+          "wide": true,
+          "nocase": true,
+          "fullword": false
+        },
+        "s6_readprocessmemory": {
+          "kind": "text",
+          "value": "ReadProcessMemory",
+          "ascii": true,
+          "wide": true,
+          "nocase": true,
+          "fullword": false
+        },
+        "s7_ntunmapviewofsection": {
+          "kind": "text",
+          "value": "NtUnmapViewOfSection",
+          "ascii": true,
+          "wide": true,
+          "nocase": true,
+          "fullword": false
+        },
+        "s8_virtualallocex": {
+          "kind": "text",
+          "value": "VirtualAllocEx",
+          "ascii": true,
+          "wide": true,
+          "nocase": true,
+          "fullword": false
+        },
+        "s9_writeprocessmemory": {
+          "kind": "text",
+          "value": "WriteProcessMemory",
+          "ascii": true,
+          "wide": true,
+          "nocase": true,
+          "fullword": false
+        },
+        "s10_setthreadcontext": {
+          "kind": "text",
+          "value": "SetThreadContext",
+          "ascii": true,
+          "wide": true,
+          "nocase": true,
+          "fullword": false
+        },
+        "s11_getthreadcontext": {
+          "kind": "text",
+          "value": "GetThreadContext",
+          "ascii": true,
+          "wide": true,
+          "nocase": true,
+          "fullword": false
+        },
+        "s12_resumethread": {
+          "kind": "text",
+          "value": "ResumeThread",
+          "ascii": true,
+          "wide": true,
+          "nocase": true,
+          "fullword": false
+        }
+      },
+      "predicates": {
+        "Guard_0": {
+          "op": "ge",
+          "args": [
+            {
+              "op": "size"
+            },
+            256
+          ]
+        },
+        "Guard_1": {
+          "op": "le",
+          "args": [
+            {
+              "op": "size"
+            },
+            50331648
+          ]
+        },
+        "Guard_2": {
+          "op": "pe_is_pe"
+        }
+      },
+      "detection": {
+        "scope": {
+          "FeatureSet": "Archive_Feature_HollowingShellContext"
+        },
+        "select_Guard_0": {
+          "Guard_0": "present"
+        },
+        "select_Guard_1": {
+          "Guard_1": "present"
+        },
+        "select_Guard_2": {
+          "Guard_2": "present"
+        },
+        "select_Pattern_s1_processhollowing_pdb": {
+          "Pattern_s1_processhollowing_pdb": "present"
+        },
+        "select_Pattern_s2_comspec": {
+          "Pattern_s2_comspec": "present"
+        },
+        "select_Pattern_s3_cmd_exe": {
+          "Pattern_s3_cmd_exe": "present"
+        },
+        "select_Pattern_s4_isdebuggerpresent": {
+          "Pattern_s4_isdebuggerpresent": "present"
+        },
+        "select_Pattern_s5_createprocessa": {
+          "Pattern_s5_createprocessa": "present"
+        },
+        "select_Pattern_s6_readprocessmemory": {
+          "Pattern_s6_readprocessmemory": "present"
+        },
+        "select_Pattern_s7_ntunmapviewofsection": {
+          "Pattern_s7_ntunmapviewofsection": "present"
+        },
+        "select_Pattern_s8_virtualallocex": {
+          "Pattern_s8_virtualallocex": "present"
+        },
+        "select_Pattern_s9_writeprocessmemory": {
+          "Pattern_s9_writeprocessmemory": "present"
+        },
+        "select_Pattern_s10_setthreadcontext": {
+          "Pattern_s10_setthreadcontext": "present"
+        },
+        "select_Pattern_s11_getthreadcontext": {
+          "Pattern_s11_getthreadcontext": "present"
+        },
+        "select_Pattern_s12_resumethread": {
+          "Pattern_s12_resumethread": "present"
+        },
+        "condition": "scope and (select_Guard_0 and select_Guard_1 and select_Guard_2 and (select_Pattern_s1_processhollowing_pdb and select_Pattern_s2_comspec and select_Pattern_s3_cmd_exe and select_Pattern_s4_isdebuggerpresent and select_Pattern_s5_createprocessa and select_Pattern_s6_readprocessmemory and select_Pattern_s7_ntunmapviewofsection and select_Pattern_s8_virtualallocex and select_Pattern_s9_writeprocessmemory and select_Pattern_s10_setthreadcontext and select_Pattern_s11_getthreadcontext and select_Pattern_s12_resumethread))"
+      },
+      "rule_kind": "heuristic"
+    },
+    {
+      "feature_set": "Archive_Feature_TokenWalletFlood",
+      "source": "rules/yara/archive2025_candidates/zzzzzzzzzzzzzz_missed_r17.yar",
+      "patterns": {
+        "s1_gettokens": {
+          "kind": "text",
+          "value": "GetTokens",
+          "ascii": true,
+          "wide": true,
+          "nocase": true,
+          "fullword": false
+        },
+        "s2_filegrabber": {
+          "kind": "text",
+          "value": "FileGrabber",
+          "ascii": true,
+          "wide": true,
+          "nocase": true,
+          "fullword": false
+        },
+        "s3_filezilla": {
+          "kind": "text",
+          "value": "FileZilla",
+          "ascii": true,
+          "wide": true,
+          "nocase": true,
+          "fullword": false
+        },
+        "s4_wallets": {
+          "kind": "text",
+          "value": "Wallets",
+          "ascii": true,
+          "wide": true,
+          "nocase": true,
+          "fullword": false
+        },
+        "s5_ddos": {
+          "kind": "text",
+          "value": "DDoS",
+          "ascii": true,
+          "wide": true,
+          "nocase": true,
+          "fullword": false
+        },
+        "s6_discord_local_storage": {
+          "kind": "text",
+          "value": "Discord\\Local Storage",
+          "ascii": true,
+          "wide": true,
+          "nocase": true,
+          "fullword": false
+        },
+        "s7_cookies_sqlite": {
+          "kind": "text",
+          "value": "Cookies.sqlite",
+          "ascii": true,
+          "wide": true,
+          "nocase": true,
+          "fullword": false
+        },
+        "s8_downloadandexecute": {
+          "kind": "text",
+          "value": "DownloadAndExecute",
+          "ascii": true,
+          "wide": true,
+          "nocase": true,
+          "fullword": false
+        },
+        "s9_getkeyboardstate": {
+          "kind": "text",
+          "value": "GetKeyboardState",
+          "ascii": true,
+          "wide": true,
+          "nocase": true,
+          "fullword": false
+        },
+        "s10_getclipboarddata": {
+          "kind": "text",
+          "value": "GetClipboardData",
+          "ascii": true,
+          "wide": true,
+          "nocase": true,
+          "fullword": false
+        }
+      },
+      "predicates": {
+        "Guard_0": {
+          "op": "ge",
+          "args": [
+            {
+              "op": "size"
+            },
+            256
+          ]
+        },
+        "Guard_1": {
+          "op": "le",
+          "args": [
+            {
+              "op": "size"
+            },
+            50331648
+          ]
+        },
+        "Guard_2": {
+          "op": "pe_is_pe"
+        }
+      },
+      "detection": {
+        "scope": {
+          "FeatureSet": "Archive_Feature_TokenWalletFlood"
+        },
+        "select_Guard_0": {
+          "Guard_0": "present"
+        },
+        "select_Guard_1": {
+          "Guard_1": "present"
+        },
+        "select_Guard_2": {
+          "Guard_2": "present"
+        },
+        "select_Pattern_s1_gettokens": {
+          "Pattern_s1_gettokens": "present"
+        },
+        "select_Pattern_s2_filegrabber": {
+          "Pattern_s2_filegrabber": "present"
+        },
+        "select_Pattern_s3_filezilla": {
+          "Pattern_s3_filezilla": "present"
+        },
+        "select_Pattern_s4_wallets": {
+          "Pattern_s4_wallets": "present"
+        },
+        "select_Pattern_s5_ddos": {
+          "Pattern_s5_ddos": "present"
+        },
+        "select_Pattern_s6_discord_local_storage": {
+          "Pattern_s6_discord_local_storage": "present"
+        },
+        "select_Pattern_s7_cookies_sqlite": {
+          "Pattern_s7_cookies_sqlite": "present"
+        },
+        "select_Pattern_s8_downloadandexecute": {
+          "Pattern_s8_downloadandexecute": "present"
+        },
+        "select_Pattern_s9_getkeyboardstate": {
+          "Pattern_s9_getkeyboardstate": "present"
+        },
+        "select_Pattern_s10_getclipboarddata": {
+          "Pattern_s10_getclipboarddata": "present"
+        },
+        "condition": "scope and (select_Guard_0 and select_Guard_1 and select_Guard_2 and (select_Pattern_s1_gettokens and select_Pattern_s2_filegrabber and select_Pattern_s3_filezilla and select_Pattern_s4_wallets and select_Pattern_s5_ddos and select_Pattern_s6_discord_local_storage and select_Pattern_s7_cookies_sqlite and select_Pattern_s8_downloadandexecute and select_Pattern_s9_getkeyboardstate and select_Pattern_s10_getclipboarddata))"
+      },
+      "rule_kind": "heuristic"
+    },
+    {
       "feature_set": "Feedback_Feature_PingPongClient",
       "source": "rules/yara/batch_candidates/client_features.yar",
       "patterns": {
@@ -14838,6 +18322,7 @@
     "rules/yara/archive2025_candidates/zzzzzzzzzzz_missed_r14.yar": "3b1acd333b60a76b785349d47a879c7a9ada81e77ae6739c00a9d22e24f81616",
     "rules/yara/archive2025_candidates/zzzzzzzzzzzz_missed_r15.yar": "742b34401bed05ab46085abe0bb5ba3cbcb78d02077331fbec43f6f7081c778a",
     "rules/yara/archive2025_candidates/zzzzzzzzzzzzz_missed_r16.yar": "7bb15ca2f847a8fc228bc48219de1c6b051ec63b460e4910b9550996e9a506e5",
+    "rules/yara/archive2025_candidates/zzzzzzzzzzzzzz_missed_r17.yar": "749054bb53470bcd85126abb2cd2f0a014301078ede86fc36d0c6e185016f428",
     "rules/yara/batch_candidates/client_features.yar": "5d1638a0a86fe4e94cfc3ede91c0f791dc71369ae2524a37774b374873807056",
     "rules/yara/batch_candidates/launcher_features.yar": "7edf4f6e05bef83a0920d75f7d10d3b09ce82ae9144187e071bad25a05336718",
     "rules/yara/batch_candidates/poker_dns_features.yar": "e8cdf2105a6c2ec1a253cabe429965c55353c8824243c736ee16515eb1f902a3",

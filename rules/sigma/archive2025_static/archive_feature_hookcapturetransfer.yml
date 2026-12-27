@@ -1,0 +1,55 @@
+status: experimental
+author: AegisAV course integration
+references:
+- archive:Malware2023/index19119/r17-static-review; archive:Malware2024/index8103/r17-static-review
+level: medium
+falsepositives:
+- Authorized research or legitimate software with the same feature/API combination; corroboration required
+title: AegisAV 2025 Static - Archive_Feature_HookCaptureTransfer
+id: 3a27d33f-24c6-5e58-b1a7-f1b552c2724b
+description: Non-hash literal and structural predicates, with independently parsed PE imports where required. No
+  YARA matching is invoked and no runtime calls are inferred.
+logsource:
+  product: aegisav
+  category: static_file
+detection:
+  scope:
+    FeatureSet: Archive_Feature_HookCaptureTransfer
+  select_Guard_0:
+    Guard_0: present
+  select_Guard_1:
+    Guard_1: present
+  select_Guard_2:
+    Guard_2: present
+  select_Pattern_s1_keylogger:
+    Pattern_s1_keylogger: present
+  select_Pattern_s2_ftpupload:
+    Pattern_s2_ftpupload: present
+  select_Pattern_s3_ddos:
+    Pattern_s3_ddos: present
+  select_Pattern_s4_disabletaskmgr:
+    Pattern_s4_disabletaskmgr: present
+  select_Pattern_s5_createremotethread:
+    Pattern_s5_createremotethread: present
+  select_Pattern_s6_writeprocessmemory:
+    Pattern_s6_writeprocessmemory: present
+  select_Pattern_s7_ntunmapviewofsection:
+    Pattern_s7_ntunmapviewofsection: present
+  select_Pattern_s8_uploadfile:
+    Pattern_s8_uploadfile: present
+  select_Pattern_s9_grabber:
+    Pattern_s9_grabber: present
+  condition: scope and (select_Guard_0 and select_Guard_1 and select_Guard_2 and (select_Pattern_s1_keylogger and
+    select_Pattern_s2_ftpupload and select_Pattern_s3_ddos and select_Pattern_s4_disabletaskmgr and select_Pattern_s5_createremotethread
+    and select_Pattern_s6_writeprocessmemory and select_Pattern_s7_ntunmapviewofsection and select_Pattern_s8_uploadfile
+    and select_Pattern_s9_grabber))
+x_aegisav:
+  feature_set: Archive_Feature_HookCaptureTransfer
+  rule_kind: heuristic
+  samples:
+  - archive:Malware2023/index19119/r17-static-review
+  runtime_behavior_claim: false
+  automatic_malware_verdict_allowed: false
+  reference_label: unknown
+  validation: original_static_validation_pending
+  rule_origin: project_authored_reviewed_candidate

@@ -1,0 +1,57 @@
+status: experimental
+author: AegisAV course integration
+references:
+- archive:Malware2025_1/index15135/r17-static-review
+level: medium
+falsepositives:
+- Authorized research or legitimate software with the same feature/API combination; corroboration required
+title: AegisAV 2025 Static - Archive_Feature_VaultHookExclusions
+id: c44b1e52-be5b-5bbc-ac22-1f43f7e1da82
+description: Non-hash literal and structural predicates, with independently parsed PE imports where required. No
+  YARA matching is invoked and no runtime calls are inferred.
+logsource:
+  product: aegisav
+  category: static_file
+detection:
+  scope:
+    FeatureSet: Archive_Feature_VaultHookExclusions
+  select_Guard_0:
+    Guard_0: present
+  select_Guard_1:
+    Guard_1: present
+  select_Guard_2:
+    Guard_2: present
+  select_Pattern_s1_keylogger:
+    Pattern_s1_keylogger: present
+  select_Pattern_s2_stealer:
+    Pattern_s2_stealer: present
+  select_Pattern_s3_onion:
+    Pattern_s3_onion: present
+  select_Pattern_s4_credenumerate:
+    Pattern_s4_credenumerate: present
+  select_Pattern_s5_from_cookies:
+    Pattern_s5_from_cookies: present
+  select_Pattern_s6_cryptunprotectdata:
+    Pattern_s6_cryptunprotectdata: present
+  select_Pattern_s7_filezilla:
+    Pattern_s7_filezilla: present
+  select_Pattern_s8_add_mppreference_exclusionpath:
+    Pattern_s8_add_mppreference_exclusionpath: present
+  select_Pattern_s9_createremotethread:
+    Pattern_s9_createremotethread: present
+  select_Pattern_s10_writeprocessmemory:
+    Pattern_s10_writeprocessmemory: present
+  condition: scope and (select_Guard_0 and select_Guard_1 and select_Guard_2 and (select_Pattern_s1_keylogger and
+    select_Pattern_s2_stealer and select_Pattern_s3_onion and select_Pattern_s4_credenumerate and select_Pattern_s5_from_cookies
+    and select_Pattern_s6_cryptunprotectdata and select_Pattern_s7_filezilla and select_Pattern_s8_add_mppreference_exclusionpath
+    and select_Pattern_s9_createremotethread and select_Pattern_s10_writeprocessmemory))
+x_aegisav:
+  feature_set: Archive_Feature_VaultHookExclusions
+  rule_kind: heuristic
+  samples:
+  - archive:Malware2025_1/index15135/r17-static-review
+  runtime_behavior_claim: false
+  automatic_malware_verdict_allowed: false
+  reference_label: unknown
+  validation: original_static_validation_pending
+  rule_origin: project_authored_reviewed_candidate

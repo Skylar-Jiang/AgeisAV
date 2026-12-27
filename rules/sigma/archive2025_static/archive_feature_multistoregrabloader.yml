@@ -1,0 +1,57 @@
+status: experimental
+author: AegisAV course integration
+references:
+- archive:Malware2023/index1479/r17-static-review; archive:Malware2025_1/index19537/r17-static-review; archive:Malware2025_2/index54789/r17-static-review
+level: medium
+falsepositives:
+- Authorized research or legitimate software with the same feature/API combination; corroboration required
+title: AegisAV 2025 Static - Archive_Feature_MultiStoreGrabLoader
+id: 95ac46d8-3c39-5323-b578-2f1173ab20d2
+description: Non-hash literal and structural predicates, with independently parsed PE imports where required. No
+  YARA matching is invoked and no runtime calls are inferred.
+logsource:
+  product: aegisav
+  category: static_file
+detection:
+  scope:
+    FeatureSet: Archive_Feature_MultiStoreGrabLoader
+  select_Guard_0:
+    Guard_0: present
+  select_Guard_1:
+    Guard_1: present
+  select_Guard_2:
+    Guard_2: present
+  select_Pattern_s1_filegrabber:
+    Pattern_s1_filegrabber: present
+  select_Pattern_s2_gettokens:
+    Pattern_s2_gettokens: present
+  select_Pattern_s3_wallets:
+    Pattern_s3_wallets: present
+  select_Pattern_s4_filezilla:
+    Pattern_s4_filezilla: present
+  select_Pattern_s5_discord_local_storage:
+    Pattern_s5_discord_local_storage: present
+  select_Pattern_s6_encrypted_key:
+    Pattern_s6_encrypted_key: present
+  select_Pattern_s7_runpe:
+    Pattern_s7_runpe: present
+  select_Pattern_s8_copyfromscreen:
+    Pattern_s8_copyfromscreen: present
+  select_Pattern_s9_downloadandexecute:
+    Pattern_s9_downloadandexecute: present
+  select_Pattern_s10_shadowcopy:
+    Pattern_s10_shadowcopy: present
+  condition: scope and (select_Guard_0 and select_Guard_1 and select_Guard_2 and (select_Pattern_s1_filegrabber
+    and select_Pattern_s2_gettokens and select_Pattern_s3_wallets and select_Pattern_s4_filezilla and select_Pattern_s5_discord_local_storage
+    and select_Pattern_s6_encrypted_key and select_Pattern_s7_runpe and select_Pattern_s8_copyfromscreen and select_Pattern_s9_downloadandexecute
+    and select_Pattern_s10_shadowcopy))
+x_aegisav:
+  feature_set: Archive_Feature_MultiStoreGrabLoader
+  rule_kind: heuristic
+  samples:
+  - archive:Malware2023/index1479/r17-static-review
+  runtime_behavior_claim: false
+  automatic_malware_verdict_allowed: false
+  reference_label: unknown
+  validation: original_static_validation_pending
+  rule_origin: project_authored_reviewed_candidate

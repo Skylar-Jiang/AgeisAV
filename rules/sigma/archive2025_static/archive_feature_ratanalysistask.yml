@@ -1,0 +1,55 @@
+status: experimental
+author: AegisAV course integration
+references:
+- archive:Malware2023/index3369/r17-static-review; archive:Malware2024/index20102/r17-static-review
+level: medium
+falsepositives:
+- Authorized research or legitimate software with the same feature/API combination; corroboration required
+title: AegisAV 2025 Static - Archive_Feature_RatAnalysisTask
+id: bef2c204-8a31-57e9-9881-278324757ec1
+description: Non-hash literal and structural predicates, with independently parsed PE imports where required. No
+  YARA matching is invoked and no runtime calls are inferred.
+logsource:
+  product: aegisav
+  category: static_file
+detection:
+  scope:
+    FeatureSet: Archive_Feature_RatAnalysisTask
+  select_Guard_0:
+    Guard_0: present
+  select_Guard_1:
+    Guard_1: present
+  select_Guard_2:
+    Guard_2: present
+  select_Pattern_s1_dcrat:
+    Pattern_s1_dcrat: present
+  select_Pattern_s2_antianalysis:
+    Pattern_s2_antianalysis: present
+  select_Pattern_s3_antiprocess:
+    Pattern_s3_antiprocess: present
+  select_Pattern_s4_amsiscanbuffer:
+    Pattern_s4_amsiscanbuffer: present
+  select_Pattern_s5_sc_onlogon:
+    Pattern_s5_sc_onlogon: present
+  select_Pattern_s6_clientsocket:
+    Pattern_s6_clientsocket: present
+  select_Pattern_s7_networkstream:
+    Pattern_s7_networkstream: present
+  select_Pattern_s8_currentversion_run:
+    Pattern_s8_currentversion_run: present
+  select_Pattern_s9_createnowindow:
+    Pattern_s9_createnowindow: present
+  condition: scope and (select_Guard_0 and select_Guard_1 and select_Guard_2 and (select_Pattern_s1_dcrat and select_Pattern_s2_antianalysis
+    and select_Pattern_s3_antiprocess and select_Pattern_s4_amsiscanbuffer and select_Pattern_s5_sc_onlogon and
+    select_Pattern_s6_clientsocket and select_Pattern_s7_networkstream and select_Pattern_s8_currentversion_run
+    and select_Pattern_s9_createnowindow))
+x_aegisav:
+  feature_set: Archive_Feature_RatAnalysisTask
+  rule_kind: heuristic
+  samples:
+  - archive:Malware2023/index3369/r17-static-review
+  runtime_behavior_claim: false
+  automatic_malware_verdict_allowed: false
+  reference_label: unknown
+  validation: original_static_validation_pending
+  rule_origin: project_authored_reviewed_candidate

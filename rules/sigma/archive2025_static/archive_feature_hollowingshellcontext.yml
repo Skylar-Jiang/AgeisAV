@@ -1,0 +1,62 @@
+status: experimental
+author: AegisAV course integration
+references:
+- archive:Malware2025_2/index12494/r17-static-review
+level: medium
+falsepositives:
+- Authorized research or legitimate software with the same feature/API combination; corroboration required
+title: AegisAV 2025 Static - Archive_Feature_HollowingShellContext
+id: e7e421ce-1a00-58fe-9a2a-5ef4647a23b1
+description: Non-hash literal and structural predicates, with independently parsed PE imports where required. No
+  YARA matching is invoked and no runtime calls are inferred.
+logsource:
+  product: aegisav
+  category: static_file
+detection:
+  scope:
+    FeatureSet: Archive_Feature_HollowingShellContext
+  select_Guard_0:
+    Guard_0: present
+  select_Guard_1:
+    Guard_1: present
+  select_Guard_2:
+    Guard_2: present
+  select_Pattern_s1_processhollowing_pdb:
+    Pattern_s1_processhollowing_pdb: present
+  select_Pattern_s2_comspec:
+    Pattern_s2_comspec: present
+  select_Pattern_s3_cmd_exe:
+    Pattern_s3_cmd_exe: present
+  select_Pattern_s4_isdebuggerpresent:
+    Pattern_s4_isdebuggerpresent: present
+  select_Pattern_s5_createprocessa:
+    Pattern_s5_createprocessa: present
+  select_Pattern_s6_readprocessmemory:
+    Pattern_s6_readprocessmemory: present
+  select_Pattern_s7_ntunmapviewofsection:
+    Pattern_s7_ntunmapviewofsection: present
+  select_Pattern_s8_virtualallocex:
+    Pattern_s8_virtualallocex: present
+  select_Pattern_s9_writeprocessmemory:
+    Pattern_s9_writeprocessmemory: present
+  select_Pattern_s10_setthreadcontext:
+    Pattern_s10_setthreadcontext: present
+  select_Pattern_s11_getthreadcontext:
+    Pattern_s11_getthreadcontext: present
+  select_Pattern_s12_resumethread:
+    Pattern_s12_resumethread: present
+  condition: scope and (select_Guard_0 and select_Guard_1 and select_Guard_2 and (select_Pattern_s1_processhollowing_pdb
+    and select_Pattern_s2_comspec and select_Pattern_s3_cmd_exe and select_Pattern_s4_isdebuggerpresent and select_Pattern_s5_createprocessa
+    and select_Pattern_s6_readprocessmemory and select_Pattern_s7_ntunmapviewofsection and select_Pattern_s8_virtualallocex
+    and select_Pattern_s9_writeprocessmemory and select_Pattern_s10_setthreadcontext and select_Pattern_s11_getthreadcontext
+    and select_Pattern_s12_resumethread))
+x_aegisav:
+  feature_set: Archive_Feature_HollowingShellContext
+  rule_kind: heuristic
+  samples:
+  - archive:Malware2025_2/index12494/r17-static-review
+  runtime_behavior_claim: false
+  automatic_malware_verdict_allowed: false
+  reference_label: unknown
+  validation: original_static_validation_pending
+  rule_origin: project_authored_reviewed_candidate

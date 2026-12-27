@@ -8,6 +8,32 @@ import uuid
 from experiments.build_static_sigma import recipe
 from experiments.build_archive2025_r13 import NAMES as R13_NAMES
 
+R17_NAMES = {
+    'Archive_Feature_ElfWatchdogFetch',
+    'Archive_Feature_ElfBotCommandFetch',
+    'Archive_Feature_MultiStoreGrabLoader',
+    'Archive_Feature_HookBotReport',
+    'Archive_Feature_RansomTaskPolicy',
+    'Archive_Feature_WalletClipUpload',
+    'Archive_Feature_RatAnalysisTask',
+    'Archive_Feature_ShadowCatalogRansom',
+    'Archive_Feature_LogHookPasswordBot',
+    'Archive_Feature_WebhookBrowserDumps',
+    'Archive_Feature_StealerProtectionTask',
+    'Archive_Feature_HookCaptureTransfer',
+    'Archive_Feature_ClipperCookieHook',
+    'Archive_Feature_ReflectiveRemoteCapture',
+    'Archive_Feature_RemoteCardSandbox',
+    'Archive_Feature_VaultStealerUpload',
+    'Archive_Feature_VaultHookExclusions',
+    'Archive_Feature_ChromeShellMail',
+    'Archive_Feature_BrowserMailAttachment',
+    'Archive_Feature_BrowserKeyWebhook',
+    'Archive_Feature_DualDecryptRemoteLog',
+    'Archive_Feature_HollowingShellContext',
+    'Archive_Feature_TokenWalletFlood',
+}
+
 R16_NAMES = {
     'Archive_Feature_WalletDocumentUpload',
     'Archive_Feature_BrowserPasswordStaging',
@@ -166,7 +192,7 @@ def build():
                             'Archive_Feature_PdfUplcvFeedproxyLure',
                             'Archive_Feature_ManagedRemoteDeleteProtocol',
                             'Archive_Feature_ManagedRunTaskConfigArtifacts',
-                            'Archive_Feature_LinuxVersionProtocolArtifacts'} | R12_NAMES | R13_NAMES | R14_NAMES | R15_NAMES | R16_NAMES == {item['feature_set'] for item in recipes}
+                            'Archive_Feature_LinuxVersionProtocolArtifacts'} | R12_NAMES | R13_NAMES | R14_NAMES | R15_NAMES | R16_NAMES | R17_NAMES == {item['feature_set'] for item in recipes}
     catalog = {'schema': 1, 'extractor': 'bounded-literal-named-import-header-v1', 'recipes': recipes,
                'source_assets': {name: hashlib.sha256((ROOT / name).read_bytes()).hexdigest()
                                  for name in sorted({item['source'] for item in recipes})}}
