@@ -56,6 +56,7 @@ const chainLabel: Record<string, string> = {
   temporary_script_drop: '写入程序和批处理文件后启动临时脚本',
   logon_script: '注册表命令与登录脚本写入相符',
   memory_write_thread: '对同一目标申请内存写权限并创建远程线程',
+  mavinject_remote_thread: 'Mavinject 在命令行指定的目标进程中创建远程线程',
   sensitive_read_dump: '申请读取 LSASS 内存并创建转储文件',
 };
 const fusionLabel: Record<string, string> = {

@@ -20,7 +20,7 @@ def main(*, include_other=False, scan_invalid_pe=False, defer_ml=False, clamav_t
         from .runtime import build_scanner
         import_ms = (time.perf_counter() - import_started) * 1000
         scanner = build_scanner(use_yara_bundle=True, enable_ml=file_format == "pe",
-                                worker_overlap=not defer_ml)
+                                worker_overlap=True)
         scanner.cache_capacity = 0  # This worker returns exactly one report.
         if clamav_timeout is not None:
             scanner.clamav_engine.timeout_seconds = clamav_timeout

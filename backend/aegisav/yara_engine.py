@@ -13,7 +13,8 @@ from . import rule_cache
 
 
 YARA_VERSION = version("yara-x")
-APK_RULES = {"Aegis_APK_AdminAccessibilitySMS", "Aegis_APK_ProtectedTelephony", "Aegis_APK_SMSOverlayControl"}
+APK_RULES = {"Aegis_APK_AdminAccessibilitySMS", "Aegis_APK_ProtectedTelephony", "Aegis_APK_SMSOverlayControl",
+             "Aegis_APK_BackgroundSMSOverlay"}
 DEX_RULE = "Aegis_DEX_TelephonyLoader"
 REQUIRED = {"rule_id", "family", "feature_type", "description", "author", "source", "version", "confidence", "scope"}
 RULE_NAME = re.compile(r"^(?:[A-Za-z][A-Za-z0-9]*)_[A-Za-z][A-Za-z0-9]*_[A-Za-z][A-Za-z0-9_]*$")
@@ -40,13 +41,29 @@ class YaraEngine:
             stream.write(raw)
         return hashlib.sha256(raw).hexdigest()
 
-    def _matches(self, scanner, data, *, walk_manifest):
+    @staticmethod
+    def _validated(scanner, data):
+        from .file_formats import pdf_overlay, pdf_prominent_link
         for rule in scanner.scan(data).matching_rules:
+            if rule.identifier == "Aegis_PDF_DeepHostOverlay" and not pdf_overlay(data):
+                continue
+            if rule.identifier == "Aegis_PDF_DecoyBibliography" and not pdf_prominent_link(data, decoys=True):
+                continue
+            yield rule
+
+    def _matches(self, scanner, data, *, walk_manifest):
+        for rule in self._validated(scanner, data):
             yield rule, None
-        if not walk_manifest or not data.startswith(b"PK\x03\x04") or APK_RULES.isdisjoint(self.metadata):
+        if not walk_manifest or APK_RULES.isdisjoint(self.metadata):
             return
         from .file_formats import zip_layout_hint
-        if zip_layout_hint(data) != "apk":
+        layout = zip_layout_hint(data)
+        if layout != "apk":
+            for member, payload in _attachments(data, layout):
+                for rule in self._validated(scanner, payload):
+                    if (rule.identifier not in APK_RULES and rule.identifier != DEX_RULE
+                            and self.metadata[rule.identifier].get("rule_kind") == "static_feature"):
+                        yield rule, member
             return
         for member, payload in _apk_members(data, DEX_RULE in self.metadata):
             allowed = APK_RULES if member == "AndroidManifest.xml" else {DEX_RULE}
@@ -77,7 +94,7 @@ class YaraEngine:
                     "rule_origin": self.metadata[rule.identifier].get("rule_origin", "public"),
                     "rule_kind": self.metadata[rule.identifier].get("rule_kind", "upstream_feature"),
                     "matches": matches[:limit],
-                    **({"scope": "apk_dex" if member == "classes.dex" else "apk_manifest", "member": member} if member else {}),
+                    **({"scope": _member_scope(member), "member": member} if member else {}),
                     **({"matches_truncated": True} if limit and len(matches) > limit else {}),
                     **({'informational': True} if self.metadata[rule.identifier].get('rule_kind')
                        in INFORMATIONAL_KINDS else {}),
@@ -99,6 +116,67 @@ class YaraEngine:
 
 class InvalidManifest(ValueError):
     pass
+
+
+def _member_scope(member):
+    if member == "classes.dex":
+        return "apk_dex"
+    if member == "AndroidManifest.xml":
+        return "apk_manifest"
+    return member.split("#")[0] + "_member"
+
+
+def _attachments(data, layout):
+    """One level only. Never materialize a member path or expose its name."""
+    limit = 1024**2
+    if len(data) > 8 * limit:
+        return
+    if layout == "zip":
+        import zipfile
+        import zlib
+
+        end = data.rfind(b"PK\x05\x06", -65557)
+        if int.from_bytes(data[end+10:end+12], "little") > 64:
+            return
+        try:
+            with zipfile.ZipFile(io.BytesIO(data)) as archive:
+                for i, entry in enumerate(archive.infolist()[:8], 1):
+                    if (entry.flag_bits & 1 or entry.compress_type not in (0, 8)
+                            or not 0 < entry.file_size <= limit or entry.compress_size > 2 * limit):
+                        continue
+                    with archive.open(entry) as stream:
+                        payload = stream.read(limit + 1)
+                    if len(payload) == entry.file_size:
+                        yield f"zip#{i}", payload
+        except (zipfile.BadZipFile, EOFError, OSError, RuntimeError, UnicodeError, zlib.error) as exc:
+            raise InvalidManifest from exc
+    elif not layout and b"multipart/" in data[:16384].lower():
+        import base64
+        import binascii
+
+        # Only direct Base64 parts of a declared multipart message.
+        header = re.split(rb"\r?\n\r?\n", data[:16384], 1)[0]
+        boundary = re.search(rb'(?im)^content-type:\s*multipart/[\w.+-]+;[^\r\n]{0,512}'
+                             rb'(?:\r?\n[ \t]+)?\bboundary="?([^";\s]{1,70})', header)
+        if not boundary:
+            return
+        delimiter = rb"(?m)^--" + re.escape(boundary[1]) + rb"(--)?[ \t]*\r?$"
+        start = None
+        for i, marker in enumerate(re.finditer(delimiter, data)):
+            if start is not None and marker.start() - start <= 2 * limit:
+                part = data[start:marker.start()].lstrip(b"\r\n")
+                headers = re.split(rb"\r?\n\r?\n", part, 1)
+                if (len(headers) == 2 and len(headers[0]) <= 16384
+                        and re.search(rb"(?im)^content-transfer-encoding:[ \t]*base64[ \t]*\r?$", headers[0])):
+                    try:
+                        payload = base64.b64decode(headers[1].translate(None, b" \t\r\n"), validate=True)
+                    except binascii.Error:
+                        payload = b""
+                    if 0 < len(payload) <= limit:
+                        yield f"mime#{i}", payload
+            if marker[1] or i >= 8:
+                break
+            start = marker.end()
 
 
 def _apk_members(data, inspect_dex):

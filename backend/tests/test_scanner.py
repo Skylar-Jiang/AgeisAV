@@ -293,6 +293,33 @@ def test_clamav_signature_update_invalidates_cached_result(pe_bytes):
     assert clam.calls == 2
 
 
+def test_triage_starts_clamav_once_before_bundle_load(pe_bytes):
+    from unittest.mock import Mock
+
+    started = threading.Event()
+    clam, ml, yara = Mock(), Mock(), Mock()
+    clam.probe.return_value = True
+
+    def scan(data):
+        started.set()
+        return {"status": "matched", "risk_signal": "suspicious"}
+
+    def load():
+        assert started.wait(2)
+        return yara
+
+    clam.scan.side_effect = scan
+    yara.scan.return_value = {"status": "no_match", "risk_signal": None}
+    scanner = StaticScanner(HashDatabase.from_records([]), clamav_engine=clam,
+                            ml_engine=ml, cache_capacity=0)
+    scanner.worker_yara_loader = load
+    report = scanner.scan(pe_bytes, defer_ml=True)
+    clam.scan.assert_called_once_with(pe_bytes)
+    yara.scan.assert_called_once_with(pe_bytes)
+    assert report["engines"]["lightgbm"]["status"] == "skipped"
+    ml.scan.assert_not_called()
+
+
 def test_disposable_pe_overlaps_model_with_clamav_probe(pe_bytes):
     started = threading.Event()
     probed = threading.Event()

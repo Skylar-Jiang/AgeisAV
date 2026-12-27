@@ -1,4 +1,5 @@
 """All positive examples are disconnected labels, never valid scripts or documents."""
+import base64
 import io
 import json
 from pathlib import Path
@@ -46,6 +47,20 @@ def fixture(rid, markers, codec="utf-8"):
     if rid.startswith("Aegis_APK_"):
         body = "\0".join(markers).encode(codec)
         return b"\x03\x00\x08\x00" + (len(body) + 8).to_bytes(4, "little") + body
+    if rid == "Aegis_HTML_EncodedFrameLoader":
+        codes = "String.fromCharCode(" + "65," * 24
+        return (" ".join(markers) + " [INERT] " + codes).encode(codec)
+    if rid == "Aegis_HTML_EscapedLogin":
+        return (" [INERT] ".join(markers * 12) + "%41" * 128).encode(codec)
+    if rid == "Aegis_PDF_DeepHostOverlay":
+        domain = "longlabel." * 18 + "invalid"
+        link, rect, uri, image, codec = [m if m in markers else "" for m in CASES[rid]]
+        return (f"%PDF-1.4\n{link} {image} {codec} {rect} [0 0 600 780] {uri} (http://{domain})").encode()
+    if rid == "Aegis_PDF_DecoyBibliography":
+        link, rect, uri, image, doc = [m if m in markers else "" for m in CASES[rid]]
+        main = f"{link} {rect} [0 0 600 180] {uri} (https://example.invalid/?id={'a'*40})"
+        refs = "".join(f"{link} {rect} [0 0 60 12] {uri} (http://ref{i}.invalid/a{doc}" for i in range(12))
+        return ("%PDF-1.4\n" + image + main + refs).encode()
     if rid == "Aegis_PDF_HiddenDuplicateLink":
         zero, entry, link, pdf = [m if m in markers else "" for m in CASES[rid]]
         visible = "/Rect [10  20  150  40 ]"
@@ -81,6 +96,72 @@ def matches(engine, data):
     result = engine.scan(data)
     assert result["status"] in {"matched", "no_match"}
     return {item["rule_id"] for item in result["evidence"]}
+
+
+def container(payload, kind):
+    if kind == "mime":
+        return (b'MIME-Version: 1.0\r\nContent-Type: multipart/mixed; boundary="part"\r\n\r\n'
+                b'--part\r\nContent-Disposition: attachment; filename="private.html"\r\n'
+                b'Content-Transfer-Encoding: base64\r\n\r\n' + base64.encodebytes(payload) + b'\r\n--part--\r\n')
+    stream = io.BytesIO()
+    with zipfile.ZipFile(stream, "w", zipfile.ZIP_DEFLATED) as archive:
+        archive.writestr("../private.html", payload)
+    return stream.getvalue()
+
+
+@pytest.mark.parametrize("kind", ["mime", "zip"])
+def test_bounded_attachment_scan(engine, kind):
+    rid = "Aegis_JavaScript_XorEvalLoop"
+    payload = fixture(rid, CASES[rid])
+    result = engine.scan(container(payload, kind))
+    hit, = result["evidence"]
+    assert hit["rule_id"] == rid and hit["scope"] == kind + "_member"
+    assert "private" not in str(result)
+    assert not matches(engine, container(b"ordinary invoice", kind))
+    assert not matches(engine, container(container(payload, kind), kind))
+    assert not matches(engine, container(payload.ljust(1024**2 + 1), kind))
+
+
+def test_pdf_layout_gates(engine):
+    rid = "Aegis_PDF_DecoyBibliography"
+    data = fixture(rid, CASES[rid])
+    assert not matches(engine, data.replace(b"600 180", b"600 12"))
+    assert not matches(engine, data.replace(b"example.invalid", b"ref1.invalid"))
+    assert not matches(engine, data.replace(b"ref", b"ref.invalid/"))
+    rid = "Aegis_PDF_DeepHostOverlay"
+    data = fixture(rid, CASES[rid])
+    assert not matches(engine, data.replace(b"600 780", b"60 78"))
+    assert not matches(engine, data.replace(b"/URI", b"endobj /URI"))
+
+
+def test_invalid_base64_does_not_hide_following_part(engine):
+    rid = "Aegis_HTML_EscapedLogin"
+    payload = fixture(rid, CASES[rid])
+    mail = container(payload, "mime")
+    broken = b"--part\r\nContent-Transfer-Encoding: base64\r\n\r\n***\r\n"
+    assert matches(engine, mail.replace(b"--part\r\n", broken + b"--part\r\n")) == {rid}
+    assert not matches(engine, mail.replace(b'boundary="part"', b'boundary="other"'))
+
+
+def test_rar_shortcut_review_requires_valid_headers_and_both_types():
+    import struct
+    import zlib
+    from aegisav.file_formats import rar_shortcut_bundle
+
+    def block(kind, flags, body):
+        header = struct.pack("<BHH", kind, flags, len(body) + 7) + body
+        return struct.pack("<H", zlib.crc32(header) & 0xffff) + header
+
+    def member(name):
+        return block(0x74, 0x8000, bytes(19) + struct.pack("<H", len(name)) + bytes(4) + name)
+
+    root = b"Rar!\x1a\x07\x00" + block(0x73, 0, bytes(6))
+    data = root + member(b"tool.EXE") + member(b"site.url")
+    assert rar_shortcut_bundle(data)
+    assert not rar_shortcut_bundle(data[:-1])
+    assert not rar_shortcut_bundle(root + member(b"tool.exe.txt") + member(b"site.url"))
+    assert not rar_shortcut_bundle(data.replace(b"site", b"edit"))
+    assert not rar_shortcut_bundle(data.replace(b"\x07\x00", b"\x07\x01", 1))
 
 
 @pytest.mark.parametrize("body,expected", [
@@ -255,7 +336,7 @@ def test_protected_telephony_requires_a_complete_permission_group(engine):
 def test_explicit_profile_and_no_sigma_changes(engine, monkeypatch):
     monkeypatch.delenv("AEGISAV_RULE_PROFILE", raising=False)
     assert not yara_dirs(YARA)
-    assert len(engine.metadata) == 388
+    assert len(engine.metadata) == 393
     assert {rid for rid in engine.metadata if rid.startswith("Aegis_")} == set(CASES)
     with pytest.raises(ValueError):
         profile("multiformat")

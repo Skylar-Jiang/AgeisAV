@@ -59,7 +59,43 @@ def binary_layout_hint(data: bytes) -> str | None:
     return zip_layout_hint(data)
 
 
-def pdf_prominent_link(data: bytes) -> bool:
+def rar_shortcut_bundle(data: bytes) -> bool:
+    """Review only. Read classic RAR headers, never decompress or retain names."""
+    import zlib
+
+    if not data.startswith(b"Rar!\x1a\x07\x00"):
+        return False
+    pos = 7
+    executable = shortcut = False
+    for i in range(65):
+        if pos + 7 > len(data):
+            break
+        crc, kind, flags, size = struct.unpack_from("<HBHH", data, pos)
+        end = pos + size
+        if end > len(data) or size < 7 or zlib.crc32(data[pos+2:end]) & 0xffff != crc:
+            return False
+        if i == 0:
+            if kind != 0x73 or size < 13 or flags & 0x80:
+                return False
+            pos = end
+            continue
+        if kind != 0x74 or size < 32 or flags & 0x100:
+            break
+        packed = struct.unpack_from("<I", data, pos + 7)[0]
+        length = struct.unpack_from("<H", data, pos + 26)[0]
+        if end + packed > len(data) or length > size - 32:
+            return False
+        if flags & 0xe0 != 0xe0:
+            name = data[pos+32:pos+32+length].split(b"\0", 1)[0].lower()
+            executable |= name.endswith((b".exe", b".scr", b".com"))
+            shortcut |= name.endswith(b".url")
+        if executable and shortcut:
+            return True
+        pos = end + packed
+    return False
+
+
+def pdf_prominent_link(data: bytes, *, decoys=False) -> bool:
     """Review a large external click area followed by many small PDF links."""
     if len(data) > 1024**2 or not PDF_HEADER.match(data) or b"/Rect" not in data:
         return False
@@ -87,13 +123,30 @@ def pdf_prominent_link(data: bytes) -> bool:
         if count == 1:
             if abs(u-x) < 240 or abs(v-y) < 100 or not url.query or url.path.lower().endswith(".pdf"):
                 return False
+            if decoys and (len(url.query) < 32 or abs(v-y) < 150):
+                return False
             target = url.hostname
         else:
             if not 0 < abs(v-y) <= 30 or not url.path.lower().endswith(".pdf") or url.query:
                 return False
             hosts.add(url.hostname)
             schemes.add(url.scheme)
+    if decoys:
+        return count >= 12 and len(hosts) >= 6 and target not in hosts
     return count >= 12 and len(hosts) >= 8 and len(schemes) == 2 and target not in hosts
+
+
+def pdf_overlay(data):
+    rect = re.search(rb"/Rect\s{0,16}\[([+\d.\s-]{7,120})\]", data)
+    host = re.search(rb"/URI\s{0,16}\(http://([a-zA-Z0-9._-]{180,253})\)", data)
+    if not rect or not host or host[1].count(b".") < 6:
+        return False
+    try:
+        x, y, u, v = map(float, rect[1].split())
+    except ValueError:
+        return False
+    between = data[min(rect.end(), host.end()):max(rect.start(), host.start())]
+    return abs(u-x) >= 400 and abs(v-y) >= 500 and len(between) <= 512 and b"endobj" not in between
 
 
 # Central directory signature and the variable field lengths at offset 28.

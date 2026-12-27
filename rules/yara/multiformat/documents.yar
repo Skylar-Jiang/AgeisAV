@@ -403,3 +403,103 @@ rule Aegis_DEX_TelephonyLoader : multiformat dex
         filesize >= 112 and filesize <= 8MB and uint32(0) == 0x0a786564 and uint32(32) == filesize
         and uint32(36) == 112 and all of them
 }
+
+rule Aegis_HTML_EscapedLogin : multiformat html
+{
+    meta:
+        author = "AegisAV"
+        description = "密码表单与高密度百分号转义页面写入同时出现"
+        false_positive = "旧式编码的登录页面和安全演示"
+        version = "1.0.0"
+    strings:
+        $s0 = "<script" ascii wide
+        $s1 = "document.write" ascii wide
+        $s2 = "unescape(" ascii wide
+        $s3 = "password" ascii wide nocase
+        $s4 = "post" ascii wide nocase
+        $s5 = "%3C" ascii wide nocase
+        $encoded = /%[0-9a-fA-F]{2}/ ascii wide
+    condition:
+        filesize <= 1MB and uint16(0) != 0x5a4d and uint32(0) != 0x04034b50 and uint32(0) != 0x46445025 and uint32(0) != 0xe011cfd0
+        and all of them and #s3 >= 3 and #s5 >= 12 and #encoded >= 128
+}
+
+rule Aegis_PDF_DeepHostOverlay : multiformat pdf
+{
+    meta:
+        author = "AegisAV"
+        description = "单页图片链接使用超长多级域名并覆盖页面"
+        false_positive = "内容分发网络的长域名图片文档"
+        version = "1.0.0"
+    strings:
+        $s0 = "/Link" ascii wide
+        $s1 = "/Rect" ascii wide
+        $s2 = "/URI" ascii wide
+        $s3 = "/Image" ascii wide
+        $s4 = "/DCTDecode" ascii wide
+        $url = /http:\/\/[a-zA-Z0-9._-]{180,253}\)/
+    condition:
+        filesize <= 1MB and uint32(0) == 0x46445025 and all of them and #s0 == 1 and #s1 == 1
+}
+
+rule Aegis_PDF_DecoyBibliography : multiformat pdf
+{
+    meta:
+        author = "AegisAV"
+        description = "大幅查询链接与大量指向不同站点的短行 PDF 引用同时出现"
+        false_positive = "多站点的资料索引与会议文集"
+        version = "1.0.0"
+    strings:
+        $s0 = "/Link" ascii wide
+        $s1 = "/Rect" ascii wide
+        $s2 = "/URI" ascii wide
+        $s3 = "/Image" ascii wide
+        $s4 = ".pdf)" ascii wide
+        $query = /https?:\/\/[a-zA-Z0-9.-]{3,96}\/[a-zA-Z0-9_\/.-]{0,96}\?[a-zA-Z_]{2,24}=[a-zA-Z+_-]{28,128}\)/
+    condition:
+        filesize <= 1MB and uint32(0) == 0x46445025 and all of them and #s0 >= 12 and #s1 == #s0 and #s4 >= 11
+}
+
+rule Aegis_APK_BackgroundSMSOverlay : multiformat apk
+{
+    meta:
+        author = "AegisAV"
+        description = "发送短信、悬浮窗、任务枚举、修改系统设置与开机联网驻留权限组合"
+        false_positive = "旧式短信助手和设备管理应用"
+        version = "1.0.0"
+    strings:
+        $s0 = "android.permission.SEND_SMS" ascii wide
+        $s1 = "android.permission.SYSTEM_ALERT_WINDOW" ascii wide
+        $s2 = "android.permission.GET_TASKS" ascii wide
+        $s3 = "android.permission.WRITE_SETTINGS" ascii wide
+        $s4 = "android.permission.RECEIVE_BOOT_COMPLETED" ascii wide
+        $s5 = "android.permission.WAKE_LOCK" ascii wide
+        $s6 = "android.permission.INTERNET" ascii wide
+        $s7 = "android.net.conn.CONNECTIVITY_CHANGE" ascii wide
+    condition:
+        filesize <= 1MB and uint32(0) == 0x00080003 and uint32(4) == filesize and all of them
+}
+
+rule Aegis_HTML_EncodedFrameLoader : multiformat html
+{
+    meta:
+        author = "AegisAV"
+        description = "登录页含隐藏框架、长字符码序列及读写 Cookie 的动态脚本加载器"
+        false_positive = "带旧式加密统计脚本和隐藏框架的登录页"
+        version = "1.0.0"
+    strings:
+        $s0 = "<iframe" ascii wide
+        $s1 = "display:none" ascii wide
+        $s2 = "password" ascii wide
+        $s3 = "String.fromCharCode(" ascii wide
+        $s4 = "createElement" ascii wide
+        $s5 = ".src=" ascii wide
+        $s6 = "cookie" ascii wide
+        $s7 = "getElementById" ascii wide
+        $codes = /String\.fromCharCode\(([0-9]{1,3},){24}/ ascii wide
+    condition:
+        filesize <= 1MB and uint16(0) != 0x5a4d and uint32(0) != 0x04034b50 and uint32(0) != 0x46445025 and uint32(0) != 0xe011cfd0
+        and all of them and #s3 >= 2 and #s5 <= 64 and for any i in (1..#s5) : (
+            $s3 in (@s5[i]-2048..@s5[i]+2048) and $s4 in (@s5[i]-2048..@s5[i]+2048)
+            and $s6 in (@s5[i]-2048..@s5[i]+2048) and $s7 in (@s5[i]-2048..@s5[i]+2048))
+}

@@ -171,6 +171,23 @@ def test_duplicate_fields_and_oversized_normalized_evidence_fail_closed():
     assert report['parse_errors'] and report['status']=='incomplete'
 
 
+def test_mavinject_command_must_reference_the_remote_thread_target():
+    image = r'C:\Windows\System32\mavinject.exe'
+    create = event(ProcessGuid='A', ProcessId='20', Image=image, ParentImage='parent.exe',
+                   CommandLine='fixture 123 /INJECTRUNNING inert.dll')
+    thread = event(8, SourceProcessGuid='A', SourceImage=image, TargetProcessGuid='B',
+                   TargetProcessId='123', TargetImage='example.exe')
+
+    def replay(row):
+        return analyze(json.dumps({'events': [create, row]}).encode(), rules=[])['chains']
+
+    assert replay(thread) == [dict(kind='mavinject_remote_thread', process_id='p0', event_ids=['e0', 'e1'])]
+    assert not replay(dict(thread, timestamp='2026-10-19T00:01:02Z'))
+    assert not replay(dict(thread, computer='other.invalid'))
+    for field, value in [('TargetProcessId', '23'), ('TargetProcessGuid', 'A'), ('SourceImage', 'other.exe')]:
+        assert not replay(dict(thread, fields={**thread['fields'], field: value}))
+
+
 def test_same_target_chain_requires_consistent_identity_and_window():
     create=event(ProcessGuid='A', ProcessId='1', Image='a.exe', ParentImage='parent.exe', CommandLine='fixture')
     pair=dict(SourceProcessGuid='A', SourceImage='a.exe', TargetProcessGuid='B', TargetImage='b.exe')
