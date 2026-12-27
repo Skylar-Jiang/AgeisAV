@@ -448,14 +448,14 @@ rule Aegis_PDF_DecoyBibliography : multiformat pdf
         author = "AegisAV"
         description = "大幅查询链接与大量指向不同站点的短行 PDF 引用同时出现"
         false_positive = "多站点的资料索引与会议文集"
-        version = "1.0.0"
+        version = "1.1.0"
     strings:
         $s0 = "/Link" ascii wide
         $s1 = "/Rect" ascii wide
         $s2 = "/URI" ascii wide
         $s3 = "/Image" ascii wide
         $s4 = ".pdf)" ascii wide
-        $query = /https?:\/\/[a-zA-Z0-9.-]{3,96}\/[a-zA-Z0-9_\/.-]{0,96}\?[a-zA-Z_]{2,24}=[a-zA-Z+_-]{28,128}\)/
+        $query = /https?:\/\/[^()\s?]{3,230}\?[a-zA-Z_]{2,24}=[a-zA-Z0-9+_%_-]{20,384}\)/
     condition:
         filesize <= 1MB and uint32(0) == 0x46445025 and all of them and #s0 >= 12 and #s1 == #s0 and #s4 >= 11
 }

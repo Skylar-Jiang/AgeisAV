@@ -1,7 +1,10 @@
 """All positive examples are disconnected labels, never valid scripts or documents."""
 import base64
+import bz2
+import gzip
 import io
 import json
+import lzma
 from pathlib import Path
 import threading
 import time
@@ -122,9 +125,62 @@ def test_bounded_attachment_scan(engine, kind):
     assert not matches(engine, container(payload.ljust(1024**2 + 1), kind))
 
 
+@pytest.mark.parametrize("kind,compress", [
+    ("gzip", gzip.compress), ("bzip2", bz2.compress), ("xz", lzma.compress),
+])
+def test_stream_member_evidence_and_limits(engine, kind, compress):
+    rid = "Aegis_JavaScript_XorEvalLoop"
+    payload = fixture(rid, CASES[rid])
+    archive = compress(payload)
+    assert binary_layout_hint(archive) == kind
+    hit, = engine.scan(archive)["evidence"]
+    assert (hit["rule_id"], hit["scope"], hit["member"]) == (rid, kind + "_member", kind + "#1")
+    assert not matches(engine, compress(b"normal text"))
+    assert not matches(engine, compress(archive))
+    # A partial stream must never produce a successful inner scan.
+    for invalid in (archive[:-2], archive + archive, compress(payload.ljust(1024**2 + 1))):
+        result = engine.scan(invalid)
+        assert result["status"] == "error" and not result["evidence"]
+        assert result["reason"] == "compressed_stream_incomplete"
+
+
+def test_tar_headers_are_not_one_script(engine):
+    import tarfile
+
+    rid = "Aegis_JavaScript_XorEvalLoop"
+    script = fixture(rid, CASES[rid])
+
+    def pack(*parts):
+        stream = io.BytesIO()
+        with tarfile.open(fileobj=stream, mode="w", format=tarfile.USTAR_FORMAT) as archive:
+            for index, data in enumerate(parts):
+                info = tarfile.TarInfo("private-" + str(index))
+                info.size = len(data)
+                archive.addfile(info, io.BytesIO(data))
+        return stream.getvalue()
+
+    valid = pack(b"normal", script)
+    hit, = engine.scan(gzip.compress(valid))["evidence"]
+    assert (hit["rule_id"], hit["member"]) == (rid, "gzip_tar#2")
+    assert not matches(engine, gzip.compress(pack(script[:-48], script[-48:])))
+    assert engine.scan(gzip.compress(b"!" + valid[1:]))["status"] == "error"
+    assert engine.scan(gzip.compress(valid[:1024]))["status"] == "error"
+
+
 def test_pdf_layout_gates(engine):
     rid = "Aegis_PDF_DecoyBibliography"
     data = fixture(rid, CASES[rid])
+    short = data.replace(b"a"*40, b"abc%20" + b"b"*19).replace(b"600 180", b"600 130")
+    assert not matches(engine, short)
+    dense = short + b"".join(
+        f"/Link /Rect [0 0 60 12] /URI (https://ref{i}.invalid/a.pdf)".encode()
+        for i in range(12, 22)
+    )
+    dense = dense.replace(b"invalid/?", b"invalid/ref%20page?")
+    assert matches(engine, dense) == {rid}
+    assert not matches(engine, dense.replace(b"example.invalid", b"login@example.invalid"))
+    assert not matches(engine, dense.replace(b"%20", b"%ZZ"))
+    assert not matches(engine, dense.replace(b"http:", b"https:"))
     assert not matches(engine, data.replace(b"600 180", b"600 12"))
     assert not matches(engine, data.replace(b"example.invalid", b"ref1.invalid"))
     assert not matches(engine, data.replace(b"ref", b"ref.invalid/"))

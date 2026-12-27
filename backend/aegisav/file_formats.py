@@ -53,10 +53,19 @@ def binary_layout_hint(data: bytes) -> str | None:
     if len(data) >= 112 and re.match(rb"dex\n[0-9]{3}\x00", data):
         if struct.unpack_from("<3I", data, 32) == (len(data), 112, 0x12345678):
             return "dex"
+    return compressed_stream_hint(data) or zip_layout_hint(data)
+
+
+def compressed_stream_hint(data: bytes) -> str | None:
     # Fixed header, at least two deflate bytes and trailer. No reserved flags.
     if len(data) >= 20 and data.startswith(b"\x1f\x8b\x08") and not data[3] & 0xe0:
         return "gzip"
-    return zip_layout_hint(data)
+    if (len(data) >= 14 and data.startswith(b"BZh") and 49 <= data[3] <= 57
+            and data[4:10] in (b"1AY&SY", b"\x17rE8P\x90")):
+        return "bzip2"
+    if len(data) >= 24 and data.startswith(b"\xfd7zXZ\0\0") and data[7] in (0, 1, 4, 10):
+        return "xz"
+    return None
 
 
 def rar_shortcut_bundle(data: bytes) -> bool:
@@ -123,8 +132,16 @@ def pdf_prominent_link(data: bytes, *, decoys=False) -> bool:
         if count == 1:
             if abs(u-x) < 240 or abs(v-y) < 100 or not url.query or url.path.lower().endswith(".pdf"):
                 return False
-            if decoys and (len(url.query) < 32 or abs(v-y) < 150):
-                return False
+            if decoys:
+                if (url.username is not None or url.fragment or len(url.path) > 128
+                        or not re.fullmatch(r"[a-zA-Z0-9.-]{3,96}", url.hostname)):
+                    return False
+                if not re.fullmatch(r"[a-zA-Z_]{2,24}=(?:[a-zA-Z0-9+_-]|%[0-9a-fA-F]{2}){20,128}", url.query):
+                    return False
+                # Short tokens or smaller banners require a denser, mixed-origin bibliography.
+                dense = len(url.query) < 32 or abs(v-y) < 150 or "%" in url.query
+                if dense and (abs(v-y) < 120 or abs(u-x) < 300):
+                    return False
             target = url.hostname
         else:
             if not 0 < abs(v-y) <= 30 or not url.path.lower().endswith(".pdf") or url.query:
@@ -132,6 +149,8 @@ def pdf_prominent_link(data: bytes, *, decoys=False) -> bool:
             hosts.add(url.hostname)
             schemes.add(url.scheme)
     if decoys:
+        if count and dense:
+            return count >= 20 and len(hosts) >= 12 and len(schemes) == 2 and target not in hosts
         return count >= 12 and len(hosts) >= 6 and target not in hosts
     return count >= 12 and len(hosts) >= 8 and len(schemes) == 2 and target not in hosts
 

@@ -594,7 +594,7 @@
     "scope": "PDF",
     "author": "AegisAV",
     "source": "project:rules/yara/multiformat/documents.yar",
-    "version": "1.0.0",
+    "version": "1.1.0",
     "description": "大幅查询链接与大量指向不同站点的短行 PDF 引用同时出现",
     "confidence": "experimental; development replay only",
     "false_positive": "多站点的资料索引与会议文集",

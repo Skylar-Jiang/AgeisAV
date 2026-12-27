@@ -56,8 +56,8 @@ class YaraEngine:
             yield rule, None
         if not walk_manifest or APK_RULES.isdisjoint(self.metadata):
             return
-        from .file_formats import zip_layout_hint
-        layout = zip_layout_hint(data)
+        from .file_formats import compressed_stream_hint, zip_layout_hint
+        layout = compressed_stream_hint(data) or zip_layout_hint(data)
         if layout != "apk":
             for member, payload in _attachments(data, layout):
                 for rule in self._validated(scanner, payload):
@@ -74,6 +74,7 @@ class YaraEngine:
     def scan(self, data: bytes, *, _scanner=None) -> dict:
         started = time.perf_counter()
         evidence = []
+        reason = None
         try:
             # Only a single sequential container walk may reuse this private scanner.
             # Ordinary/concurrent calls each retain their own instance.
@@ -102,12 +103,16 @@ class YaraEngine:
             status = "matched" if evidence else "no_match"
         except yara_x.TimeoutError:
             status = "timeout"
+        except IncompleteStream:
+            status = "error"
+            reason = "compressed_stream_incomplete"
         except (yara_x.ScanError, InvalidManifest):
             status = "error"
         informational_only = bool(evidence) and all(item.get('informational') is True for item in evidence)
         return {
             "engine_id": "yara_x", "engine_version": YARA_VERSION,
             "artifact_version": self.artifact_version, "status": status,
+            **({"reason": reason} if reason else {}),
             "elapsed_ms": round((time.perf_counter() - started) * 1000, 3),
             "risk_signal": "suspicious" if evidence and not informational_only else None, "evidence": evidence,
             **({'informational_only': True} if informational_only else {}),
@@ -116,6 +121,62 @@ class YaraEngine:
 
 class InvalidManifest(ValueError):
     pass
+
+
+class IncompleteStream(ValueError):
+    pass
+
+
+def _stream_payload(data, layout, limit):
+    """Decode one verified stream, capping output before allocation."""
+    import zlib
+
+    if layout == "gzip":
+        decoder = zlib.decompressobj(31)
+        decode_error = zlib.error
+    elif layout == "bzip2":
+        import bz2
+        decoder = bz2.BZ2Decompressor()
+        decode_error = OSError
+    else:
+        import lzma
+        decoder = lzma.LZMADecompressor(format=lzma.FORMAT_XZ, memlimit=32 * 1024**2)
+        decode_error = lzma.LZMAError
+    try:
+        payload = decoder.decompress(data, limit + 1)
+    except decode_error as exc:
+        raise IncompleteStream from exc
+    if len(payload) > limit or not decoder.eof or decoder.unused_data:
+        raise IncompleteStream
+    return payload
+
+
+def _tar_payloads(data):
+    """Walk a bounded ustar stream without resolving paths, links or extensions."""
+    offset = 0
+    members = []
+    for index in range(1, 66):
+        header = data[offset:offset+512]
+        if header == bytes(512) and len(data) - offset >= 1024 and not any(data[offset:]):
+            return members
+        if index > 64 or header[257:262] != b"ustar":
+            break
+        size = header[124:136].strip(b"\0 ")
+        checksum = header[148:156].strip(b"\0 ")
+        if not re.fullmatch(b"[0-7]+", size) or not re.fullmatch(b"[0-7]+", checksum):
+            break
+        if sum(header[:148]) + 8 * 32 + sum(header[156:]) != int(checksum, 8):
+            break
+        start = offset + 512
+        length = int(size, 8)
+        offset = start + ((length + 511) // 512) * 512
+        if offset > len(data) or header[156:157] not in (b"0", b"\0", b"5"):
+            break
+        if length and header[156:157] != b"5":
+            if len(members) >= 8:
+                break
+            members.append((index, data[start:start+length]))
+    raise IncompleteStream
 
 
 def _member_scope(member):
@@ -129,6 +190,17 @@ def _member_scope(member):
 def _attachments(data, layout):
     """One level only. Never materialize a member path or expose its name."""
     limit = 1024**2
+    if layout in ("gzip", "bzip2", "xz"):
+        if len(data) > 8 * limit:
+            raise IncompleteStream
+        payload = _stream_payload(data, layout, limit)
+        # Avoid combining markers from unrelated files in a compressed tarball.
+        if payload[257:262] == b"ustar":
+            for index, member in _tar_payloads(payload):
+                yield f"{layout}_tar#{index}", member
+        elif payload:
+            yield f"{layout}#1", payload
+        return
     if len(data) > 8 * limit:
         return
     if layout == "zip":
