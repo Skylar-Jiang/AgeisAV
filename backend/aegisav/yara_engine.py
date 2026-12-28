@@ -15,7 +15,7 @@ from . import rule_cache
 YARA_VERSION = version("yara-x")
 APK_RULES = {"Aegis_APK_AdminAccessibilitySMS", "Aegis_APK_ProtectedTelephony", "Aegis_APK_SMSOverlayControl",
              "Aegis_APK_BackgroundSMSOverlay"}
-DEX_RULE = "Aegis_DEX_TelephonyLoader"
+DEX_RULES = {"Aegis_DEX_TelephonyLoader", "Aegis_DEX_SMSBroadcastLoader"}
 REQUIRED = {"rule_id", "family", "feature_type", "description", "author", "source", "version", "confidence", "scope"}
 RULE_NAME = re.compile(r"^(?:[A-Za-z][A-Za-z0-9]*)_[A-Za-z][A-Za-z0-9]*_[A-Za-z][A-Za-z0-9_]*$")
 DECLARATION = re.compile(r"^\s*rule\s+([A-Za-z_][A-Za-z0-9_]*)\b", re.MULTILINE)
@@ -64,12 +64,12 @@ class YaraEngine:
         if layout != "apk":
             for member, payload in _attachments(data, layout):
                 for rule in self._validated(scanner, payload):
-                    if (rule.identifier not in APK_RULES and rule.identifier != DEX_RULE
+                    if (rule.identifier not in APK_RULES and rule.identifier not in DEX_RULES
                             and self.metadata[rule.identifier].get("rule_kind") == "static_feature"):
                         yield rule, member
             return
-        for member, payload in _apk_members(data, DEX_RULE in self.metadata):
-            allowed = APK_RULES if member == "AndroidManifest.xml" else {DEX_RULE}
+        for member, payload in _apk_members(data, not DEX_RULES.isdisjoint(self.metadata)):
+            allowed = APK_RULES if member == "AndroidManifest.xml" else DEX_RULES
             for rule in scanner.scan(payload).matching_rules:
                 if rule.identifier in allowed:
                     yield rule, member

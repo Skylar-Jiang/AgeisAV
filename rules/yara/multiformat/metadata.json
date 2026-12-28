@@ -656,5 +656,33 @@
     "false_positive": "老式账户登录控件和嵌入式门户",
     "rule_origin": "project",
     "rule_kind": "static_feature"
+  },
+  {
+    "rule_id": "Aegis_DEX_SMSBroadcastLoader",
+    "family": "Aegis",
+    "feature_type": "DEX",
+    "scope": "DEX",
+    "author": "AegisAV",
+    "source": "rules/yara/multiformat/documents.yar",
+    "version": "1.0.0",
+    "description": "短信广播中止、动态加载、设备与账户读取及进程创建标记共现",
+    "confidence": "experimental; development replay only",
+    "false_positive": "旧版短信安全软件和设备管理工具",
+    "rule_origin": "project",
+    "rule_kind": "static_feature"
+  },
+  {
+    "rule_id": "Aegis_Office_XLMAutoOpen",
+    "family": "Aegis",
+    "feature_type": "Office",
+    "scope": "Office",
+    "author": "AegisAV",
+    "source": "rules/yara/multiformat/documents.yar",
+    "version": "1.0.0",
+    "description": "Excel 4.0 宏工作表与内置自动打开名称记录共现",
+    "confidence": "experimental; development replay only",
+    "false_positive": "使用旧版宏工作表的企业自动化文档",
+    "rule_origin": "project",
+    "rule_kind": "static_feature"
   }
 ]

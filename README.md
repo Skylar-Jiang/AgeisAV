@@ -4,11 +4,11 @@ Web 服务启动时默认把当前规则档编译一次，扫描进程独立校�
 
 一次性 PE 扫描进程现在并行启动模型和 ClamAV 探测。Windows 的 8 个系统文件配对中，ClamAV 不可用时累计耗时缩短 12.8%，健康时缩短 4.0%，两种场景均无非计时报告差异。见[测量范围与局限](docs/PERFORMANCE.md)。离线自适应延后模型仍需显式开启。通用扫描增加 ELF、LNK 和 RAR 格式提示，不参与恶意判定。已有便携 ZIP 未更新。
 
-可选的 [多格式 YARA 与脚本静态分析](docs/MULTIFORMAT.md) 在报告候选档之上增加 47 条自编规则。覆盖网页解码、脚本跳转、PDF 链接布局、邮件与 ZIP 内容以及 Android 清单和主 DEX 检查。默认配置不变。脚本解析只输出特征类别和行号，解析提示不参与融合。详见 [Malware2023 配对评测](docs/EVALUATION.md)。
+可选的 [多格式 YARA 与脚本静态分析](docs/MULTIFORMAT.md) 在报告候选档之上增加 49 条自编规则。覆盖网页解码、脚本跳转、PDF 链接布局、邮件与 ZIP 内容以及 Android 清单和主 DEX 检查。默认配置不变。脚本解析只输出特征类别和行号，解析提示不参与融合。详见 [Malware2023 配对评测](docs/EVALUATION.md)。
 
 Sigma 在公共、课程、报告候选和教材档分别为 24、39、54、78 条。支持进程访问、远程线程及 PDF 阅读器或 Java 运行时创建脚本解释器的检测，详见 [Sysmon 回放](docs/BEHAVIOR_ANALYSIS.md)。隔离 Ubuntu 可显式选择[原生 SSDeep](docs/PERFORMANCE.md#隔离-ubuntu-的原生-ssdeep-候选2026-12-16)。
 
-当前 YARA 规则累计条数为 `public` 246、`course` 336、`report_candidates` 348、`multiformat` 395。教材开发集的 40 个可解析 PE 在此前报告档自编特征规则合集中均有命中。[复测范围、误报对照与耗时](docs/COURSE_GUIDE.md)
+当前 YARA 规则累计条数为 `public` 246、`course` 336、`report_candidates` 348、`multiformat` 397。教材开发集的 40 个可解析 PE 在此前报告档自编特征规则合集中均有命中。[复测范围、误报对照与耗时](docs/COURSE_GUIDE.md)
 
 工作台和 API 默认接收 PE、PDF。在 PowerShell 中执行 `$env:AEGISAV_INCLUDE_OTHER='1'` 后从同一窗口启动开发服务，可对脚本、网页、压缩包等非空文件做通用静态扫描。设为 `'0'` 并重启可恢复默认范围。工作台读取 `/v1/engines` 的 `task_limits.include_other`，上传请求不能更改范围。
 

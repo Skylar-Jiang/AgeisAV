@@ -556,3 +556,44 @@ rule Aegis_JavaScript_WrittenPasswordSubmit : multiformat javascript
             $post in (@ajax[j]..@ajax[j]+128)
         )
 }
+
+rule Aegis_DEX_SMSBroadcastLoader : multiformat dex
+{
+    meta:
+        author = "AegisAV"
+        description = "短信广播中止、动态加载、设备与账户读取及进程创建标记共现"
+        false_positive = "旧版短信安全软件和设备管理工具"
+        version = "1.0.0"
+    strings:
+        $s0 = "Ldalvik/system/DexClassLoader;"
+        $s1 = "Landroid/telephony/SmsMessage;"
+        $s2 = "android.provider.Telephony.SMS_RECEIVED"
+        $s3 = "android.intent.action.BOOT_COMPLETED"
+        $s4 = "abortBroadcast"
+        $s5 = "getDeviceId"
+        $s6 = "getSubscriberId"
+        $s7 = "getSimSerialNumber"
+        $s8 = "getAccounts"
+        $s9 = "Ljava/lang/ProcessBuilder;"
+        $s10 = "Lorg/apache/http/client/methods/HttpPost;"
+    condition:
+        filesize >= 112 and filesize <= 8MB and uint32(0) == 0x0a786564
+        and uint32(32) == filesize and uint32(36) == 112 and all of them
+}
+
+rule Aegis_Office_XLMAutoOpen : multiformat office
+{
+    meta:
+        author = "AegisAV"
+        description = "Excel 4.0 宏工作表与内置自动打开名称记录共现"
+        false_positive = "使用旧版宏工作表的企业自动化文档"
+        version = "1.0.0"
+    strings:
+        $book = "Workbook" wide
+        $macro_bof = { 09 08 10 00 00 06 40 00 }
+        $macro_sheet = { 85 00 ?? 00 [4] ( 00 | 01 | 02 ) 01 }
+        $builtin = { 18 00 ?? 00 ( 20 | 21 ) 00 ?? 01 [10] ( 00 | 01 ) 01 }
+    condition:
+        filesize >= 512 and filesize <= 8MB and uint32(0) == 0xe011cfd0 and uint32(4) == 0xe11ab1a1
+        and all of them and @macro_sheet < @macro_bof and @builtin < @macro_bof
+}

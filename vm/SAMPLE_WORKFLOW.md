@@ -229,7 +229,26 @@ python -m vm.archive_coverage $archive $outputCsv --batch $projectionA $pilotA -
 此工具没有导入日志，Sigma 栏统一标为 `no_log_supplied`。保留 CSV 在私有实验目录。
 换样或全量评测需补齐对应区段。仅传输加密区段，不转移解密产物。
 
-### 重复验证稀疏投影
+### 首次校验与重复验证稀疏投影
+
+若受信宿主已经生成加密分片和 `projection-plan.json`，可在生成选择清单时同步计算
+完整投影 SHA-256 与稀疏校验值。原始归档的摘要和投影的摘要分别记录，不可混用。
+本步骤替代原先只计算投影摘要的步骤。命令不解密成员，不创建完整投影文件。
+限 128 个索引、最多 256 个触及的 1 MiB 页。仅用于可信且受保护的本地材料。
+
+```powershell
+python -m vm.projection_selection $projectionDir "$projectionDir/batch-0.json"
+```
+
+通过既有隔离流程传入加密分片与上述清单，确认清单来自本次受信生成过程且未被改写。
+在断网 Linux 客户机按原始偏移还原稀疏投影后执行下列命令。不得使用样本附带的清单或校验值。
+
+```bash
+pin=$(python -c 'import json; print(json.load(open("batch-0.json"))["sparse_pin"])')
+PYTHONPATH=backend python -B -m vm.zip64_pilot projection.zip first.jsonl --indices-file batch-0.json --sparse-pin "$pin" --include-other --scan-invalid-pe --workers 2
+```
+
+若首次扫描前没有受信校验值，使用下面的完整校验路径。
 
 仅适用于既有隔离 Linux 客户机中同一份稀疏投影的反复扫描。默认仍逐字节计算完整 SHA-256。
 首次给原命令加 `--record-sparse-pin`，在一次顺序读取中计算完整摘要及复测校验值。确认末行的

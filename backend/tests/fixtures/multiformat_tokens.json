@@ -345,5 +345,24 @@
     "getElementById"
   ],
   "Aegis_HTML_UnindexedCredentialPost": ["robots", "noindex", "nofollow", "sign in", "password"],
-  "Aegis_JavaScript_WrittenPasswordSubmit": ["document.write", "password", "hidden", ".value", ".submit(", "ajax", "POST", "https://example.invalid/demo.php"]
+  "Aegis_JavaScript_WrittenPasswordSubmit": ["document.write", "password", "hidden", ".value", ".submit(", "ajax", "POST", "https://example.invalid/demo.php"],
+  "Aegis_DEX_SMSBroadcastLoader": [
+    "Ldalvik/system/DexClassLoader;",
+    "Landroid/telephony/SmsMessage;",
+    "android.provider.Telephony.SMS_RECEIVED",
+    "android.intent.action.BOOT_COMPLETED",
+    "abortBroadcast",
+    "getDeviceId",
+    "getSubscriberId",
+    "getSimSerialNumber",
+    "getAccounts",
+    "Ljava/lang/ProcessBuilder;",
+    "Lorg/apache/http/client/methods/HttpPost;"
+  ],
+  "Aegis_Office_XLMAutoOpen": [
+    "Workbook",
+    "0908100000064000",
+    "85000c000000000000010400",
+    "1800100020000001000000000000000000000001"
+  ]
 }

@@ -24,7 +24,11 @@ CASES = json.loads((Path(__file__).parent / "fixtures/multiformat_tokens.json").
 
 def fixture(rid, markers, codec="utf-8"):
     prefix = b""
-    if rid == "Aegis_DEX_TelephonyLoader":
+    if rid == "Aegis_Office_XLMAutoOpen":
+        book, bof, sheet, name = [m if m in markers else "" for m in CASES[rid]]
+        return (bytes.fromhex("d0cf11e0a1b11ae1").ljust(512, b"\0") + book.encode("utf-16le")
+                + bytes.fromhex(sheet + name + bof))
+    if rid.startswith("Aegis_DEX_"):
         body = b"\0".join(m.encode() for m in markers)
         return (b"dex\n035\0".ljust(32, b"\0") + (112+len(body)).to_bytes(4, "little")
                 + (112).to_bytes(4, "little")).ljust(112, b"\0") + body
@@ -367,11 +371,11 @@ def test_resource_apk_without_dex_requires_root_marker(engine):
 
 
 @pytest.mark.parametrize("codec", ["utf-8", "utf-16le"])
-def test_primary_dex_scan_requires_installer_context_and_reports_relative_offsets(engine, codec):
+@pytest.mark.parametrize("rid", ["Aegis_DEX_TelephonyLoader", "Aegis_DEX_SMSBroadcastLoader"])
+def test_primary_dex_scan_requires_installer_context_and_reports_relative_offsets(engine, codec, rid):
     markers = ["android.permission.REQUEST_INSTALL_PACKAGES", "android.permission.READ_PHONE_STATE",
                "android.intent.action.DOWNLOAD_COMPLETE", "android.intent.action.PACKAGE_ADDED"]
     manifest = fixture("Aegis_APK_context", markers, codec)
-    rid = "Aegis_DEX_TelephonyLoader"
     dex = fixture(rid, CASES[rid])
     hit, = engine.scan(apk_fixture(manifest, payload=dex))["evidence"]
     assert (hit["scope"], hit["member"], hit["rule_id"]) == ("apk_dex", "classes.dex", rid)
@@ -417,10 +421,20 @@ def test_protected_telephony_requires_a_complete_permission_group(engine):
         assert not matches(engine, apk_fixture(fixture(rid, markers)))
 
 
+def test_xlm_requires_macro_sheet_and_auto_open_name(engine):
+    rid = "Aegis_Office_XLMAutoOpen"
+    data = fixture(rid, CASES[rid])
+    _, bof, sheet, name = CASES[rid]
+    for token, replacement in ((bof, bof.replace("4000", "1000")),
+                               (sheet, sheet.replace("010400", "000400")),
+                               (name, name[:-2] + "02")):
+        assert not matches(engine, data.replace(bytes.fromhex(token), bytes.fromhex(replacement)))
+
+
 def test_explicit_profile_and_no_sigma_changes(engine, monkeypatch):
     monkeypatch.delenv("AEGISAV_RULE_PROFILE", raising=False)
     assert not yara_dirs(YARA)
-    assert len(engine.metadata) == 395
+    assert len(engine.metadata) == 397
     assert {rid for rid in engine.metadata if rid.startswith("Aegis_")} == set(CASES)
     with pytest.raises(ValueError):
         profile("multiformat")
