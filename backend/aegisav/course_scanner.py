@@ -3,8 +3,9 @@ import copy
 import hashlib
 import json
 import os
+import sys
 import time
-from collections import OrderedDict
+from collections import Counter, OrderedDict
 from concurrent.futures import ThreadPoolExecutor
 from importlib.metadata import version
 from threading import Lock
@@ -13,11 +14,12 @@ from .course_hashes import HashDatabase, hash_scan
 from .pe import validate_pe
 from .file_features import inspect_file, FEATURE_VERSION
 from .archive_view import inspect_archive
+from .pdf_static_views import normalize as normalize_pdf
 
 # Installed package versions cannot change inside a running process.
 FUZZY_VERSION = f"tlsh-python/{version('tlsh-python')} ppdeep/{version('ppdeep')}"
 CACHEABLE = {"matched", "no_match", "not_applicable"}
-SCAN_POLICY_VERSION = "all-readable-bytes-v3"
+SCAN_POLICY_VERSION = "all-readable-bytes-v4"
 
 
 def build_course_scanner():
@@ -42,8 +44,14 @@ def build_course_scanner():
     elif profile == "archive2025_candidates":
         from .course_static_sigma import CourseSigma
         sigma = CourseSigma()
+    ml, ssdeep = runtime.ml_engine, runtime.ssdeep_backend
+    if sys.platform == "linux":
+        # Preloaded servers avoid a Python and model start for every member.
+        from .course_forkserver import CourseML, CourseSSDeep
+        ml = CourseML(ml.root, ml.profile, ml.python_executable, ml.timeout_seconds) if ml is not None else None
+        ssdeep = CourseSSDeep(ssdeep) if ssdeep is not None else None
     return StaticScanner(runtime.database, yara, runtime.clamav_engine, cache_capacity=0,
-                         ml_engine=runtime.ml_engine, ssdeep_backend=runtime.ssdeep_backend, sigma=sigma)
+                         ml_engine=ml, ssdeep_backend=ssdeep, sigma=sigma)
 
 
 # Team-written rules that only the opt-in profiles load. Upstream-derived candidates stay out.
@@ -64,6 +72,21 @@ def review_flags(engines):
             "own_yara": any(e.get("rule_origin") in ("project", "course") for e in yara),
             "candidate_yara": any(e.get("rule_origin") in CANDIDATE_ORIGINS for e in yara),
             "feature_union": bool(yara or sigma)}
+
+
+def merge_view(raw, view, label):
+    """Add rules seen only in a decoded view. The raw-byte status is never downgraded."""
+    known = {item["rule_id"] for item in raw["evidence"]}
+    added = [{**item, "view": label} for item in view["evidence"] if item["rule_id"] not in known]
+    if not added:
+        return raw
+    merged = {**raw, "evidence": raw["evidence"] + added,
+              "risk_signal": raw["risk_signal"] or view["risk_signal"]}
+    if raw["status"] == "no_match":
+        merged["status"] = "matched"
+    if merged["risk_signal"]:
+        merged.pop("informational_only", None)
+    return merged
 
 
 def engine_result(name, status, *, engine_version, artifact_version=None, elapsed_ms=0.0,
@@ -180,6 +203,7 @@ class StaticScanner:
             else:
                 engines["lightgbm"] = engine_result("lightgbm", "unavailable", engine_version="unavailable",
                                                      reason="model_not_configured")
+        views = self._scan_pdf_view(data, analysis, engines) if data.startswith(b"%PDF-") else None
         # Review-only observations are not folded into the calibrated engine verdict.
         # A raw token or a document form is not independent proof of maliciousness.
         signals = review_flags(engines)
@@ -188,6 +212,8 @@ class StaticScanner:
                   "review_required": bool(analysis["review_signals"] or signals["sigma_feature"]),
                   "feature_review": signals,
                   "scan_policy_version": SCAN_POLICY_VERSION}
+        if views is not None:
+            report["static_views"] = views
         incomplete = [name for name, item in engines.items()
                       if item["status"] not in CACHEABLE or item.get("algorithm_errors")
                       or item.get("reason") in {"fuzzy_byte_budget", "model_input_byte_budget", "generic_rules_not_enabled"}]
@@ -213,6 +239,28 @@ class StaticScanner:
                 if len(self.cache) > self.cache_capacity:
                     self.cache.popitem(last=False)
         return report
+
+    def _scan_pdf_view(self, data, analysis, engines):
+        """Scan bounded Flate output with the rule engines. Raw bytes were already scanned."""
+        started = time.perf_counter()
+        try:
+            pdf = normalize_pdf(data)
+        except Exception as exc:
+            pdf = {"data": None, "streams": [], "gaps": [{"reason": "pdf_view_" + type(exc).__name__}]}
+        gaps = [gap["reason"] for gap in pdf["gaps"]]
+        if pdf["data"] is not None:
+            for name, engine in (("yara_x", self.yara_engine), ("sigma_static", self.sigma)):
+                if engine is None or engines[name]["status"] not in {"matched", "no_match"}:
+                    continue
+                result = self._run_engine(name, engine, pdf["data"], analysis)
+                if result["status"] in {"matched", "no_match"}:
+                    engines[name] = merge_view(engines[name], result, "pdf_flate")
+                else:
+                    gaps.append(f"pdf_view_{name}_{result['status']}")
+        return {"kind": "pdf_flate", "streams": len(pdf["streams"]),
+                "decoded_bytes": sum(s["decoded_bytes"] for s in pdf["streams"]),
+                "gaps": dict(Counter(gaps)),
+                "elapsed_ms": round((time.perf_counter() - started) * 1000, 3)}
 
     def scan_tree(self, data: bytes) -> dict:
         """Interactive/API scan of root bytes plus bounded readable archive members."""

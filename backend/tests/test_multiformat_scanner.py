@@ -5,8 +5,9 @@ import json
 import sqlite3
 import time
 import zipfile
+import zlib
 import gzip
-from collections import Counter
+from collections import Counter, deque
 from pathlib import Path
 from types import SimpleNamespace
 
@@ -152,6 +153,8 @@ def batch_fixture(mod, engines):
     run.profile_record = None
     run.profile_id = "fixture-profile"
     run.retry_timeouts = False
+    run.workers, run.pool = 1, None
+    run.pending, run.pending_bytes = deque(), 0
     run.last = time.monotonic()
     run.report = io.StringIO()
     return run
@@ -264,7 +267,9 @@ def test_archive_profile_routes_html_and_keeps_sigma_separate(monkeypatch):
     assert report["engines"]["clamav"]["status"] == "unavailable"
     assert report["engines"]["sigma_static"]["status"] == "no_match"
     assert report["feature_review"]["own_yara"]
-    assert len(scanner.sigma.rules) == 280
+    assert len(scanner.sigma.rules) == 287
+    preflight = (Path(__file__).resolve().parents[2] / "course-runtime/preflight.py").read_text(encoding="utf-8")
+    assert '"yara": %d, "sigma": 287}' % len(scanner.yara_engine.metadata) in preflight
     scanner.sigma.limit = 1
     assert scanner.sigma.scan(data)["status"] == "size_limit"
 
@@ -375,3 +380,83 @@ def test_course_sigma_wide_nocase_fullword_and_timeout(monkeypatch):
     monkeypatch.setattr(sigma, "matches", expire)
     result = sigma.scan(b"x")
     assert result["status"] == "timeout" and not result["evidence"] and result["risk_signal"] is None
+
+
+def flate_pdf(text):
+    body = zlib.compress(text)
+    return (b"%PDF-1.4\n1 0 obj\n<< /Length " + str(len(body)).encode() + b" /Filter /FlateDecode >>\nstream\n"
+            + body + b"\nendstream\nendobj\n%%EOF\n")
+
+
+def test_pdf_flate_view_adds_rules_without_changing_raw_status(engines):
+    yara, clam, ml = engines
+    marker = b"decoded-only-marker"
+    def scan(data):
+        hits = [{"rule_id": "raw", "rule_origin": "course"}]
+        if marker in data:
+            hits.append({"rule_id": "decoded", "rule_origin": "course"})
+        return engine_result("yara_x", "matched", engine_version="test", evidence=hits, risk_signal="suspicious")
+    yara.scan = scan
+    scanner = StaticScanner(HashDatabase.from_records([]), yara, clam, ml_engine=ml, cache_capacity=0)
+    data = flate_pdf(marker)
+    assert marker not in data
+    report = scanner.scan(data)
+    evidence = report["engines"]["yara_x"]["evidence"]
+    assert [(e["rule_id"], e.get("view")) for e in evidence] == [("raw", None), ("decoded", "pdf_flate")]
+    assert report["static_views"]["streams"] == 1 and report["static_views"]["gaps"] == {}
+    assert report["size_bytes"] == len(data)
+    broken = scanner.scan(data.replace(b"endstream", b"end-strea"))
+    assert broken["static_views"]["gaps"] and broken["engines"]["yara_x"]["status"] == "matched"
+    assert "static_views" not in scanner.scan(b"plain text")
+
+
+def test_pdf_view_failure_never_erases_raw_result(engines):
+    yara, clam, ml = engines
+    normal = yara.scan
+    def scan(data):
+        if b"AEGISAV_PDF_FLATE_VIEW" in data:
+            return engine_result("yara_x", "timeout", engine_version="test")
+        return normal(data)
+    yara.scan = scan
+    scanner = StaticScanner(HashDatabase.from_records([]), yara, clam, ml_engine=ml, cache_capacity=0)
+    report = scanner.scan(flate_pdf(b"content"))
+    assert report["engines"]["yara_x"]["status"] == "no_match"
+    assert report["static_views"]["gaps"] == {"pdf_view_yara_x_timeout": 1}
+
+
+def test_parallel_members_keep_order_counts_and_gaps(batch_module, engines):
+    from concurrent.futures import ThreadPoolExecutor
+    serial, parallel = batch_fixture(batch_module, engines), batch_fixture(batch_module, engines)
+    scan = parallel.scanner.scan
+    def uneven(data):
+        time.sleep(.03 if data.endswith(b"0") else 0)
+        return scan(data)
+    parallel.scanner.scan = uneven
+    parallel.workers, parallel.pool = 3, ThreadPoolExecutor(3)
+    for run in (serial, parallel):
+        for i in range(20):
+            run.scan_member(f"m{i}", b"content %d" % i)
+            if i == 9:
+                run.record_gap("gap", "skipped_unsafe_path")
+        run.scan_member("same", b"content 0", role="container", container_coverage="incomplete")
+        run.drain()
+    parallel.pool.shutdown()
+    def rows(run):
+        return [(r["member"], r["status"], r.get("sha256"), r.get("fusion"))
+                for r in map(json.loads, run.report.getvalue().splitlines())]
+    assert rows(serial) == rows(parallel) and len(rows(parallel)) == 22
+    assert serial.counts == parallel.counts
+    assert parallel.pending_bytes == 0
+
+
+def test_parallel_pending_bytes_are_bounded(batch_module, engines, monkeypatch):
+    from concurrent.futures import ThreadPoolExecutor
+    monkeypatch.setattr(batch_module, "MAX_PENDING_BYTES", 100)
+    run = batch_fixture(batch_module, engines)
+    run.workers, run.pool = 4, ThreadPoolExecutor(4)
+    for i in range(6):
+        run.scan_member(f"m{i}", b"%060d" % i)
+        assert len(run.pending) == 1
+    run.drain()
+    run.pool.shutdown()
+    assert run.counts["member_processed"] == 6

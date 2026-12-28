@@ -8,6 +8,16 @@ import uuid
 from experiments.build_static_sigma import recipe
 from experiments.build_archive2025_r13 import NAMES as R13_NAMES
 
+R19_NAMES = {
+    'Archive_Feature_JsSplitArrayEval',
+    'Archive_Feature_JsPrototypeAppendAfter',
+    'Archive_Feature_JsRollingByteEval',
+    'Archive_Feature_JsSymbolCharCodeLoader',
+    'Archive_Feature_JsFormCookieSkimmer',
+    'Archive_Feature_JsEncodedScriptWriter',
+    'Archive_Feature_MetasploitModuleSource',
+}
+
 R18_NAMES = {
     'Archive_Feature_PE251G001_Mbrlock',
     'Archive_Feature_PE252G003_Fugrafa',
@@ -258,7 +268,7 @@ def build():
                             'Archive_Feature_PdfUplcvFeedproxyLure',
                             'Archive_Feature_ManagedRemoteDeleteProtocol',
                             'Archive_Feature_ManagedRunTaskConfigArtifacts',
-                            'Archive_Feature_LinuxVersionProtocolArtifacts'} | R12_NAMES | R13_NAMES | R14_NAMES | R15_NAMES | R16_NAMES | R17_NAMES | R18_NAMES == {item['feature_set'] for item in recipes}
+                            'Archive_Feature_LinuxVersionProtocolArtifacts'} | R12_NAMES | R13_NAMES | R14_NAMES | R15_NAMES | R16_NAMES | R17_NAMES | R18_NAMES | R19_NAMES == {item['feature_set'] for item in recipes}
     catalog = {'schema': 1, 'extractor': 'bounded-literal-named-import-header-v1', 'recipes': recipes,
                'source_assets': {name: hashlib.sha256((ROOT / name).read_bytes()).hexdigest()
                                  for name in sorted({item['source'] for item in recipes})}}

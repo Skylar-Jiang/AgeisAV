@@ -12195,7 +12195,7 @@
           "ascii": true,
           "wide": true,
           "nocase": true,
-          "fullword": true
+          "fullword": false
         },
         "s2": {
           "kind": "text",
@@ -12860,7 +12860,7 @@
     "rules/yara/course/textbook_complete.yar": "9f46779e1f7c656b7de485dffcc0c4a5500c58ce62b8d86b928cb55af05d977e",
     "rules/yara/course/textbook_features.yar": "5e444571c268ba60c14c11822ad689ea1e43da23430820260b7640c8ca150055",
     "rules/yara/report_candidates/hrtg_features.yar": "1d89bf1036d1ad8dbc31bac9e6ef19de9bd12d3ddffe233a7a2ed777a214624e",
-    "rules/yara/report_candidates/report_features.yar": "287391e1a047f10f1a4727ba58aec0897ce9addbc800be2a0c5caa61632abee5",
+    "rules/yara/report_candidates/report_features.yar": "aae5cc3aff941a5610e8cc593d39c4bd1a98dfe34e2ca99ed8ebc7c7555b7565",
     "rules/yara/report_candidates/textbook_behavior_features.yar": "97914dfc0b38e43e79c93178ef8b9a2d7113465191fbab2a6adcf8a4624044f0"
   }
 }

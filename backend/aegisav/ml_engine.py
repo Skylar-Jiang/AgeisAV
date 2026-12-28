@@ -166,6 +166,13 @@ class MLEngine:
                 'risk_signal': 'suspicious' if status == 'matched' else None,
                 'score': None, 'threshold': None, 'profile': self.profile, **fields}
 
+    def _run(self, data, remaining):
+        env = dict(os.environ, OMP_NUM_THREADS='1', OPENBLAS_NUM_THREADS='1')
+        env['PYTHONPATH'] = str(Path(__file__).resolve().parents[1])
+        return run_worker([self.python_executable, str(Path(__file__).with_name('ml_worker.py')),
+                           str(self.root), self.profile, self.artifact_version],
+                          data=data, timeout=remaining, env=env)
+
     def scan(self, data):
         started = time.perf_counter()
         if not self.ready:
@@ -187,11 +194,7 @@ class MLEngine:
             remaining = self.timeout_seconds - (time.perf_counter() - started)
             if remaining <= 0:
                 return self._result('timeout', started, 'inference_queue_timeout')
-            env = dict(os.environ, OMP_NUM_THREADS='1', OPENBLAS_NUM_THREADS='1')
-            env['PYTHONPATH'] = str(Path(__file__).resolve().parents[1])
-            completed = run_worker([self.python_executable, str(Path(__file__).with_name('ml_worker.py')),
-                                        str(self.root), self.profile, self.artifact_version],
-                                       data=data, timeout=remaining, env=env)
+            completed = self._run(data, remaining)
             if completed.returncode or len(completed.stdout) > 16384:
                 return self._result('error', started, 'inference_worker_failed')
             result = json.loads(completed.stdout)

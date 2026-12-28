@@ -23173,6 +23173,528 @@
       "rule_kind": "heuristic"
     },
     {
+      "feature_set": "Archive_Feature_JsSplitArrayEval",
+      "source": "rules/yara/archive2025_candidates/zzzzzzzzzzzzzzzz_missed_r19.yar",
+      "patterns": {
+        "array": {
+          "kind": "text",
+          "value": "= new Array();",
+          "ascii": true,
+          "wide": false,
+          "nocase": false,
+          "fullword": false
+        },
+        "assign": {
+          "kind": "text",
+          "value": "\"]=\"",
+          "ascii": true,
+          "wide": false,
+          "nocase": false,
+          "fullword": false
+        },
+        "join": {
+          "kind": "text",
+          "value": "\"]+",
+          "ascii": true,
+          "wide": false,
+          "nocase": false,
+          "fullword": false
+        },
+        "run": {
+          "kind": "text",
+          "value": "eval(",
+          "ascii": true,
+          "wide": false,
+          "nocase": false,
+          "fullword": false
+        }
+      },
+      "predicates": {
+        "Guard_0": {
+          "op": "lt",
+          "args": [
+            {
+              "op": "size"
+            },
+            1048576
+          ]
+        },
+        "Guard_1": {
+          "op": "count_ge",
+          "args": [
+            "assign",
+            60
+          ]
+        },
+        "Guard_2": {
+          "op": "count_ge",
+          "args": [
+            "join",
+            60
+          ]
+        }
+      },
+      "detection": {
+        "scope": {
+          "FeatureSet": "Archive_Feature_JsSplitArrayEval"
+        },
+        "select_Guard_0": {
+          "Guard_0": "present"
+        },
+        "select_Guard_1": {
+          "Guard_1": "present"
+        },
+        "select_Guard_2": {
+          "Guard_2": "present"
+        },
+        "select_Pattern_array": {
+          "Pattern_array": "present"
+        },
+        "select_Pattern_run": {
+          "Pattern_run": "present"
+        },
+        "condition": "scope and (select_Guard_0 and select_Guard_1 and select_Guard_2 and select_Pattern_array and select_Pattern_run)"
+      },
+      "rule_kind": "heuristic"
+    },
+    {
+      "feature_set": "Archive_Feature_JsPrototypeAppendAfter",
+      "source": "rules/yara/archive2025_candidates/zzzzzzzzzzzzzzzz_missed_r19.yar",
+      "patterns": {
+        "hook": {
+          "kind": "text",
+          "value": ".prototype.appendAfter = function(",
+          "ascii": true,
+          "wide": false,
+          "nocase": false,
+          "fullword": false
+        },
+        "insert": {
+          "kind": "text",
+          "value": ".parentNode.insertBefore(this, ",
+          "ascii": true,
+          "wide": false,
+          "nocase": false,
+          "fullword": false
+        },
+        "start": {
+          "kind": "text",
+          "value": "}, false;(function() {",
+          "ascii": true,
+          "wide": false,
+          "nocase": false,
+          "fullword": false
+        },
+        "decode": {
+          "kind": "text",
+          "value": "String.fromCharCode(",
+          "ascii": true,
+          "wide": false,
+          "nocase": false,
+          "fullword": false
+        }
+      },
+      "predicates": {
+        "Guard_0": {
+          "op": "lt",
+          "args": [
+            {
+              "op": "size"
+            },
+            4194304
+          ]
+        }
+      },
+      "detection": {
+        "scope": {
+          "FeatureSet": "Archive_Feature_JsPrototypeAppendAfter"
+        },
+        "select_Guard_0": {
+          "Guard_0": "present"
+        },
+        "select_Pattern_hook": {
+          "Pattern_hook": "present"
+        },
+        "select_Pattern_insert": {
+          "Pattern_insert": "present"
+        },
+        "select_Pattern_start": {
+          "Pattern_start": "present"
+        },
+        "select_Pattern_decode": {
+          "Pattern_decode": "present"
+        },
+        "condition": "scope and (select_Guard_0 and (select_Pattern_hook and select_Pattern_insert and select_Pattern_start and select_Pattern_decode))"
+      },
+      "rule_kind": "heuristic"
+    },
+    {
+      "feature_set": "Archive_Feature_JsRollingByteEval",
+      "source": "rules/yara/archive2025_candidates/zzzzzzzzzzzzzzzz_missed_r19.yar",
+      "patterns": {
+        "read": {
+          "kind": "text",
+          "value": ".charCodeAt(",
+          "ascii": true,
+          "wide": false,
+          "nocase": false,
+          "fullword": false
+        },
+        "rotate": {
+          "kind": "text",
+          "value": "&0xff)|(",
+          "ascii": true,
+          "wide": false,
+          "nocase": false,
+          "fullword": false
+        },
+        "mask": {
+          "kind": "text",
+          "value": ")&0xff;}",
+          "ascii": true,
+          "wide": false,
+          "nocase": false,
+          "fullword": false
+        },
+        "alias": {
+          "kind": "text",
+          "value": "=eval;",
+          "ascii": true,
+          "wide": false,
+          "nocase": false,
+          "fullword": false
+        },
+        "decode": {
+          "kind": "text",
+          "value": "=String.fromCharCode(",
+          "ascii": true,
+          "wide": false,
+          "nocase": false,
+          "fullword": false
+        },
+        "stage": {
+          "kind": "text",
+          "value": "\";eval(",
+          "ascii": true,
+          "wide": false,
+          "nocase": false,
+          "fullword": false
+        }
+      },
+      "predicates": {
+        "Guard_0": {
+          "op": "lt",
+          "args": [
+            {
+              "op": "size"
+            },
+            262144
+          ]
+        }
+      },
+      "detection": {
+        "scope": {
+          "FeatureSet": "Archive_Feature_JsRollingByteEval"
+        },
+        "select_Guard_0": {
+          "Guard_0": "present"
+        },
+        "select_Pattern_read": {
+          "Pattern_read": "present"
+        },
+        "select_Pattern_rotate": {
+          "Pattern_rotate": "present"
+        },
+        "select_Pattern_mask": {
+          "Pattern_mask": "present"
+        },
+        "select_Pattern_alias": {
+          "Pattern_alias": "present"
+        },
+        "select_Pattern_decode": {
+          "Pattern_decode": "present"
+        },
+        "select_Pattern_stage": {
+          "Pattern_stage": "present"
+        },
+        "condition": "scope and (select_Guard_0 and (select_Pattern_read and select_Pattern_rotate and select_Pattern_mask and select_Pattern_alias and select_Pattern_decode and select_Pattern_stage))"
+      },
+      "rule_kind": "heuristic"
+    },
+    {
+      "feature_set": "Archive_Feature_JsSymbolCharCodeLoader",
+      "source": "rules/yara/archive2025_candidates/zzzzzzzzzzzzzzzz_missed_r19.yar",
+      "patterns": {
+        "table": {
+          "kind": "text",
+          "value": "$=String.fromCharCode(118,82,61,109,46,59,10,40,120,39,103,41,33,45,49,",
+          "ascii": true,
+          "wide": false,
+          "nocase": false,
+          "fullword": false
+        },
+        "coerce": {
+          "kind": "text",
+          "value": "([![]]+{})",
+          "ascii": true,
+          "wide": false,
+          "nocase": false,
+          "fullword": false
+        }
+      },
+      "predicates": {
+        "Guard_0": {
+          "op": "lt",
+          "args": [
+            {
+              "op": "size"
+            },
+            4194304
+          ]
+        }
+      },
+      "detection": {
+        "scope": {
+          "FeatureSet": "Archive_Feature_JsSymbolCharCodeLoader"
+        },
+        "select_Guard_0": {
+          "Guard_0": "present"
+        },
+        "select_Pattern_table": {
+          "Pattern_table": "present"
+        },
+        "select_Pattern_coerce": {
+          "Pattern_coerce": "present"
+        },
+        "condition": "scope and (select_Guard_0 and (select_Pattern_table and select_Pattern_coerce))"
+      },
+      "rule_kind": "heuristic"
+    },
+    {
+      "feature_set": "Archive_Feature_JsFormCookieSkimmer",
+      "source": "rules/yara/archive2025_candidates/zzzzzzzzzzzzzzzz_missed_r19.yar",
+      "patterns": {
+        "table": {
+          "kind": "text",
+          "value": "[\"; \",\"cookie\",\"=\",\"split\",\"length\"",
+          "ascii": true,
+          "wide": false,
+          "nocase": false,
+          "fullword": false
+        },
+        "store": {
+          "kind": "text",
+          "value": "\"currentdatas=\"",
+          "ascii": true,
+          "wide": false,
+          "nocase": false,
+          "fullword": false
+        },
+        "form": {
+          "kind": "text",
+          "value": "\"form\"",
+          "ascii": true,
+          "wide": false,
+          "nocase": false,
+          "fullword": false
+        },
+        "input": {
+          "kind": "text",
+          "value": "\"input\"",
+          "ascii": true,
+          "wide": false,
+          "nocase": false,
+          "fullword": false
+        },
+        "select": {
+          "kind": "text",
+          "value": "\"select\"",
+          "ascii": true,
+          "wide": false,
+          "nocase": false,
+          "fullword": false
+        }
+      },
+      "predicates": {
+        "Guard_0": {
+          "op": "lt",
+          "args": [
+            {
+              "op": "size"
+            },
+            4194304
+          ]
+        }
+      },
+      "detection": {
+        "scope": {
+          "FeatureSet": "Archive_Feature_JsFormCookieSkimmer"
+        },
+        "select_Guard_0": {
+          "Guard_0": "present"
+        },
+        "select_Pattern_table": {
+          "Pattern_table": "present"
+        },
+        "select_Pattern_store": {
+          "Pattern_store": "present"
+        },
+        "select_Pattern_form": {
+          "Pattern_form": "present"
+        },
+        "select_Pattern_input": {
+          "Pattern_input": "present"
+        },
+        "select_Pattern_select": {
+          "Pattern_select": "present"
+        },
+        "condition": "scope and (select_Guard_0 and (select_Pattern_table and select_Pattern_store and select_Pattern_form and select_Pattern_input and select_Pattern_select))"
+      },
+      "rule_kind": "heuristic"
+    },
+    {
+      "feature_set": "Archive_Feature_JsEncodedScriptWriter",
+      "source": "rules/yara/archive2025_candidates/zzzzzzzzzzzzzzzz_missed_r19.yar",
+      "patterns": {
+        "write": {
+          "kind": "text",
+          "value": "document.write(unescape(",
+          "ascii": true,
+          "wide": false,
+          "nocase": false,
+          "fullword": false
+        },
+        "script": {
+          "kind": "text",
+          "value": "%3C%73%63%72%69%70%74%3E",
+          "ascii": true,
+          "wide": false,
+          "nocase": false,
+          "fullword": false
+        },
+        "state": {
+          "kind": "text",
+          "value": "%6F%75%74%3D%22%22%3B",
+          "ascii": true,
+          "wide": false,
+          "nocase": false,
+          "fullword": false
+        },
+        "body": {
+          "kind": "text",
+          "value": "%73%74%72%3D%22%36%30%21",
+          "ascii": true,
+          "wide": false,
+          "nocase": false,
+          "fullword": false
+        }
+      },
+      "predicates": {
+        "Guard_0": {
+          "op": "lt",
+          "args": [
+            {
+              "op": "size"
+            },
+            4194304
+          ]
+        }
+      },
+      "detection": {
+        "scope": {
+          "FeatureSet": "Archive_Feature_JsEncodedScriptWriter"
+        },
+        "select_Guard_0": {
+          "Guard_0": "present"
+        },
+        "select_Pattern_write": {
+          "Pattern_write": "present"
+        },
+        "select_Pattern_script": {
+          "Pattern_script": "present"
+        },
+        "select_Pattern_state": {
+          "Pattern_state": "present"
+        },
+        "select_Pattern_body": {
+          "Pattern_body": "present"
+        },
+        "condition": "scope and (select_Guard_0 and (select_Pattern_write and select_Pattern_script and select_Pattern_state and select_Pattern_body))"
+      },
+      "rule_kind": "heuristic"
+    },
+    {
+      "feature_set": "Archive_Feature_MetasploitModuleSource",
+      "source": "rules/yara/archive2025_candidates/zzzzzzzzzzzzzzzz_missed_r19.yar",
+      "patterns": {
+        "base": {
+          "kind": "text",
+          "value": "< Msf::Exploit::Remote",
+          "ascii": true,
+          "wide": false,
+          "nocase": false,
+          "fullword": false
+        },
+        "info": {
+          "kind": "text",
+          "value": "super(update_info(info",
+          "ascii": true,
+          "wide": false,
+          "nocase": false,
+          "fullword": false
+        },
+        "payload": {
+          "kind": "text",
+          "value": "'Payload'",
+          "ascii": true,
+          "wide": false,
+          "nocase": false,
+          "fullword": false
+        },
+        "target": {
+          "kind": "text",
+          "value": "'Targets'",
+          "ascii": true,
+          "wide": false,
+          "nocase": false,
+          "fullword": false
+        }
+      },
+      "predicates": {
+        "Guard_0": {
+          "op": "lt",
+          "args": [
+            {
+              "op": "size"
+            },
+            1048576
+          ]
+        }
+      },
+      "detection": {
+        "scope": {
+          "FeatureSet": "Archive_Feature_MetasploitModuleSource"
+        },
+        "select_Guard_0": {
+          "Guard_0": "present"
+        },
+        "select_Pattern_base": {
+          "Pattern_base": "present"
+        },
+        "select_Pattern_info": {
+          "Pattern_info": "present"
+        },
+        "select_Pattern_payload": {
+          "Pattern_payload": "present"
+        },
+        "select_Pattern_target": {
+          "Pattern_target": "present"
+        },
+        "condition": "scope and (select_Guard_0 and (select_Pattern_base and select_Pattern_info and select_Pattern_payload and select_Pattern_target))"
+      },
+      "rule_kind": "heuristic"
+    },
+    {
       "feature_set": "Feedback_Feature_PingPongClient",
       "source": "rules/yara/batch_candidates/client_features.yar",
       "patterns": {
@@ -23889,6 +24411,7 @@
     "rules/yara/archive2025_candidates/zzzzzzzzzzzzz_missed_r16.yar": "7bb15ca2f847a8fc228bc48219de1c6b051ec63b460e4910b9550996e9a506e5",
     "rules/yara/archive2025_candidates/zzzzzzzzzzzzzz_missed_r17.yar": "749054bb53470bcd85126abb2cd2f0a014301078ede86fc36d0c6e185016f428",
     "rules/yara/archive2025_candidates/zzzzzzzzzzzzzzz_missed_r18.yar": "7e1b2aafead83684e3b54c64f52cb77343d99d6e3850783dbf1c8e541c11905b",
+    "rules/yara/archive2025_candidates/zzzzzzzzzzzzzzzz_missed_r19.yar": "10e3753b560aa55a9ee499caf851f0a8b9af97ed26d51f1dd3a30ef65f30d5e5",
     "rules/yara/batch_candidates/client_features.yar": "5d1638a0a86fe4e94cfc3ede91c0f791dc71369ae2524a37774b374873807056",
     "rules/yara/batch_candidates/launcher_features.yar": "7edf4f6e05bef83a0920d75f7d10d3b09ce82ae9144187e071bad25a05336718",
     "rules/yara/batch_candidates/poker_dns_features.yar": "e8cdf2105a6c2ec1a253cabe429965c55353c8824243c736ee16515eb1f902a3",

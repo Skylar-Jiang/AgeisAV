@@ -40,10 +40,10 @@ rule Course_Feature_Extra4 : course report_candidate
 {
     meta:
         author = "AegisAV course integration"
-        version = "1.1.0"
-        description = "Report-derived candidate; bounded PE + token controls; original bytes pending"
+        version = "1.2.0"
+        description = "Report-derived candidate; bounded PE + token controls; token boundary checked on course bytes"
     strings:
-        $s1 = "C:\\Windows\\System32\\Syste2.exe" ascii wide nocase fullword
+        $s1 = "C:\\Windows\\System32\\Syste2.exe" ascii wide nocase
         $s2 = "CurrentVersion\\Run\\Syste2.exe" ascii wide nocase fullword
         $s3 = "taskkill /f /im explorer.exe" ascii wide nocase fullword
     condition:

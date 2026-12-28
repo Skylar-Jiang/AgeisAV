@@ -1,0 +1,43 @@
+status: experimental
+author: AegisAV course integration
+references:
+- archive:Malware2023/index553/r19-static-review
+level: medium
+falsepositives:
+- Authorized research or legitimate software with the same feature/API combination; corroboration required
+title: AegisAV 2025 Static - Archive_Feature_JsRollingByteEval
+id: a4cdcc05-ac3f-561b-9ed8-a4c8044bfa95
+description: Non-hash literal and structural predicates, with independently parsed PE imports where required. No
+  YARA matching is invoked and no runtime calls are inferred.
+logsource:
+  product: aegisav
+  category: static_file
+detection:
+  scope:
+    FeatureSet: Archive_Feature_JsRollingByteEval
+  select_Guard_0:
+    Guard_0: present
+  select_Pattern_read:
+    Pattern_read: present
+  select_Pattern_rotate:
+    Pattern_rotate: present
+  select_Pattern_mask:
+    Pattern_mask: present
+  select_Pattern_alias:
+    Pattern_alias: present
+  select_Pattern_decode:
+    Pattern_decode: present
+  select_Pattern_stage:
+    Pattern_stage: present
+  condition: scope and (select_Guard_0 and (select_Pattern_read and select_Pattern_rotate and select_Pattern_mask
+    and select_Pattern_alias and select_Pattern_decode and select_Pattern_stage))
+x_aegisav:
+  feature_set: Archive_Feature_JsRollingByteEval
+  rule_kind: heuristic
+  samples:
+  - archive:Malware2023/index553/r19-static-review
+  runtime_behavior_claim: false
+  automatic_malware_verdict_allowed: false
+  reference_label: unknown
+  validation: original_static_validation_pending
+  rule_origin: project_authored_reviewed_candidate

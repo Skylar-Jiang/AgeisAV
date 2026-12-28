@@ -9,20 +9,42 @@ case "$profile" in
     public|course|report_candidates|multiformat|archive2025_candidates) ;;
     *) exit 2 ;;
 esac
+# Defaults keep the VM responsive. A dedicated VM can raise both, for example 200% with 2 workers.
+workers=${AEGISAV_SCAN_WORKERS:-1}
+cpu_quota=${AEGISAV_CPU_QUOTA:-30%}
+large_files=${AEGISAV_LARGE_FILES:-0}
+[[ $workers =~ ^[1-4]$ && $cpu_quota =~ ^[1-9][0-9]{1,2}%$ && $large_files =~ ^[01]$ ]] || exit 2
 run_limited() {
     local credential=$1
     shift
     printf '%s\n' "$credential" | sudo -S -- systemd-run --quiet --uid=malware \
-        --property=CPUQuota=30% --property=CPUWeight=25 --property=IOWeight=25 \
+        --property=CPUQuota="$cpu_quota" --property=CPUWeight=25 --property=IOWeight=25 \
         --property=Nice=10 --property=IOSchedulingClass=idle --property=MemoryMax=3G \
         --property=NoNewPrivileges=yes --property=PrivateDevices=yes --property=ProtectSystem=strict \
         --property=ReadWritePaths="$work/results" --property=UMask=0077 \
-        --setenv=OMP_NUM_THREADS=1 --setenv=OPENBLAS_NUM_THREADS=1 --setenv=AEGISAV_RULE_PROFILE="$profile" "$@"
+        --setenv=OMP_NUM_THREADS=1 --setenv=OPENBLAS_NUM_THREADS=1 --setenv=AEGISAV_RULE_PROFILE="$profile" \
+        --setenv=AEGISAV_SCAN_WORKERS="$workers" --setenv=AEGISAV_LARGE_FILES="$large_files" "$@"
 }
+
+# Prefer reviewed native SSDeep. The scanner verifies either library before loading it in a child.
+ssdeep=python
+libfuzzy=/usr/lib/x86_64-linux-gnu/libfuzzy.so.2.1.0
+if [[ -r /opt/aegisav-course/native/manifest.json ]]; then
+    ssdeep=native
+elif [[ -r $libfuzzy ]] && sha256sum "$libfuzzy" | grep -q '^e3a2996c838cd256a8f3eef9fbaa655d72ecd90dee6e1de9c650b253e1b50d81 '; then
+    ssdeep=linux-libfuzzy
+fi
 
 operation=$1
 shift
 case "$operation" in
+    preflight)
+        # Same interpreter and environment as a formal run. No archive is opened.
+        copies=()
+        [[ -r /opt/aegisav-course-run/scan.py ]] && copies=(/opt/aegisav-course-run/scan.py)
+        exec env AEGISAV_RULE_PROFILE="$profile" AEGISAV_LARGE_FILES="$large_files" AEGISAV_SSDEEP_BACKEND="$ssdeep" \
+            "$python" -B "$work/preflight.py" "${copies[@]}"
+        ;;
     control)
         exec >"$work/control.log" 2>&1
         printf '%s\n' "$1" >"$work/archive-password"
@@ -84,8 +106,8 @@ PY
                 echo 'Control and formal scan.py differ. Deploy one verified version first.' >&2
                 exit 2
             fi
-            if [[ -r /opt/aegisav-course/native/manifest.json ]]; then
-                native_env=(--setenv=AEGISAV_SSDEEP_BACKEND=native)
+            native_env=(--setenv=AEGISAV_SSDEEP_BACKEND="$ssdeep")
+            if [[ $ssdeep == native ]]; then
                 printf 'Native SSDeep manifest: '
                 cat /opt/aegisav-course/native/manifest.json
             fi

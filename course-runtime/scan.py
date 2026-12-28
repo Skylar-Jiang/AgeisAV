@@ -4,7 +4,8 @@ import ctypes as c
 import hashlib
 import json
 import os
-from collections import Counter
+from collections import Counter, deque
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 import re
 import sqlite3
@@ -24,6 +25,8 @@ ENGINE_NAMES = {"sha256", "fuzzy", "yara_x", "clamav", "lightgbm"}
 MAX_NESTED_BYTES = 512 * 1024**2
 MAX_NESTED_MEMBERS = 20_000
 MAX_DEPTH = 8
+MAX_WORKERS = 4
+MAX_PENDING_BYTES = 128 * 1024**2
 MAX_MEMBER_SECONDS = 60
 NESTED_EXPANSION_RATIO = 1000
 GAP_STATES = {"archive_error", "member_read_error", "skipped_non_regular",
@@ -179,13 +182,20 @@ class Batch:
         self.profile_id = None
         self.profile_record = None
         self.retry_timeouts = os.environ.get("AEGISAV_RETRY_CLAM_TIMEOUT", "0") == "1"
+        self.workers = int(os.environ.get("AEGISAV_SCAN_WORKERS", "1"))
+        if not 1 <= self.workers <= MAX_WORKERS:
+            raise ValueError("AEGISAV_SCAN_WORKERS must be between 1 and 4")
+        self.pool = ThreadPoolExecutor(self.workers) if self.workers > 1 else None
+        self.pending = deque()
+        self.pending_bytes = 0
         self.source_versions = {
             "course_scan": hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),
         }
         import aegisav.course_scanner as core
         for name in ("course_scanner.py", "course_hashes.py", "scanner.py", "hashes.py", "file_formats.py", "pe.py", "file_features.py", "yara_engine.py",
                      "clamav_engine.py", "ml_engine.py", "runtime.py", "native_ssdeep.py", "archive_view.py", "yara_scope.py",
-                     "course_static_sigma.py", "static_sigma.py", "behavior.py", "limits.py", "ml_worker.py", "course_profiles.py", "rule_cache.py"):
+                     "course_static_sigma.py", "static_sigma.py", "behavior.py", "limits.py", "ml_worker.py", "course_profiles.py", "rule_cache.py",
+                     "pdf_static_views.py", "course_forkserver.py", "ember_features.py", "scan_process.py"):
             code = Path(core.__file__).with_name(name)
             self.source_versions[name] = hashlib.sha256(code.read_bytes()).hexdigest()
 
@@ -216,7 +226,7 @@ class Batch:
             "max_member": MAX_MEMBER, "max_pe": MAX_PE, "nested_bytes": MAX_NESTED_BYTES,
             "nested_members": MAX_NESTED_MEMBERS, "max_depth": MAX_DEPTH,
             "nested_expansion_ratio": NESTED_EXPANSION_RATIO, "member_read_seconds": MAX_MEMBER_SECONDS,
-            "retry_timeouts": self.retry_timeouts,
+            "retry_timeouts": self.retry_timeouts, "scan_workers": self.workers,
         }
         self.profile_id = hashlib.sha256(json.dumps(self.profile_record, sort_keys=True).encode()).hexdigest()
 
@@ -289,6 +299,19 @@ class Batch:
                 rows.seek(0)
             index_completed_rows(rows, self.previous, self.profile_id, self.engine_names)
 
+    def finish_next(self):
+        member, content, future, options = self.pending.popleft()
+        self.pending_bytes -= len(content)
+        self.finish_member(member, content, *future.result(), **options)
+
+    def drain(self):
+        while self.pending:
+            self.finish_next()
+
+    def record_gap(self, path, state, **fields):
+        self.drain()  # Keep report rows in archive order.
+        self.record(path, state, **fields)
+
     def record(self, path, state, **fields):
         self.counts[state] += 1
         self.report.write(json.dumps({"member": path, "status": state, **fields}, ensure_ascii=True) + "\n")
@@ -310,10 +333,10 @@ class Batch:
             MAX_NESTED_BYTES, max(1024**2, len(source) * NESTED_EXPANSION_RATIO))
         try:
             if not enable_format(handle, kind):
-                self.record(path, "skipped_unsupported_archive", archive_type=kind, detail=detail())
+                self.record_gap(path, "skipped_unsupported_archive", archive_type=kind, detail=detail())
                 return False
             if self.password and add_password(handle, self.password) != 0:
-                self.record(path, "archive_error", detail=detail())
+                self.record_gap(path, "archive_error", detail=detail())
                 return False
             if isinstance(source, Path):
                 status = open_file(handle, os.fsencode(source), 1024 * 1024)
@@ -321,7 +344,7 @@ class Batch:
                 backing = c.c_char_p(source)
                 status = open_memory(handle, backing, len(source))
             if status != 0:
-                self.record(path, "archive_error", detail=detail(), archive_type=kind)
+                self.record_gap(path, "archive_error", detail=detail(), archive_type=kind)
                 return False
             entry = ptr()
             ordinal = 0
@@ -331,7 +354,7 @@ class Batch:
                 if result == 1:
                     return True
                 if result < -20 or not entry:
-                    self.record(path, "archive_error", detail=detail(), archive_type=kind)
+                    self.record_gap(path, "archive_error", detail=detail(), archive_type=kind)
                     return False
                 ordinal += 1
                 raw_label = (pathname(entry) or b"(unnamed)").decode("utf-8", "replace")
@@ -341,22 +364,22 @@ class Batch:
                 length = size(entry) if size_is_set is None or size_is_set(entry) else None
                 if quota is not None:
                     if quota[1] <= 0:
-                        self.record(path, "skipped_nested_budget", reason="member_count")
+                        self.record_gap(path, "skipped_nested_budget", reason="member_count")
                         return False
                     quota[1] -= 1
                 if unsafe_path(raw_label):
-                    self.record(member, "skipped_unsafe_path")
+                    self.record_gap(member, "skipped_unsafe_path")
                 elif mode == stat.S_IFDIR:
                     pass
                 elif (mode != stat.S_IFREG or (hardlink and hardlink(entry))
                       or (symlink and symlink(entry))):
-                    self.record(member, "skipped_non_regular")
+                    self.record_gap(member, "skipped_non_regular")
                 else:
                     limit = min(MAX_MEMBER,
                                 quota[0] if quota is not None else MAX_MEMBER,
                                 local_remaining if local_remaining is not None else MAX_MEMBER)
                     if length is not None and (length < 0 or length > limit):
-                        self.record(member, "skipped_size_limit" if length > MAX_MEMBER else "skipped_nested_budget",
+                        self.record_gap(member, "skipped_size_limit" if length > MAX_MEMBER else "skipped_nested_budget",
                                     size_bytes=length)
                         if kind != "zip" or local_remaining is not None:
                             # Avoid unbounded decompress-to-skip on nested/solid archives.
@@ -364,7 +387,7 @@ class Batch:
                     else:
                         content, error = read_member(handle, length, limit)
                         if error:
-                            self.record(member, "member_read_error", size_bytes=length,
+                            self.record_gap(member, "member_read_error", size_bytes=length,
                                         reason=error, detail=detail())
                             if error in {"member_read_timeout", "size_limit"}:
                                 # Do not continue expanding a member past the budget.
@@ -377,14 +400,16 @@ class Batch:
                                 local_remaining -= actual
                             nested = archive_kind(content)
                             if nested:
+                                self.drain()
                                 before = sum(self.counts[state] for state in GAP_STATES) + self.counts["container_incomplete"] + self.counts["incomplete_detection"]
                                 if depth >= MAX_DEPTH:
-                                    self.record(member, "skipped_nested_depth", archive_type=nested)
+                                    self.record_gap(member, "skipped_nested_depth", archive_type=nested)
                                     traversed = False
                                 else:
                                     traversed = self.walk(content, member, depth + 1,
                                                           quota if quota is not None else [MAX_NESTED_BYTES, MAX_NESTED_MEMBERS],
                                                           kind=nested)
+                                self.drain()
                                 after = sum(self.counts[state] for state in GAP_STATES) + self.counts["container_incomplete"] + self.counts["incomplete_detection"]
                                 coverage = "complete" if traversed and before == after else "incomplete"
                                 # A readable container always gets static byte detection.
@@ -394,7 +419,7 @@ class Batch:
                             else:
                                 self.scan_member(member, content)
                 if skip_data(handle) < -20:
-                    self.record(path, "archive_error", detail=detail(), archive_type=kind)
+                    self.record_gap(path, "archive_error", detail=detail(), archive_type=kind)
                     return False
         finally:
             free(handle)
@@ -406,26 +431,41 @@ class Batch:
             raise RuntimeError("scan_profile_changed_during_run")
 
     def scan_member(self, member, content, role="leaf", container_coverage=None):
-        started = time.monotonic()
         digest = hashlib.sha256(content).hexdigest()
         if self.previous is not None and role == "leaf":
             old = self.previous.execute("SELECT row FROM completed WHERE member = ? AND digest = ?",
                                         (member, digest)).fetchone()
             if old is not None:
                 self.check_profile()
+                self.drain()
                 row = json.loads(old[0])
                 self.counts["resumed_member"] += 1
                 self.record_member(member, digest, len(content), row["aegisav"], row["engines"],
                                    role=role, analysis=row.get("file_analysis", {}),
                                    coverage_status=row["coverage_status"], reused=True,
-                                   feature_review=row["feature_review"])
+                                   feature_review=row["feature_review"], static_views=row.get("static_views"))
                 return
+        options = {"digest": digest, "role": role, "container_coverage": container_coverage}
+        if self.pool is None:
+            self.finish_member(member, content, *self.inspect(content, digest), **options)
+            return
+        while self.pending and (len(self.pending) >= self.workers * 2
+                                or self.pending_bytes + len(content) > MAX_PENDING_BYTES):
+            self.finish_next()
+        self.pending.append((member, content, self.pool.submit(self.inspect, content, digest), options))
+        self.pending_bytes += len(content)
+
+    def inspect(self, content, digest):
+        """Run the engines only. Counters and report rows stay on the walking thread."""
+        started = time.monotonic()
+        views = None
         try:
             result = self.scanner.scan(content)
             if result["sha256"] != digest:
                 raise RuntimeError("scanner_digest_mismatch")
             engines = result["engines"]
             analysis = result["file_analysis"]
+            views = result.get("static_views")
         except Exception as exc:
             # A processing failure is not a negative result. Preserve identity
             # and attempt the existing independent ClamAV fallback.
@@ -436,6 +476,9 @@ class Batch:
                 engines["clamav"] = self.clamav.scan(content)
             except Exception:
                 pass
+        return engines, analysis, views, (time.monotonic() - started) * 1000
+
+    def finish_member(self, member, content, engines, analysis, views, scan_ms, *, digest, role, container_coverage):
         if self.retry_timeouts and engines.get("clamav", {}).get("status") == "timeout":
             original = engines["clamav"]
             expected = (self.clamav.engine_version, self.clamav.artifact_version)
@@ -471,13 +514,13 @@ class Batch:
         if analysis.get("pe_valid") and len(content) > MAX_PE:
             aegisav = "large_pe_scanned"
         self.record_member(member, digest, len(content), aegisav, scan_summary,
-                           scan_ms=round((time.monotonic() - started) * 1000, 3),
+                           scan_ms=round(scan_ms, 3),
                            feature_review=review_flags(engines),
                            role=role, analysis=analysis, coverage_status=coverage_status,
-                           container_coverage=container_coverage)
+                           container_coverage=container_coverage, static_views=views)
 
     def record_member(self, member, digest, size_bytes, aegisav, scan_summary, *,
-                      feature_review, role="leaf", analysis=None, coverage_status="incomplete", container_coverage=None, **fields):
+                      feature_review, role="leaf", analysis=None, coverage_status="incomplete", container_coverage=None, static_views=None, **fields):
         prefix = "container_" if role == "container" else ""
         positives = {name for name in ENGINE_NAMES
                      if scan_summary[name]["risk_signal"] in ("suspicious", "malicious")}
@@ -499,6 +542,10 @@ class Batch:
         self.counts[prefix + "aegisav_" + aegisav] += 1
         if any(e["status"] == "matched" for e in scan_summary.values()):
             self.counts[prefix + "any_engine_match"] += 1
+        if static_views is not None:
+            fields["static_views"] = static_views
+            # A decoding gap limits the extra view only. The raw bytes were scanned.
+            self.counts[prefix + "pdf_view_" + ("partial" if static_views["gaps"] else "complete")] += 1
         if coverage_status != "complete_applicable":
             self.counts["incomplete_detection"] += 1
         if container_coverage == "incomplete":
@@ -537,7 +584,9 @@ def main():
         run.status("scanning")
         members = output / "members.jsonl"
         with members.open("x", encoding="ascii", buffering=64 * 1024) as run.report:
-            run.complete = run.walk(source, source.name)
+            walked = run.walk(source, source.name)
+            run.drain()
+            run.complete = walked
         run.scan_seconds = time.monotonic() - run.scan_started
         if not run.clamav.probe():
             raise RuntimeError("clamav_version_unverified_at_finish")
@@ -548,6 +597,8 @@ def main():
         run.status("failed")
         raise
     finally:
+        if run.pool is not None:
+            run.pool.shutdown(cancel_futures=True)
         if run.previous is not None:
             run.previous.close()
     run.status("finished" if run.complete else "archive_read_incomplete")

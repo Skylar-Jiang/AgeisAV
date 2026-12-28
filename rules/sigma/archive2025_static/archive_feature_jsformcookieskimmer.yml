@@ -1,0 +1,41 @@
+status: experimental
+author: AegisAV course integration
+references:
+- archive:Malware2023/index395/r19-static-review
+level: medium
+falsepositives:
+- Authorized research or legitimate software with the same feature/API combination; corroboration required
+title: AegisAV 2025 Static - Archive_Feature_JsFormCookieSkimmer
+id: e5f0c2fa-979e-5d8e-bf91-372ddfc78857
+description: Non-hash literal and structural predicates, with independently parsed PE imports where required. No
+  YARA matching is invoked and no runtime calls are inferred.
+logsource:
+  product: aegisav
+  category: static_file
+detection:
+  scope:
+    FeatureSet: Archive_Feature_JsFormCookieSkimmer
+  select_Guard_0:
+    Guard_0: present
+  select_Pattern_table:
+    Pattern_table: present
+  select_Pattern_store:
+    Pattern_store: present
+  select_Pattern_form:
+    Pattern_form: present
+  select_Pattern_input:
+    Pattern_input: present
+  select_Pattern_select:
+    Pattern_select: present
+  condition: scope and (select_Guard_0 and (select_Pattern_table and select_Pattern_store and select_Pattern_form
+    and select_Pattern_input and select_Pattern_select))
+x_aegisav:
+  feature_set: Archive_Feature_JsFormCookieSkimmer
+  rule_kind: heuristic
+  samples:
+  - archive:Malware2023/index395/r19-static-review
+  runtime_behavior_claim: false
+  automatic_malware_verdict_allowed: false
+  reference_label: unknown
+  validation: original_static_validation_pending
+  rule_origin: project_authored_reviewed_candidate

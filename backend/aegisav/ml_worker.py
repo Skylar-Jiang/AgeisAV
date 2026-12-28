@@ -11,21 +11,22 @@ import sys
 import time
 
 
-def infer(root, profile, artifact, data, health=False):
-    from aegisav.ml_engine import MLEngine, pe_scope
+def verified_registry(root, profile, artifact, *, freeze=False):
+    """Check assets and import pinned dependencies. Returns (registry, failure)."""
+    from aegisav.ml_engine import MLEngine
     registry = MLEngine(root, profile=profile)
     if not registry.ready or registry.artifact_version != artifact:
-        return {'status': 'error', 'reason': 'worker_registry_mismatch'}
+        return None, {'status': 'error', 'reason': 'worker_registry_mismatch'}
     try:
         # Only this disposable Linux interpreter may freeze its import graph.
         # Restore cyclic collection before parsing any untrusted PE structures.
-        disposable = __name__ == '__main__' and sys.platform == 'linux'
+        disposable = freeze and sys.platform == 'linux'
         if disposable:
             import gc
             gc.disable()
         try:
-            import numpy as np
-            import lightgbm as lgb
+            import numpy
+            import lightgbm
             if disposable:
                 import signify.authenticode
                 gc.freeze()
@@ -38,43 +39,67 @@ def infer(root, profile, artifact, data, health=False):
             if version(name) != expected:
                 raise ImportError('Unvalidated feature runtime')
     except Exception:
-        return {'status': 'unavailable', 'reason': 'ml_dependency_version_unavailable'}
-    scope = 'win32' if health else pe_scope(data)
-    selected = 'win64' if profile == 'win64_low_fpr' and scope == 'win64' else 'general'
+        return None, {'status': 'unavailable', 'reason': 'ml_dependency_version_unavailable'}
+    return registry, None
+
+
+def load_model(registry, root, selected):
+    import lightgbm as lgb
+    spec = importlib.util.spec_from_file_location('aegisav_pinned_ember_features', root / 'features.py')
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    from aegisav.ember_features import build_extractor
+    extractor = build_extractor(module, registry.manifest.get('feature_implementation', 'upstream-v3'))
+    model = lgb.Booster(model_file=str(root / registry.manifest['models'][selected]['file']))
+    if extractor.dim != 2568 or model.num_feature() != 2568:
+        raise ValueError('Feature dimension mismatch')
+    return extractor, model
+
+
+def predict(registry, selected, scope, extractor, model, data):
+    import numpy as np
     entry = registry.manifest['models'][selected]
+    started = time.perf_counter()
+    vector = extractor.feature_vector(data)
+    feature_ms = (time.perf_counter() - started) * 1000
+    if vector.shape != (2568,) or not np.isfinite(vector).all():
+        raise ValueError('Invalid feature vector')
+    started = time.perf_counter()
+    score = float(model.predict(vector.reshape(1, -1), num_threads=1)[0])
+    inference_ms = (time.perf_counter() - started) * 1000
+    if not math.isfinite(score) or not 0 <= score <= 1:
+        raise ValueError('Invalid prediction')
+    return {'status': 'matched' if score >= entry['threshold'] else 'no_match',
+            'reason': 'model_score_at_frozen_threshold', 'score': score, 'threshold': entry['threshold'],
+            'model_id': selected, 'model_version': entry['version'], 'pe_scope': scope,
+            'threshold_source': entry['threshold_source'],
+            'feature_schema': registry.manifest['files']['features.py'],
+            'feature_implementation': registry.manifest.get('feature_implementation', 'upstream-v3'),
+            'feature_sha256': hashlib.sha256(vector.astype('<f4').tobytes()).hexdigest(),
+            'feature_elapsed_ms': round(feature_ms, 3), 'inference_elapsed_ms': round(inference_ms, 3)}
+
+
+def select_model(profile, scope):
+    return 'win64' if profile == 'win64_low_fpr' and scope == 'win64' else 'general'
+
+
+def infer(root, profile, artifact, data, health=False):
+    from aegisav.ml_engine import pe_scope
+    # Only this disposable Linux interpreter may freeze its import graph.
+    registry, failure = verified_registry(root, profile, artifact, freeze=__name__ == '__main__')
+    if failure:
+        return failure
+    scope = 'win32' if health else pe_scope(data)
+    selected = select_model(profile, scope)
     try:
-        spec = importlib.util.spec_from_file_location('aegisav_pinned_ember_features', root / 'features.py')
-        module = importlib.util.module_from_spec(spec)
-        spec.loader.exec_module(module)
-        from aegisav.ember_features import build_extractor
-        implementation = registry.manifest.get('feature_implementation', 'upstream-v3')
-        extractor = build_extractor(module, implementation)
-        model = lgb.Booster(model_file=str(root / entry['file']))
-        if extractor.dim != 2568 or model.num_feature() != 2568:
-            raise ValueError('Feature dimension mismatch')
+        extractor, model = load_model(registry, root, selected)
         if health:
             if 'win64' in registry.manifest['models']:
+                import lightgbm as lgb
                 other=lgb.Booster(model_file=str(root/registry.manifest['models']['win64']['file']))
                 if other.num_feature()!=2568:raise ValueError('Win64 model feature dimension mismatch')
             return {'status':'ready','reason':'assets_feature_runtime_and_models_verified','feature_dim':2568}
-        started = time.perf_counter()
-        vector = extractor.feature_vector(data)
-        feature_ms = (time.perf_counter() - started) * 1000
-        if vector.shape != (2568,) or not np.isfinite(vector).all():
-            raise ValueError('Invalid feature vector')
-        started = time.perf_counter()
-        score = float(model.predict(vector.reshape(1, -1), num_threads=1)[0])
-        inference_ms = (time.perf_counter() - started) * 1000
-        if not math.isfinite(score) or not 0 <= score <= 1:
-            raise ValueError('Invalid prediction')
-        return {'status': 'matched' if score >= entry['threshold'] else 'no_match',
-                'reason': 'model_score_at_frozen_threshold', 'score': score, 'threshold': entry['threshold'],
-                'model_id': selected, 'model_version': entry['version'], 'pe_scope': scope,
-                'threshold_source': entry['threshold_source'],
-                'feature_schema': registry.manifest['files']['features.py'],
-                'feature_implementation': implementation,
-                'feature_sha256': hashlib.sha256(vector.astype('<f4').tobytes()).hexdigest(),
-                'feature_elapsed_ms': round(feature_ms, 3), 'inference_elapsed_ms': round(inference_ms, 3)}
+        return predict(registry, selected, scope, extractor, model, data)
     except Exception:
         return {'status': 'error', 'reason': 'feature_extraction_or_prediction_failed'}
 

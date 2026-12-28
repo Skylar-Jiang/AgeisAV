@@ -122,6 +122,43 @@ class YaraEngine:
         }
 
 
+COMPILE_POLICY = "independent-conditions-v1"
+_CONDITION_TOKEN = re.compile(
+    r'"(?:\\.|[^"\\\n])*"|//[^\n]*|/\*.*?\*/|/(?:\\.|[^/\\\n])+/'
+    r'|(?P<size>(?<![\w.$#@!])filesize\b)|(?P<read>(?<![\w.$#@!])u?int(?:8|16|32)(?:be)?\s*\()'
+    r'|(?P<start>\bat\s+0(?:x0+)?\b(?!\s*[-+*\\%&|^.(]))', re.S)
+
+
+def independent_conditions(source):
+    """Stop YARA-X 1.20 from reusing one rule's header or size bound in another rule.
+
+    Rules that contain an identical string share it internally. When the first rule is
+    limited by ``filesize``, ``uint16(0)`` or ``$x at 0``, an unmet limit also hides the string from
+    every later rule. Adding zero, or writing ``at 0`` as a one-value range, keeps the
+    meaning and prevents that shared bound.
+    """
+    out, position = [], 0
+    while match := _CONDITION_TOKEN.search(source, position):
+        out.append(source[position:match.start()])
+        position = match.end()
+        if match["size"]:
+            out.append("(filesize+0)")
+        elif match["start"]:
+            out.append("in (0..0)")
+        elif match["read"]:
+            depth = 1
+            while depth and position < len(source):
+                depth += {"(": 1, ")": -1}.get(source[position], 0)
+                position += 1
+            if depth:
+                raise ValueError("Unbalanced integer read in rule condition")
+            argument = independent_conditions(source[match.end():position - 1])
+            out.append(f"({match[0]}{argument})+0)")
+        else:
+            out.append(match[0])
+    return "".join(out) + source[position:]
+
+
 class InvalidManifest(ValueError):
     pass
 
@@ -332,14 +369,14 @@ def load_yara_engine(rule_dir: Path, metadata_file: Path, timeout_seconds: int =
     if extra_dirs:
         imports = sorted(set(re.findall(r'(?m)^\s*import "[^"\n]+"[ \t]*$', source)))
         source = "\n".join(imports) + "\n" + re.sub(r'(?m)^\s*import "[^"\n]+"[ \t]*$', "", source)
-    digest = hashlib.sha256((source + json.dumps(metadata, sort_keys=True)).encode()).hexdigest()
+    digest = hashlib.sha256((COMPILE_POLICY + source + json.dumps(metadata, sort_keys=True)).encode()).hexdigest()
     if compiled_file is None:
         try:
             use_cache=rule_cache.enabled()
             key=(YARA_VERSION,digest)
             compiled=rule_cache.get(rule_cache.YARA,key) if use_cache else None
             if compiled is None:
-                compiled = yara_x.compile(source)
+                compiled = yara_x.compile(independent_conditions(source))
                 if use_cache:rule_cache.put(rule_cache.YARA,key,compiled)
         except yara_x.CompileError as exc:
             raise ValueError(f"Invalid YARA-X syntax: {exc}") from exc

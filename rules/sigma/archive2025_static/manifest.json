@@ -2040,6 +2040,83 @@
       "validation": "original_static_validation_pending"
     },
     {
+      "file": "archive_feature_jssplitarrayeval.yml",
+      "sha256": "7b524374cd92b375a7feb590c0bb7df804ef9a78c8e7be821a2339cccc76e8f0",
+      "source": "archive:Malware2023/index412/r19-static-review",
+      "kind": "static_candidate",
+      "feature_set": "Archive_Feature_JsSplitArrayEval",
+      "samples": [
+        "archive:Malware2023/index412/r19-static-review"
+      ],
+      "validation": "original_static_validation_pending"
+    },
+    {
+      "file": "archive_feature_jsprototypeappendafter.yml",
+      "sha256": "408b974e8d597c3870784b7e8e271e713cc3c1948b4a187ed2be2d812e2cbeeb",
+      "source": "archive:Malware2023/index448/r19-static-review",
+      "kind": "static_candidate",
+      "feature_set": "Archive_Feature_JsPrototypeAppendAfter",
+      "samples": [
+        "archive:Malware2023/index448/r19-static-review"
+      ],
+      "validation": "original_static_validation_pending"
+    },
+    {
+      "file": "archive_feature_jsrollingbyteeval.yml",
+      "sha256": "fb647672d808fab24b62dac00263709c3a7fd074da36151f8e1ab7dd4d80ac0c",
+      "source": "archive:Malware2023/index553/r19-static-review",
+      "kind": "static_candidate",
+      "feature_set": "Archive_Feature_JsRollingByteEval",
+      "samples": [
+        "archive:Malware2023/index553/r19-static-review"
+      ],
+      "validation": "original_static_validation_pending"
+    },
+    {
+      "file": "archive_feature_jssymbolcharcodeloader.yml",
+      "sha256": "501117b482bb4d7bc71a16df3fcb18f0ebef4c0110c8bac5d8a4c6b8df0fd03b",
+      "source": "archive:Malware2023/index502/r19-static-review; archive:Malware2023/index408/r19-static-review",
+      "kind": "static_candidate",
+      "feature_set": "Archive_Feature_JsSymbolCharCodeLoader",
+      "samples": [
+        "archive:Malware2023/index502/r19-static-review"
+      ],
+      "validation": "original_static_validation_pending"
+    },
+    {
+      "file": "archive_feature_jsformcookieskimmer.yml",
+      "sha256": "28c44daef3580881d1fa76c6f2ed8e2b651cab0021170be74f9c355a39097d69",
+      "source": "archive:Malware2023/index395/r19-static-review",
+      "kind": "static_candidate",
+      "feature_set": "Archive_Feature_JsFormCookieSkimmer",
+      "samples": [
+        "archive:Malware2023/index395/r19-static-review"
+      ],
+      "validation": "original_static_validation_pending"
+    },
+    {
+      "file": "archive_feature_jsencodedscriptwriter.yml",
+      "sha256": "e34abff2974bc8b51b4f22a57c77477ad23e8524df614b1fd4a0bfdbb2b2753d",
+      "source": "archive:Malware2023/index537/r19-static-review",
+      "kind": "static_candidate",
+      "feature_set": "Archive_Feature_JsEncodedScriptWriter",
+      "samples": [
+        "archive:Malware2023/index537/r19-static-review"
+      ],
+      "validation": "original_static_validation_pending"
+    },
+    {
+      "file": "archive_feature_metasploitmodulesource.yml",
+      "sha256": "c8b464f8c9531fd36e35e8332d74600a2f018d29e8e1bee652957d3692526d46",
+      "source": "archive:Malware2023/index357/r19-static-review",
+      "kind": "static_candidate",
+      "feature_set": "Archive_Feature_MetasploitModuleSource",
+      "samples": [
+        "archive:Malware2023/index357/r19-static-review"
+      ],
+      "validation": "original_static_validation_pending"
+    },
+    {
       "file": "feedback_feature_pingpongclient.yml",
       "sha256": "5e364535ac431f76f21998afc8de175e80ac7c9e2542699d5798682237dfc139",
       "source": "feedback:Malware2023/round-001/development PE index 10",
@@ -2084,5 +2161,5 @@
       "validation": "original_static_validation_pending"
     }
   ],
-  "features_sha256": "6701c95a0b2d2874407775f035af0039794672d8e09c3bc827abf1de08186e08"
+  "features_sha256": "24f242279d816a07fc1c0417527173e69f78f135eb34ad185a9c95b23771ed46"
 }
