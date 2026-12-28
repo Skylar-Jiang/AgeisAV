@@ -1,8 +1,16 @@
 {
   "schema": 1,
-  "version": "course-sigma-20261130.1",
+  "version": "course-sigma-20261130.2",
   "license": "course-authored; redistribution license not declared",
   "rules": [
+    {
+      "file": "registry_set_hrtg_changes.yml",
+      "sha256": "d012d4d4b41f8b4e7a920ee7e425528cf7ab96bba9365ea31431e584e71e4e83",
+      "source": "course:user_sigma_report#listing-4",
+      "kind": "project_behavior",
+      "samples": ["2-hrtg"],
+      "validation": "not_validated_on_course_samples"
+    },
     {
       "file": "proc_creation_sample_1_sha256.yml",
       "sha256": "51ef1ff7e89eda37c8eea27663bfc2ce7a983d143b10b30e109f2f5fd2309ca5",
