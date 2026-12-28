@@ -4,6 +4,11 @@ umask 077
 work=/home/malware/aegis-course-run
 stage=/mnt/aegisav-course-stage
 python=/opt/aegisav-course/.venv/bin/python
+profile=${AEGISAV_RULE_PROFILE:-public}
+case "$profile" in
+    public|course|report_candidates|multiformat|archive2025_candidates) ;;
+    *) exit 2 ;;
+esac
 run_limited() {
     local credential=$1
     shift
@@ -12,7 +17,7 @@ run_limited() {
         --property=Nice=10 --property=IOSchedulingClass=idle --property=MemoryMax=3G \
         --property=NoNewPrivileges=yes --property=PrivateDevices=yes --property=ProtectSystem=strict \
         --property=ReadWritePaths="$work/results" --property=UMask=0077 \
-        --setenv=OMP_NUM_THREADS=1 --setenv=OPENBLAS_NUM_THREADS=1 "$@"
+        --setenv=OMP_NUM_THREADS=1 --setenv=OPENBLAS_NUM_THREADS=1 --setenv=AEGISAV_RULE_PROFILE="$profile" "$@"
 }
 
 operation=$1
@@ -74,6 +79,11 @@ PY
             [[ $5 =~ ^[0-9a-f]{64}$ ]]
             scanner=/opt/aegisav-course-run/scan.py
             expected_args=("$5")
+            # The control jobs exercise $work/scan.py. A formal run must use the same bytes.
+            if ! cmp -s -- "$work/scan.py" "$scanner"; then
+                echo 'Control and formal scan.py differ. Deploy one verified version first.' >&2
+                exit 2
+            fi
             if [[ -r /opt/aegisav-course/native/manifest.json ]]; then
                 native_env=(--setenv=AEGISAV_SSDEEP_BACKEND=native)
                 printf 'Native SSDeep manifest: '
@@ -81,21 +91,24 @@ PY
             fi
         fi
         if [[ $operation == resume ]]; then
-            [[ $archive == Malware2023 && ${#native_env[@]} == 1 && -n ${5-} ]]
+            [[ -n ${5-} ]]
             result="$work/results/$archive"
             [[ -f "$result/members.jsonl" ]]
-            "$python" - "$result/status.json" "$5" <<'PY'
+            "$python" - "$result/status.json" "$5" "$profile" <<'PY'
 import json
 from pathlib import Path
 import sys
 
 state = json.loads(Path(sys.argv[1]).read_text())
-assert state['state'] in {'scanning', 'failed'} and state['archive_sha256'] == sys.argv[2]
+if state['state'] not in {'scanning', 'failed'} or state['archive_sha256'] != sys.argv[2]:
+    raise SystemExit('Checkpoint state or archive digest mismatch.')
+if state.get('scan_profile', {}).get('rule_profile') != sys.argv[3]:
+    raise SystemExit('Checkpoint profile mismatch. Leave the existing run intact.')
 PY
             unit="aegisav-course-$archive.service"
             service_state=$(systemctl show "$unit" -P ActiveState)
             case "$service_state" in
-                active) printf '%s\n' "$3" | sudo -S -- systemctl stop "$unit" ;;
+                active) echo 'Scan still running. Refusing to interrupt it.' >&2; exit 2 ;;
                 failed) printf '%s\n' "$3" | sudo -S -- systemctl reset-failed "$unit" ;;
                 inactive) ;;
                 *) exit 2 ;;

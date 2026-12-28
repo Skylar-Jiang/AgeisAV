@@ -1,5 +1,26 @@
 # 检测效果、数据角色与评测准入
 
+## 课程批处理 v3
+
+课程入口 `course-runtime/scan.py` 的归档候选档使用 588 条 YARA 和 5 条辅助提示，
+并行评估 91 条课程与 189 条归档静态 Sigma。后者用于复核，不代表观察到动态行为。
+每份报告的 full 和 without_clamav 按五引擎风险信号及去掉 ClamAV 后的信号判定，
+无阳性且检测不全时记 incomplete。any_engine_match 包含原始提示，不能充当融合告警。
+own_yara 只含 project 和 course 规则。candidate_yara 单列组员自写的候选规则，
+即 feedback_candidate、project_authored_reviewed_candidate 和 report_candidate，不含上游改写规则。
+feature_union 按文件合并有效 YARA 和静态 Sigma，排除纯身份和辅助规则。
+
+用 `python quality/audit_members.py members.jsonl --reference status.json --output audit.json`
+检查摘要、配置和叶节点统计。P50/P95 只计算新扫叶节点。fresh_leaves_per_second
+使用整个归档遍历墙钟时间，含读取、容器处理与复用查找，不含前置归档摘要和建索引。
+旧报告缺少融合证据时列为 unknown，对应摘要计入 unique_sha256_without_fusion_decision，不能当成零告警。不同 profile_id 的结果应分别审计。
+
+课程入口不展开 PDF Flate 流。`vm/static_container_scan.py` 会另扫归一化后的 PDF 视图，
+因此两条路径的 PDF 特征覆盖不同，下文 R18 的 58.191% 不能直接当作课程入口的预期值。
+
+本地无害开发对照包含 TeX Live PDF、Git HTML、前端依赖 JS 和 Windows 系统 EXE 各 64 份，
+每份不超过 1 MiB，按摘要去重。两套规则均未告警。该结果不能估计五引擎误报率。
+
 ## 四包候选规则全量静态复测（R18）
 
 本表记录 `d2dc13c` 的 `archive2025_candidates` 配置（586 条 YARA、280 条静态 Sigma），基线为 R17 的 `12fcede`。

@@ -79,3 +79,12 @@ def test_no_rule_matches_only_shared_fragments(profile):
     shared = b"\0inert\0".join(bytes.fromhex(k) for k, n in freq.items() if n > 1)
     for prefix in {header(n) for n in R18_NAMES}:
         check(profile, prefix + shared, set())
+
+def test_course_prefilter_preserves_all_r18_pairs(profile):
+    from aegisav.course_static_sigma import CourseSigma
+    fast = CourseSigma()
+    for name in sorted(R18_NAMES):
+        parts = [bytes.fromhex(p["value"]) for p in profile[1][1][name]["patterns"].values()]
+        data = header(name) + (b"\0inert\0" * 16).join(parts)
+        assert name in {r["feature_set"] for r in fast.matches(data)}
+        assert name not in {r["feature_set"] for r in fast.matches(data[:-20])}

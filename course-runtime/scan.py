@@ -14,7 +14,7 @@ import sys
 import time
 
 from aegisav.file_features import archive_kind, FEATURE_VERSION
-from aegisav.course_scanner import build_course_scanner, SCAN_POLICY_VERSION, engine_result
+from aegisav.course_scanner import build_course_scanner, SCAN_POLICY_VERSION, engine_result, review_flags
 
 ARCHIVES = {"Malware2023.zip", "Malware2024.zip", "Malware2025_1.zip", "Malware2025_2.zip"}
 MAX_MEMBER = 64 * 1024**2
@@ -32,7 +32,13 @@ GAP_STATES = {"archive_error", "member_read_error", "skipped_non_regular",
 
 
 
-def index_completed_rows(rows, destination, profile_id):
+def complete(engine):
+    return (engine.get("status") in COMPLETE_RESULTS and not engine.get("algorithm_errors")
+            and engine.get("reason") not in {"fuzzy_byte_budget", "model_input_byte_budget",
+                                            "generic_rules_not_enabled"})
+
+
+def index_completed_rows(rows, destination, profile_id, names=ENGINE_NAMES):
     """Reuse only complete, version-identical leaf records; old schemas fail closed."""
     def entries():
         for line in rows:
@@ -43,10 +49,12 @@ def index_completed_rows(rows, destination, profile_id):
                     or row.get("record_role") != "leaf"):
                 continue
             engines = row.get("engines", {})
-            if set(engines) != ENGINE_NAMES or any(e.get("status") not in COMPLETE_RESULTS
-                                                  for e in engines.values()):
+            if set(engines) != names or any(not complete(e) or "risk_signal" not in e for e in engines.values()):
                 continue
-            if any(e.get("reason") == "fuzzy_byte_budget" or e.get("algorithm_errors") for e in engines.values()):
+            flags = row.get("feature_review", {})
+            if set(flags) != set(review_flags({})) or not all(type(v) is bool for v in flags.values()):
+                continue
+            if any(e["risk_signal"] not in (None, "suspicious", "malicious") for e in engines.values()):
                 continue
             if row.get("coverage_status") != "complete_applicable":
                 continue
@@ -160,6 +168,9 @@ class Batch:
         self.counts = Counter()
         self.last = 0.0
         self.started = time.monotonic()
+        self.scan_started = None
+        self.scan_seconds = None
+        self.archive_name = output.name
         self.complete = False
         self.archive_digest = None
         self.verified_bytes = 0
@@ -173,22 +184,34 @@ class Batch:
         }
         import aegisav.course_scanner as core
         for name in ("course_scanner.py", "course_hashes.py", "scanner.py", "hashes.py", "file_formats.py", "pe.py", "file_features.py", "yara_engine.py",
-                     "clamav_engine.py", "ml_engine.py", "runtime.py", "native_ssdeep.py", "archive_view.py", "yara_scope.py"):
+                     "clamav_engine.py", "ml_engine.py", "runtime.py", "native_ssdeep.py", "archive_view.py", "yara_scope.py",
+                     "course_static_sigma.py", "static_sigma.py", "behavior.py", "limits.py", "ml_worker.py", "course_profiles.py", "rule_cache.py"):
             code = Path(core.__file__).with_name(name)
             self.source_versions[name] = hashlib.sha256(code.read_bytes()).hexdigest()
+
+    @property
+    def engine_names(self):
+        return ENGINE_NAMES | {"sigma_static"} if self.scanner.sigma is not None else ENGINE_NAMES
 
     def freeze_profile(self):
         from importlib.metadata import version, PackageNotFoundError
         dependencies = {}
-        for package in ("yara-x", "pefile", "ppdeep", "tlsh-python", "PyYAML"):
+        for package in ("yara-x", "pefile", "ppdeep", "tlsh-python", "PyYAML",
+                        "lightgbm", "numpy", "scikit-learn", "scipy", "signify"):
             try:
                 dependencies[package] = version(package)
             except PackageNotFoundError:
                 dependencies[package] = "unavailable"
         self.profile_record = {
+            "rule_profile": os.environ.get("AEGISAV_RULE_PROFILE", "public"),
+            "engines": sorted(self.engine_names),
+            "sigma_limit": getattr(self.scanner.sigma, "limit", None),
+            "fusion": "evidence-or-v1",
             "policy": SCAN_POLICY_VERSION, "features": FEATURE_VERSION,
             "code": self.source_versions, "dependencies": dependencies,
-            "artifacts": self.scanner._artifacts(),
+            "artifacts": list(self.scanner._artifacts()),
+            "python": sys.version.split()[0],
+            "deployment_sha256": hashlib.sha256(json.dumps(self.source_versions, sort_keys=True).encode()).hexdigest(),
             "clamav_engine": self.clamav.engine_version,
             "max_member": MAX_MEMBER, "max_pe": MAX_PE, "nested_bytes": MAX_NESTED_BYTES,
             "nested_members": MAX_NESTED_MEMBERS, "max_depth": MAX_DEPTH,
@@ -205,15 +228,15 @@ class Batch:
     def status(self, state):
         status = {
             "state": state,
-            "archive": self.output.name,
+            "archive": self.archive_name,
             "archive_walk_completed": self.complete,
-            "coverage_complete": self.coverage_complete(),
+            "coverage_complete": state == "finished" and self.coverage_complete(),
             "profile_id": self.profile_id,
             "scan_profile": self.profile_record,
             "archive_sha256": self.archive_digest,
             "verified_archive_bytes": self.verified_bytes,
             "report_sha256": self.report_digest,
-            "elapsed_seconds": round(time.monotonic() - self.started),
+            "elapsed_seconds": round(time.monotonic() - self.started, 6),
             "counts": self.counts,
             "clamav_engine": self.clamav.engine_version,
             "clamav_database": self.clamav.artifact_version,
@@ -222,6 +245,11 @@ class Batch:
             "max_member_bytes": MAX_MEMBER,
             "aegisav_pe_max_bytes": MAX_PE,
         }
+        if self.scan_started is not None:
+            elapsed = self.scan_seconds if self.scan_seconds is not None else time.monotonic() - self.scan_started
+            fresh = self.counts["member_processed"] - self.counts["resumed_member"]
+            status.update(scan_seconds=round(elapsed, 6), fresh_leaves=fresh,
+                          fresh_leaves_per_second=fresh / elapsed if elapsed > 0 else None)
         pending = self.output / "status.tmp"
         pending.write_text(json.dumps(status, ensure_ascii=True, indent=2) + "\n", encoding="ascii")
         pending.replace(self.output / "status.json")
@@ -244,9 +272,10 @@ class Batch:
 
     def open_checkpoint(self, directory, expected):
         old = json.loads((directory / "status.json").read_text(encoding="ascii"))
-        boot = re.search(r"\bboot=([a-f0-9-]+)", self.isolation)
-        if (boot is None or f"boot={boot[1]} " not in old.get("isolation", "")
-                or old.get("archive") != self.output.name or old.get("archive_sha256") != expected
+        boot = re.findall(r"(?:^|\s)boot=([a-f0-9-]+)(?=\s|$)", self.isolation)
+        if (len(boot) != 1 or re.findall(r"(?:^|\s)boot=([a-f0-9-]+)(?=\s|$)", old.get("isolation", "")) != boot
+                or old.get("archive") != self.archive_name or old.get("archive_sha256") != expected
+                or self.archive_digest != expected or old.get("scan_profile") != self.profile_record
                 or old.get("clamav_engine") != self.clamav.engine_version
                 or old.get("clamav_database") != self.clamav.artifact_version
                 or self.profile_id is None or old.get("profile_id") != self.profile_id):
@@ -254,7 +283,11 @@ class Batch:
         self.status("indexing_checkpoint")
         self.previous = sqlite3.connect(self.output / "checkpoint.sqlite3")
         with (directory / "members.jsonl").open("rb") as rows:
-            index_completed_rows(rows, self.previous, self.profile_id)
+            if old.get("report_sha256"):
+                if hashlib.file_digest(rows, "sha256").hexdigest() != old["report_sha256"]:
+                    raise ValueError("Checkpoint report digest mismatch")
+                rows.seek(0)
+            index_completed_rows(rows, self.previous, self.profile_id, self.engine_names)
 
     def record(self, path, state, **fields):
         self.counts[state] += 1
@@ -366,17 +399,26 @@ class Batch:
         finally:
             free(handle)
 
+    def check_profile(self):
+        if self.profile_record is not None and (
+                tuple(self.profile_record["artifacts"]) != self.scanner._artifacts()
+                or self.profile_record["clamav_engine"] != self.clamav.engine_version):
+            raise RuntimeError("scan_profile_changed_during_run")
+
     def scan_member(self, member, content, role="leaf", container_coverage=None):
+        started = time.monotonic()
         digest = hashlib.sha256(content).hexdigest()
         if self.previous is not None and role == "leaf":
             old = self.previous.execute("SELECT row FROM completed WHERE member = ? AND digest = ?",
                                         (member, digest)).fetchone()
             if old is not None:
+                self.check_profile()
                 row = json.loads(old[0])
                 self.counts["resumed_member"] += 1
                 self.record_member(member, digest, len(content), row["aegisav"], row["engines"],
                                    role=role, analysis=row.get("file_analysis", {}),
-                                   coverage_status=row["coverage_status"], reused=True)
+                                   coverage_status=row["coverage_status"], reused=True,
+                                   feature_review=row["feature_review"])
                 return
         try:
             result = self.scanner.scan(content)
@@ -389,7 +431,7 @@ class Batch:
             # and attempt the existing independent ClamAV fallback.
             analysis = {"file_type": "unknown", "review_signals": [], "limitations": ["scanner_failed"]}
             engines = {name: engine_result(name, "error", engine_version="unknown",
-                                           reason=type(exc).__name__) for name in ENGINE_NAMES}
+                                           reason=type(exc).__name__) for name in self.engine_names}
             try:
                 engines["clamav"] = self.clamav.scan(content)
             except Exception:
@@ -403,12 +445,9 @@ class Batch:
                                            {"status": replacement["status"], "elapsed_ms": replacement.get("elapsed_ms")}]
                 engines["clamav"] = replacement
         # A changed signature DB invalidates the frozen evaluation run.
-        if self.profile_record is not None and (
-                tuple(self.profile_record["artifacts"]) != self.scanner._artifacts()
-                or self.profile_record["clamav_engine"] != self.clamav.engine_version):
-            raise RuntimeError("scan_profile_changed_during_run")
+        self.check_profile()
         scan_summary = {}
-        for name in sorted(ENGINE_NAMES):
+        for name in sorted(self.engine_names):
             engine = engines.get(name) or engine_result(name, "error", engine_version="unknown", reason="missing_result")
             evidence = []
             for item in engine.get("evidence", [])[:20]:
@@ -416,6 +455,7 @@ class Batch:
                     item = item.get("signature") or item.get("rule_id") or item.get("sha256") or item.get("reason") or ""
                 evidence.append(safe_text(str(item), 160))
             scan_summary[name] = {"status": engine["status"], "elapsed_ms": engine.get("elapsed_ms"),
+                                  "risk_signal": engine.get("risk_signal"),
                                   "evidence": evidence, "engine_version": engine.get("engine_version"),
                                   "artifact_version": engine.get("artifact_version")}
             for field in ("reason", "algorithm_errors", "attempts", "matched_rule_count", "evidence_truncated"):
@@ -423,9 +463,7 @@ class Batch:
                     scan_summary[name][field] = engine[field]
             if len(engine.get("evidence", [])) > 20:
                 scan_summary[name]["evidence_truncated"] = True
-        coverage_status = "complete_applicable" if all(
-            e["status"] in COMPLETE_RESULTS and e.get("reason") not in {"fuzzy_byte_budget", "model_input_byte_budget", "generic_rules_not_enabled"} and not e.get("algorithm_errors")
-            for e in scan_summary.values()) else "incomplete"
+        coverage_status = "complete_applicable" if all(map(complete, scan_summary.values())) else "incomplete"
         # Non-PE is a routing decision, not an omitted scan.
         aegisav = "scanned" if analysis.get("pe_valid") else "non_pe_scanned"
         if analysis.get("file_type") == "invalid_pe":
@@ -433,12 +471,29 @@ class Batch:
         if analysis.get("pe_valid") and len(content) > MAX_PE:
             aegisav = "large_pe_scanned"
         self.record_member(member, digest, len(content), aegisav, scan_summary,
+                           scan_ms=round((time.monotonic() - started) * 1000, 3),
+                           feature_review=review_flags(engines),
                            role=role, analysis=analysis, coverage_status=coverage_status,
                            container_coverage=container_coverage)
 
     def record_member(self, member, digest, size_bytes, aegisav, scan_summary, *,
-                      role="leaf", analysis=None, coverage_status="incomplete", container_coverage=None, **fields):
+                      feature_review, role="leaf", analysis=None, coverage_status="incomplete", container_coverage=None, **fields):
         prefix = "container_" if role == "container" else ""
+        positives = {name for name in ENGINE_NAMES
+                     if scan_summary[name]["risk_signal"] in ("suspicious", "malicious")}
+        fusion = {}
+        for key, names in (("full", ENGINE_NAMES), ("without_clamav", ENGINE_NAMES - {"clamav"})):
+            state = ("alert" if positives & names else
+                     "no_alert" if all(complete(scan_summary[n]) for n in names) else "incomplete")
+            fusion[key] = state
+            self.counts[prefix + key + "_" + state] += 1
+        for name in positives:
+            self.counts[prefix + name + "_alert"] += 1
+            if len(positives) == 1:
+                self.counts[prefix + name + "_only_alert"] += 1
+        for key, hit in feature_review.items():
+            self.counts[prefix + key] += int(hit)
+        self.counts[prefix + "alert_or_sigma_review"] += int(bool(positives) or feature_review["sigma_feature"])
         clam = scan_summary["clamav"]
         self.counts[prefix + "clamav_" + clam["status"]] += 1
         self.counts[prefix + "aegisav_" + aegisav] += 1
@@ -454,7 +509,7 @@ class Batch:
                     sha256=digest, size_bytes=size_bytes, aegisav=aegisav,
                     engines=scan_summary, file_analysis=analysis or {}, record_role=role,
                     coverage_status=coverage_status, container_coverage=container_coverage,
-                    profile_id=self.profile_id, **fields)
+                    fusion=fusion, feature_review=feature_review, profile_id=self.profile_id, **fields)
 
 
 def main():
@@ -468,6 +523,7 @@ def main():
         raise SystemExit("Isolation check failed")
     output.mkdir(mode=0o700)
     run = Batch(output, password_file.read_bytes().strip(), isolation)
+    run.archive_name = source.name
     if not run.clamav.probe():
         run.status("clamav_unavailable")
         return 2
@@ -477,10 +533,15 @@ def main():
     try:
         if len(sys.argv) == 6:
             run.open_checkpoint(Path(sys.argv[5]), sys.argv[4])
+        run.scan_started = time.monotonic()
         run.status("scanning")
         members = output / "members.jsonl"
         with members.open("x", encoding="ascii", buffering=64 * 1024) as run.report:
             run.complete = run.walk(source, source.name)
+        run.scan_seconds = time.monotonic() - run.scan_started
+        if not run.clamav.probe():
+            raise RuntimeError("clamav_version_unverified_at_finish")
+        run.check_profile()
         with members.open("rb") as stream:
             run.report_digest = hashlib.file_digest(stream, "sha256").hexdigest()
     except Exception:

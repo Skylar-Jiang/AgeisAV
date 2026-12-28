@@ -17,7 +17,7 @@ from .archive_view import inspect_archive
 # Installed package versions cannot change inside a running process.
 FUZZY_VERSION = f"tlsh-python/{version('tlsh-python')} ppdeep/{version('ppdeep')}"
 CACHEABLE = {"matched", "no_match", "not_applicable"}
-SCAN_POLICY_VERSION = "all-readable-bytes-v2"
+SCAN_POLICY_VERSION = "all-readable-bytes-v3"
 
 
 def build_course_scanner():
@@ -27,17 +27,43 @@ def build_course_scanner():
 
     runtime = build_scanner()
     yara = runtime.yara_engine
+    profile = os.environ.get("AEGISAV_RULE_PROFILE", "public")
+    all_formats = profile in ("multiformat", "archive2025_candidates")
+    sigma = None
     # Keep the handoff's generic candidates separate from the multiformat pack.
     if os.environ.get("AEGISAV_ENABLE_GENERIC_YARA") == "1":
-        if os.environ.get("AEGISAV_RULE_PROFILE") == "multiformat":
-            raise ValueError("Choose either generic candidates or the multiformat profile")
+        if all_formats:
+            raise ValueError("Generic candidates conflict with the selected all-format profile")
         folder = ROOT / "rules" / "yara_generic_candidates"
         generic = load_yara_engine(folder, folder / "metadata.json")
         yara = ScopedYara(yara, generic, generic_state="compiled_candidate", engine_version=YARA_VERSION)
-    elif os.environ.get("AEGISAV_RULE_PROFILE") != "multiformat":
+    elif not all_formats:
         yara = ScopedYara(yara, engine_version=YARA_VERSION)
+    elif profile == "archive2025_candidates":
+        from .course_static_sigma import CourseSigma
+        sigma = CourseSigma()
     return StaticScanner(runtime.database, yara, runtime.clamav_engine, cache_capacity=0,
-                         ml_engine=runtime.ml_engine, ssdeep_backend=runtime.ssdeep_backend)
+                         ml_engine=runtime.ml_engine, ssdeep_backend=runtime.ssdeep_backend, sigma=sigma)
+
+
+# Team-written rules that only the opt-in profiles load. Upstream-derived candidates stay out.
+CANDIDATE_ORIGINS = {"feedback_candidate", "project_authored_reviewed_candidate", "report_candidate"}
+
+
+def review_flags(engines):
+    """Classify before evidence is truncated. A paired rule counts once per file."""
+    def features(name):
+        return [e for e in engines.get(name, {}).get("evidence", [])
+                if isinstance(e, dict) and not e.get("informational")
+                and e.get("rule_kind") not in {"analysis_helper", "companion_artifact",
+                                               "teaching_artifact", "exact_identity"}]
+
+    yara = features("yara_x")
+    sigma = features("sigma_static")
+    return {"yara_feature": bool(yara), "sigma_feature": bool(sigma),
+            "own_yara": any(e.get("rule_origin") in ("project", "course") for e in yara),
+            "candidate_yara": any(e.get("rule_origin") in CANDIDATE_ORIGINS for e in yara),
+            "feature_union": bool(yara or sigma)}
 
 
 def engine_result(name, status, *, engine_version, artifact_version=None, elapsed_ms=0.0,
@@ -58,7 +84,8 @@ def probe(engine) -> bool:
 
 class StaticScanner:
     def __init__(self, database: HashDatabase, yara_engine=None, clamav_engine=None,
-                 max_workers: int = 4, cache_capacity: int = 512, ml_engine=None, ssdeep_backend=None):
+                 max_workers: int = 4, cache_capacity: int = 512, ml_engine=None, ssdeep_backend=None, sigma=None):
+        self.sigma = sigma
         self.database = database
         self.yara_engine = yara_engine
         self.clamav_engine = clamav_engine
@@ -76,7 +103,8 @@ class StaticScanner:
                 self.database_version, getattr(self.yara_engine, "artifact_version", None),
                 getattr(self.clamav_engine, "artifact_version", None),
                 getattr(self.ml_engine, "artifact_version", None),
-                getattr(self.ssdeep_backend, "engine_version", None))
+                getattr(self.ssdeep_backend, "engine_version", None),
+                getattr(self.sigma, "artifact_version", None))
 
     def scan(self, data: bytes) -> dict:
         analysis = inspect_file(data, validate_pe)
@@ -111,7 +139,9 @@ class StaticScanner:
         if self.ml_engine is not None and analysis["pe_valid"] and len(data) <= 16 * 1024**2:
             configured.append(("lightgbm", self.ml_engine))
 
-        with ThreadPoolExecutor(max_workers=4 if overlap_hashes else 3) as pool:
+        if self.sigma is not None:
+            configured.append(("sigma_static", self.sigma))
+        with ThreadPoolExecutor(max_workers=len(configured) + int(overlap_hashes)) as pool:
             hash_future = pool.submit(hash_scan, *hash_args) if overlap_hashes else None
             futures = {name: pool.submit(self._run_engine, name, engine, data, analysis)
                        for name, engine in configured
@@ -152,9 +182,11 @@ class StaticScanner:
                                                      reason="model_not_configured")
         # Review-only observations are not folded into the calibrated engine verdict.
         # A raw token or a document form is not independent proof of maliciousness.
+        signals = review_flags(engines)
         report = {"sha256": digest, "size_bytes": len(data), "verdict": self._verdict(engines, exact),
                   "engines": engines, "cached": False, "file_analysis": analysis,
-                  "review_required": bool(analysis["review_signals"]),
+                  "review_required": bool(analysis["review_signals"] or signals["sigma_feature"]),
+                  "feature_review": signals,
                   "scan_policy_version": SCAN_POLICY_VERSION}
         incomplete = [name for name, item in engines.items()
                       if item["status"] not in CACHEABLE or item.get("algorithm_errors")

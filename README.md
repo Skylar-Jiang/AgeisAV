@@ -1,5 +1,10 @@
 ## 当前源码进展
 
+课程归档批处理可显式设置 `AEGISAV_RULE_PROFILE=archive2025_candidates`，并关闭
+`AEGISAV_ENABLE_GENERIC_YARA`。此档对非 PE 同样运行 YARA，另加载 280 条静态 Sigma。
+启动后先核对 status.json 中的 scan_profile.rule_profile 和 engines，确认包含 sigma_static。
+新策略 v3 不复用旧版断点。带归档摘要启动时，工作目录与 `/opt/aegisav-course-run` 下的 scan.py 必须一致，否则拒绝启动。正在运行的任务请保留原部署和输出目录。详见[批量统计口径](docs/EVALUATION.md)。
+
 队友的[离线课程扫描入口](course-runtime/scan.py)和[首包实验记录](docs/benchmarks/2026-12-04-handoff/README.md)已并入。课程批处理使用独立的 [course_scanner](backend/aegisav/course_scanner.py)，保留成员级覆盖、断点校验与审计。Web 仍使用原扫描流程，报告页可展示带覆盖字段的报告。已有便携包未重新发布。
 
 在已有隔离 Ubuntu 的非特权课程环境中，使用已安装的后端或将仓库的 `backend` 加入 `PYTHONPATH`。课程入口依赖本地隔离检查、libarchive 和健康的 ClamAV。默认仅对有效 PE 运行 YARA。选择 `AEGISAV_RULE_PROFILE=multiformat` 可启用多格式档，或单独设置 `AEGISAV_ENABLE_GENERIC_YARA=1` 复测队友的 5 条通用候选规则。两者互斥。原交接脚本依赖队友的专用服务路径，请勿直接套用到其他虚拟机。

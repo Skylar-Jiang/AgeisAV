@@ -125,14 +125,19 @@ def test_course_rule_routing(monkeypatch):
 
 
 @pytest.fixture
-def batch_module():
+def batch_module(request):
     path = Path(__file__).resolve().parents[2] / "course-runtime" / "scan.py"
     spec = importlib.util.spec_from_file_location("course_scan_test", path)
     mod = importlib.util.module_from_spec(spec)
     try:
         spec.loader.exec_module(mod)
     except OSError as exc:
-        pytest.skip(f"libarchive unavailable: {exc}")
+        if request.node.name.startswith("test_actual_libarchive"):
+            pytest.skip(f"libarchive unavailable: {exc}")
+        # The checkpoint and accounting tests never call the native ZIP reader.
+        from unittest.mock import patch
+        with patch("ctypes.CDLL"):
+            spec.loader.exec_module(mod)
     return mod
 
 
@@ -195,7 +200,8 @@ def test_actual_libarchive_nested_path_rejected(batch_module, engines):
 def test_checkpoint_rejects_old_or_incomplete_rows(batch_module):
     valid = {"status": "member_processed", "profile_id": "v2", "record_role": "leaf",
              "member": "ok", "sha256": "a"*64, "coverage_status": "complete_applicable",
-             "engines": {name: {"status": "no_match"} for name in batch_module.ENGINE_NAMES}}
+             "feature_review": scanner_module.review_flags({}),
+             "engines": {name: {"status": "no_match", "risk_signal": None} for name in batch_module.ENGINE_NAMES}}
     old = dict(valid, profile_id="v1", member="old")
     missing = dict(valid, member="missing", engines={"clamav": {"status": "no_match"}})
     gap = dict(valid, member="gap", coverage_status="incomplete")
@@ -245,3 +251,127 @@ def test_enabled_generic_pack_is_separate_from_pe_pack(engines):
     assert generic.calls == [b"fixture"] and not yara.calls
     assert r["engines"]["yara_x"]["scope"] == "generic_document_script_candidates"
     assert r["verdict"] == "suspicious"
+
+def test_archive_profile_routes_html_and_keeps_sigma_separate(monkeypatch):
+    monkeypatch.setenv("AEGISAV_RULE_PROFILE", "archive2025_candidates")
+    monkeypatch.delenv("AEGISAV_ENABLE_GENERIC_YARA", raising=False)
+    scanner = scanner_module.build_course_scanner()
+    scanner.clamav_engine = None
+    tokens = json.loads((Path(__file__).parent / "fixtures/multiformat_tokens.json").read_bytes())
+    data = (" ".join(tokens["Aegis_HTML_ArrayCoercion"]) + " [INERT] " + "[]+" * 36).encode()
+    report = scanner.scan(data)
+    assert report["engines"]["yara_x"]["status"] == "matched"
+    assert report["engines"]["clamav"]["status"] == "unavailable"
+    assert report["engines"]["sigma_static"]["status"] == "no_match"
+    assert report["feature_review"]["own_yara"]
+    assert len(scanner.sigma.rules) == 280
+    scanner.sigma.limit = 1
+    assert scanner.sigma.scan(data)["status"] == "size_limit"
+
+def test_checkpoint_roundtrip_and_drift(batch_module, engines, monkeypatch, tmp_path):
+    mod = batch_module
+    monkeypatch.setattr(mod, "build_course_scanner", lambda: batch_fixture(mod, engines).scanner)
+    def make(name):
+        folder = tmp_path / name
+        folder.mkdir()
+        run = mod.Batch(folder, b"", "PASS boot=abc-123")
+        run.archive_name = "benign-control.zip"
+        run.archive_digest = "a"*64
+        run.freeze_profile()
+        run.report = io.StringIO()
+        return run
+
+    first = make("old")
+    first.scan_member("entry", b"inert")
+    raw = first.report.getvalue().encode()
+    (first.output / "members.jsonl").write_bytes(raw)
+    first.report_digest = hashlib.sha256(raw).hexdigest()
+    first.status("finished")
+    resumed = make("new")
+    for field, changed in (("isolation", "PASS boot=abc"), ("archive_name", "other.zip"),
+                           ("profile_id", "stale"), ("archive_digest", "b"*64)):
+        value = getattr(resumed, field)
+        setattr(resumed, field, changed)
+        with pytest.raises(ValueError):
+            resumed.open_checkpoint(first.output, first.archive_digest)
+        setattr(resumed, field, value)
+    resumed.open_checkpoint(first.output, first.archive_digest)
+    try:
+        resumed.scan_member("entry", b"inert")
+        row = json.loads(resumed.report.getvalue())
+        assert row["reused"] and "scan_ms" not in row
+        assert row["fusion"] == {"full": "no_alert", "without_clamav": "no_alert"}
+        resumed.clamav.artifact_version = "different"
+        with pytest.raises(RuntimeError, match="profile_changed"):
+            resumed.scan_member("entry", b"inert")
+    finally:
+        resumed.previous.close()
+
+
+def test_fusion_and_review_are_independent(batch_module, engines):
+    run = batch_fixture(batch_module, engines)
+    run.scanner.sigma = FakeEngine("sigma_static")
+    run.scanner.sigma.scan = lambda data: engine_result("sigma_static", "matched", engine_version="test",
+        evidence=[{"rule_id": "pair", "rule_kind": "heuristic"}])
+    yara, clam, _ = engines
+    yara.scan = lambda data: engine_result("yara_x", "matched", engine_version="test",
+        evidence=[{"rule_id": "helper", "informational": True}])
+    clam.status = "timeout"
+    run.scan_member("first", b"test")
+    first = json.loads(run.report.getvalue())
+    assert first["fusion"] == {"full": "incomplete", "without_clamav": "no_alert"}
+    assert first["feature_review"]["sigma_feature"] and not first["feature_review"]["yara_feature"]
+    clam.status = "matched"
+    run.scan_member("second", b"second")
+    assert run.counts["clamav_only_alert"] == 1
+    assert run.counts["alert_or_sigma_review"] == 2
+    assert run.counts["feature_union"] == 2
+
+
+def test_candidate_origins_are_not_lost():
+    flags = scanner_module.review_flags
+    for origin in ("feedback_candidate", "project_authored_reviewed_candidate", "report_candidate"):
+        result = flags({"yara_x": {"evidence": [{"rule_id": "r", "rule_kind": "heuristic", "rule_origin": origin}]}})
+        assert result["candidate_yara"] and result["yara_feature"] and not result["own_yara"]
+    for origin in ("public", "upstream_derived_reviewed_candidate"):
+        result = flags({"yara_x": {"evidence": [{"rule_id": "r", "rule_kind": "heuristic", "rule_origin": origin}]}})
+        assert result["yara_feature"] and not result["candidate_yara"] and not result["own_yara"]
+
+
+def test_checkpoint_fingerprints_every_loaded_module(batch_module, engines, monkeypatch, tmp_path):
+    import os
+    import subprocess
+    import sys
+    root = Path(__file__).resolve().parents[2]
+    code = ("import sys; from aegisav.course_scanner import build_course_scanner; build_course_scanner(); "
+            "print(*(m.split('.')[1] + '.py' for m in sys.modules if m.startswith('aegisav.')))")
+    env = dict(os.environ, PYTHONPATH=os.pathsep.join([str(root / "backend"), *sys.path]),
+               AEGISAV_RULE_PROFILE="archive2025_candidates",
+               AEGISAV_ENABLE_GENERIC_YARA="0")
+    loaded = subprocess.run([sys.executable, "-c", code], env=env, capture_output=True, text=True, check=True)
+    monkeypatch.setattr(batch_module, "build_course_scanner", lambda: batch_fixture(batch_module, engines).scanner)
+    run = batch_module.Batch(tmp_path, b"", "PASS boot=abc-123")
+    assert set(loaded.stdout.split()) <= set(run.source_versions)
+
+
+def test_course_sigma_wide_nocase_fullword_and_timeout(monkeypatch):
+    import yara_x
+    from aegisav import course_static_sigma, static_sigma
+    text = {"kind": "text", "value": "InertMarker", "ascii": True, "wide": True, "nocase": True, "fullword": True}
+    recipe = {"feature_set": "t", "patterns": {"a": text}, "predicates": {},
+              "detection": {"a": {"Pattern_a": "present"}, "condition": "a"}}
+    rule = {"id": "r", "detection": recipe["detection"], "x_aegisav": {"feature_set": "t", "rule_kind": "heuristic"}}
+    packs = iter([([rule], {"t": recipe}), ([], {})])
+    monkeypatch.setattr(static_sigma, "load_assets", lambda root: next(packs))
+    sigma = course_static_sigma.CourseSigma()
+    assert sigma.guards and not sigma.always
+    for data, hit in ((b"x INERTmarker y", True), ("\0inertMARKER\0".encode("utf-16le"), True),
+                      (b"xInertMarkery", False), (b"InertMarke", False), (b"", False)):
+        assert bool(sigma.matches(data)) is hit
+        assert sigma.matches(data) == static_sigma.analyze(data, ([rule], {"t": recipe}))["matches"]
+
+    def expire(data):
+        raise yara_x.TimeoutError("budget")
+    monkeypatch.setattr(sigma, "matches", expire)
+    result = sigma.scan(b"x")
+    assert result["status"] == "timeout" and not result["evidence"] and result["risk_signal"] is None
