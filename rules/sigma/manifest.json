@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "version": "sigma-offline-v5",
+  "version": "sigma-offline-v6",
   "upstream_revision": "b7920ed31356fb7f6a9275b34737d8604c65bac3",
   "license": "DRL-1.1",
   "license_source": "https://raw.githubusercontent.com/SigmaHQ/Detection-Rule-License/bcbdc605172d00390572cd774ba395ec9e975dfc/LICENSE.Detection.Rules.md",
@@ -188,6 +188,14 @@
       "origin": "project",
       "license": "MIT",
       "validation": "experimental; development replay only"
+    },
+    {
+      "file": "aegisav_document_runtime_script.yml",
+      "sha256": "91697b475a80bf3df1d168133fae22f5bcb70b362afe6a1045a70fde012aceb3",
+      "source": "rules/sigma/aegisav_document_runtime_script.yml",
+      "origin": "project",
+      "license": "MIT",
+      "validation": "experimental; synthetic controls only"
     }
   ]
 }

@@ -69,6 +69,8 @@ def fixture(rid, markers, codec="utf-8"):
         visible = "/Rect [10  20  150  40 ]"
         return (f"%PDF-1.4\n{link} {zero} {entry}\n{link} {visible} {entry}\n"
                 + f"{link} {visible} {pdf}\n" * 10).encode(codec)
+    if rid == "Aegis_JavaScript_WrittenPasswordSubmit":
+        return " [INERT] ".join(markers * 2).encode(codec)
     if rid == "Aegis_JavaScript_ObfuscatedRedirect":
         return " [INERT] ".join(m * n for m, n in zip(CASES[rid], (12, 24, 1, 1, 1, 1))
                                 if m in markers).encode(codec)
@@ -77,6 +79,12 @@ def fixture(rid, markers, codec="utf-8"):
     if rid == "Aegis_PDF_ExternalSubmit":
         action, submit, target = [m if m in markers else "" for m in CASES[rid]]
         return f"%PDF-1.4\n{action} << {submit} {target} >>".encode(codec)
+    if rid == "Aegis_HTML_UnindexedCredentialPost":
+        name, index, follow, sign, label = [m if m in markers else "" for m in CASES[rid]]
+        return (f'<html><meta name="{name}" content="{index},{follow}">{sign} {label}'
+                '<form action="https://example.invalid/" method="post">'
+                '<input value="user@example.invalid"><input type="password" name="password"></form>'
+                '</html>').encode(codec)
     if rid == "Aegis_HTML_CredentialPost":
         form, password, action, method, decode, redirect = [m if m in markers else "" for m in CASES[rid]]
         return (f'{form} {action}example.invalid" {method}><input {password}></form>'
@@ -165,6 +173,21 @@ def test_tar_headers_are_not_one_script(engine):
     assert not matches(engine, gzip.compress(pack(script[:-48], script[-48:])))
     assert engine.scan(gzip.compress(b"!" + valid[1:]))["status"] == "error"
     assert engine.scan(gzip.compress(valid[:1024]))["status"] == "error"
+
+
+def test_script_form_requires_local_evidence(engine):
+    rid = "Aegis_JavaScript_WrittenPasswordSubmit"
+    data = fixture(rid, CASES[rid])
+    for token in (b"ajax", b"document.write"):
+        assert not matches(engine, data.replace(token, token + b" " * 513))
+
+
+def test_unindexed_login_requires_active_form_and_meta(engine):
+    rid = "Aegis_HTML_UnindexedCredentialPost"
+    data = fixture(rid, CASES[rid])
+    for before, after in ((b"meta", b"span"), (b"post", b"get"), (b"@", b"_"),
+                          (b"https://example.invalid/", b"/login"), (b"<input", b"<input disabled")):
+        assert not matches(engine, data.replace(before, after))
 
 
 def test_pdf_layout_gates(engine):
@@ -298,6 +321,11 @@ def test_redirect_requires_dense_script_markers(engine):
 def test_pdf_duplicate_requires_hidden_rect_and_same_target(engine):
     rid = "Aegis_PDF_HiddenDuplicateLink"
     data = fixture(rid, CASES[rid])
+    pair = data.split(b"/Subtype /Link", 3)
+    short = b"/Subtype /Link".join(pair[:3]).replace(b"/Subtype", b"/Border /Subtype")
+    assert matches(engine, short + b"/Image") == {rid}
+    assert not matches(engine, short)
+    assert not matches(engine, (short + b"/Image").replace(b"guide", b"other", 1))
     for control in (
         data.replace(b"10  20  10  20", b"10  20  15  20"),
         data.replace(b"example.invalid", b"another.invalid", 1),
@@ -392,7 +420,7 @@ def test_protected_telephony_requires_a_complete_permission_group(engine):
 def test_explicit_profile_and_no_sigma_changes(engine, monkeypatch):
     monkeypatch.delenv("AEGISAV_RULE_PROFILE", raising=False)
     assert not yara_dirs(YARA)
-    assert len(engine.metadata) == 393
+    assert len(engine.metadata) == 395
     assert {rid for rid in engine.metadata if rid.startswith("Aegis_")} == set(CASES)
     with pytest.raises(ValueError):
         profile("multiformat")

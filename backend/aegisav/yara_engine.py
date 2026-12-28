@@ -43,12 +43,15 @@ class YaraEngine:
 
     @staticmethod
     def _validated(scanner, data):
-        from .file_formats import pdf_overlay, pdf_prominent_link
+        from .file_formats import html_review_signals, html_view, pdf_overlay, pdf_prominent_link
         for rule in scanner.scan(data).matching_rules:
             if rule.identifier == "Aegis_PDF_DeepHostOverlay" and not pdf_overlay(data):
                 continue
             if rule.identifier == "Aegis_PDF_DecoyBibliography" and not pdf_prominent_link(data, decoys=True):
                 continue
+            if rule.identifier == "Aegis_HTML_UnindexedCredentialPost":
+                if "prefilled_email_password_post_absolute_url" not in html_review_signals(html_view(data), require_robots=True):
+                    continue
             yield rule
 
     def _matches(self, scanner, data, *, walk_manifest):

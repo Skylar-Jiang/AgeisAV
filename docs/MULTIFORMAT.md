@@ -43,7 +43,7 @@ Android 新增后台短信、悬浮窗与系统设置权限组合规则，相关
 
 ## 开启与回退
 
-多格式档新增 45 条项目规则。独立审核共 393 条，应用还会载入 5 条仅作分析提示的 PE 规则。
+多格式档新增 47 条项目规则。独立审核共 395 条，应用还会载入 5 条仅作分析提示的 PE 规则。
 以下规则仅给出可疑提示，见[配对复测](EVALUATION.md)。
 
 - `Aegis_DEX_TelephonyLoader` 检查主 DEX 中短信、设备标识、动态加载和网页接口的组合。
@@ -66,8 +66,10 @@ Android 新增后台短信、悬浮窗与系统设置权限组合规则，相关
 - `Aegis_HTML_VBScriptHexDrop` 在不超过 2 MiB 的输入中检查 VBScript 标签至启动调用之间
   是否同时出现十六进制 MZ 数据、文件系统对象、Shell 对象、可执行文件扩展名及创建和写入标记。
   遇到脚本结束标签即停止关联，不还原或执行内容。完整展示脚本的培训页面也可能触发。
+- `Aegis_HTML_UnindexedCredentialPost` 由 YARA 初筛，再核对 robots 声明、预填邮箱与密码是否在同一有效外部 POST 表单。
+- `Aegis_JavaScript_WrittenPasswordSubmit` 检查表单写入、字段读取、自动提交及邻近的远程地址和请求标记。合法门户也可能使用这些结构。
 - `Aegis_PDF_HiddenDuplicateLink` 检查首个链接的矩形坐标是否重合、相邻两个目标是否相同，
-  并要求特定路径结构和后续多份 PDF 链接。只覆盖明文、特定排版的 PDF，自动生成的目录可能误报。
+  并要求特定路径结构以及后续 PDF 链接或带边框的图像链接组合。只覆盖明文、特定排版的 PDF，自动生成的目录可能误报。
 - `Aegis_APK_AdminAccessibilitySMS` 检查二进制 Android 清单中的设备管理、无障碍、
   悬浮窗、安装和短信能力标记。根目录同时有 `AndroidManifest.xml` 和
   `classes.dex` 或 `resources.arsc` 之一时进入 APK 清单扫描，覆盖不含 DEX 的资源包。

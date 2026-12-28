@@ -61,6 +61,9 @@ CASES = [
     ('mavinject_thread', 8, {'SourceProcessGuid':'{a}', 'SourceImage':r'C:\Windows\mavinject.exe',
                              'TargetImage':r'C:\Windows\notepad.exe'},
      {'SourceImage':r'C:\test.exe'}, 'TargetImage'),
+    ('document_runtime_script', 1, {'ParentImage': r'C:\Apps\AcroRd32.exe',
+                                     'Image': r'C:\Windows\wscript.exe', 'CommandLine': 'wscript inert.vbs'},
+     {'ParentImage': r'C:\Apps\viewer.exe'}, 'ParentImage'),
 ]
 
 
@@ -106,8 +109,8 @@ def test_full_pipeline_routes_xml_and_json(name, identity, fields, negative, mis
     assert match['origin'] == 'project' and match['license'] == 'MIT'
     assert match['rule_status'] == 'experimental' and match['tags'] and match['falsepositives']
     assert match['evaluated_events'] == 1
-    assert report['coverage']['rule_count'] == 23
-    assert report['coverage']['project_rule_count'] == 21
+    assert report['coverage']['rule_count'] == 24
+    assert report['coverage']['project_rule_count'] == 22
     assert report['coverage']['rule_event_ids'] == [1, 8, 10, 11, 13, 25]
     root = ET.Element('Events')
     node = ET.SubElement(root, 'Event')
@@ -135,6 +138,14 @@ def test_event_13_only_does_not_apply_to_key_delete_or_process_event():
     assert analyze(json.dumps({'events': [benign]}).encode(), rules=[rule])['status'] == 'no_match'
 
 
+def test_java_child_requires_runtime_and_interpreter():
+    rule = custom_rule('document_runtime_script')
+    fields = {'ParentImage': r'C:\Apps\javaw.exe', 'Image': r'C:\Windows\cscript.exe'}
+    assert evaluate_rule(rule, event(1, fields))['status'] == 'matched'
+    for change in ({'Image': r'C:\Apps\editor.exe'}, {'ParentImage': r'C:\Apps\notjavaw.exe'}):
+        assert evaluate_rule(rule, event(1, {**fields, **change}))['status'] == 'no_match'
+
+
 def test_unsupported_logsource_validated_without_events():
     rule = copy.deepcopy(custom_rule('registry_run'))
     rule['logsource']['category'] = 'registry_event'
@@ -148,7 +159,7 @@ def test_mixed_provenance_integrity_and_unique_ids(tmp_path):
     import shutil
     from aegisav.behavior import RULE_ROOT
     rules = load_rules()
-    assert len({r['id'] for r in rules}) == len(rules) == 23
+    assert len({r['id'] for r in rules}) == len(rules) == 24
     assert len([r for r in rules if r['origin'] == 'upstream' and r['license'] == 'DRL-1.1']) == 2
     assert all(evaluate_rule(r, {'fields': {}})['status'] != 'unsupported' for r in rules)
     root = tmp_path/'rules'

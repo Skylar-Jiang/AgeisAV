@@ -218,17 +218,24 @@ rule Aegis_PDF_HiddenDuplicateLink : multiformat pdf
 {
     meta:
         author = "AegisAV"
-        description = "零面积链接与后续外部入口重复，随后出现多份 PDF 链接"
+        description = "零面积链接与后续外部入口重复，伴随图像或文献链接"
         false_positive = "重复索引链接的自动生成文档"
-        version = "1.0.0"
+        version = "1.1.0"
     strings:
         $zero = /\/Rect \[[0-9.]{1,12}  [0-9.]{1,12}  [0-9.]{1,12}  [0-9.]{1,12} \]/
-        $entry = /\/URI\s{0,8}\(https?:\/\/[a-zA-Z0-9.-]{3,80}\/[a-zA-Z]{2,10}\/[0-9]{5,12}\/[a-zA-Z0-9-]{16,128}\)/
+        $entry = /\/URI\s{0,8}\(https?:\/\/[a-zA-Z0-9.-]{3,80}\/[a-zA-Z]{2,10}\/[0-9]{5,12}\/([a-zA-Z0-9._~-]|%[a-fA-F0-9]{2}){16,128}\)/
         $link = "/Subtype /Link"
+        $image = "/Image"
+        $border = "/Border"
         $pdf = /\/URI\s{0,8}\(https?:\/\/[^()\s]{3,256}\.pdf\)/ nocase
     condition:
         filesize <= 1MB and uint32(0) == 0x46445025 and uint8(4) == 0x2d
-        and #entry == 2 and #link >= 12 and #pdf >= 10 and @pdf[1] > @entry[2]
+        and #entry == 2 and (
+            (#link >= 12 and #pdf >= 10 and @pdf[1] > @entry[2]) or
+            ((#link == 2 or (#link >= 6 and @pdf[1] > @entry[2])) and #pdf + 2 == #link
+                and #zero == #link and $image and #border == #link
+                and @zero[2] > @link[2] and @zero[2] < @entry[2])
+        )
         and $zero and @zero[1] > @link[1] and @zero[1] - @link[1] < 64
         and @entry[1] > @zero[1] and @entry[1] - @zero[1] < 256
         and @link[2] > @entry[1] and @link[2] - @entry[1] < 512
@@ -502,4 +509,50 @@ rule Aegis_HTML_EncodedFrameLoader : multiformat html
         and all of them and #s3 >= 2 and #s5 <= 64 and for any i in (1..#s5) : (
             $s3 in (@s5[i]-2048..@s5[i]+2048) and $s4 in (@s5[i]-2048..@s5[i]+2048)
             and $s6 in (@s5[i]-2048..@s5[i]+2048) and $s7 in (@s5[i]-2048..@s5[i]+2048))
+}
+
+rule Aegis_HTML_UnindexedCredentialPost : multiformat html
+{
+    meta:
+        author = "AegisAV"
+        description = "禁止索引和跟踪的登录页将预填邮箱与密码提交至绝对地址"
+        false_positive = "私有门户和个性化登录页面"
+        version = "1.0.0"
+    strings:
+        $form = "<form" ascii wide nocase
+        $robots = "robots" ascii wide nocase
+        $index = "noindex" ascii wide nocase
+        $follow = "nofollow" ascii wide nocase
+        $sign = "sign in" ascii wide nocase
+        $password = "password" ascii wide nocase
+    condition:
+        filesize <= 512KB and uint16(0) != 0x5a4d and uint32(0) != 0x04034b50 and uint32(0) != 0x46445025
+        and all of them and #password >= 3
+}
+
+rule Aegis_JavaScript_WrittenPasswordSubmit : multiformat javascript
+{
+    meta:
+        author = "AegisAV"
+        description = "脚本写入登录表单并同时读取字段、自动提交和发起异步请求"
+        false_positive = "老式账户登录控件和嵌入式门户"
+        version = "1.0.0"
+    strings:
+        $write = "document.write" ascii wide nocase
+        $password = "password" ascii wide nocase
+        $hidden = "hidden" ascii wide nocase
+        $value = ".value" ascii wide nocase
+        $submit = ".submit(" ascii wide nocase
+        $ajax = "ajax" ascii wide nocase
+        $post = "POST" ascii wide nocase
+        $remote = /https?:\/\/[a-z0-9.-]{4,100}\/[^\s<>"']{1,120}\.php/ ascii wide nocase
+    condition:
+        filesize <= 64KB and uint16(0) != 0x5a4d and uint32(0) != 0x04034b50 and uint32(0) != 0x46445025
+        and all of them and #write >= 2 and #value >= 2
+        and for any i in (1..#write) : (
+            $remote in (@write[i]..@write[i]+512)
+        )
+        and for any j in (1..#ajax) : (
+            $post in (@ajax[j]..@ajax[j]+128)
+        )
 }

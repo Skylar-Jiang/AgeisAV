@@ -8,10 +8,11 @@
 规则或关联覆盖仍为 8 份。课程档 22 份日志（996 个事件）覆盖 22 份，4 条关联未变。
 新增关联与已有的进程创建、远程线程 Sigma 命中可能重合，不能把它们计为多个样本。
 
-当前资产集为 `sigma-offline-v5`，共 **23 条，其中 21 条项目自编 experimental 规则（MIT），两条原样保留的 SigmaHQ test 规则（DRL-1.1）**。下文提及 `sigma-offline-v1`、两规则及旧结果处均为历史记录；既有 0.2.0 / 0.2.1rc1 ZIP 没有更新。
+当前资产集为 `sigma-offline-v6`，共 **24 条，其中 22 条项目自编 experimental 规则（MIT），两条原样保留的 SigmaHQ test 规则（DRL-1.1）**。下文提及 `sigma-offline-v1`、两规则及旧结果处均为历史记录；既有 0.2.0 / 0.2.1rc1 ZIP 没有更新。
 
 | 检测内容 | Sysmon 事件 | 自编文件前缀 `rules/sigma/aegisav_` |
 | --- | --- | --- |
+| PDF 阅读器或 Java 运行时创建脚本解释器 | 1 | `document_runtime_script.yml` |
 | PowerShell 编码命令参数 | 1 | `powershell_encoded.yml` |
 | vssadmin / wmic 删除卷影副本 | 1 | `shadow_delete.yml` |
 | PowerShell 关闭 Defender 实时监控参数 | 1 | `defender_disable.yml` |

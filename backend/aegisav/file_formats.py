@@ -385,8 +385,8 @@ def html_document_hint(data: bytes) -> bool:
             and bool(re.search(rb'<(?:head|body)[\s>]', prefix, re.I)))
 
 
-def html_review_signals(data: bytes) -> list[str]:
-    """Review only. Never execute script or retain form values."""
+def html_review_signals(data: bytes, *, require_robots=False) -> list[str]:
+    """Inspect markup without executing scripts or retaining form values."""
     if len(data) > 512 * 1024 or b"<" not in data[:4096]:
         return []
     if not re.search(rb"<(?:html|form|script)\b", data[:4096], re.I):
@@ -404,7 +404,7 @@ def html_review_signals(data: bytes) -> list[str]:
     from html.parser import HTMLParser
 
     class Page(HTMLParser):
-        active = found = inline = encoded = False
+        active = found = inline = encoded = restricted = False
         templates = 0
         text_only = None
 
@@ -417,6 +417,11 @@ def html_review_signals(data: bytes) -> list[str]:
                 self.templates += 1
             if self.templates:
                 return
+            if require_robots and tag == "meta":
+                fields = dict(attrs)
+                if (fields.get("name") or "").lower() == "robots":
+                    directives = re.split(r"[\s,]+", (fields.get("content") or "").lower())
+                    self.restricted |= {"noindex", "nofollow"}.issubset(directives)
             if tag == "script" and check_script:
                 fields = dict(attrs)
                 self.inline = "src" not in fields and (fields.get("type") or "").strip().lower() in (
@@ -464,7 +469,7 @@ def html_review_signals(data: bytes) -> list[str]:
         # Malformed declarations must not discard results from the engines.
         return []
     signals = []
-    if parser.found:
+    if parser.found and (not require_robots or parser.restricted):
         signals.append("prefilled_email_password_post_absolute_url")
     if parser.encoded:
         signals.append("encoded_inline_script_eval")

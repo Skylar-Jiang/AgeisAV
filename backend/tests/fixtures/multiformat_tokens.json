@@ -343,5 +343,7 @@
     ".src=",
     "cookie",
     "getElementById"
-  ]
+  ],
+  "Aegis_HTML_UnindexedCredentialPost": ["robots", "noindex", "nofollow", "sign in", "password"],
+  "Aegis_JavaScript_WrittenPasswordSubmit": ["document.write", "password", "hidden", ".value", ".submit(", "ajax", "POST", "https://example.invalid/demo.php"]
 }
