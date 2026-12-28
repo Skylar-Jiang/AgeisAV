@@ -8,7 +8,7 @@ Web 服务启动时默认把当前规则档编译一次，扫描进程独立校�
 
 Sigma 在公共、课程、报告候选和教材档分别为 24、39、54、78 条。支持进程访问、远程线程及 PDF 阅读器或 Java 运行时创建脚本解释器的检测，详见 [Sysmon 回放](docs/BEHAVIOR_ANALYSIS.md)。隔离 Ubuntu 可显式选择[原生 SSDeep](docs/PERFORMANCE.md#隔离-ubuntu-的原生-ssdeep-候选2026-12-16)。
 
-当前 YARA 规则累计条数为 `public` 246、`course` 336、`report_candidates` 348、`multiformat` 397。教材开发集的 40 个可解析 PE 在此前报告档自编特征规则合集中均有命中。[复测范围、误报对照与耗时](docs/COURSE_GUIDE.md)
+当前 YARA 规则累计条数为 `public` 246、`course` 336、`report_candidates` 348、`multiformat` 399。教材开发集的 40 个可解析 PE 在此前报告档自编特征规则合集中均有命中。[复测范围、误报对照与耗时](docs/COURSE_GUIDE.md)
 
 工作台和 API 默认接收 PE、PDF。在 PowerShell 中执行 `$env:AEGISAV_INCLUDE_OTHER='1'` 后从同一窗口启动开发服务，可对脚本、网页、压缩包等非空文件做通用静态扫描。设为 `'0'` 并重启可恢复默认范围。工作台读取 `/v1/engines` 的 `task_limits.include_other`，上传请求不能更改范围。
 

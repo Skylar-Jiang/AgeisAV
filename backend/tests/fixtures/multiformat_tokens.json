@@ -364,5 +364,19 @@
     "0908100000064000",
     "85000c000000000000010400",
     "1800100020000001000000000000000000000001"
+  ],
+  "Aegis_HTML_ArithmeticEval": [
+    "<script",
+    "eval(",
+    "fromCharCode",
+    "function",
+    "return"
+  ],
+  "Aegis_HTML_ArrayCoercion": [
+    "<script",
+    "fromCharCode",
+    "createElement",
+    ".src",
+    "cookie"
   ]
 }

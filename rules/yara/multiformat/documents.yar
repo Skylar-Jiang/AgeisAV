@@ -455,14 +455,14 @@ rule Aegis_PDF_DecoyBibliography : multiformat pdf
         author = "AegisAV"
         description = "大幅查询链接与大量指向不同站点的短行 PDF 引用同时出现"
         false_positive = "多站点的资料索引与会议文集"
-        version = "1.1.0"
+        version = "1.2.0"
     strings:
         $s0 = "/Link" ascii wide
         $s1 = "/Rect" ascii wide
         $s2 = "/URI" ascii wide
         $s3 = "/Image" ascii wide
         $s4 = ".pdf)" ascii wide
-        $query = /https?:\/\/[^()\s?]{3,230}\?[a-zA-Z_]{2,24}=[a-zA-Z0-9+_%_-]{20,384}\)/
+        $query = /https?:\/\/[^()\s?]{3,230}\?[a-zA-Z_]{2,24}=[a-zA-Z0-9+_%_-]{12,384}\)/
     condition:
         filesize <= 1MB and uint32(0) == 0x46445025 and all of them and #s0 >= 12 and #s1 == #s0 and #s4 >= 11
 }
@@ -596,4 +596,43 @@ rule Aegis_Office_XLMAutoOpen : multiformat office
     condition:
         filesize >= 512 and filesize <= 8MB and uint32(0) == 0xe011cfd0 and uint32(4) == 0xe11ab1a1
         and all of them and @macro_sheet < @macro_bof and @builtin < @macro_bof
+}
+
+rule Aegis_HTML_ArithmeticEval : multiformat html
+{
+    meta:
+        author = "AegisAV"
+        description = "页面脚本中连续数值调用拼接、异或还原与动态求值共现"
+        false_positive = "嵌入字符编码演示的开发文档"
+        version = "1.0.0"
+    strings:
+        $s0 = "<script" ascii wide
+        $s1 = "eval(" ascii wide
+        $s2 = "fromCharCode" ascii wide
+        $s3 = "function" ascii wide
+        $s4 = "return" ascii wide
+        $xor = "^" ascii wide
+        $chain = /\([0-9]{1,3}\)(\+[a-zA-Z_$][a-zA-Z0-9_$]{0,3}\([0-9]{1,3}\)){24}/ ascii wide
+    condition:
+        filesize <= 1MB and uint16(0) != 0x5a4d and uint32(0) != 0x04034b50 and uint32(0) != 0x46445025 and uint32(0) != 0xe011cfd0
+        and all of them
+}
+
+rule Aegis_HTML_ArrayCoercion : multiformat html
+{
+    meta:
+        author = "AegisAV"
+        description = "页面脚本密集使用数组类型转换拼接并包含字符解码与脚本加载标记"
+        false_positive = "展示 JavaScript 混淆语法的教学页面"
+        version = "1.0.0"
+    strings:
+        $s0 = "<script" ascii wide
+        $s1 = "fromCharCode" ascii wide
+        $s2 = "createElement" ascii wide
+        $s3 = ".src" ascii wide
+        $s4 = "cookie" ascii wide
+        $chain = /\[\]\+[\[\]!+()]{100}/ ascii wide
+    condition:
+        filesize <= 1MB and uint16(0) != 0x5a4d and uint32(0) != 0x04034b50 and uint32(0) != 0x46445025 and uint32(0) != 0xe011cfd0
+        and all of them
 }

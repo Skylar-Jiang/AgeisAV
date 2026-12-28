@@ -57,6 +57,10 @@ def fixture(rid, markers, codec="utf-8"):
     if rid == "Aegis_HTML_EncodedFrameLoader":
         codes = "String.fromCharCode(" + "65," * 24
         return (" ".join(markers) + " [INERT] " + codes).encode(codec)
+    if rid == "Aegis_HTML_ArithmeticEval":
+        return (" ".join(markers) + " [INERT] ^ (65)" + "+x(65)" * 24).encode(codec)
+    if rid == "Aegis_HTML_ArrayCoercion":
+        return (" ".join(markers) + " [INERT] " + "[]+" * 36).encode(codec)
     if rid == "Aegis_HTML_EscapedLogin":
         return (" [INERT] ".join(markers * 12) + "%41" * 128).encode(codec)
     if rid == "Aegis_PDF_DeepHostOverlay":
@@ -208,6 +212,13 @@ def test_pdf_layout_gates(engine):
     assert not matches(engine, dense.replace(b"example.invalid", b"login@example.invalid"))
     assert not matches(engine, dense.replace(b"%20", b"%ZZ"))
     assert not matches(engine, dense.replace(b"http:", b"https:"))
+    banner = dense.replace(b"600 130", b"600 180").replace(b"0 0 600 180", b"0 500 600 680")
+    banner = banner.replace(b"abc%20" + b"b"*19, b"sample12345678")
+    assert matches(engine, banner) == {rid}
+    assert not matches(engine, banner.replace(b"500 600 680", b"0 600 180"))
+    assert not matches(engine, banner.replace(b"sample12345678", b"short"))
+    assert not matches(engine, banner.replace(b"sample12345678", b"abc%ZZ12345678"))
+    assert not matches(engine, banner.replace(b"ref", b"ref.invalid/"))
     assert not matches(engine, data.replace(b"600 180", b"600 12"))
     assert not matches(engine, data.replace(b"example.invalid", b"ref1.invalid"))
     assert not matches(engine, data.replace(b"ref", b"ref.invalid/"))
@@ -434,7 +445,7 @@ def test_xlm_requires_macro_sheet_and_auto_open_name(engine):
 def test_explicit_profile_and_no_sigma_changes(engine, monkeypatch):
     monkeypatch.delenv("AEGISAV_RULE_PROFILE", raising=False)
     assert not yara_dirs(YARA)
-    assert len(engine.metadata) == 397
+    assert len(engine.metadata) == 399
     assert {rid for rid in engine.metadata if rid.startswith("Aegis_")} == set(CASES)
     with pytest.raises(ValueError):
         profile("multiformat")

@@ -136,7 +136,12 @@ def pdf_prominent_link(data: bytes, *, decoys=False) -> bool:
                 if (url.username is not None or url.fragment or len(url.path) > 128
                         or not re.fullmatch(r"[a-zA-Z0-9.-]{3,96}", url.hostname)):
                     return False
-                if not re.fullmatch(r"[a-zA-Z_]{2,24}=(?:[a-zA-Z0-9+_-]|%[0-9a-fA-F]{2}){20,128}", url.query):
+                if not re.fullmatch(r"[a-zA-Z_]{2,24}=(?:[a-zA-Z0-9+_-]|%[0-9a-fA-F]{2}){12,128}", url.query):
+                    return False
+                # Compact tokens require a separate banner above the entire bibliography.
+                compact = len(re.sub("%..", "_", url.query.partition("=")[2])) < 20
+                banner_bottom = min(y, v)
+                if compact and (abs(u-x) < 300 or abs(v-y) < 150 or url.scheme != "https"):
                     return False
                 # Short tokens or smaller banners require a denser, mixed-origin bibliography.
                 dense = len(url.query) < 32 or abs(v-y) < 150 or "%" in url.query
@@ -144,11 +149,15 @@ def pdf_prominent_link(data: bytes, *, decoys=False) -> bool:
                     return False
             target = url.hostname
         else:
+            if decoys and compact and max(y, v) >= banner_bottom:
+                return False
             if not 0 < abs(v-y) <= 30 or not url.path.lower().endswith(".pdf") or url.query:
                 return False
             hosts.add(url.hostname)
             schemes.add(url.scheme)
     if decoys:
+        if count and compact:
+            return count >= 16 and len(hosts) >= 12 and len(schemes) == 2 and target not in hosts
         if count and dense:
             return count >= 20 and len(hosts) >= 12 and len(schemes) == 2 and target not in hosts
         return count >= 12 and len(hosts) >= 6 and target not in hosts

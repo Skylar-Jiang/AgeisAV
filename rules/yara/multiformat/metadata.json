@@ -594,7 +594,7 @@
     "scope": "PDF",
     "author": "AegisAV",
     "source": "project:rules/yara/multiformat/documents.yar",
-    "version": "1.1.0",
+    "version": "1.2.0",
     "description": "大幅查询链接与大量指向不同站点的短行 PDF 引用同时出现",
     "confidence": "experimental; development replay only",
     "false_positive": "多站点的资料索引与会议文集",
@@ -682,6 +682,34 @@
     "description": "Excel 4.0 宏工作表与内置自动打开名称记录共现",
     "confidence": "experimental; development replay only",
     "false_positive": "使用旧版宏工作表的企业自动化文档",
+    "rule_origin": "project",
+    "rule_kind": "static_feature"
+  },
+  {
+    "rule_id": "Aegis_HTML_ArithmeticEval",
+    "family": "Aegis",
+    "feature_type": "HTML",
+    "scope": "HTML",
+    "author": "AegisAV",
+    "source": "project:rules/yara/multiformat/documents.yar",
+    "version": "1.0.0",
+    "description": "页面脚本中连续数值调用拼接、异或还原与动态求值共现",
+    "confidence": "experimental; development replay only",
+    "false_positive": "嵌入字符编码演示的开发文档",
+    "rule_origin": "project",
+    "rule_kind": "static_feature"
+  },
+  {
+    "rule_id": "Aegis_HTML_ArrayCoercion",
+    "family": "Aegis",
+    "feature_type": "HTML",
+    "scope": "HTML",
+    "author": "AegisAV",
+    "source": "project:rules/yara/multiformat/documents.yar",
+    "version": "1.0.0",
+    "description": "页面脚本密集使用数组类型转换拼接并包含字符解码与脚本加载标记",
+    "confidence": "experimental; development replay only",
+    "false_positive": "展示 JavaScript 混淆语法的教学页面",
     "rule_origin": "project",
     "rule_kind": "static_feature"
   }
