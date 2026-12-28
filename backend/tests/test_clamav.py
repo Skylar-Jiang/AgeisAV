@@ -5,7 +5,23 @@ import socketserver
 
 import pytest
 
-from aegisav.clamav_engine import ClamAVEngine
+from aegisav.clamav_engine import ClamAVEngine, _send_frame
+
+
+@pytest.mark.parametrize("sent", [1, 4, 6, 9])
+def test_scatter_write_completes_partial_header_or_payload(sent):
+    received = bytearray()
+
+    class Partial:
+        def sendmsg(self, buffers):
+            received.extend(b"".join(buffers)[:sent])
+            return sent
+
+        def sendall(self, data):
+            received.extend(data)
+
+    _send_frame(Partial(), memoryview(b"inert"))
+    assert received == struct.pack("!I", 5) + b"inert"
 
 
 def fake_clamd(reply):

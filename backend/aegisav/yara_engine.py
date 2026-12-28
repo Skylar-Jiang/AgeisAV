@@ -13,8 +13,9 @@ from . import rule_cache
 
 
 YARA_VERSION = version("yara-x")
-APK_RULES = {"Aegis_APK_AdminAccessibilitySMS", "Aegis_APK_ProtectedTelephony", "Aegis_APK_SMSOverlayControl"}
-DEX_RULE = "Aegis_DEX_TelephonyLoader"
+APK_RULES = {"Aegis_APK_AdminAccessibilitySMS", "Aegis_APK_ProtectedTelephony", "Aegis_APK_SMSOverlayControl",
+             "Aegis_APK_BackgroundSMSOverlay"}
+DEX_RULES = {"Aegis_DEX_TelephonyLoader", "Aegis_DEX_SMSBroadcastLoader"}
 REQUIRED = {"rule_id", "family", "feature_type", "description", "author", "source", "version", "confidence", "scope"}
 RULE_NAME = re.compile(r"^(?:[A-Za-z][A-Za-z0-9]*)_[A-Za-z][A-Za-z0-9]*_[A-Za-z][A-Za-z0-9_]*$")
 DECLARATION = re.compile(r"^\s*rule\s+([A-Za-z_][A-Za-z0-9_]*)\b", re.MULTILINE)
@@ -40,16 +41,35 @@ class YaraEngine:
             stream.write(raw)
         return hashlib.sha256(raw).hexdigest()
 
-    def _matches(self, scanner, data, *, walk_manifest):
+    @staticmethod
+    def _validated(scanner, data):
+        from .file_formats import html_review_signals, html_view, pdf_overlay, pdf_prominent_link
         for rule in scanner.scan(data).matching_rules:
+            if rule.identifier == "Aegis_PDF_DeepHostOverlay" and not pdf_overlay(data):
+                continue
+            if rule.identifier == "Aegis_PDF_DecoyBibliography" and not pdf_prominent_link(data, decoys=True):
+                continue
+            if rule.identifier == "Aegis_HTML_UnindexedCredentialPost":
+                if "prefilled_email_password_post_absolute_url" not in html_review_signals(html_view(data), require_robots=True):
+                    continue
+            yield rule
+
+    def _matches(self, scanner, data, *, walk_manifest):
+        for rule in self._validated(scanner, data):
             yield rule, None
-        if not walk_manifest or not data.startswith(b"PK\x03\x04") or APK_RULES.isdisjoint(self.metadata):
+        if not walk_manifest or APK_RULES.isdisjoint(self.metadata):
             return
-        from .file_formats import zip_layout_hint
-        if zip_layout_hint(data) != "apk":
+        from .file_formats import compressed_stream_hint, zip_layout_hint
+        layout = compressed_stream_hint(data) or zip_layout_hint(data)
+        if layout != "apk":
+            for member, payload in _attachments(data, layout):
+                for rule in self._validated(scanner, payload):
+                    if (rule.identifier not in APK_RULES and rule.identifier not in DEX_RULES
+                            and self.metadata[rule.identifier].get("rule_kind") == "static_feature"):
+                        yield rule, member
             return
-        for member, payload in _apk_members(data, DEX_RULE in self.metadata):
-            allowed = APK_RULES if member == "AndroidManifest.xml" else {DEX_RULE}
+        for member, payload in _apk_members(data, not DEX_RULES.isdisjoint(self.metadata)):
+            allowed = APK_RULES if member == "AndroidManifest.xml" else DEX_RULES
             for rule in scanner.scan(payload).matching_rules:
                 if rule.identifier in allowed:
                     yield rule, member
@@ -57,6 +77,7 @@ class YaraEngine:
     def scan(self, data: bytes, *, _scanner=None) -> dict:
         started = time.perf_counter()
         evidence = []
+        reason = None
         try:
             # Only a single sequential container walk may reuse this private scanner.
             # Ordinary/concurrent calls each retain their own instance.
@@ -77,7 +98,7 @@ class YaraEngine:
                     "rule_origin": self.metadata[rule.identifier].get("rule_origin", "public"),
                     "rule_kind": self.metadata[rule.identifier].get("rule_kind", "upstream_feature"),
                     "matches": matches[:limit],
-                    **({"scope": "apk_dex" if member == "classes.dex" else "apk_manifest", "member": member} if member else {}),
+                    **({"scope": _member_scope(member), "member": member} if member else {}),
                     **({"matches_truncated": True} if limit and len(matches) > limit else {}),
                     **({'informational': True} if self.metadata[rule.identifier].get('rule_kind')
                        in INFORMATIONAL_KINDS else {}),
@@ -85,12 +106,16 @@ class YaraEngine:
             status = "matched" if evidence else "no_match"
         except yara_x.TimeoutError:
             status = "timeout"
+        except IncompleteStream:
+            status = "error"
+            reason = "compressed_stream_incomplete"
         except (yara_x.ScanError, InvalidManifest):
             status = "error"
         informational_only = bool(evidence) and all(item.get('informational') is True for item in evidence)
         return {
             "engine_id": "yara_x", "engine_version": YARA_VERSION,
             "artifact_version": self.artifact_version, "status": status,
+            **({"reason": reason} if reason else {}),
             "elapsed_ms": round((time.perf_counter() - started) * 1000, 3),
             "risk_signal": "suspicious" if evidence and not informational_only else None, "evidence": evidence,
             **({'informational_only': True} if informational_only else {}),
@@ -99,6 +124,134 @@ class YaraEngine:
 
 class InvalidManifest(ValueError):
     pass
+
+
+class IncompleteStream(ValueError):
+    pass
+
+
+def _stream_payload(data, layout, limit):
+    """Decode one verified stream, capping output before allocation."""
+    import zlib
+
+    if layout == "gzip":
+        decoder = zlib.decompressobj(31)
+        decode_error = zlib.error
+    elif layout == "bzip2":
+        import bz2
+        decoder = bz2.BZ2Decompressor()
+        decode_error = OSError
+    else:
+        import lzma
+        decoder = lzma.LZMADecompressor(format=lzma.FORMAT_XZ, memlimit=32 * 1024**2)
+        decode_error = lzma.LZMAError
+    try:
+        payload = decoder.decompress(data, limit + 1)
+    except decode_error as exc:
+        raise IncompleteStream from exc
+    if len(payload) > limit or not decoder.eof or decoder.unused_data:
+        raise IncompleteStream
+    return payload
+
+
+def _tar_payloads(data):
+    """Walk a bounded ustar stream without resolving paths, links or extensions."""
+    offset = 0
+    members = []
+    for index in range(1, 66):
+        header = data[offset:offset+512]
+        if header == bytes(512) and len(data) - offset >= 1024 and not any(data[offset:]):
+            return members
+        if index > 64 or header[257:262] != b"ustar":
+            break
+        size = header[124:136].strip(b"\0 ")
+        checksum = header[148:156].strip(b"\0 ")
+        if not re.fullmatch(b"[0-7]+", size) or not re.fullmatch(b"[0-7]+", checksum):
+            break
+        if sum(header[:148]) + 8 * 32 + sum(header[156:]) != int(checksum, 8):
+            break
+        start = offset + 512
+        length = int(size, 8)
+        offset = start + ((length + 511) // 512) * 512
+        if offset > len(data) or header[156:157] not in (b"0", b"\0", b"5"):
+            break
+        if length and header[156:157] != b"5":
+            if len(members) >= 8:
+                break
+            members.append((index, data[start:start+length]))
+    raise IncompleteStream
+
+
+def _member_scope(member):
+    if member == "classes.dex":
+        return "apk_dex"
+    if member == "AndroidManifest.xml":
+        return "apk_manifest"
+    return member.split("#")[0] + "_member"
+
+
+def _attachments(data, layout):
+    """One level only. Never materialize a member path or expose its name."""
+    limit = 1024**2
+    if layout in ("gzip", "bzip2", "xz"):
+        if len(data) > 8 * limit:
+            raise IncompleteStream
+        payload = _stream_payload(data, layout, limit)
+        # Avoid combining markers from unrelated files in a compressed tarball.
+        if payload[257:262] == b"ustar":
+            for index, member in _tar_payloads(payload):
+                yield f"{layout}_tar#{index}", member
+        elif payload:
+            yield f"{layout}#1", payload
+        return
+    if len(data) > 8 * limit:
+        return
+    if layout == "zip":
+        import zipfile
+        import zlib
+
+        end = data.rfind(b"PK\x05\x06", -65557)
+        if int.from_bytes(data[end+10:end+12], "little") > 64:
+            return
+        try:
+            with zipfile.ZipFile(io.BytesIO(data)) as archive:
+                for i, entry in enumerate(archive.infolist()[:8], 1):
+                    if (entry.flag_bits & 1 or entry.compress_type not in (0, 8)
+                            or not 0 < entry.file_size <= limit or entry.compress_size > 2 * limit):
+                        continue
+                    with archive.open(entry) as stream:
+                        payload = stream.read(limit + 1)
+                    if len(payload) == entry.file_size:
+                        yield f"zip#{i}", payload
+        except (zipfile.BadZipFile, EOFError, OSError, RuntimeError, UnicodeError, zlib.error) as exc:
+            raise InvalidManifest from exc
+    elif not layout and b"multipart/" in data[:16384].lower():
+        import base64
+        import binascii
+
+        # Only direct Base64 parts of a declared multipart message.
+        header = re.split(rb"\r?\n\r?\n", data[:16384], 1)[0]
+        boundary = re.search(rb'(?im)^content-type:\s*multipart/[\w.+-]+;[^\r\n]{0,512}'
+                             rb'(?:\r?\n[ \t]+)?\bboundary="?([^";\s]{1,70})', header)
+        if not boundary:
+            return
+        delimiter = rb"(?m)^--" + re.escape(boundary[1]) + rb"(--)?[ \t]*\r?$"
+        start = None
+        for i, marker in enumerate(re.finditer(delimiter, data)):
+            if start is not None and marker.start() - start <= 2 * limit:
+                part = data[start:marker.start()].lstrip(b"\r\n")
+                headers = re.split(rb"\r?\n\r?\n", part, 1)
+                if (len(headers) == 2 and len(headers[0]) <= 16384
+                        and re.search(rb"(?im)^content-transfer-encoding:[ \t]*base64[ \t]*\r?$", headers[0])):
+                    try:
+                        payload = base64.b64decode(headers[1].translate(None, b" \t\r\n"), validate=True)
+                    except binascii.Error:
+                        payload = b""
+                    if 0 < len(payload) <= limit:
+                        yield f"mime#{i}", payload
+            if marker[1] or i >= 8:
+                break
+            start = marker.end()
 
 
 def _apk_members(data, inspect_dex):

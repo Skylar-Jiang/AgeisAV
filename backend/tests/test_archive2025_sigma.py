@@ -97,4 +97,4 @@ def test_cli_explicit_profile_counts(capsys):
     result=json.loads(capsys.readouterr().out)
     assert result['static_sigma_rules']==281 and result['runtime_sigma_rules']==93
     assert result['web_sigma_rules']==21
-    assert result['sysmon_sigma_rules']==81 and result['real_sample_validation']=='not_performed'
+    assert result['sysmon_sigma_rules']==84 and result['real_sample_validation']=='not_performed'

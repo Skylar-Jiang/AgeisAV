@@ -81,7 +81,7 @@ class StaticScanner:
         # must still start its timer after the probe.
         overlap = is_pe and not self.cache_capacity and not defer_ml and self.ml_engine is not None
         # Non-PE workers can verify the bundle while the daemon responds.
-        parallel_probe = not is_pe and not self.cache_capacity and not defer_ml and self.worker_yara_loader is not None
+        parallel_probe = not is_pe and not self.cache_capacity and self.worker_yara_loader is not None
         clamav_ready = overlap or parallel_probe or probe(self.clamav_engine)
         clamav_probe_ms = (time.perf_counter() - started) * 1000
 
@@ -115,6 +115,10 @@ class StaticScanner:
                 clamav_probe_ms = (time.perf_counter() - started) * 1000
             if parallel_probe:
                 probe_future = pool.submit(timed_probe, self.clamav_engine)
+            # In one-shot triage workers, overlap INSTREAM with bundle validation.
+            early_clam = None
+            if defer_ml and use_ml and clamav_ready and self.worker_yara_loader is not None:
+                early_clam = pool.submit(self._run_engine, "clamav", self.clamav_engine, data)
             # Load verified rules while the disposable model process starts.
             # Setup errors must propagate, never become a negative engine result.
             if self.worker_yara_loader is not None:
@@ -127,8 +131,10 @@ class StaticScanner:
                 configured.append(("lightgbm", self.ml_engine))
             futures = {name: pool.submit(self._run_engine, name, engine, data)
                        for name, engine in configured
-                       if engine is not None and (name != "clamav" or clamav_ready)
+                       if engine is not None and (name != "clamav" or (clamav_ready and early_clam is None))
                        and not ((defer_ml or overlap) and name == "lightgbm")}
+            if early_clam is not None:
+                futures["clamav"] = early_clam
             if overlap:
                 futures["lightgbm"] = ml_future
             if defer_ml and use_ml:
@@ -169,6 +175,10 @@ class StaticScanner:
                 report["review_signals"] = ["pdf_prominent_external_link"]
             elif file_format == "other" and (hint := binary_layout_hint(data)):
                 report["format_hint"] = hint
+                if hint == "rar":
+                    from .file_formats import rar_shortcut_bundle
+                    if rar_shortcut_bundle(data):
+                        report["review_signals"] = ["rar_executable_and_shortcut"]
             elif file_format == "other":
                 page = html_view(data)
                 signals = html_review_signals(page)
@@ -197,7 +207,10 @@ class StaticScanner:
 
     def _deferred_ml(self, clamav, data):
         # Offline triage only. A missing, late or inconclusive response must still run ML.
-        if clamav is not None and wait([clamav], timeout=0.35).done:
+        # In offline triage, give small inputs time to finish signature matching.
+        # Start the model sooner on large files where the two costs can overlap.
+        grace = 1.0 if len(data) < 1024**2 else 0.35
+        if clamav is not None and wait([clamav], timeout=grace).done:
             result = clamav.result()
             if result["status"] == "matched" and result["risk_signal"] == "suspicious":
                 return engine_result("lightgbm", "skipped", engine_version="not_run",

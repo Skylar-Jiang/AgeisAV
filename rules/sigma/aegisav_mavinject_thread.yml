@@ -1,0 +1,19 @@
+title: AegisAV - Mavinject creates a thread in another process
+id: 74cb8b30-d6a0-4a2c-a201-000000000021
+status: experimental
+description: Review the source process and correlate with file and process creation records.
+author: AegisAV contributors
+date: 2026-12-26
+tags:
+    - attack.t1055.001
+logsource:
+    category: create_remote_thread
+    product: windows
+detection:
+    selection:
+        SourceImage|endswith: '\mavinject.exe'
+        TargetImage|endswith: '.exe'
+    condition: selection
+falsepositives:
+    - Authorized application virtualization
+level: high

@@ -70,6 +70,8 @@ export function ReportDetail() {
             <p className="notice">格式提示 · {report.format_hint.toUpperCase()}（根据文件结构或文本特征推测，不参与恶意判定）</p>}
           {report.review_signals?.includes('encoded_standalone_script_eval') &&
             <p className="notice">此脚本含密集十六进制转义、字符转换和多处动态求值标记。请复核脚本来源。此提示不参与恶意判定。</p>}
+          {report.review_signals?.includes('rar_executable_and_shortcut') &&
+            <p className="notice">RAR 文件目录中同时存在可执行文件和互联网快捷方式。请核实来源。此提示仅依据文件头，不参与恶意判定。</p>}
           {report.review_signals?.includes('pdf_prominent_external_link') &&
             <p className="notice">此 PDF 含大面积外部链接，目标主机与后续多份文档链接不同。请核实来源后再点击。此提示不参与恶意判定。</p>}
           {report.review_signals?.includes('prefilled_email_password_post_absolute_url') &&

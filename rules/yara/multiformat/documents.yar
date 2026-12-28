@@ -218,19 +218,26 @@ rule Aegis_PDF_HiddenDuplicateLink : multiformat pdf
 {
     meta:
         author = "AegisAV"
-        description = "零面积链接与后续外部入口重复，随后出现多份 PDF 链接"
+        description = "零面积链接与后续外部入口重复，伴随图像或文献链接"
         false_positive = "重复索引链接的自动生成文档"
-        version = "1.0.1"
+        version = "1.1.1"
     strings:
         $zero = /\/Rect \[[0-9.]{1,12}  [0-9.]{1,12}  [0-9.]{1,12}  [0-9.]{1,12} \]/
-        $entry = /\/URI\s{0,8}\(https?:\/\/[a-zA-Z0-9.-]{3,80}\/[a-zA-Z]{2,10}\/[0-9]{5,12}\/[a-zA-Z0-9-]{16,128}\)/
+        $entry = /\/URI\s{0,8}\(https?:\/\/[a-zA-Z0-9.-]{3,80}\/[a-zA-Z]{2,10}\/[0-9]{5,12}\/([a-zA-Z0-9._~-]|%[a-fA-F0-9]{2}){16,128}\)/
         // Keep this fixed expression distinct from the archive rules' literal.
         // YARA-X 1.20 otherwise applies this rule's 1 MiB limit to their link counts.
         $link = /\/Subtype \/Link/
+        $image = "/Image"
+        $border = "/Border"
         $pdf = /\/URI\s{0,8}\(https?:\/\/[^()\s]{3,256}\.pdf\)/ nocase
     condition:
         filesize <= 1MB and uint32(0) == 0x46445025 and uint8(4) == 0x2d
-        and #entry == 2 and #link >= 12 and #pdf >= 10 and @pdf[1] > @entry[2]
+        and #entry == 2 and (
+            (#link >= 12 and #pdf >= 10 and @pdf[1] > @entry[2]) or
+            ((#link == 2 or (#link >= 6 and @pdf[1] > @entry[2])) and #pdf + 2 == #link
+                and #zero == #link and $image and #border == #link
+                and @zero[2] > @link[2] and @zero[2] < @entry[2])
+        )
         and $zero and @zero[1] > @link[1] and @zero[1] - @link[1] < 64
         and @entry[1] > @zero[1] and @entry[1] - @zero[1] < 256
         and @link[2] > @entry[1] and @link[2] - @entry[1] < 512
@@ -404,4 +411,191 @@ rule Aegis_DEX_TelephonyLoader : multiformat dex
     condition:
         filesize >= 112 and filesize <= 8MB and uint32(0) == 0x0a786564 and uint32(32) == filesize
         and uint32(36) == 112 and all of them
+}
+
+rule Aegis_HTML_EscapedLogin : multiformat html
+{
+    meta:
+        author = "AegisAV"
+        description = "密码表单与高密度百分号转义页面写入同时出现"
+        false_positive = "旧式编码的登录页面和安全演示"
+        version = "1.0.0"
+    strings:
+        $s0 = "<script" ascii wide
+        $s1 = "document.write" ascii wide
+        $s2 = "unescape(" ascii wide
+        $s3 = "password" ascii wide nocase
+        $s4 = "post" ascii wide nocase
+        $s5 = "%3C" ascii wide nocase
+        $encoded = /%[0-9a-fA-F]{2}/ ascii wide
+    condition:
+        filesize <= 1MB and uint16(0) != 0x5a4d and uint32(0) != 0x04034b50 and uint32(0) != 0x46445025 and uint32(0) != 0xe011cfd0
+        and all of them and #s3 >= 3 and #s5 >= 12 and #encoded >= 128
+}
+
+rule Aegis_PDF_DeepHostOverlay : multiformat pdf
+{
+    meta:
+        author = "AegisAV"
+        description = "单页图片链接使用超长多级域名并覆盖页面"
+        false_positive = "内容分发网络的长域名图片文档"
+        version = "1.0.0"
+    strings:
+        $s0 = "/Link" ascii wide
+        $s1 = "/Rect" ascii wide
+        $s2 = "/URI" ascii wide
+        $s3 = "/Image" ascii wide
+        $s4 = "/DCTDecode" ascii wide
+        $url = /http:\/\/[a-zA-Z0-9._-]{180,253}\)/
+    condition:
+        filesize <= 1MB and uint32(0) == 0x46445025 and all of them and #s0 == 1 and #s1 == 1
+}
+
+rule Aegis_PDF_DecoyBibliography : multiformat pdf
+{
+    meta:
+        author = "AegisAV"
+        description = "大幅查询链接与大量指向不同站点的短行 PDF 引用同时出现"
+        false_positive = "多站点的资料索引与会议文集"
+        version = "1.1.0"
+    strings:
+        $s0 = "/Link" ascii wide
+        $s1 = "/Rect" ascii wide
+        $s2 = "/URI" ascii wide
+        $s3 = "/Image" ascii wide
+        $s4 = ".pdf)" ascii wide
+        $query = /https?:\/\/[^()\s?]{3,230}\?[a-zA-Z_]{2,24}=[a-zA-Z0-9+_%_-]{20,384}\)/
+    condition:
+        filesize <= 1MB and uint32(0) == 0x46445025 and all of them and #s0 >= 12 and #s1 == #s0 and #s4 >= 11
+}
+
+rule Aegis_APK_BackgroundSMSOverlay : multiformat apk
+{
+    meta:
+        author = "AegisAV"
+        description = "发送短信、悬浮窗、任务枚举、修改系统设置与开机联网驻留权限组合"
+        false_positive = "旧式短信助手和设备管理应用"
+        version = "1.0.0"
+    strings:
+        $s0 = "android.permission.SEND_SMS" ascii wide
+        $s1 = "android.permission.SYSTEM_ALERT_WINDOW" ascii wide
+        $s2 = "android.permission.GET_TASKS" ascii wide
+        $s3 = "android.permission.WRITE_SETTINGS" ascii wide
+        $s4 = "android.permission.RECEIVE_BOOT_COMPLETED" ascii wide
+        $s5 = "android.permission.WAKE_LOCK" ascii wide
+        $s6 = "android.permission.INTERNET" ascii wide
+        $s7 = "android.net.conn.CONNECTIVITY_CHANGE" ascii wide
+    condition:
+        filesize <= 1MB and uint32(0) == 0x00080003 and uint32(4) == filesize and all of them
+}
+
+rule Aegis_HTML_EncodedFrameLoader : multiformat html
+{
+    meta:
+        author = "AegisAV"
+        description = "登录页含隐藏框架、长字符码序列及读写 Cookie 的动态脚本加载器"
+        false_positive = "带旧式加密统计脚本和隐藏框架的登录页"
+        version = "1.0.0"
+    strings:
+        $s0 = "<iframe" ascii wide
+        $s1 = "display:none" ascii wide
+        $s2 = "password" ascii wide
+        $s3 = "String.fromCharCode(" ascii wide
+        $s4 = "createElement" ascii wide
+        $s5 = ".src=" ascii wide
+        $s6 = "cookie" ascii wide
+        $s7 = "getElementById" ascii wide
+        $codes = /String\.fromCharCode\(([0-9]{1,3},){24}/ ascii wide
+    condition:
+        filesize <= 1MB and uint16(0) != 0x5a4d and uint32(0) != 0x04034b50 and uint32(0) != 0x46445025 and uint32(0) != 0xe011cfd0
+        and all of them and #s3 >= 2 and #s5 <= 64 and for any i in (1..#s5) : (
+            $s3 in (@s5[i]-2048..@s5[i]+2048) and $s4 in (@s5[i]-2048..@s5[i]+2048)
+            and $s6 in (@s5[i]-2048..@s5[i]+2048) and $s7 in (@s5[i]-2048..@s5[i]+2048))
+}
+
+rule Aegis_HTML_UnindexedCredentialPost : multiformat html
+{
+    meta:
+        author = "AegisAV"
+        description = "禁止索引和跟踪的登录页将预填邮箱与密码提交至绝对地址"
+        false_positive = "私有门户和个性化登录页面"
+        version = "1.0.0"
+    strings:
+        $form = "<form" ascii wide nocase
+        $robots = "robots" ascii wide nocase
+        $index = "noindex" ascii wide nocase
+        $follow = "nofollow" ascii wide nocase
+        $sign = "sign in" ascii wide nocase
+        $password = "password" ascii wide nocase
+    condition:
+        filesize <= 512KB and uint16(0) != 0x5a4d and uint32(0) != 0x04034b50 and uint32(0) != 0x46445025
+        and all of them and #password >= 3
+}
+
+rule Aegis_JavaScript_WrittenPasswordSubmit : multiformat javascript
+{
+    meta:
+        author = "AegisAV"
+        description = "脚本写入登录表单并同时读取字段、自动提交和发起异步请求"
+        false_positive = "老式账户登录控件和嵌入式门户"
+        version = "1.0.0"
+    strings:
+        $write = "document.write" ascii wide nocase
+        $password = "password" ascii wide nocase
+        $hidden = "hidden" ascii wide nocase
+        $value = ".value" ascii wide nocase
+        $submit = ".submit(" ascii wide nocase
+        $ajax = "ajax" ascii wide nocase
+        $post = "POST" ascii wide nocase
+        $remote = /https?:\/\/[a-z0-9.-]{4,100}\/[^\s<>"']{1,120}\.php/ ascii wide nocase
+    condition:
+        filesize <= 64KB and uint16(0) != 0x5a4d and uint32(0) != 0x04034b50 and uint32(0) != 0x46445025
+        and all of them and #write >= 2 and #value >= 2
+        and for any i in (1..#write) : (
+            $remote in (@write[i]..@write[i]+512)
+        )
+        and for any j in (1..#ajax) : (
+            $post in (@ajax[j]..@ajax[j]+128)
+        )
+}
+
+rule Aegis_DEX_SMSBroadcastLoader : multiformat dex
+{
+    meta:
+        author = "AegisAV"
+        description = "短信广播中止、动态加载、设备与账户读取及进程创建标记共现"
+        false_positive = "旧版短信安全软件和设备管理工具"
+        version = "1.0.0"
+    strings:
+        $s0 = "Ldalvik/system/DexClassLoader;"
+        $s1 = "Landroid/telephony/SmsMessage;"
+        $s2 = "android.provider.Telephony.SMS_RECEIVED"
+        $s3 = "android.intent.action.BOOT_COMPLETED"
+        $s4 = "abortBroadcast"
+        $s5 = "getDeviceId"
+        $s6 = "getSubscriberId"
+        $s7 = "getSimSerialNumber"
+        $s8 = "getAccounts"
+        $s9 = "Ljava/lang/ProcessBuilder;"
+        $s10 = "Lorg/apache/http/client/methods/HttpPost;"
+    condition:
+        filesize >= 112 and filesize <= 8MB and uint32(0) == 0x0a786564
+        and uint32(32) == filesize and uint32(36) == 112 and all of them
+}
+
+rule Aegis_Office_XLMAutoOpen : multiformat office
+{
+    meta:
+        author = "AegisAV"
+        description = "Excel 4.0 宏工作表与内置自动打开名称记录共现"
+        false_positive = "使用旧版宏工作表的企业自动化文档"
+        version = "1.0.0"
+    strings:
+        $book = "Workbook" wide
+        $macro_bof = { 09 08 10 00 00 06 40 00 }
+        $macro_sheet = { 85 00 ?? 00 [4] ( 00 | 01 | 02 ) 01 }
+        $builtin = { 18 00 ?? 00 ( 20 | 21 ) 00 ?? 01 [10] ( 00 | 01 ) 01 }
+    condition:
+        filesize >= 512 and filesize <= 8MB and uint32(0) == 0xe011cfd0 and uint32(4) == 0xe11ab1a1
+        and all of them and @macro_sheet < @macro_bof and @builtin < @macro_bof
 }

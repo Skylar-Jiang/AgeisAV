@@ -1,6 +1,10 @@
 """All positive examples are disconnected labels, never valid scripts or documents."""
+import base64
+import bz2
+import gzip
 import io
 import json
+import lzma
 from pathlib import Path
 import threading
 import time
@@ -20,10 +24,24 @@ CASES = json.loads((Path(__file__).parent / "fixtures/multiformat_tokens.json").
 
 def fixture(rid, markers, codec="utf-8"):
     prefix = b""
-    if rid == "Aegis_DEX_TelephonyLoader":
+    if rid == "Aegis_Office_XLMAutoOpen":
+        book, bof, sheet, name = [m if m in markers else "" for m in CASES[rid]]
+        return (bytes.fromhex("d0cf11e0a1b11ae1").ljust(512, b"\0") + book.encode("utf-16le")
+                + bytes.fromhex(sheet + name + bof))
+    if rid.startswith("Aegis_DEX_"):
         body = b"\0".join(m.encode() for m in markers)
         return (b"dex\n035\0".ljust(32, b"\0") + (112+len(body)).to_bytes(4, "little")
                 + (112).to_bytes(4, "little")).ljust(112, b"\0") + body
+    if rid == "Aegis_JavaScript_OpaquePhpJump":
+        jump = r'location.replace("https:\/\/example.invalid\/file.php?inerttoken"'
+        for marker in CASES[rid]:
+            if marker not in markers:
+                jump = jump.replace(marker, "")
+        return (" ".join(markers) + " [INERT] " + jump * 2).encode(codec)
+    if rid == "Aegis_JavaScript_XorEvalLoop":
+        return (" ".join(markers * 4) + r"\x41" * 12).encode(codec)
+    if rid == "Aegis_JavaScript_EscapedRedirect":
+        return (" ".join(markers * 3) + r"\x41" * 32 + " https://example.invalid/path.php?").encode(codec)
     if rid == "Aegis_HTML_RepeatedDecoder":
         return " [INERT] ".join(m*n for m,n in zip(CASES[rid], (2,2,6,8,2)) if m in markers).encode(codec)
     if rid == "Aegis_JavaScript_HexRequestTail":
@@ -36,11 +54,27 @@ def fixture(rid, markers, codec="utf-8"):
     if rid.startswith("Aegis_APK_"):
         body = "\0".join(markers).encode(codec)
         return b"\x03\x00\x08\x00" + (len(body) + 8).to_bytes(4, "little") + body
+    if rid == "Aegis_HTML_EncodedFrameLoader":
+        codes = "String.fromCharCode(" + "65," * 24
+        return (" ".join(markers) + " [INERT] " + codes).encode(codec)
+    if rid == "Aegis_HTML_EscapedLogin":
+        return (" [INERT] ".join(markers * 12) + "%41" * 128).encode(codec)
+    if rid == "Aegis_PDF_DeepHostOverlay":
+        domain = "longlabel." * 18 + "invalid"
+        link, rect, uri, image, codec = [m if m in markers else "" for m in CASES[rid]]
+        return (f"%PDF-1.4\n{link} {image} {codec} {rect} [0 0 600 780] {uri} (http://{domain})").encode()
+    if rid == "Aegis_PDF_DecoyBibliography":
+        link, rect, uri, image, doc = [m if m in markers else "" for m in CASES[rid]]
+        main = f"{link} {rect} [0 0 600 180] {uri} (https://example.invalid/?id={'a'*40})"
+        refs = "".join(f"{link} {rect} [0 0 60 12] {uri} (http://ref{i}.invalid/a{doc}" for i in range(12))
+        return ("%PDF-1.4\n" + image + main + refs).encode()
     if rid == "Aegis_PDF_HiddenDuplicateLink":
         zero, entry, link, pdf = [m if m in markers else "" for m in CASES[rid]]
         visible = "/Rect [10  20  150  40 ]"
         return (f"%PDF-1.4\n{link} {zero} {entry}\n{link} {visible} {entry}\n"
                 + f"{link} {visible} {pdf}\n" * 10).encode(codec)
+    if rid == "Aegis_JavaScript_WrittenPasswordSubmit":
+        return " [INERT] ".join(markers * 2).encode(codec)
     if rid == "Aegis_JavaScript_ObfuscatedRedirect":
         return " [INERT] ".join(m * n for m, n in zip(CASES[rid], (12, 24, 1, 1, 1, 1))
                                 if m in markers).encode(codec)
@@ -49,6 +83,12 @@ def fixture(rid, markers, codec="utf-8"):
     if rid == "Aegis_PDF_ExternalSubmit":
         action, submit, target = [m if m in markers else "" for m in CASES[rid]]
         return f"%PDF-1.4\n{action} << {submit} {target} >>".encode(codec)
+    if rid == "Aegis_HTML_UnindexedCredentialPost":
+        name, index, follow, sign, label = [m if m in markers else "" for m in CASES[rid]]
+        return (f'<html><meta name="{name}" content="{index},{follow}">{sign} {label}'
+                '<form action="https://example.invalid/" method="post">'
+                '<input value="user@example.invalid"><input type="password" name="password"></form>'
+                '</html>').encode(codec)
     if rid == "Aegis_HTML_CredentialPost":
         form, password, action, method, decode, redirect = [m if m in markers else "" for m in CASES[rid]]
         return (f'{form} {action}example.invalid" {method}><input {password}></form>'
@@ -71,6 +111,140 @@ def matches(engine, data):
     result = engine.scan(data)
     assert result["status"] in {"matched", "no_match"}
     return {item["rule_id"] for item in result["evidence"]}
+
+
+def container(payload, kind):
+    if kind == "mime":
+        return (b'MIME-Version: 1.0\r\nContent-Type: multipart/mixed; boundary="part"\r\n\r\n'
+                b'--part\r\nContent-Disposition: attachment; filename="private.html"\r\n'
+                b'Content-Transfer-Encoding: base64\r\n\r\n' + base64.encodebytes(payload) + b'\r\n--part--\r\n')
+    stream = io.BytesIO()
+    with zipfile.ZipFile(stream, "w", zipfile.ZIP_DEFLATED) as archive:
+        archive.writestr("../private.html", payload)
+    return stream.getvalue()
+
+
+@pytest.mark.parametrize("kind", ["mime", "zip"])
+def test_bounded_attachment_scan(engine, kind):
+    rid = "Aegis_JavaScript_XorEvalLoop"
+    payload = fixture(rid, CASES[rid])
+    result = engine.scan(container(payload, kind))
+    hit, = result["evidence"]
+    assert hit["rule_id"] == rid and hit["scope"] == kind + "_member"
+    assert "private" not in str(result)
+    assert not matches(engine, container(b"ordinary invoice", kind))
+    assert not matches(engine, container(container(payload, kind), kind))
+    assert not matches(engine, container(payload.ljust(1024**2 + 1), kind))
+
+
+@pytest.mark.parametrize("kind,compress", [
+    ("gzip", gzip.compress), ("bzip2", bz2.compress), ("xz", lzma.compress),
+])
+def test_stream_member_evidence_and_limits(engine, kind, compress):
+    rid = "Aegis_JavaScript_XorEvalLoop"
+    payload = fixture(rid, CASES[rid])
+    archive = compress(payload)
+    assert binary_layout_hint(archive) == kind
+    hit, = engine.scan(archive)["evidence"]
+    assert (hit["rule_id"], hit["scope"], hit["member"]) == (rid, kind + "_member", kind + "#1")
+    assert not matches(engine, compress(b"normal text"))
+    assert not matches(engine, compress(archive))
+    # A partial stream must never produce a successful inner scan.
+    for invalid in (archive[:-2], archive + archive, compress(payload.ljust(1024**2 + 1))):
+        result = engine.scan(invalid)
+        assert result["status"] == "error" and not result["evidence"]
+        assert result["reason"] == "compressed_stream_incomplete"
+
+
+def test_tar_headers_are_not_one_script(engine):
+    import tarfile
+
+    rid = "Aegis_JavaScript_XorEvalLoop"
+    script = fixture(rid, CASES[rid])
+
+    def pack(*parts):
+        stream = io.BytesIO()
+        with tarfile.open(fileobj=stream, mode="w", format=tarfile.USTAR_FORMAT) as archive:
+            for index, data in enumerate(parts):
+                info = tarfile.TarInfo("private-" + str(index))
+                info.size = len(data)
+                archive.addfile(info, io.BytesIO(data))
+        return stream.getvalue()
+
+    valid = pack(b"normal", script)
+    hit, = engine.scan(gzip.compress(valid))["evidence"]
+    assert (hit["rule_id"], hit["member"]) == (rid, "gzip_tar#2")
+    assert not matches(engine, gzip.compress(pack(script[:-48], script[-48:])))
+    assert engine.scan(gzip.compress(b"!" + valid[1:]))["status"] == "error"
+    assert engine.scan(gzip.compress(valid[:1024]))["status"] == "error"
+
+
+def test_script_form_requires_local_evidence(engine):
+    rid = "Aegis_JavaScript_WrittenPasswordSubmit"
+    data = fixture(rid, CASES[rid])
+    for token in (b"ajax", b"document.write"):
+        assert not matches(engine, data.replace(token, token + b" " * 513))
+
+
+def test_unindexed_login_requires_active_form_and_meta(engine):
+    rid = "Aegis_HTML_UnindexedCredentialPost"
+    data = fixture(rid, CASES[rid])
+    for before, after in ((b"meta", b"span"), (b"post", b"get"), (b"@", b"_"),
+                          (b"https://example.invalid/", b"/login"), (b"<input", b"<input disabled")):
+        assert not matches(engine, data.replace(before, after))
+
+
+def test_pdf_layout_gates(engine):
+    rid = "Aegis_PDF_DecoyBibliography"
+    data = fixture(rid, CASES[rid])
+    short = data.replace(b"a"*40, b"abc%20" + b"b"*19).replace(b"600 180", b"600 130")
+    assert not matches(engine, short)
+    dense = short + b"".join(
+        f"/Link /Rect [0 0 60 12] /URI (https://ref{i}.invalid/a.pdf)".encode()
+        for i in range(12, 22)
+    )
+    dense = dense.replace(b"invalid/?", b"invalid/ref%20page?")
+    assert matches(engine, dense) == {rid}
+    assert not matches(engine, dense.replace(b"example.invalid", b"login@example.invalid"))
+    assert not matches(engine, dense.replace(b"%20", b"%ZZ"))
+    assert not matches(engine, dense.replace(b"http:", b"https:"))
+    assert not matches(engine, data.replace(b"600 180", b"600 12"))
+    assert not matches(engine, data.replace(b"example.invalid", b"ref1.invalid"))
+    assert not matches(engine, data.replace(b"ref", b"ref.invalid/"))
+    rid = "Aegis_PDF_DeepHostOverlay"
+    data = fixture(rid, CASES[rid])
+    assert not matches(engine, data.replace(b"600 780", b"60 78"))
+    assert not matches(engine, data.replace(b"/URI", b"endobj /URI"))
+
+
+def test_invalid_base64_does_not_hide_following_part(engine):
+    rid = "Aegis_HTML_EscapedLogin"
+    payload = fixture(rid, CASES[rid])
+    mail = container(payload, "mime")
+    broken = b"--part\r\nContent-Transfer-Encoding: base64\r\n\r\n***\r\n"
+    assert matches(engine, mail.replace(b"--part\r\n", broken + b"--part\r\n")) == {rid}
+    assert not matches(engine, mail.replace(b'boundary="part"', b'boundary="other"'))
+
+
+def test_rar_shortcut_review_requires_valid_headers_and_both_types():
+    import struct
+    import zlib
+    from aegisav.file_formats import rar_shortcut_bundle
+
+    def block(kind, flags, body):
+        header = struct.pack("<BHH", kind, flags, len(body) + 7) + body
+        return struct.pack("<H", zlib.crc32(header) & 0xffff) + header
+
+    def member(name):
+        return block(0x74, 0x8000, bytes(19) + struct.pack("<H", len(name)) + bytes(4) + name)
+
+    root = b"Rar!\x1a\x07\x00" + block(0x73, 0, bytes(6))
+    data = root + member(b"tool.EXE") + member(b"site.url")
+    assert rar_shortcut_bundle(data)
+    assert not rar_shortcut_bundle(data[:-1])
+    assert not rar_shortcut_bundle(root + member(b"tool.exe.txt") + member(b"site.url"))
+    assert not rar_shortcut_bundle(data.replace(b"site", b"edit"))
+    assert not rar_shortcut_bundle(data.replace(b"\x07\x00", b"\x07\x01", 1))
 
 
 @pytest.mark.parametrize("body,expected", [
@@ -153,6 +327,11 @@ def test_pdf_duplicate_requires_hidden_rect_and_same_target(engine):
     data = fixture(rid, CASES[rid])
     assert rid in matches(engine, data.ljust(2**20))
     assert rid not in matches(engine, data.ljust(2**20 + 1))
+    pair = data.split(b"/Subtype /Link", 3)
+    short = b"/Subtype /Link".join(pair[:3]).replace(b"/Subtype", b"/Border /Subtype")
+    assert matches(engine, short + b"/Image") == {rid}
+    assert not matches(engine, short)
+    assert not matches(engine, (short + b"/Image").replace(b"guide", b"other", 1))
     for control in (
         data.replace(b"10  20  10  20", b"10  20  15  20"),
         data.replace(b"example.invalid", b"another.invalid", 1),
@@ -194,11 +373,11 @@ def test_resource_apk_without_dex_requires_root_marker(engine):
 
 
 @pytest.mark.parametrize("codec", ["utf-8", "utf-16le"])
-def test_primary_dex_scan_requires_installer_context_and_reports_relative_offsets(engine, codec):
+@pytest.mark.parametrize("rid", ["Aegis_DEX_TelephonyLoader", "Aegis_DEX_SMSBroadcastLoader"])
+def test_primary_dex_scan_requires_installer_context_and_reports_relative_offsets(engine, codec, rid):
     markers = ["android.permission.REQUEST_INSTALL_PACKAGES", "android.permission.READ_PHONE_STATE",
                "android.intent.action.DOWNLOAD_COMPLETE", "android.intent.action.PACKAGE_ADDED"]
     manifest = fixture("Aegis_APK_context", markers, codec)
-    rid = "Aegis_DEX_TelephonyLoader"
     dex = fixture(rid, CASES[rid])
     hit, = engine.scan(apk_fixture(manifest, payload=dex))["evidence"]
     assert (hit["scope"], hit["member"], hit["rule_id"]) == ("apk_dex", "classes.dex", rid)
@@ -244,10 +423,20 @@ def test_protected_telephony_requires_a_complete_permission_group(engine):
         assert not matches(engine, apk_fixture(fixture(rid, markers)))
 
 
+def test_xlm_requires_macro_sheet_and_auto_open_name(engine):
+    rid = "Aegis_Office_XLMAutoOpen"
+    data = fixture(rid, CASES[rid])
+    _, bof, sheet, name = CASES[rid]
+    for token, replacement in ((bof, bof.replace("4000", "1000")),
+                               (sheet, sheet.replace("010400", "000400")),
+                               (name, name[:-2] + "02")):
+        assert not matches(engine, data.replace(bytes.fromhex(token), bytes.fromhex(replacement)))
+
+
 def test_explicit_profile_and_no_sigma_changes(engine, monkeypatch):
     monkeypatch.delenv("AEGISAV_RULE_PROFILE", raising=False)
     assert not yara_dirs(YARA)
-    assert len(engine.metadata) == 385
+    assert len(engine.metadata) == 397
     assert {rid for rid in engine.metadata if rid.startswith("Aegis_")} == set(CASES)
     with pytest.raises(ValueError):
         profile("multiformat")
@@ -401,3 +590,14 @@ def test_isolated_worker_opt_in_and_bundle(monkeypatch, tmp_path):
     assert report["engines"]["yara_x"]["evidence"][0]["rule_id"] == rid
     assert report["verdict"] == "suspicious"
     assert report["engines"]["lightgbm"]["status"] == "not_applicable"
+
+
+def test_redirect_rules_across_size_guards(engine):
+    rid = "Aegis_JavaScript_EscapedRedirect"
+    assert matches(engine, b" " * 210000 + fixture(rid, CASES[rid])) == {rid}
+    rid = "Aegis_JavaScript_OpaquePhpJump"
+    jump = br'function [INERT] location.replace("https:\/\/example.invalid\/file.php?inerttoken"'
+    assert not matches(engine, jump)
+    assert matches(engine, b"setTimeout( [INERT] " + jump) == {rid}
+    assert not matches(engine, jump.replace(b"inerttoken", b"key=ordinary") * 2)
+    assert not matches(engine, jump.replace(br"\/", b"/") * 2)

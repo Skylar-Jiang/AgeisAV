@@ -456,6 +456,14 @@ def behavior_chains(events, processes):
         elif target and target != node['guid'].casefold():
             if kind == 8:
                 pair('memory_write_thread', False, (target, image))
+                if source.endswith('\\mavinject.exe'):
+                    command = starts[node['creation_event']]['fields'].get('CommandLine', '').casefold()
+                    match = re.search(r'\s([1-9]\d{0,9})\s+/injectrunning\s+.+\.dll(?:"|\s|$)', command)
+                    if (match and match[1] == fields.get('TargetProcessId')
+                            and 0 <= (now - datetime.fromisoformat(node['start'])).total_seconds() <= 60):
+                        signals.setdefault((pid, 'mavinject_remote_thread'), dict(
+                            kind='mavinject_remote_thread', process_id=pid,
+                            event_ids=[node['creation_event'], e['id']]))
             elif re.fullmatch(r'0[xX][0-9a-fA-F]{1,8}', fields['GrantedAccess']):
                 mask = int(fields['GrantedAccess'], 16)
                 if mask & 0x20:

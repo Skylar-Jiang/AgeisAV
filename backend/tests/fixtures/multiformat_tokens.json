@@ -278,5 +278,91 @@
     "addJavascriptInterface",
     "setJavaScriptEnabled",
     "application/vnd.android.package-archive"
+  ],
+  "Aegis_JavaScript_XorEvalLoop": [
+    "eval(",
+    "charCodeAt(",
+    "String.fromCharCode(",
+    "for(",
+    "^",
+    "0x"
+  ],
+  "Aegis_JavaScript_EscapedRedirect": [
+    "location.replace(",
+    "document.cookie",
+    "eval(",
+    "decodeURIComponent(",
+    "<iframe",
+    ".reverse(",
+    "navigator."
+  ],
+  "Aegis_JavaScript_OpaquePhpJump": [
+    "function",
+    "location.replace(",
+    "https:",
+    ".php?"
+  ],
+  "Aegis_HTML_EscapedLogin": [
+    "<script",
+    "document.write",
+    "unescape(",
+    "password",
+    "post",
+    "%3C"
+  ],
+  "Aegis_PDF_DeepHostOverlay": [
+    "/Link",
+    "/Rect",
+    "/URI",
+    "/Image",
+    "/DCTDecode"
+  ],
+  "Aegis_PDF_DecoyBibliography": [
+    "/Link",
+    "/Rect",
+    "/URI",
+    "/Image",
+    ".pdf)"
+  ],
+  "Aegis_APK_BackgroundSMSOverlay": [
+    "android.permission.SEND_SMS",
+    "android.permission.SYSTEM_ALERT_WINDOW",
+    "android.permission.GET_TASKS",
+    "android.permission.WRITE_SETTINGS",
+    "android.permission.RECEIVE_BOOT_COMPLETED",
+    "android.permission.WAKE_LOCK",
+    "android.permission.INTERNET",
+    "android.net.conn.CONNECTIVITY_CHANGE"
+  ],
+  "Aegis_HTML_EncodedFrameLoader": [
+    "<iframe",
+    "display:none",
+    "password",
+    "String.fromCharCode(",
+    "createElement",
+    ".src=",
+    "cookie",
+    "getElementById"
+  ],
+  "Aegis_HTML_UnindexedCredentialPost": ["robots", "noindex", "nofollow", "sign in", "password"],
+  "Aegis_JavaScript_WrittenPasswordSubmit": ["document.write", "password", "hidden", ".value", ".submit(", "ajax", "POST", "https://example.invalid/demo.php"],
+  "Aegis_DEX_SMSBroadcastLoader": [
+    "Ldalvik/system/DexClassLoader;",
+    "Landroid/telephony/SmsMessage;",
+    "android.provider.Telephony.SMS_RECEIVED",
+    "android.intent.action.BOOT_COMPLETED",
+    "abortBroadcast",
+    "getDeviceId",
+    "getSubscriberId",
+    "getSimSerialNumber",
+    "getAccounts",
+    "Ljava/lang/ProcessBuilder;",
+    "Lorg/apache/http/client/methods/HttpPost;"
+  ],
+  "Aegis_Office_XLMAutoOpen": [
+    "Workbook",
+    "0908100000064000",
+    "85000c000000000000010400",
+    "1800100020000001000000000000000000000001"
   ]
 }

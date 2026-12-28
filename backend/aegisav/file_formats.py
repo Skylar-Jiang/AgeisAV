@@ -53,13 +53,58 @@ def binary_layout_hint(data: bytes) -> str | None:
     if len(data) >= 112 and re.match(rb"dex\n[0-9]{3}\x00", data):
         if struct.unpack_from("<3I", data, 32) == (len(data), 112, 0x12345678):
             return "dex"
+    return compressed_stream_hint(data) or zip_layout_hint(data)
+
+
+def compressed_stream_hint(data: bytes) -> str | None:
     # Fixed header, at least two deflate bytes and trailer. No reserved flags.
     if len(data) >= 20 and data.startswith(b"\x1f\x8b\x08") and not data[3] & 0xe0:
         return "gzip"
-    return zip_layout_hint(data)
+    if (len(data) >= 14 and data.startswith(b"BZh") and 49 <= data[3] <= 57
+            and data[4:10] in (b"1AY&SY", b"\x17rE8P\x90")):
+        return "bzip2"
+    if len(data) >= 24 and data.startswith(b"\xfd7zXZ\0\0") and data[7] in (0, 1, 4, 10):
+        return "xz"
+    return None
 
 
-def pdf_prominent_link(data: bytes) -> bool:
+def rar_shortcut_bundle(data: bytes) -> bool:
+    """Review only. Read classic RAR headers, never decompress or retain names."""
+    import zlib
+
+    if not data.startswith(b"Rar!\x1a\x07\x00"):
+        return False
+    pos = 7
+    executable = shortcut = False
+    for i in range(65):
+        if pos + 7 > len(data):
+            break
+        crc, kind, flags, size = struct.unpack_from("<HBHH", data, pos)
+        end = pos + size
+        if end > len(data) or size < 7 or zlib.crc32(data[pos+2:end]) & 0xffff != crc:
+            return False
+        if i == 0:
+            if kind != 0x73 or size < 13 or flags & 0x80:
+                return False
+            pos = end
+            continue
+        if kind != 0x74 or size < 32 or flags & 0x100:
+            break
+        packed = struct.unpack_from("<I", data, pos + 7)[0]
+        length = struct.unpack_from("<H", data, pos + 26)[0]
+        if end + packed > len(data) or length > size - 32:
+            return False
+        if flags & 0xe0 != 0xe0:
+            name = data[pos+32:pos+32+length].split(b"\0", 1)[0].lower()
+            executable |= name.endswith((b".exe", b".scr", b".com"))
+            shortcut |= name.endswith(b".url")
+        if executable and shortcut:
+            return True
+        pos = end + packed
+    return False
+
+
+def pdf_prominent_link(data: bytes, *, decoys=False) -> bool:
     """Review a large external click area followed by many small PDF links."""
     if len(data) > 1024**2 or not PDF_HEADER.match(data) or b"/Rect" not in data:
         return False
@@ -87,13 +132,40 @@ def pdf_prominent_link(data: bytes) -> bool:
         if count == 1:
             if abs(u-x) < 240 or abs(v-y) < 100 or not url.query or url.path.lower().endswith(".pdf"):
                 return False
+            if decoys:
+                if (url.username is not None or url.fragment or len(url.path) > 128
+                        or not re.fullmatch(r"[a-zA-Z0-9.-]{3,96}", url.hostname)):
+                    return False
+                if not re.fullmatch(r"[a-zA-Z_]{2,24}=(?:[a-zA-Z0-9+_-]|%[0-9a-fA-F]{2}){20,128}", url.query):
+                    return False
+                # Short tokens or smaller banners require a denser, mixed-origin bibliography.
+                dense = len(url.query) < 32 or abs(v-y) < 150 or "%" in url.query
+                if dense and (abs(v-y) < 120 or abs(u-x) < 300):
+                    return False
             target = url.hostname
         else:
             if not 0 < abs(v-y) <= 30 or not url.path.lower().endswith(".pdf") or url.query:
                 return False
             hosts.add(url.hostname)
             schemes.add(url.scheme)
+    if decoys:
+        if count and dense:
+            return count >= 20 and len(hosts) >= 12 and len(schemes) == 2 and target not in hosts
+        return count >= 12 and len(hosts) >= 6 and target not in hosts
     return count >= 12 and len(hosts) >= 8 and len(schemes) == 2 and target not in hosts
+
+
+def pdf_overlay(data):
+    rect = re.search(rb"/Rect\s{0,16}\[([+\d.\s-]{7,120})\]", data)
+    host = re.search(rb"/URI\s{0,16}\(http://([a-zA-Z0-9._-]{180,253})\)", data)
+    if not rect or not host or host[1].count(b".") < 6:
+        return False
+    try:
+        x, y, u, v = map(float, rect[1].split())
+    except ValueError:
+        return False
+    between = data[min(rect.end(), host.end()):max(rect.start(), host.start())]
+    return abs(u-x) >= 400 and abs(v-y) >= 500 and len(between) <= 512 and b"endobj" not in between
 
 
 # Central directory signature and the variable field lengths at offset 28.
@@ -313,8 +385,8 @@ def html_document_hint(data: bytes) -> bool:
             and bool(re.search(rb'<(?:head|body)[\s>]', prefix, re.I)))
 
 
-def html_review_signals(data: bytes) -> list[str]:
-    """Review only. Never execute script or retain form values."""
+def html_review_signals(data: bytes, *, require_robots=False) -> list[str]:
+    """Inspect markup without executing scripts or retaining form values."""
     if len(data) > 512 * 1024 or b"<" not in data[:4096]:
         return []
     if not re.search(rb"<(?:html|form|script)\b", data[:4096], re.I):
@@ -332,7 +404,7 @@ def html_review_signals(data: bytes) -> list[str]:
     from html.parser import HTMLParser
 
     class Page(HTMLParser):
-        active = found = inline = encoded = False
+        active = found = inline = encoded = restricted = False
         templates = 0
         text_only = None
 
@@ -345,6 +417,11 @@ def html_review_signals(data: bytes) -> list[str]:
                 self.templates += 1
             if self.templates:
                 return
+            if require_robots and tag == "meta":
+                fields = dict(attrs)
+                if (fields.get("name") or "").lower() == "robots":
+                    directives = re.split(r"[\s,]+", (fields.get("content") or "").lower())
+                    self.restricted |= {"noindex", "nofollow"}.issubset(directives)
             if tag == "script" and check_script:
                 fields = dict(attrs)
                 self.inline = "src" not in fields and (fields.get("type") or "").strip().lower() in (
@@ -392,7 +469,7 @@ def html_review_signals(data: bytes) -> list[str]:
         # Malformed declarations must not discard results from the engines.
         return []
     signals = []
-    if parser.found:
+    if parser.found and (not require_robots or parser.restricted):
         signals.append("prefilled_email_password_post_absolute_url")
     if parser.encoded:
         signals.append("encoded_inline_script_eval")

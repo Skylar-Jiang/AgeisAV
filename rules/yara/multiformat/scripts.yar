@@ -333,3 +333,61 @@ rule Aegis_JavaScript_CookieExecutableRedirect : multiformat javascript
         and $exe in (filesize-2048..filesize)
         and #s3 in (filesize-2048..filesize) >= 2
 }
+
+rule Aegis_JavaScript_XorEvalLoop : multiformat javascript
+{
+    meta:
+        author = "AegisAV"
+        description = "短脚本中多次动态求值、异或、十六进制转义与字符码还原并存"
+        false_positive = "压缩的脚本保护器和编码练习"
+        version = "1.0.0"
+    strings:
+        $s0 = "eval(" ascii wide
+        $s1 = "charCodeAt(" ascii wide
+        $s2 = "String.fromCharCode(" ascii wide
+        $s3 = "for(" ascii wide
+        $s4 = "^" ascii wide
+        $s5 = "0x" ascii wide
+        $hex = /\\x[0-9a-fA-F]{2}/ ascii wide
+    condition:
+        filesize <= 1MB and uint16(0) != 0x5a4d and uint32(0) != 0x04034b50 and uint32(0) != 0x46445025 and uint32(0) != 0xe011cfd0
+        and filesize <= 8KB and all of them and #s0 >= 3 and #s3 >= 2 and #s4 >= 3 and #s5 >= 4 and #hex >= 12
+}
+
+rule Aegis_JavaScript_EscapedRedirect : multiformat javascript
+{
+    meta:
+        author = "AegisAV"
+        description = "含大量转义、动态求值、Cookie 访问、远程 PHP 链接和多次跳转的脚本"
+        false_positive = "带旧版浏览器兼容层的广告与跟踪脚本"
+        version = "1.0.0"
+    strings:
+        $s0 = "location.replace(" ascii wide nocase
+        $s1 = "document.cookie" ascii wide nocase
+        $s2 = "eval(" ascii wide nocase
+        $s3 = "decodeURIComponent(" ascii wide nocase
+        $s4 = "<iframe" ascii wide
+        $s5 = ".reverse(" ascii wide
+        $s6 = "navigator." ascii wide
+        $hex = /\\x[0-9a-f]{2}/ ascii wide nocase
+        $url = /https?:\/\/[a-z0-9._\/-]{3,180}\.php\?/ ascii wide nocase
+    condition:
+        filesize <= 1MB and uint16(0) != 0x5a4d and uint32(0) != 0x04034b50 and uint32(0) != 0x46445025 and uint32(0) != 0xe011cfd0
+        and all of them and #s0 >= 2 and #s2 >= 3 and #hex >= 32
+}
+
+rule Aegis_JavaScript_OpaquePhpJump : multiformat javascript
+{
+    meta:
+        author = "AegisAV"
+        description = "短脚本中重复或定时跳转至转义的外部 PHP 地址并携带无键名令牌"
+        false_positive = "使用短期令牌和脚本跳转的认证服务"
+        version = "1.0.0"
+    strings:
+        $s0 = "function" ascii wide
+        $jump = /location\.replace\(["']https:\\\/\\\/[a-zA-Z0-9.-]+\.[a-zA-Z]{2,15}\\\/[a-zA-Z0-9_.\/\\-]{1,96}\.php\?[a-zA-Z0-9_-]{8,128}["']/ ascii wide
+        $timer = "setTimeout(" ascii wide
+    condition:
+        filesize <= 2KB and uint16(0) != 0x5a4d and uint32(0) != 0x04034b50 and uint32(0) != 0x46445025 and uint32(0) != 0xe011cfd0
+        and $s0 and (#jump >= 2 or ($jump and $timer))
+}
