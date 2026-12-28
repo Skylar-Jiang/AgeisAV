@@ -31,13 +31,13 @@ def test_sigma_candidate_evidence_and_controls(event_id, fields, field, negative
     assert all(r['rule_id'] != hit['rule_id'] for r in analyze(data, rule_profile='course')['rules'])
 
 
-@pytest.mark.parametrize('profile,count', [('public',24),('course',39),('report_candidates',54)])
+@pytest.mark.parametrize('profile,count', [('public',24),('course',40),('report_candidates',55)])
 def test_profiles_retain_upstream_project_and_local_provenance(profile,count):
     rules=load_rules(rule_profile=profile)
     assert len(rules)==count==len({r['id'] for r in rules})
     assert sum(r['origin']=='project' for r in rules)==22
     assert sum(r['rule_origin']=='public' for r in rules)==24
-    assert sum(r['rule_origin']=='course' for r in rules)==(15 if profile!='public' else 0)
+    assert sum(r['rule_origin']=='course' for r in rules)==(16 if profile!='public' else 0)
     assert sum(r['rule_origin']=='report_candidates' for r in rules)==(15 if profile=='report_candidates' else 0)
 
 
@@ -81,7 +81,7 @@ def test_bad_logsource_is_reported_without_crashing(source):
     assert report['status']=='incomplete' and report['rules'][0]['applicable_event_ids']==[]
 
 
-@pytest.mark.parametrize('profile,count', [('public',24),('course',39),('report_candidates',54)])
+@pytest.mark.parametrize('profile,count', [('public',24),('course',40),('report_candidates',55)])
 def test_api_worker_profile_keeps_both_generations_and_persistence(tmp_path,profile,count):
     from fastapi.testclient import TestClient
     from aegisav.api import create_app
