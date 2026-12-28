@@ -2338,23 +2338,6 @@
     "admission_status": "awaiting_independent_confirmation"
   },
   {
-    "rule_id": "Archive_Feature_PE251G011_Mixed",
-    "family": "Archive",
-    "feature_type": "Feature",
-    "description": "PE group 11 in Malware2025_1 with 5 separated byte fragments shared by reviewed files",
-    "author": "AegisAV course integration",
-    "source": "archive:Malware2025_1/index4281/r18-static-review; archive:Malware2025_1/index20590/r18-static-review; archive:Malware2025_1/index46871/r18-static-review",
-    "version": "1.0.0",
-    "confidence": "experimental; independent labels unavailable",
-    "scope": "Static similarity only. No observed runtime activity or family attribution.",
-    "rule_origin": "project_authored_reviewed_candidate",
-    "rule_kind": "heuristic",
-    "enabled_by_default": false,
-    "automatic_malware_verdict_allowed": false,
-    "reference_label": "unknown",
-    "admission_status": "awaiting_independent_confirmation"
-  },
-  {
     "rule_id": "Archive_Feature_PE24G019_Zusy",
     "family": "Archive",
     "feature_type": "Feature",

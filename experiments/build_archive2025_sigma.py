@@ -24,7 +24,6 @@ R18_NAMES = {
     'Archive_Feature_PE23G009_Generic',
     'Archive_Feature_PE23G011_Gobot',
     'Archive_Feature_PE24G017_Fragtor',
-    'Archive_Feature_PE251G011_Mixed',
     'Archive_Feature_PE24G019_Zusy',
     'Archive_Feature_PE251G014_76082b',
     'Archive_Feature_PE252G022_VBGeneric',

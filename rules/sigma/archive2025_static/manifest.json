@@ -1512,17 +1512,6 @@
       "validation": "original_static_validation_pending"
     },
     {
-      "file": "archive_feature_pe251g011_mixed.yml",
-      "sha256": "dbed83129ac32196ff3510b878b75dcf15623655e4e6812f47b9aaa62d5f8b1b",
-      "source": "archive:Malware2025_1/index4281/r18-static-review; archive:Malware2025_1/index20590/r18-static-review; archive:Malware2025_1/index46871/r18-static-review",
-      "kind": "static_candidate",
-      "feature_set": "Archive_Feature_PE251G011_Mixed",
-      "samples": [
-        "archive:Malware2025_1/index4281/r18-static-review"
-      ],
-      "validation": "original_static_validation_pending"
-    },
-    {
       "file": "archive_feature_pe24g019_zusy.yml",
       "sha256": "40f9b4afe23888bd0db168f2f0bcdc6feb553abc6bd2b2f68a9f2c765fad0bdd",
       "source": "archive:Malware2024/index873/r18-static-review; archive:Malware2024/index25203/r18-static-review; archive:Malware2024/index46167/r18-static-review",
@@ -2095,5 +2084,5 @@
       "validation": "original_static_validation_pending"
     }
   ],
-  "features_sha256": "79932cdb286bab6220a1212188c6233903826161254550c6f4b0a1df65f3c9dd"
+  "features_sha256": "6701c95a0b2d2874407775f035af0039794672d8e09c3bc827abf1de08186e08"
 }

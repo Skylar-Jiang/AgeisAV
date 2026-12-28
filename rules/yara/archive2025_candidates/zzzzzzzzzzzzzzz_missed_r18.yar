@@ -253,22 +253,6 @@ rule Archive_Feature_PE24G017_Fragtor : feedback_candidate pe heuristic
         filesize >= 256 and filesize <= 48MB and pe.is_pe and all of them
 }
 
-rule Archive_Feature_PE251G011_Mixed : feedback_candidate pe heuristic
-{
-    meta:
-        author = "AegisAV course integration"
-        version = "1.0.0"
-        description = "PE group 11 in Malware2025_1 with 5 separated byte fragments shared by reviewed files"
-    strings:
-        $code1 = { 93 02 57 61 69 74 46 6F 72 53 69 6E 67 6C 65 4F 62 6A 65 63 }
-        $code2 = { 4C 4C 00 41 44 56 41 50 49 33 32 2E 44 4C 4C 00 43 52 54 44 }
-        $code3 = { 43 72 65 61 74 65 49 6E 73 74 61 6E 63 65 00 00 7C 00 43 4C }
-        $code4 = { 6F 77 00 00 5B 00 44 65 66 57 69 6E 64 6F 77 50 72 6F 63 41 }
-        $code5 = { 74 65 6D 44 69 72 65 63 74 6F 72 79 41 00 4D 01 47 65 74 54 }
-    condition:
-        filesize >= 256 and filesize <= 48MB and pe.is_pe and all of them
-}
-
 rule Archive_Feature_PE24G019_Zusy : feedback_candidate pe heuristic
 {
     meta:

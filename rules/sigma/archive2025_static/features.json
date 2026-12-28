@@ -18913,86 +18913,6 @@
       "rule_kind": "heuristic"
     },
     {
-      "feature_set": "Archive_Feature_PE251G011_Mixed",
-      "source": "rules/yara/archive2025_candidates/zzzzzzzzzzzzzzz_missed_r18.yar",
-      "patterns": {
-        "code1": {
-          "kind": "bytes",
-          "value": "930257616974466f7253696e676c654f626a6563"
-        },
-        "code2": {
-          "kind": "bytes",
-          "value": "4c4c0041445641504933322e444c4c0043525444"
-        },
-        "code3": {
-          "kind": "bytes",
-          "value": "437265617465496e7374616e636500007c00434c"
-        },
-        "code4": {
-          "kind": "bytes",
-          "value": "6f7700005b0044656657696e646f7750726f6341"
-        },
-        "code5": {
-          "kind": "bytes",
-          "value": "74656d4469726563746f727941004d0147657454"
-        }
-      },
-      "predicates": {
-        "Guard_0": {
-          "op": "ge",
-          "args": [
-            {
-              "op": "size"
-            },
-            256
-          ]
-        },
-        "Guard_1": {
-          "op": "le",
-          "args": [
-            {
-              "op": "size"
-            },
-            50331648
-          ]
-        },
-        "Guard_2": {
-          "op": "pe_is_pe"
-        }
-      },
-      "detection": {
-        "scope": {
-          "FeatureSet": "Archive_Feature_PE251G011_Mixed"
-        },
-        "select_Guard_0": {
-          "Guard_0": "present"
-        },
-        "select_Guard_1": {
-          "Guard_1": "present"
-        },
-        "select_Guard_2": {
-          "Guard_2": "present"
-        },
-        "select_Pattern_code1": {
-          "Pattern_code1": "present"
-        },
-        "select_Pattern_code2": {
-          "Pattern_code2": "present"
-        },
-        "select_Pattern_code3": {
-          "Pattern_code3": "present"
-        },
-        "select_Pattern_code4": {
-          "Pattern_code4": "present"
-        },
-        "select_Pattern_code5": {
-          "Pattern_code5": "present"
-        },
-        "condition": "scope and (select_Guard_0 and select_Guard_1 and select_Guard_2 and (select_Pattern_code1 and select_Pattern_code2 and select_Pattern_code3 and select_Pattern_code4 and select_Pattern_code5))"
-      },
-      "rule_kind": "heuristic"
-    },
-    {
       "feature_set": "Archive_Feature_PE24G019_Zusy",
       "source": "rules/yara/archive2025_candidates/zzzzzzzzzzzzzzz_missed_r18.yar",
       "patterns": {
@@ -23968,7 +23888,7 @@
     "rules/yara/archive2025_candidates/zzzzzzzzzzzz_missed_r15.yar": "742b34401bed05ab46085abe0bb5ba3cbcb78d02077331fbec43f6f7081c778a",
     "rules/yara/archive2025_candidates/zzzzzzzzzzzzz_missed_r16.yar": "7bb15ca2f847a8fc228bc48219de1c6b051ec63b460e4910b9550996e9a506e5",
     "rules/yara/archive2025_candidates/zzzzzzzzzzzzzz_missed_r17.yar": "749054bb53470bcd85126abb2cd2f0a014301078ede86fc36d0c6e185016f428",
-    "rules/yara/archive2025_candidates/zzzzzzzzzzzzzzz_missed_r18.yar": "dc77b6f9d90e5d898f7505f3ededc80f31f919ef1369d864e321c43656ea462b",
+    "rules/yara/archive2025_candidates/zzzzzzzzzzzzzzz_missed_r18.yar": "7e1b2aafead83684e3b54c64f52cb77343d99d6e3850783dbf1c8e541c11905b",
     "rules/yara/batch_candidates/client_features.yar": "5d1638a0a86fe4e94cfc3ede91c0f791dc71369ae2524a37774b374873807056",
     "rules/yara/batch_candidates/launcher_features.yar": "7edf4f6e05bef83a0920d75f7d10d3b09ce82ae9144187e071bad25a05336718",
     "rules/yara/batch_candidates/poker_dns_features.yar": "e8cdf2105a6c2ec1a253cabe429965c55353c8824243c736ee16515eb1f902a3",

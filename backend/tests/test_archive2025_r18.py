@@ -23,7 +23,7 @@ def profile():
     meta = json.loads((dirs[-1] / "metadata.json").read_bytes())
     group = [r for r in meta if "/r18-static-review" in r["source"]]
     assert {r["rule_id"] for r in group} == R18_NAMES
-    assert len(group) == 64
+    assert len(group) == 63
     for entry in group:
         assert entry["reference_label"] == "unknown"
         assert entry["rule_kind"] == "heuristic"
