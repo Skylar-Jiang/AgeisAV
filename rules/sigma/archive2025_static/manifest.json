@@ -1347,6 +1347,710 @@
       "validation": "original_static_validation_pending"
     },
     {
+      "file": "archive_feature_pe251g001_mbrlock.yml",
+      "sha256": "3dfbae42fc36b01e7560a6875e327ea1fd72ea0c946d9ee5328a0ebcce054454",
+      "source": "archive:Malware2025_1/index89/r18-static-review; archive:Malware2025_1/index22007/r18-static-review; archive:Malware2025_1/index44035/r18-static-review",
+      "kind": "static_candidate",
+      "feature_set": "Archive_Feature_PE251G001_Mbrlock",
+      "samples": [
+        "archive:Malware2025_1/index89/r18-static-review"
+      ],
+      "validation": "original_static_validation_pending"
+    },
+    {
+      "file": "archive_feature_pe252g003_fugrafa.yml",
+      "sha256": "139aeedbf64c1f13a722001c736d0497977b5913d981782a81ca36cc841af7b7",
+      "source": "archive:Malware2025_2/index9/r18-static-review; archive:Malware2025_2/index18101/r18-static-review; archive:Malware2025_2/index41430/r18-static-review",
+      "kind": "static_candidate",
+      "feature_set": "Archive_Feature_PE252G003_Fugrafa",
+      "samples": [
+        "archive:Malware2025_2/index9/r18-static-review"
+      ],
+      "validation": "original_static_validation_pending"
+    },
+    {
+      "file": "archive_feature_pe24g004_ulise.yml",
+      "sha256": "ce636d9d7498bd472b05e8a0f7602e1cc8eae4ec21faf1699f2b59fc7468745b",
+      "source": "archive:Malware2024/index52/r18-static-review; archive:Malware2024/index20254/r18-static-review; archive:Malware2024/index41638/r18-static-review",
+      "kind": "static_candidate",
+      "feature_set": "Archive_Feature_PE24G004_Ulise",
+      "samples": [
+        "archive:Malware2024/index52/r18-static-review"
+      ],
+      "validation": "original_static_validation_pending"
+    },
+    {
+      "file": "archive_feature_pe252g004_juko.yml",
+      "sha256": "33cc236f1df85597a5286c4975d300336e27f5b7e2a77b5e4298d181b12d7109",
+      "source": "archive:Malware2025_2/index214/r18-static-review; archive:Malware2025_2/index22903/r18-static-review; archive:Malware2025_2/index42795/r18-static-review",
+      "kind": "static_candidate",
+      "feature_set": "Archive_Feature_PE252G004_Juko",
+      "samples": [
+        "archive:Malware2025_2/index214/r18-static-review"
+      ],
+      "validation": "original_static_validation_pending"
+    },
+    {
+      "file": "archive_feature_pe23g002_hoax.yml",
+      "sha256": "f15de0b0a010767ccaabf9e0b24e5be916f1c82163ef43189e2f30e5e7f75bc0",
+      "source": "archive:Malware2023/index813/r18-static-review; archive:Malware2023/index20399/r18-static-review; archive:Malware2023/index41589/r18-static-review",
+      "kind": "static_candidate",
+      "feature_set": "Archive_Feature_PE23G002_Hoax",
+      "samples": [
+        "archive:Malware2023/index813/r18-static-review"
+      ],
+      "validation": "original_static_validation_pending"
+    },
+    {
+      "file": "archive_feature_pe24g007_agent.yml",
+      "sha256": "d009caf3b7b529b5c5e113aae7489849f83e3ae3252baab85ddf7c2834728742",
+      "source": "archive:Malware2024/index637/r18-static-review; archive:Malware2024/index17384/r18-static-review; archive:Malware2024/index39476/r18-static-review",
+      "kind": "static_candidate",
+      "feature_set": "Archive_Feature_PE24G007_Agent",
+      "samples": [
+        "archive:Malware2024/index637/r18-static-review"
+      ],
+      "validation": "original_static_validation_pending"
+    },
+    {
+      "file": "archive_feature_pe252g006_generickdz.yml",
+      "sha256": "3b88ddefb78a846e14d145c2b71fb3ffa66403d50edc52ea15e51d50800e3fe3",
+      "source": "archive:Malware2025_2/index159/r18-static-review; archive:Malware2025_2/index21494/r18-static-review; archive:Malware2025_2/index44683/r18-static-review",
+      "kind": "static_candidate",
+      "feature_set": "Archive_Feature_PE252G006_Generickdz",
+      "samples": [
+        "archive:Malware2025_2/index159/r18-static-review"
+      ],
+      "validation": "original_static_validation_pending"
+    },
+    {
+      "file": "archive_feature_pe252g007_lmir.yml",
+      "sha256": "df95a570b1703accadd1761f44fd76a473127fea90b34671cb2667b6521c26f4",
+      "source": "archive:Malware2025_2/index432/r18-static-review; archive:Malware2025_2/index19905/r18-static-review; archive:Malware2025_2/index38910/r18-static-review",
+      "kind": "static_candidate",
+      "feature_set": "Archive_Feature_PE252G007_Lmir",
+      "samples": [
+        "archive:Malware2025_2/index432/r18-static-review"
+      ],
+      "validation": "original_static_validation_pending"
+    },
+    {
+      "file": "archive_feature_pe252g010_zusy.yml",
+      "sha256": "836ae672d050d6860c228ef540680b9e55294274495fd75d389ec696e12a3a86",
+      "source": "archive:Malware2025_2/index484/r18-static-review; archive:Malware2025_2/index19048/r18-static-review; archive:Malware2025_2/index42317/r18-static-review",
+      "kind": "static_candidate",
+      "feature_set": "Archive_Feature_PE252G010_Zusy",
+      "samples": [
+        "archive:Malware2025_2/index484/r18-static-review"
+      ],
+      "validation": "original_static_validation_pending"
+    },
+    {
+      "file": "archive_feature_pe24g011_generic.yml",
+      "sha256": "dd23a29dde5075bd5a2eda89f148cf8268166cc4e22851ba25f10a5511e96245",
+      "source": "archive:Malware2024/index1036/r18-static-review; archive:Malware2024/index22413/r18-static-review; archive:Malware2024/index47679/r18-static-review",
+      "kind": "static_candidate",
+      "feature_set": "Archive_Feature_PE24G011_Generic",
+      "samples": [
+        "archive:Malware2024/index1036/r18-static-review"
+      ],
+      "validation": "original_static_validation_pending"
+    },
+    {
+      "file": "archive_feature_pe23g004_mixed.yml",
+      "sha256": "b162ffe761de2c1b243c9643d76770fcd61813480b887d67aa315989badd2a68",
+      "source": "archive:Malware2023/index457/r18-static-review; archive:Malware2023/index17710/r18-static-review; archive:Malware2023/index42493/r18-static-review",
+      "kind": "static_candidate",
+      "feature_set": "Archive_Feature_PE23G004_Mixed",
+      "samples": [
+        "archive:Malware2023/index457/r18-static-review"
+      ],
+      "validation": "original_static_validation_pending"
+    },
+    {
+      "file": "archive_feature_pe24g014_generic.yml",
+      "sha256": "229cba59cbacb032f2fa48f47192873ff9f6e15e50522d1778881ea24fac5e5f",
+      "source": "archive:Malware2024/index392/r18-static-review; archive:Malware2024/index20051/r18-static-review; archive:Malware2024/index42893/r18-static-review",
+      "kind": "static_candidate",
+      "feature_set": "Archive_Feature_PE24G014_Generic",
+      "samples": [
+        "archive:Malware2024/index392/r18-static-review"
+      ],
+      "validation": "original_static_validation_pending"
+    },
+    {
+      "file": "archive_feature_pe23g009_generic.yml",
+      "sha256": "5ab683e8b4d32b460276eef98cc131e01a2cf82b48c8e46e309588ab6cd19f99",
+      "source": "archive:Malware2023/index758/r18-static-review; archive:Malware2023/index20526/r18-static-review; archive:Malware2023/index44671/r18-static-review",
+      "kind": "static_candidate",
+      "feature_set": "Archive_Feature_PE23G009_Generic",
+      "samples": [
+        "archive:Malware2023/index758/r18-static-review"
+      ],
+      "validation": "original_static_validation_pending"
+    },
+    {
+      "file": "archive_feature_pe23g011_gobot.yml",
+      "sha256": "e6b0dbb4dc8c09ef8cf628b03ad0d4ec88350cfe60577eb2d25eec46f289d0e5",
+      "source": "archive:Malware2023/index1889/r18-static-review; archive:Malware2023/index17944/r18-static-review; archive:Malware2023/index41291/r18-static-review",
+      "kind": "static_candidate",
+      "feature_set": "Archive_Feature_PE23G011_Gobot",
+      "samples": [
+        "archive:Malware2023/index1889/r18-static-review"
+      ],
+      "validation": "original_static_validation_pending"
+    },
+    {
+      "file": "archive_feature_pe24g017_fragtor.yml",
+      "sha256": "84ccdc9c0e67acf03c73060b5f4f4e216949503384b940157ec90a8de045e564",
+      "source": "archive:Malware2024/index887/r18-static-review; archive:Malware2024/index20222/r18-static-review; archive:Malware2024/index35043/r18-static-review",
+      "kind": "static_candidate",
+      "feature_set": "Archive_Feature_PE24G017_Fragtor",
+      "samples": [
+        "archive:Malware2024/index887/r18-static-review"
+      ],
+      "validation": "original_static_validation_pending"
+    },
+    {
+      "file": "archive_feature_pe251g011_mixed.yml",
+      "sha256": "dbed83129ac32196ff3510b878b75dcf15623655e4e6812f47b9aaa62d5f8b1b",
+      "source": "archive:Malware2025_1/index4281/r18-static-review; archive:Malware2025_1/index20590/r18-static-review; archive:Malware2025_1/index46871/r18-static-review",
+      "kind": "static_candidate",
+      "feature_set": "Archive_Feature_PE251G011_Mixed",
+      "samples": [
+        "archive:Malware2025_1/index4281/r18-static-review"
+      ],
+      "validation": "original_static_validation_pending"
+    },
+    {
+      "file": "archive_feature_pe24g019_zusy.yml",
+      "sha256": "40f9b4afe23888bd0db168f2f0bcdc6feb553abc6bd2b2f68a9f2c765fad0bdd",
+      "source": "archive:Malware2024/index873/r18-static-review; archive:Malware2024/index25203/r18-static-review; archive:Malware2024/index46167/r18-static-review",
+      "kind": "static_candidate",
+      "feature_set": "Archive_Feature_PE24G019_Zusy",
+      "samples": [
+        "archive:Malware2024/index873/r18-static-review"
+      ],
+      "validation": "original_static_validation_pending"
+    },
+    {
+      "file": "archive_feature_pe251g014_76082b.yml",
+      "sha256": "bf677547409f3a571c5d50ee751bf8bcc6ba3db8cde76cdda9d6abb3aaa37acd",
+      "source": "archive:Malware2025_1/index38/r18-static-review; archive:Malware2025_1/index29549/r18-static-review; archive:Malware2025_1/index42736/r18-static-review",
+      "kind": "static_candidate",
+      "feature_set": "Archive_Feature_PE251G014_76082b",
+      "samples": [
+        "archive:Malware2025_1/index38/r18-static-review"
+      ],
+      "validation": "original_static_validation_pending"
+    },
+    {
+      "file": "archive_feature_pe252g022_vbgeneric.yml",
+      "sha256": "6c2152f19f147ba2ed404127c806493431cb6a8d145a8df929dd78863104cb30",
+      "source": "archive:Malware2025_2/index3011/r18-static-review; archive:Malware2025_2/index18832/r18-static-review; archive:Malware2025_2/index37649/r18-static-review",
+      "kind": "static_candidate",
+      "feature_set": "Archive_Feature_PE252G022_VBGeneric",
+      "samples": [
+        "archive:Malware2025_2/index3011/r18-static-review"
+      ],
+      "validation": "original_static_validation_pending"
+    },
+    {
+      "file": "archive_feature_pe23g019_qqpass.yml",
+      "sha256": "5b0cf220c2222689f78050e23e58df46923ff6517f73ad2782238bf35cac32cf",
+      "source": "archive:Malware2023/index985/r18-static-review; archive:Malware2023/index15575/r18-static-review; archive:Malware2023/index35777/r18-static-review",
+      "kind": "static_candidate",
+      "feature_set": "Archive_Feature_PE23G019_QQpass",
+      "samples": [
+        "archive:Malware2023/index985/r18-static-review"
+      ],
+      "validation": "original_static_validation_pending"
+    },
+    {
+      "file": "archive_feature_pe23g020_generic.yml",
+      "sha256": "96cc94dea54faebfcbe1a7e2e02326d59651ac1cee28b0d6bce27546265abf4c",
+      "source": "archive:Malware2023/index1580/r18-static-review; archive:Malware2023/index22495/r18-static-review; archive:Malware2023/index43316/r18-static-review",
+      "kind": "static_candidate",
+      "feature_set": "Archive_Feature_PE23G020_Generic",
+      "samples": [
+        "archive:Malware2023/index1580/r18-static-review"
+      ],
+      "validation": "original_static_validation_pending"
+    },
+    {
+      "file": "archive_feature_pe251g019_drixed.yml",
+      "sha256": "9d887f6c638af2d247f6af836bc0c6dcf23bf8d399c6ecf3e89d7924f0184ae7",
+      "source": "archive:Malware2025_1/index276/r18-static-review; archive:Malware2025_1/index27228/r18-static-review; archive:Malware2025_1/index46582/r18-static-review",
+      "kind": "static_candidate",
+      "feature_set": "Archive_Feature_PE251G019_Drixed",
+      "samples": [
+        "archive:Malware2025_1/index276/r18-static-review"
+      ],
+      "validation": "original_static_validation_pending"
+    },
+    {
+      "file": "archive_feature_pe23g021_generic.yml",
+      "sha256": "0ebee1352f019621a462601474ee8d5482a13c5e8a4ebb6cc62cfb2c6631502b",
+      "source": "archive:Malware2023/index1753/r18-static-review; archive:Malware2023/index35699/r18-static-review; archive:Malware2023/index50814/r18-static-review",
+      "kind": "static_candidate",
+      "feature_set": "Archive_Feature_PE23G021_Generic",
+      "samples": [
+        "archive:Malware2023/index1753/r18-static-review"
+      ],
+      "validation": "original_static_validation_pending"
+    },
+    {
+      "file": "archive_feature_pe23g022_generickdz.yml",
+      "sha256": "d9ccc7845b9644e48c6ccb13113033389b030cd7005060f2d6131730db5613ad",
+      "source": "archive:Malware2023/index590/r18-static-review; archive:Malware2023/index24557/r18-static-review; archive:Malware2023/index48222/r18-static-review",
+      "kind": "static_candidate",
+      "feature_set": "Archive_Feature_PE23G022_Generickdz",
+      "samples": [
+        "archive:Malware2023/index590/r18-static-review"
+      ],
+      "validation": "original_static_validation_pending"
+    },
+    {
+      "file": "archive_feature_pe24g022_generic.yml",
+      "sha256": "853a9b2b7e62e29931464265e97e7fb7330663a11ed0be62a1d41ba740074dd9",
+      "source": "archive:Malware2024/index563/r18-static-review; archive:Malware2024/index24739/r18-static-review; archive:Malware2024/index42389/r18-static-review",
+      "kind": "static_candidate",
+      "feature_set": "Archive_Feature_PE24G022_Generic",
+      "samples": [
+        "archive:Malware2024/index563/r18-static-review"
+      ],
+      "validation": "original_static_validation_pending"
+    },
+    {
+      "file": "archive_feature_pe252g026_nevereg.yml",
+      "sha256": "8aa6ecc7582995913d880d8600dc4199f46ad3d712fb9e670e0c35d6ea13aed3",
+      "source": "archive:Malware2025_2/index2343/r18-static-review; archive:Malware2025_2/index19433/r18-static-review; archive:Malware2025_2/index43384/r18-static-review",
+      "kind": "static_candidate",
+      "feature_set": "Archive_Feature_PE252G026_Nevereg",
+      "samples": [
+        "archive:Malware2025_2/index2343/r18-static-review"
+      ],
+      "validation": "original_static_validation_pending"
+    },
+    {
+      "file": "archive_feature_pe23g023_agent.yml",
+      "sha256": "92f64a112f5f9282a41125cce02bf43d92af196e4999d67be29ae432dfd0c13c",
+      "source": "archive:Malware2023/index441/r18-static-review; archive:Malware2023/index21581/r18-static-review; archive:Malware2023/index37010/r18-static-review",
+      "kind": "static_candidate",
+      "feature_set": "Archive_Feature_PE23G023_Agent",
+      "samples": [
+        "archive:Malware2023/index441/r18-static-review"
+      ],
+      "validation": "original_static_validation_pending"
+    },
+    {
+      "file": "archive_feature_pe252g027_picsys.yml",
+      "sha256": "68cdc6ee7a6f86d781a4894e2521ab8021e4457bad9dd62cd2e417371091901f",
+      "source": "archive:Malware2025_2/index1203/r18-static-review; archive:Malware2025_2/index26670/r18-static-review; archive:Malware2025_2/index45152/r18-static-review",
+      "kind": "static_candidate",
+      "feature_set": "Archive_Feature_PE252G027_Picsys",
+      "samples": [
+        "archive:Malware2025_2/index1203/r18-static-review"
+      ],
+      "validation": "original_static_validation_pending"
+    },
+    {
+      "file": "archive_feature_pe252g031_tinybanker.yml",
+      "sha256": "4c4a3cd92cd1a10b5890374a55eb444c43047b2c66f038ea61ec8359462c3a8e",
+      "source": "archive:Malware2025_2/index0/r18-static-review; archive:Malware2025_2/index22063/r18-static-review; archive:Malware2025_2/index51278/r18-static-review",
+      "kind": "static_candidate",
+      "feature_set": "Archive_Feature_PE252G031_TinyBanker",
+      "samples": [
+        "archive:Malware2025_2/index0/r18-static-review"
+      ],
+      "validation": "original_static_validation_pending"
+    },
+    {
+      "file": "archive_feature_pe23g027_msilperseus.yml",
+      "sha256": "26cfc9a6df3d84e5b8f003600a18c2329d7087f3d8fbc1366a3f33357e343991",
+      "source": "archive:Malware2023/index330/r18-static-review; archive:Malware2023/index19079/r18-static-review; archive:Malware2023/index38835/r18-static-review",
+      "kind": "static_candidate",
+      "feature_set": "Archive_Feature_PE23G027_Msilperseus",
+      "samples": [
+        "archive:Malware2023/index330/r18-static-review"
+      ],
+      "validation": "original_static_validation_pending"
+    },
+    {
+      "file": "archive_feature_pe252g033_lmir.yml",
+      "sha256": "78b4dfd86944c452e1380cd143b2ea5e98d7b330e26938e5cb811fdf5fa86ed3",
+      "source": "archive:Malware2025_2/index946/r18-static-review; archive:Malware2025_2/index20310/r18-static-review; archive:Malware2025_2/index41244/r18-static-review",
+      "kind": "static_candidate",
+      "feature_set": "Archive_Feature_PE252G033_Lmir",
+      "samples": [
+        "archive:Malware2025_2/index946/r18-static-review"
+      ],
+      "validation": "original_static_validation_pending"
+    },
+    {
+      "file": "archive_feature_pe252g035_barys.yml",
+      "sha256": "3723ce2347f9edf46a829ed7165ff28fd47448fe8c52f92ee4f6a25df3ab40ff",
+      "source": "archive:Malware2025_2/index2511/r18-static-review; archive:Malware2025_2/index21384/r18-static-review; archive:Malware2025_2/index42843/r18-static-review",
+      "kind": "static_candidate",
+      "feature_set": "Archive_Feature_PE252G035_Barys",
+      "samples": [
+        "archive:Malware2025_2/index2511/r18-static-review"
+      ],
+      "validation": "original_static_validation_pending"
+    },
+    {
+      "file": "archive_feature_pe252g036_agent.yml",
+      "sha256": "7b8b9ffcae2bbcaab5f0a7e57300ed6bf8b7b4c4534bac1276fcef69f8190495",
+      "source": "archive:Malware2025_2/index1192/r18-static-review; archive:Malware2025_2/index21305/r18-static-review; archive:Malware2025_2/index46741/r18-static-review",
+      "kind": "static_candidate",
+      "feature_set": "Archive_Feature_PE252G036_Agent",
+      "samples": [
+        "archive:Malware2025_2/index1192/r18-static-review"
+      ],
+      "validation": "original_static_validation_pending"
+    },
+    {
+      "file": "archive_feature_pe251g032_agent.yml",
+      "sha256": "ca707ba2cbd148a9e26aff586dcabc3ef6537aba34026f11c526104eb2e443f2",
+      "source": "archive:Malware2025_1/index2689/r18-static-review; archive:Malware2025_1/index19646/r18-static-review; archive:Malware2025_1/index37454/r18-static-review",
+      "kind": "static_candidate",
+      "feature_set": "Archive_Feature_PE251G032_Agent",
+      "samples": [
+        "archive:Malware2025_1/index2689/r18-static-review"
+      ],
+      "validation": "original_static_validation_pending"
+    },
+    {
+      "file": "archive_feature_pe23g029_mira.yml",
+      "sha256": "ffc8fcd0ff6161c42e7fa5badbd221580daae09675c5d2d682525d8e8a6d908e",
+      "source": "archive:Malware2023/index2412/r18-static-review; archive:Malware2023/index22828/r18-static-review; archive:Malware2023/index47697/r18-static-review",
+      "kind": "static_candidate",
+      "feature_set": "Archive_Feature_PE23G029_Mira",
+      "samples": [
+        "archive:Malware2023/index2412/r18-static-review"
+      ],
+      "validation": "original_static_validation_pending"
+    },
+    {
+      "file": "archive_feature_pe24g035_agent.yml",
+      "sha256": "d9660f2030e736aea365f1da36ede5942b3223803e73d1432320b57932b519fa",
+      "source": "archive:Malware2024/index3634/r18-static-review; archive:Malware2024/index21569/r18-static-review; archive:Malware2024/index37742/r18-static-review",
+      "kind": "static_candidate",
+      "feature_set": "Archive_Feature_PE24G035_Agent",
+      "samples": [
+        "archive:Malware2024/index3634/r18-static-review"
+      ],
+      "validation": "original_static_validation_pending"
+    },
+    {
+      "file": "archive_feature_pe24g039_generic.yml",
+      "sha256": "055b556347aed61bc4bc9aa1bd3bd4c3e571db291a0458abb5f95ec86d947413",
+      "source": "archive:Malware2024/index307/r18-static-review; archive:Malware2024/index22917/r18-static-review; archive:Malware2024/index41411/r18-static-review",
+      "kind": "static_candidate",
+      "feature_set": "Archive_Feature_PE24G039_Generic",
+      "samples": [
+        "archive:Malware2024/index307/r18-static-review"
+      ],
+      "validation": "original_static_validation_pending"
+    },
+    {
+      "file": "archive_feature_pe23g036_mira.yml",
+      "sha256": "3a73ab44d34cfafc54d862e8fd5608791ccfb33a0a3ef0b72c3da94a4798b3df",
+      "source": "archive:Malware2023/index2211/r18-static-review; archive:Malware2023/index26455/r18-static-review; archive:Malware2023/index44951/r18-static-review",
+      "kind": "static_candidate",
+      "feature_set": "Archive_Feature_PE23G036_Mira",
+      "samples": [
+        "archive:Malware2023/index2211/r18-static-review"
+      ],
+      "validation": "original_static_validation_pending"
+    },
+    {
+      "file": "archive_feature_pe24g041_avlj.yml",
+      "sha256": "e9b67dd030ff07a77d042144f668994374fa5c5608fb373966e24ed02378005a",
+      "source": "archive:Malware2024/index2289/r18-static-review; archive:Malware2024/index31853/r18-static-review; archive:Malware2024/index48036/r18-static-review",
+      "kind": "static_candidate",
+      "feature_set": "Archive_Feature_PE24G041_Avlj",
+      "samples": [
+        "archive:Malware2024/index2289/r18-static-review"
+      ],
+      "validation": "original_static_validation_pending"
+    },
+    {
+      "file": "archive_feature_pe24g042_fareit.yml",
+      "sha256": "7f2b7e668489ece0fa09f365144bed26f49fbfe2261f8b17eb8339d6f0c1777a",
+      "source": "archive:Malware2024/index4187/r18-static-review; archive:Malware2024/index21075/r18-static-review; archive:Malware2024/index49177/r18-static-review",
+      "kind": "static_candidate",
+      "feature_set": "Archive_Feature_PE24G042_Fareit",
+      "samples": [
+        "archive:Malware2024/index4187/r18-static-review"
+      ],
+      "validation": "original_static_validation_pending"
+    },
+    {
+      "file": "archive_feature_pe252g045_changeup.yml",
+      "sha256": "6d035d2f9f3e4d9891df77c00cfb99742a51dda8642cae151b6f77be6df058a5",
+      "source": "archive:Malware2025_2/index1025/r18-static-review; archive:Malware2025_2/index13238/r18-static-review; archive:Malware2025_2/index44844/r18-static-review",
+      "kind": "static_candidate",
+      "feature_set": "Archive_Feature_PE252G045_Changeup",
+      "samples": [
+        "archive:Malware2025_2/index1025/r18-static-review"
+      ],
+      "validation": "original_static_validation_pending"
+    },
+    {
+      "file": "archive_feature_pe24g043_dinwod.yml",
+      "sha256": "147dd973a166e1db50713e6a77e164c3eb487e3b1f513579334df9b721e1aec7",
+      "source": "archive:Malware2024/index60/r18-static-review; archive:Malware2024/index17198/r18-static-review; archive:Malware2024/index36809/r18-static-review",
+      "kind": "static_candidate",
+      "feature_set": "Archive_Feature_PE24G043_Dinwod",
+      "samples": [
+        "archive:Malware2024/index60/r18-static-review"
+      ],
+      "validation": "original_static_validation_pending"
+    },
+    {
+      "file": "archive_feature_pe252g048_bymqszfb.yml",
+      "sha256": "33da003b8052bf1eb0ed14ad083946326839b5e3e7eab7b7ca1011dfdbccd3d7",
+      "source": "archive:Malware2025_2/index506/r18-static-review; archive:Malware2025_2/index18786/r18-static-review; archive:Malware2025_2/index42441/r18-static-review",
+      "kind": "static_candidate",
+      "feature_set": "Archive_Feature_PE252G048_Bymqszfb",
+      "samples": [
+        "archive:Malware2025_2/index506/r18-static-review"
+      ],
+      "validation": "original_static_validation_pending"
+    },
+    {
+      "file": "archive_feature_pe252g049_urelas.yml",
+      "sha256": "5c6cf9747c0dd2da88521e88b27709dcc8e79f1ec7d0613a808fcdd123acecb8",
+      "source": "archive:Malware2025_2/index721/r18-static-review; archive:Malware2025_2/index19425/r18-static-review; archive:Malware2025_2/index44714/r18-static-review",
+      "kind": "static_candidate",
+      "feature_set": "Archive_Feature_PE252G049_Urelas",
+      "samples": [
+        "archive:Malware2025_2/index721/r18-static-review"
+      ],
+      "validation": "original_static_validation_pending"
+    },
+    {
+      "file": "archive_feature_pe252g051_ulise.yml",
+      "sha256": "15f8f1ea77ddd1fd5f1929a5fbaa7f7aa7bcefafe09f5f23a8b4d7eadb81de06",
+      "source": "archive:Malware2025_2/index3627/r18-static-review; archive:Malware2025_2/index24171/r18-static-review; archive:Malware2025_2/index34479/r18-static-review",
+      "kind": "static_candidate",
+      "feature_set": "Archive_Feature_PE252G051_Ulise",
+      "samples": [
+        "archive:Malware2025_2/index3627/r18-static-review"
+      ],
+      "validation": "original_static_validation_pending"
+    },
+    {
+      "file": "archive_feature_pe23g048_urelas.yml",
+      "sha256": "7bee4989a671212ae55217d60b9a7536a287291b4bccf98879f442d748734787",
+      "source": "archive:Malware2023/index570/r18-static-review; archive:Malware2023/index19962/r18-static-review; archive:Malware2023/index49549/r18-static-review",
+      "kind": "static_candidate",
+      "feature_set": "Archive_Feature_PE23G048_Urelas",
+      "samples": [
+        "archive:Malware2023/index570/r18-static-review"
+      ],
+      "validation": "original_static_validation_pending"
+    },
+    {
+      "file": "archive_feature_pe23g051_urelas.yml",
+      "sha256": "33da6735812199757767e03a32d43b3d10cad83c20bdc1e2512ac3541f1c0555",
+      "source": "archive:Malware2023/index3687/r18-static-review; archive:Malware2023/index22670/r18-static-review; archive:Malware2023/index30896/r18-static-review",
+      "kind": "static_candidate",
+      "feature_set": "Archive_Feature_PE23G051_Urelas",
+      "samples": [
+        "archive:Malware2023/index3687/r18-static-review"
+      ],
+      "validation": "original_static_validation_pending"
+    },
+    {
+      "file": "archive_feature_pe23g052_msilkrypt.yml",
+      "sha256": "0a53cb60a2736d0ac99e8769d61bb42f2e8518aa0cd5cebc100ffacb0facf4d9",
+      "source": "archive:Malware2023/index226/r18-static-review; archive:Malware2023/index24519/r18-static-review; archive:Malware2023/index46597/r18-static-review",
+      "kind": "static_candidate",
+      "feature_set": "Archive_Feature_PE23G052_Msilkrypt",
+      "samples": [
+        "archive:Malware2023/index226/r18-static-review"
+      ],
+      "validation": "original_static_validation_pending"
+    },
+    {
+      "file": "archive_feature_pe251g045_acnu.yml",
+      "sha256": "0952b30bc393f1ad6de177a591a9c2ff714312bce658fb4c47234c0ff769472e",
+      "source": "archive:Malware2025_1/index12132/r18-static-review; archive:Malware2025_1/index32047/r18-static-review; archive:Malware2025_1/index46596/r18-static-review",
+      "kind": "static_candidate",
+      "feature_set": "Archive_Feature_PE251G045_Acnu",
+      "samples": [
+        "archive:Malware2025_1/index12132/r18-static-review"
+      ],
+      "validation": "original_static_validation_pending"
+    },
+    {
+      "file": "archive_feature_pe23g054_unruy.yml",
+      "sha256": "c2d45871284a2a42cdf7e108d7d86c86efe5e13156432134b62653000918aae6",
+      "source": "archive:Malware2023/index806/r18-static-review; archive:Malware2023/index23853/r18-static-review; archive:Malware2023/index49593/r18-static-review",
+      "kind": "static_candidate",
+      "feature_set": "Archive_Feature_PE23G054_Unruy",
+      "samples": [
+        "archive:Malware2023/index806/r18-static-review"
+      ],
+      "validation": "original_static_validation_pending"
+    },
+    {
+      "file": "archive_feature_pe23g055_padodor.yml",
+      "sha256": "e8da4187d708381592b3b439e793f3d05acd59f8ffa9ede169561debd2bb9cc8",
+      "source": "archive:Malware2023/index1692/r18-static-review; archive:Malware2023/index15384/r18-static-review; archive:Malware2023/index47129/r18-static-review",
+      "kind": "static_candidate",
+      "feature_set": "Archive_Feature_PE23G055_Padodor",
+      "samples": [
+        "archive:Malware2023/index1692/r18-static-review"
+      ],
+      "validation": "original_static_validation_pending"
+    },
+    {
+      "file": "archive_feature_pe252g055_agent.yml",
+      "sha256": "a1df6130280d4029aa01997b1b3dfa62b303a04d06f03ba700cbee0b3f8c5123",
+      "source": "archive:Malware2025_2/index5387/r18-static-review; archive:Malware2025_2/index31591/r18-static-review; archive:Malware2025_2/index46946/r18-static-review",
+      "kind": "static_candidate",
+      "feature_set": "Archive_Feature_PE252G055_Agent",
+      "samples": [
+        "archive:Malware2025_2/index5387/r18-static-review"
+      ],
+      "validation": "original_static_validation_pending"
+    },
+    {
+      "file": "archive_feature_pe251g048_zusy.yml",
+      "sha256": "ceb429ee21718a8ff991e91358bf3c8a437ac3cbf53930ab0c0a99e7120e9e5c",
+      "source": "archive:Malware2025_1/index3533/r18-static-review; archive:Malware2025_1/index28478/r18-static-review; archive:Malware2025_1/index52677/r18-static-review",
+      "kind": "static_candidate",
+      "feature_set": "Archive_Feature_PE251G048_Zusy",
+      "samples": [
+        "archive:Malware2025_1/index3533/r18-static-review"
+      ],
+      "validation": "original_static_validation_pending"
+    },
+    {
+      "file": "archive_feature_pe252g057_changeup.yml",
+      "sha256": "a54c0dc69cde645353dc1b237cc8091e59de3ee9581365e9c5b09d44b6ea93f9",
+      "source": "archive:Malware2025_2/index6653/r18-static-review; archive:Malware2025_2/index21447/r18-static-review; archive:Malware2025_2/index48457/r18-static-review",
+      "kind": "static_candidate",
+      "feature_set": "Archive_Feature_PE252G057_Changeup",
+      "samples": [
+        "archive:Malware2025_2/index6653/r18-static-review"
+      ],
+      "validation": "original_static_validation_pending"
+    },
+    {
+      "file": "archive_feature_elf252g058_mixed.yml",
+      "sha256": "f195ce7ecdf1ccc36e7e04659c7b5aa38b151a894dd833c834a8921e1dab69d6",
+      "source": "archive:Malware2025_2/index11747/r18-static-review; archive:Malware2025_2/index26334/r18-static-review; archive:Malware2025_2/index44510/r18-static-review",
+      "kind": "static_candidate",
+      "feature_set": "Archive_Feature_ELF252G058_Mixed",
+      "samples": [
+        "archive:Malware2025_2/index11747/r18-static-review"
+      ],
+      "validation": "original_static_validation_pending"
+    },
+    {
+      "file": "archive_feature_elf23g060_dakkatoni.yml",
+      "sha256": "0b4ffbd4b4f7ed0422593af87824a47928fd9f138b60c74b30800137ccec2fb3",
+      "source": "archive:Malware2023/index2861/r18-static-review; archive:Malware2023/index29123/r18-static-review; archive:Malware2023/index57100/r18-static-review",
+      "kind": "static_candidate",
+      "feature_set": "Archive_Feature_ELF23G060_Dakkatoni",
+      "samples": [
+        "archive:Malware2023/index2861/r18-static-review"
+      ],
+      "validation": "original_static_validation_pending"
+    },
+    {
+      "file": "archive_feature_lnk24g051_lnkagent.yml",
+      "sha256": "ce49650664c84e369b6757e6ca90c3d93387bb5bc0bdb0cb21d3741b461223d8",
+      "source": "archive:Malware2024/index4664/r18-static-review; archive:Malware2024/index18675/r18-static-review; archive:Malware2024/index46060/r18-static-review",
+      "kind": "static_candidate",
+      "feature_set": "Archive_Feature_LNK24G051_LNKAgent",
+      "samples": [
+        "archive:Malware2024/index4664/r18-static-review"
+      ],
+      "validation": "original_static_validation_pending"
+    },
+    {
+      "file": "archive_feature_elf251g053_mixed.yml",
+      "sha256": "268b238e91421c4f15ea7c18a6748b41d7b0a91761718a699a0353f877a54634",
+      "source": "archive:Malware2025_1/index6818/r18-static-review; archive:Malware2025_1/index42661/r18-static-review; archive:Malware2025_1/index53642/r18-static-review",
+      "kind": "static_candidate",
+      "feature_set": "Archive_Feature_ELF251G053_Mixed",
+      "samples": [
+        "archive:Malware2025_1/index6818/r18-static-review"
+      ],
+      "validation": "original_static_validation_pending"
+    },
+    {
+      "file": "archive_feature_elf24g052_mirai.yml",
+      "sha256": "8691806cc886f6bee9c637ab252720a824bd0a26783f33a0ddb6b62d76b9b3ea",
+      "source": "archive:Malware2024/index2666/r18-static-review; archive:Malware2024/index14058/r18-static-review; archive:Malware2024/index34988/r18-static-review",
+      "kind": "static_candidate",
+      "feature_set": "Archive_Feature_ELF24G052_Mirai",
+      "samples": [
+        "archive:Malware2024/index2666/r18-static-review"
+      ],
+      "validation": "original_static_validation_pending"
+    },
+    {
+      "file": "archive_feature_elf251g056_mirai.yml",
+      "sha256": "5e012efcad3040f5783b0badd6980888461414acc1f675b045918f9bf6ffb2c3",
+      "source": "archive:Malware2025_1/index2368/r18-static-review; archive:Malware2025_1/index16719/r18-static-review; archive:Malware2025_1/index34655/r18-static-review",
+      "kind": "static_candidate",
+      "feature_set": "Archive_Feature_ELF251G056_Mirai",
+      "samples": [
+        "archive:Malware2025_1/index2368/r18-static-review"
+      ],
+      "validation": "original_static_validation_pending"
+    },
+    {
+      "file": "archive_feature_elf24g053_mirai.yml",
+      "sha256": "39b81b83c7110f7fdafdcaa3360c2a128efc7f0ba1b89533e972e66580081b39",
+      "source": "archive:Malware2024/index9260/r18-static-review; archive:Malware2024/index22409/r18-static-review; archive:Malware2024/index47448/r18-static-review",
+      "kind": "static_candidate",
+      "feature_set": "Archive_Feature_ELF24G053_Mirai",
+      "samples": [
+        "archive:Malware2024/index9260/r18-static-review"
+      ],
+      "validation": "original_static_validation_pending"
+    },
+    {
+      "file": "archive_feature_elf251g057_mixed.yml",
+      "sha256": "234e2d8b28c8567335161c39c4bcf3eb0a307074390ab318faea314d1e76373b",
+      "source": "archive:Malware2025_1/index4338/r18-static-review; archive:Malware2025_1/index25608/r18-static-review; archive:Malware2025_1/index32669/r18-static-review",
+      "kind": "static_candidate",
+      "feature_set": "Archive_Feature_ELF251G057_Mixed",
+      "samples": [
+        "archive:Malware2025_1/index4338/r18-static-review"
+      ],
+      "validation": "original_static_validation_pending"
+    },
+    {
+      "file": "archive_feature_elf251g058_mixed.yml",
+      "sha256": "c8269be34a51f16087821fbf2bd44b9c37d1bf185ae952803101f4ea6dd0b2a2",
+      "source": "archive:Malware2025_1/index3198/r18-static-review; archive:Malware2025_1/index6253/r18-static-review; archive:Malware2025_1/index48611/r18-static-review",
+      "kind": "static_candidate",
+      "feature_set": "Archive_Feature_ELF251G058_Mixed",
+      "samples": [
+        "archive:Malware2025_1/index3198/r18-static-review"
+      ],
+      "validation": "original_static_validation_pending"
+    },
+    {
+      "file": "archive_feature_elf251g061_mixed.yml",
+      "sha256": "ebe7c38970fb7427dc1ce73f92f33ab1de6460323b536758123ac64cc15d15b0",
+      "source": "archive:Malware2025_1/index1568/r18-static-review; archive:Malware2025_1/index22305/r18-static-review; archive:Malware2025_1/index51298/r18-static-review",
+      "kind": "static_candidate",
+      "feature_set": "Archive_Feature_ELF251G061_Mixed",
+      "samples": [
+        "archive:Malware2025_1/index1568/r18-static-review"
+      ],
+      "validation": "original_static_validation_pending"
+    },
+    {
       "file": "feedback_feature_pingpongclient.yml",
       "sha256": "5e364535ac431f76f21998afc8de175e80ac7c9e2542699d5798682237dfc139",
       "source": "feedback:Malware2023/round-001/development PE index 10",
@@ -1391,5 +2095,5 @@
       "validation": "original_static_validation_pending"
     }
   ],
-  "features_sha256": "9207e8c7fc2046af00ede4c2f5fbc59f45f208605103cadcb840c7c6058e0797"
+  "features_sha256": "79932cdb286bab6220a1212188c6233903826161254550c6f4b0a1df65f3c9dd"
 }

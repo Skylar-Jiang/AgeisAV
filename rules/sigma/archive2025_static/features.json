@@ -17608,6 +17608,5651 @@
       "rule_kind": "heuristic"
     },
     {
+      "feature_set": "Archive_Feature_PE251G001_Mbrlock",
+      "source": "rules/yara/archive2025_candidates/zzzzzzzzzzzzzzz_missed_r18.yar",
+      "patterns": {
+        "entry1": {
+          "kind": "bytes",
+          "value": "55fbff4b75ee8d45bc508d4db4ba80fa4400a1dc"
+        },
+        "code2": {
+          "kind": "bytes",
+          "value": "525e505b837b1000750fb201a1081b4100e8549c"
+        },
+        "data3": {
+          "kind": "bytes",
+          "value": "6c7374726370796e410000004c6f61644c696272"
+        },
+        "code4": {
+          "kind": "bytes",
+          "value": "084b85db7c1f4333f66a008bd68b45f4e81549fe"
+        },
+        "code5": {
+          "kind": "bytes",
+          "value": "c204009053565783c4f0525e505b8bc3e86f2600"
+        },
+        "code6": {
+          "kind": "bytes",
+          "value": "0c5f5e5bc38d400053568bf28bd8f6431c10753d"
+        }
+      },
+      "predicates": {
+        "Guard_0": {
+          "op": "ge",
+          "args": [
+            {
+              "op": "size"
+            },
+            256
+          ]
+        },
+        "Guard_1": {
+          "op": "le",
+          "args": [
+            {
+              "op": "size"
+            },
+            50331648
+          ]
+        },
+        "Guard_2": {
+          "op": "pe_is_pe"
+        }
+      },
+      "detection": {
+        "scope": {
+          "FeatureSet": "Archive_Feature_PE251G001_Mbrlock"
+        },
+        "select_Guard_0": {
+          "Guard_0": "present"
+        },
+        "select_Guard_1": {
+          "Guard_1": "present"
+        },
+        "select_Guard_2": {
+          "Guard_2": "present"
+        },
+        "select_Pattern_entry1": {
+          "Pattern_entry1": "present"
+        },
+        "select_Pattern_code2": {
+          "Pattern_code2": "present"
+        },
+        "select_Pattern_data3": {
+          "Pattern_data3": "present"
+        },
+        "select_Pattern_code4": {
+          "Pattern_code4": "present"
+        },
+        "select_Pattern_code5": {
+          "Pattern_code5": "present"
+        },
+        "select_Pattern_code6": {
+          "Pattern_code6": "present"
+        },
+        "condition": "scope and (select_Guard_0 and select_Guard_1 and select_Guard_2 and (select_Pattern_entry1 and select_Pattern_code2 and select_Pattern_data3 and select_Pattern_code4 and select_Pattern_code5 and select_Pattern_code6))"
+      },
+      "rule_kind": "heuristic"
+    },
+    {
+      "feature_set": "Archive_Feature_PE252G003_Fugrafa",
+      "source": "rules/yara/archive2025_candidates/zzzzzzzzzzzzzzz_missed_r18.yar",
+      "patterns": {
+        "entry1": {
+          "kind": "bytes",
+          "value": "ff7508689f654000e883090000c9c20400558bec"
+        },
+        "code2": {
+          "kind": "bytes",
+          "value": "550803d08b7d0c33c98a041188043983c10184c0"
+        },
+        "data3": {
+          "kind": "bytes",
+          "value": "101112131415161718191a1b1c1d1e1f20212223"
+        },
+        "code4": {
+          "kind": "bytes",
+          "value": "8bd95183eb016bdb0481c39442400068975a4000"
+        },
+        "code5": {
+          "kind": "bytes",
+          "value": "68ee4140006a00ff3534554000e8b20c000083f8"
+        },
+        "code6": {
+          "kind": "bytes",
+          "value": "20364000ff3597644000e87f0300006a04684540"
+        }
+      },
+      "predicates": {
+        "Guard_0": {
+          "op": "ge",
+          "args": [
+            {
+              "op": "size"
+            },
+            256
+          ]
+        },
+        "Guard_1": {
+          "op": "le",
+          "args": [
+            {
+              "op": "size"
+            },
+            50331648
+          ]
+        },
+        "Guard_2": {
+          "op": "pe_is_pe"
+        }
+      },
+      "detection": {
+        "scope": {
+          "FeatureSet": "Archive_Feature_PE252G003_Fugrafa"
+        },
+        "select_Guard_0": {
+          "Guard_0": "present"
+        },
+        "select_Guard_1": {
+          "Guard_1": "present"
+        },
+        "select_Guard_2": {
+          "Guard_2": "present"
+        },
+        "select_Pattern_entry1": {
+          "Pattern_entry1": "present"
+        },
+        "select_Pattern_code2": {
+          "Pattern_code2": "present"
+        },
+        "select_Pattern_data3": {
+          "Pattern_data3": "present"
+        },
+        "select_Pattern_code4": {
+          "Pattern_code4": "present"
+        },
+        "select_Pattern_code5": {
+          "Pattern_code5": "present"
+        },
+        "select_Pattern_code6": {
+          "Pattern_code6": "present"
+        },
+        "condition": "scope and (select_Guard_0 and select_Guard_1 and select_Guard_2 and (select_Pattern_entry1 and select_Pattern_code2 and select_Pattern_data3 and select_Pattern_code4 and select_Pattern_code5 and select_Pattern_code6))"
+      },
+      "rule_kind": "heuristic"
+    },
+    {
+      "feature_set": "Archive_Feature_PE24G004_Ulise",
+      "source": "rules/yara/archive2025_candidates/zzzzzzzzzzzzzzz_missed_r18.yar",
+      "patterns": {
+        "entry1": {
+          "kind": "bytes",
+          "value": "e9edc30000135424046685cc83c408e9ddd40000"
+        },
+        "code2": {
+          "kind": "bytes",
+          "value": "e21f8d1492dbac53334e4000def9c1e805743489"
+        },
+        "data3": {
+          "kind": "bytes",
+          "value": "24a9400004a94000f86e4400dca74000e4ab4000"
+        },
+        "code4": {
+          "kind": "bytes",
+          "value": "b9ee519c3f0fb7cf13542404d2dd33c883c40852"
+        },
+        "code5": {
+          "kind": "bytes",
+          "value": "68fdff8bd085d2740383ead4b84c6f4400e8f1a2"
+        },
+        "code6": {
+          "kind": "bytes",
+          "value": "028827fea3c9373c9d808df6ef0db64897ed28ce"
+        }
+      },
+      "predicates": {
+        "Guard_0": {
+          "op": "ge",
+          "args": [
+            {
+              "op": "size"
+            },
+            256
+          ]
+        },
+        "Guard_1": {
+          "op": "le",
+          "args": [
+            {
+              "op": "size"
+            },
+            50331648
+          ]
+        },
+        "Guard_2": {
+          "op": "pe_is_pe"
+        }
+      },
+      "detection": {
+        "scope": {
+          "FeatureSet": "Archive_Feature_PE24G004_Ulise"
+        },
+        "select_Guard_0": {
+          "Guard_0": "present"
+        },
+        "select_Guard_1": {
+          "Guard_1": "present"
+        },
+        "select_Guard_2": {
+          "Guard_2": "present"
+        },
+        "select_Pattern_entry1": {
+          "Pattern_entry1": "present"
+        },
+        "select_Pattern_code2": {
+          "Pattern_code2": "present"
+        },
+        "select_Pattern_data3": {
+          "Pattern_data3": "present"
+        },
+        "select_Pattern_code4": {
+          "Pattern_code4": "present"
+        },
+        "select_Pattern_code5": {
+          "Pattern_code5": "present"
+        },
+        "select_Pattern_code6": {
+          "Pattern_code6": "present"
+        },
+        "condition": "scope and (select_Guard_0 and select_Guard_1 and select_Guard_2 and (select_Pattern_entry1 and select_Pattern_code2 and select_Pattern_data3 and select_Pattern_code4 and select_Pattern_code5 and select_Pattern_code6))"
+      },
+      "rule_kind": "heuristic"
+    },
+    {
+      "feature_set": "Archive_Feature_PE252G004_Juko",
+      "source": "rules/yara/archive2025_candidates/zzzzzzzzzzzzzzz_missed_r18.yar",
+      "patterns": {
+        "entry1": {
+          "kind": "bytes",
+          "value": "8a063ac374043c2076f2895dd08d45a450ff1510"
+        },
+        "code2": {
+          "kind": "bytes",
+          "value": "d239085f0f94c223f28bc65e485bf7d81bc0c9c3"
+        },
+        "data3": {
+          "kind": "bytes",
+          "value": "4b8f721b3f134e4c05caea2702d52906e5bc7cb8"
+        },
+        "code4": {
+          "kind": "bytes",
+          "value": "81ec5c08000053568bf133db57395e140f856d04"
+        },
+        "code5": {
+          "kind": "bytes",
+          "value": "83c40c014620385f04750fff7618e8b144000059"
+        },
+        "code6": {
+          "kind": "bytes",
+          "value": "feff5750e83b2400008b45f483c410385d0b8985"
+        }
+      },
+      "predicates": {
+        "Guard_0": {
+          "op": "ge",
+          "args": [
+            {
+              "op": "size"
+            },
+            256
+          ]
+        },
+        "Guard_1": {
+          "op": "le",
+          "args": [
+            {
+              "op": "size"
+            },
+            50331648
+          ]
+        },
+        "Guard_2": {
+          "op": "pe_is_pe"
+        }
+      },
+      "detection": {
+        "scope": {
+          "FeatureSet": "Archive_Feature_PE252G004_Juko"
+        },
+        "select_Guard_0": {
+          "Guard_0": "present"
+        },
+        "select_Guard_1": {
+          "Guard_1": "present"
+        },
+        "select_Guard_2": {
+          "Guard_2": "present"
+        },
+        "select_Pattern_entry1": {
+          "Pattern_entry1": "present"
+        },
+        "select_Pattern_code2": {
+          "Pattern_code2": "present"
+        },
+        "select_Pattern_data3": {
+          "Pattern_data3": "present"
+        },
+        "select_Pattern_code4": {
+          "Pattern_code4": "present"
+        },
+        "select_Pattern_code5": {
+          "Pattern_code5": "present"
+        },
+        "select_Pattern_code6": {
+          "Pattern_code6": "present"
+        },
+        "condition": "scope and (select_Guard_0 and select_Guard_1 and select_Guard_2 and (select_Pattern_entry1 and select_Pattern_code2 and select_Pattern_data3 and select_Pattern_code4 and select_Pattern_code5 and select_Pattern_code6))"
+      },
+      "rule_kind": "heuristic"
+    },
+    {
+      "feature_set": "Archive_Feature_PE23G002_Hoax",
+      "source": "rules/yara/archive2025_candidates/zzzzzzzzzzzzzzz_missed_r18.yar",
+      "patterns": {
+        "entry1": {
+          "kind": "bytes",
+          "value": "0083fb0175258b1578e44000ff35a8e74000e8aa"
+        },
+        "code2": {
+          "kind": "bytes",
+          "value": "7e0c8a4c3410880f4e4785f67ff45e2bef83c520"
+        },
+        "data3": {
+          "kind": "bytes",
+          "value": "9919c46d078ff46a7035a563e9a395649e3288db"
+        },
+        "code4": {
+          "kind": "bytes",
+          "value": "14391e75138b460485c0740c50ff1564d8400089"
+        },
+        "code5": {
+          "kind": "bytes",
+          "value": "dd0233ff397d187e1d0fb60c38894de08d74fdb4"
+        },
+        "code6": {
+          "kind": "bytes",
+          "value": "8bce578d7901741b8a114184d275f92bcf515650"
+        }
+      },
+      "predicates": {
+        "Guard_0": {
+          "op": "ge",
+          "args": [
+            {
+              "op": "size"
+            },
+            256
+          ]
+        },
+        "Guard_1": {
+          "op": "le",
+          "args": [
+            {
+              "op": "size"
+            },
+            50331648
+          ]
+        },
+        "Guard_2": {
+          "op": "pe_is_pe"
+        }
+      },
+      "detection": {
+        "scope": {
+          "FeatureSet": "Archive_Feature_PE23G002_Hoax"
+        },
+        "select_Guard_0": {
+          "Guard_0": "present"
+        },
+        "select_Guard_1": {
+          "Guard_1": "present"
+        },
+        "select_Guard_2": {
+          "Guard_2": "present"
+        },
+        "select_Pattern_entry1": {
+          "Pattern_entry1": "present"
+        },
+        "select_Pattern_code2": {
+          "Pattern_code2": "present"
+        },
+        "select_Pattern_data3": {
+          "Pattern_data3": "present"
+        },
+        "select_Pattern_code4": {
+          "Pattern_code4": "present"
+        },
+        "select_Pattern_code5": {
+          "Pattern_code5": "present"
+        },
+        "select_Pattern_code6": {
+          "Pattern_code6": "present"
+        },
+        "condition": "scope and (select_Guard_0 and select_Guard_1 and select_Guard_2 and (select_Pattern_entry1 and select_Pattern_code2 and select_Pattern_data3 and select_Pattern_code4 and select_Pattern_code5 and select_Pattern_code6))"
+      },
+      "rule_kind": "heuristic"
+    },
+    {
+      "feature_set": "Archive_Feature_PE24G007_Agent",
+      "source": "rules/yara/archive2025_candidates/zzzzzzzzzzzzzzz_missed_r18.yar",
+      "patterns": {
+        "entry1": {
+          "kind": "bytes",
+          "value": "51498a44390688043175f62bc0ac8bc880e1f024"
+        },
+        "code2": {
+          "kind": "bytes",
+          "value": "af41631fbde4a9c38cf4e516a74ef1232048a5db"
+        },
+        "code3": {
+          "kind": "bytes",
+          "value": "2793df01cb39030d9d4198ec770859d86095751f"
+        },
+        "code4": {
+          "kind": "bytes",
+          "value": "1c8cc082c8a8684ebceda02d32c47a04486b0fb1"
+        },
+        "code5": {
+          "kind": "bytes",
+          "value": "b2eb6ccd86fcdb81a7126d1645f34c84d30bc8a9"
+        },
+        "code6": {
+          "kind": "bytes",
+          "value": "dacc64b54961761b5248c8f12cff88a14ee994c1"
+        }
+      },
+      "predicates": {
+        "Guard_0": {
+          "op": "ge",
+          "args": [
+            {
+              "op": "size"
+            },
+            256
+          ]
+        },
+        "Guard_1": {
+          "op": "le",
+          "args": [
+            {
+              "op": "size"
+            },
+            50331648
+          ]
+        },
+        "Guard_2": {
+          "op": "pe_is_pe"
+        }
+      },
+      "detection": {
+        "scope": {
+          "FeatureSet": "Archive_Feature_PE24G007_Agent"
+        },
+        "select_Guard_0": {
+          "Guard_0": "present"
+        },
+        "select_Guard_1": {
+          "Guard_1": "present"
+        },
+        "select_Guard_2": {
+          "Guard_2": "present"
+        },
+        "select_Pattern_entry1": {
+          "Pattern_entry1": "present"
+        },
+        "select_Pattern_code2": {
+          "Pattern_code2": "present"
+        },
+        "select_Pattern_code3": {
+          "Pattern_code3": "present"
+        },
+        "select_Pattern_code4": {
+          "Pattern_code4": "present"
+        },
+        "select_Pattern_code5": {
+          "Pattern_code5": "present"
+        },
+        "select_Pattern_code6": {
+          "Pattern_code6": "present"
+        },
+        "condition": "scope and (select_Guard_0 and select_Guard_1 and select_Guard_2 and (select_Pattern_entry1 and select_Pattern_code2 and select_Pattern_code3 and select_Pattern_code4 and select_Pattern_code5 and select_Pattern_code6))"
+      },
+      "rule_kind": "heuristic"
+    },
+    {
+      "feature_set": "Archive_Feature_PE252G006_Generickdz",
+      "source": "rules/yara/archive2025_candidates/zzzzzzzzzzzzzzz_missed_r18.yar",
+      "patterns": {
+        "entry1": {
+          "kind": "bytes",
+          "value": "558bec83c4f053b87cbf4600e80ba8f9ff8b1ddc"
+        },
+        "code2": {
+          "kind": "bytes",
+          "value": "036bfbff8b1534d447003b02750f33c0e8aaa2fc"
+        },
+        "data3": {
+          "kind": "bytes",
+          "value": "4700fcbe410008184100147b40008cbf41005ce9"
+        },
+        "code4": {
+          "kind": "bytes",
+          "value": "8b4008e8538afeff8945d433c05568b6fe410064"
+        },
+        "code5": {
+          "kind": "bytes",
+          "value": "eb0b84db7407c6052ce947000133c08ac3c68024"
+        },
+        "code6": {
+          "kind": "bytes",
+          "value": "db7e078bc7e8a711fdff5f5e5bc38d4000558bec"
+        }
+      },
+      "predicates": {
+        "Guard_0": {
+          "op": "ge",
+          "args": [
+            {
+              "op": "size"
+            },
+            256
+          ]
+        },
+        "Guard_1": {
+          "op": "le",
+          "args": [
+            {
+              "op": "size"
+            },
+            50331648
+          ]
+        },
+        "Guard_2": {
+          "op": "pe_is_pe"
+        }
+      },
+      "detection": {
+        "scope": {
+          "FeatureSet": "Archive_Feature_PE252G006_Generickdz"
+        },
+        "select_Guard_0": {
+          "Guard_0": "present"
+        },
+        "select_Guard_1": {
+          "Guard_1": "present"
+        },
+        "select_Guard_2": {
+          "Guard_2": "present"
+        },
+        "select_Pattern_entry1": {
+          "Pattern_entry1": "present"
+        },
+        "select_Pattern_code2": {
+          "Pattern_code2": "present"
+        },
+        "select_Pattern_data3": {
+          "Pattern_data3": "present"
+        },
+        "select_Pattern_code4": {
+          "Pattern_code4": "present"
+        },
+        "select_Pattern_code5": {
+          "Pattern_code5": "present"
+        },
+        "select_Pattern_code6": {
+          "Pattern_code6": "present"
+        },
+        "condition": "scope and (select_Guard_0 and select_Guard_1 and select_Guard_2 and (select_Pattern_entry1 and select_Pattern_code2 and select_Pattern_data3 and select_Pattern_code4 and select_Pattern_code5 and select_Pattern_code6))"
+      },
+      "rule_kind": "heuristic"
+    },
+    {
+      "feature_set": "Archive_Feature_PE252G007_Lmir",
+      "source": "rules/yara/archive2025_candidates/zzzzzzzzzzzzzzz_missed_r18.yar",
+      "patterns": {
+        "entry1": {
+          "kind": "bytes",
+          "value": "00ff00eb04434e75daa10cb942008338027f518d"
+        },
+        "code2": {
+          "kind": "bytes",
+          "value": "565789d78b70d431c98a0e41f3a45f5ec38d4000"
+        },
+        "data3": {
+          "kind": "bytes",
+          "value": "cedbd8cad9dadcdddedfe0e1e300e4e58d400052"
+        },
+        "code4": {
+          "kind": "bytes",
+          "value": "b2a2cce1b9a9bfd5bce428354d29a3acb3fdc1cb"
+        },
+        "code5": {
+          "kind": "bytes",
+          "value": "33c089035d5f5e5bc3905356575583c4ec894c24"
+        },
+        "code6": {
+          "kind": "bytes",
+          "value": "db807de72d750a29ca730401d131d2f3a487d929"
+        }
+      },
+      "predicates": {
+        "Guard_0": {
+          "op": "ge",
+          "args": [
+            {
+              "op": "size"
+            },
+            256
+          ]
+        },
+        "Guard_1": {
+          "op": "le",
+          "args": [
+            {
+              "op": "size"
+            },
+            50331648
+          ]
+        },
+        "Guard_2": {
+          "op": "pe_is_pe"
+        }
+      },
+      "detection": {
+        "scope": {
+          "FeatureSet": "Archive_Feature_PE252G007_Lmir"
+        },
+        "select_Guard_0": {
+          "Guard_0": "present"
+        },
+        "select_Guard_1": {
+          "Guard_1": "present"
+        },
+        "select_Guard_2": {
+          "Guard_2": "present"
+        },
+        "select_Pattern_entry1": {
+          "Pattern_entry1": "present"
+        },
+        "select_Pattern_code2": {
+          "Pattern_code2": "present"
+        },
+        "select_Pattern_data3": {
+          "Pattern_data3": "present"
+        },
+        "select_Pattern_code4": {
+          "Pattern_code4": "present"
+        },
+        "select_Pattern_code5": {
+          "Pattern_code5": "present"
+        },
+        "select_Pattern_code6": {
+          "Pattern_code6": "present"
+        },
+        "condition": "scope and (select_Guard_0 and select_Guard_1 and select_Guard_2 and (select_Pattern_entry1 and select_Pattern_code2 and select_Pattern_data3 and select_Pattern_code4 and select_Pattern_code5 and select_Pattern_code6))"
+      },
+      "rule_kind": "heuristic"
+    },
+    {
+      "feature_set": "Archive_Feature_PE252G010_Zusy",
+      "source": "rules/yara/archive2025_candidates/zzzzzzzzzzzzzzz_missed_r18.yar",
+      "patterns": {
+        "entry1": {
+          "kind": "bytes",
+          "value": "c97508e82400000083c10203cd2bd97209568d34"
+        },
+        "code2": {
+          "kind": "bytes",
+          "value": "ac9a26070c093935447c0028344d9364c41e9d8c"
+        },
+        "data3": {
+          "kind": "bytes",
+          "value": "73616765426f784100000077737072696e746641"
+        },
+        "code4": {
+          "kind": "bytes",
+          "value": "484e8cdfcb6b9beafc0564ce2f65e05d257c2350"
+        },
+        "code5": {
+          "kind": "bytes",
+          "value": "987371d7518d30eec7dc05167a062dd963d52045"
+        },
+        "code6": {
+          "kind": "bytes",
+          "value": "dab039b9e8bf7931d7f6d0d8108118731716707f"
+        }
+      },
+      "predicates": {
+        "Guard_0": {
+          "op": "ge",
+          "args": [
+            {
+              "op": "size"
+            },
+            256
+          ]
+        },
+        "Guard_1": {
+          "op": "le",
+          "args": [
+            {
+              "op": "size"
+            },
+            50331648
+          ]
+        },
+        "Guard_2": {
+          "op": "pe_is_pe"
+        }
+      },
+      "detection": {
+        "scope": {
+          "FeatureSet": "Archive_Feature_PE252G010_Zusy"
+        },
+        "select_Guard_0": {
+          "Guard_0": "present"
+        },
+        "select_Guard_1": {
+          "Guard_1": "present"
+        },
+        "select_Guard_2": {
+          "Guard_2": "present"
+        },
+        "select_Pattern_entry1": {
+          "Pattern_entry1": "present"
+        },
+        "select_Pattern_code2": {
+          "Pattern_code2": "present"
+        },
+        "select_Pattern_data3": {
+          "Pattern_data3": "present"
+        },
+        "select_Pattern_code4": {
+          "Pattern_code4": "present"
+        },
+        "select_Pattern_code5": {
+          "Pattern_code5": "present"
+        },
+        "select_Pattern_code6": {
+          "Pattern_code6": "present"
+        },
+        "condition": "scope and (select_Guard_0 and select_Guard_1 and select_Guard_2 and (select_Pattern_entry1 and select_Pattern_code2 and select_Pattern_data3 and select_Pattern_code4 and select_Pattern_code5 and select_Pattern_code6))"
+      },
+      "rule_kind": "heuristic"
+    },
+    {
+      "feature_set": "Archive_Feature_PE24G011_Generic",
+      "source": "rules/yara/archive2025_candidates/zzzzzzzzzzzzzzz_missed_r18.yar",
+      "patterns": {
+        "entry1": {
+          "kind": "bytes",
+          "value": "8bc80fbaf71f7304f3a5eb0a60525657ff531461"
+        },
+        "code2": {
+          "kind": "bytes",
+          "value": "a250587265316c6f53ae38260441a99511c428f3"
+        },
+        "code3": {
+          "kind": "bytes",
+          "value": "80615ee8c74b433f400983e4f882b310021406c4"
+        },
+        "code4": {
+          "kind": "bytes",
+          "value": "a77b9c0fe7cb78409251e852677c1a84edd4c71c"
+        },
+        "code5": {
+          "kind": "bytes",
+          "value": "8b8d4de451d2c6645c104e995414fe446081a934"
+        },
+        "code6": {
+          "kind": "bytes",
+          "value": "594a262c4108a1a39af43752a5c40ceb25d4ffa9"
+        }
+      },
+      "predicates": {
+        "Guard_0": {
+          "op": "ge",
+          "args": [
+            {
+              "op": "size"
+            },
+            256
+          ]
+        },
+        "Guard_1": {
+          "op": "le",
+          "args": [
+            {
+              "op": "size"
+            },
+            50331648
+          ]
+        },
+        "Guard_2": {
+          "op": "pe_is_pe"
+        }
+      },
+      "detection": {
+        "scope": {
+          "FeatureSet": "Archive_Feature_PE24G011_Generic"
+        },
+        "select_Guard_0": {
+          "Guard_0": "present"
+        },
+        "select_Guard_1": {
+          "Guard_1": "present"
+        },
+        "select_Guard_2": {
+          "Guard_2": "present"
+        },
+        "select_Pattern_entry1": {
+          "Pattern_entry1": "present"
+        },
+        "select_Pattern_code2": {
+          "Pattern_code2": "present"
+        },
+        "select_Pattern_code3": {
+          "Pattern_code3": "present"
+        },
+        "select_Pattern_code4": {
+          "Pattern_code4": "present"
+        },
+        "select_Pattern_code5": {
+          "Pattern_code5": "present"
+        },
+        "select_Pattern_code6": {
+          "Pattern_code6": "present"
+        },
+        "condition": "scope and (select_Guard_0 and select_Guard_1 and select_Guard_2 and (select_Pattern_entry1 and select_Pattern_code2 and select_Pattern_code3 and select_Pattern_code4 and select_Pattern_code5 and select_Pattern_code6))"
+      },
+      "rule_kind": "heuristic"
+    },
+    {
+      "feature_set": "Archive_Feature_PE23G004_Mixed",
+      "source": "rules/yara/archive2025_candidates/zzzzzzzzzzzzzzz_missed_r18.yar",
+      "patterns": {
+        "entry1": {
+          "kind": "bytes",
+          "value": "0983ce018935acdd40005f5e33c05bc9c3558bec"
+        },
+        "code2": {
+          "kind": "bytes",
+          "value": "1c1d1e1f202122232425262728292a2b2c2d2e2f"
+        },
+        "data3": {
+          "kind": "bytes",
+          "value": "006162636465666768696a6b6c6d6e6f70717273"
+        },
+        "code4": {
+          "kind": "bytes",
+          "value": "8b078d731083f8fe740d8b4f0403ce330c30e845"
+        },
+        "code5": {
+          "kind": "bytes",
+          "value": "83f8ff740447897de483fe147c29a138ec40008b"
+        },
+        "code6": {
+          "kind": "bytes",
+          "value": "e889848d00fcffffa8017409d1e8352083b8edeb"
+        }
+      },
+      "predicates": {
+        "Guard_0": {
+          "op": "ge",
+          "args": [
+            {
+              "op": "size"
+            },
+            256
+          ]
+        },
+        "Guard_1": {
+          "op": "le",
+          "args": [
+            {
+              "op": "size"
+            },
+            50331648
+          ]
+        },
+        "Guard_2": {
+          "op": "pe_is_pe"
+        }
+      },
+      "detection": {
+        "scope": {
+          "FeatureSet": "Archive_Feature_PE23G004_Mixed"
+        },
+        "select_Guard_0": {
+          "Guard_0": "present"
+        },
+        "select_Guard_1": {
+          "Guard_1": "present"
+        },
+        "select_Guard_2": {
+          "Guard_2": "present"
+        },
+        "select_Pattern_entry1": {
+          "Pattern_entry1": "present"
+        },
+        "select_Pattern_code2": {
+          "Pattern_code2": "present"
+        },
+        "select_Pattern_data3": {
+          "Pattern_data3": "present"
+        },
+        "select_Pattern_code4": {
+          "Pattern_code4": "present"
+        },
+        "select_Pattern_code5": {
+          "Pattern_code5": "present"
+        },
+        "select_Pattern_code6": {
+          "Pattern_code6": "present"
+        },
+        "condition": "scope and (select_Guard_0 and select_Guard_1 and select_Guard_2 and (select_Pattern_entry1 and select_Pattern_code2 and select_Pattern_data3 and select_Pattern_code4 and select_Pattern_code5 and select_Pattern_code6))"
+      },
+      "rule_kind": "heuristic"
+    },
+    {
+      "feature_set": "Archive_Feature_PE24G014_Generic",
+      "source": "rules/yara/archive2025_candidates/zzzzzzzzzzzzzzz_missed_r18.yar",
+      "patterns": {
+        "entry1": {
+          "kind": "bytes",
+          "value": "e842069e08907679acb7878274ab1a113ac2a48f"
+        },
+        "code2": {
+          "kind": "bytes",
+          "value": "7ef8fd461301b09b24b3ac79a9f3f13f0df20032"
+        },
+        "data3": {
+          "kind": "bytes",
+          "value": "a6a8ff0ec14033fa6780cf42df3cc30201a0d3c0"
+        },
+        "code4": {
+          "kind": "bytes",
+          "value": "e861c949686a7a058c19bdd5a4a63e63f901f481"
+        },
+        "code5": {
+          "kind": "bytes",
+          "value": "e9ed52e82266a5fb725c20f63abb84dafc9ca1b8"
+        },
+        "code6": {
+          "kind": "bytes",
+          "value": "d0ab646aa3cadacca9e6aae75969af4f7679eaf7"
+        }
+      },
+      "predicates": {
+        "Guard_0": {
+          "op": "ge",
+          "args": [
+            {
+              "op": "size"
+            },
+            256
+          ]
+        },
+        "Guard_1": {
+          "op": "le",
+          "args": [
+            {
+              "op": "size"
+            },
+            50331648
+          ]
+        },
+        "Guard_2": {
+          "op": "pe_is_pe"
+        }
+      },
+      "detection": {
+        "scope": {
+          "FeatureSet": "Archive_Feature_PE24G014_Generic"
+        },
+        "select_Guard_0": {
+          "Guard_0": "present"
+        },
+        "select_Guard_1": {
+          "Guard_1": "present"
+        },
+        "select_Guard_2": {
+          "Guard_2": "present"
+        },
+        "select_Pattern_entry1": {
+          "Pattern_entry1": "present"
+        },
+        "select_Pattern_code2": {
+          "Pattern_code2": "present"
+        },
+        "select_Pattern_data3": {
+          "Pattern_data3": "present"
+        },
+        "select_Pattern_code4": {
+          "Pattern_code4": "present"
+        },
+        "select_Pattern_code5": {
+          "Pattern_code5": "present"
+        },
+        "select_Pattern_code6": {
+          "Pattern_code6": "present"
+        },
+        "condition": "scope and (select_Guard_0 and select_Guard_1 and select_Guard_2 and (select_Pattern_entry1 and select_Pattern_code2 and select_Pattern_data3 and select_Pattern_code4 and select_Pattern_code5 and select_Pattern_code6))"
+      },
+      "rule_kind": "heuristic"
+    },
+    {
+      "feature_set": "Archive_Feature_PE23G009_Generic",
+      "source": "rules/yara/archive2025_candidates/zzzzzzzzzzzzzzz_missed_r18.yar",
+      "patterns": {
+        "entry1": {
+          "kind": "bytes",
+          "value": "29f880ebe801f0890783c70588d8e2d98dbe00d0"
+        },
+        "code2": {
+          "kind": "bytes",
+          "value": "ffdefefbe80603c25c08a9b633c0c3900085db75"
+        },
+        "code3": {
+          "kind": "bytes",
+          "value": "08bc5bd1dfad38804bb60d6ac91470ce1d20a360"
+        },
+        "code4": {
+          "kind": "bytes",
+          "value": "c5510145f262951eb8474373b1c78b632053f4c3"
+        },
+        "code5": {
+          "kind": "bytes",
+          "value": "50a8c0ec67dd0c6b408e8811d7c32851302c41a4"
+        },
+        "code6": {
+          "kind": "bytes",
+          "value": "92a7abafa6822999b3b72fbb944c6d4abf25c3c9"
+        }
+      },
+      "predicates": {
+        "Guard_0": {
+          "op": "ge",
+          "args": [
+            {
+              "op": "size"
+            },
+            256
+          ]
+        },
+        "Guard_1": {
+          "op": "le",
+          "args": [
+            {
+              "op": "size"
+            },
+            50331648
+          ]
+        },
+        "Guard_2": {
+          "op": "pe_is_pe"
+        }
+      },
+      "detection": {
+        "scope": {
+          "FeatureSet": "Archive_Feature_PE23G009_Generic"
+        },
+        "select_Guard_0": {
+          "Guard_0": "present"
+        },
+        "select_Guard_1": {
+          "Guard_1": "present"
+        },
+        "select_Guard_2": {
+          "Guard_2": "present"
+        },
+        "select_Pattern_entry1": {
+          "Pattern_entry1": "present"
+        },
+        "select_Pattern_code2": {
+          "Pattern_code2": "present"
+        },
+        "select_Pattern_code3": {
+          "Pattern_code3": "present"
+        },
+        "select_Pattern_code4": {
+          "Pattern_code4": "present"
+        },
+        "select_Pattern_code5": {
+          "Pattern_code5": "present"
+        },
+        "select_Pattern_code6": {
+          "Pattern_code6": "present"
+        },
+        "condition": "scope and (select_Guard_0 and select_Guard_1 and select_Guard_2 and (select_Pattern_entry1 and select_Pattern_code2 and select_Pattern_code3 and select_Pattern_code4 and select_Pattern_code5 and select_Pattern_code6))"
+      },
+      "rule_kind": "heuristic"
+    },
+    {
+      "feature_set": "Archive_Feature_PE23G011_Gobot",
+      "source": "rules/yara/archive2025_candidates/zzzzzzzzzzzzzzz_missed_r18.yar",
+      "patterns": {
+        "entry1": {
+          "kind": "bytes",
+          "value": "c8cdcedbd8cad9dadcdddedfe0e1e300e4e58d40"
+        },
+        "code2": {
+          "kind": "bytes",
+          "value": "f266af740a598b76dc85f675e35fc35801c029c8"
+        },
+        "data3": {
+          "kind": "bytes",
+          "value": "57213b2776312e365d6a1f0c14166560151b1e24"
+        },
+        "code4": {
+          "kind": "bytes",
+          "value": "da7d1f29d385c97c1939d97f1101c28b442408e8"
+        },
+        "code5": {
+          "kind": "bytes",
+          "value": "ff8bd880c30584db76348d55f866b80200e84201"
+        },
+        "code6": {
+          "kind": "bytes",
+          "value": "ffd585db7fec5d5f5e5bc390535657558bf98bea"
+        }
+      },
+      "predicates": {
+        "Guard_0": {
+          "op": "ge",
+          "args": [
+            {
+              "op": "size"
+            },
+            256
+          ]
+        },
+        "Guard_1": {
+          "op": "le",
+          "args": [
+            {
+              "op": "size"
+            },
+            50331648
+          ]
+        },
+        "Guard_2": {
+          "op": "pe_is_pe"
+        }
+      },
+      "detection": {
+        "scope": {
+          "FeatureSet": "Archive_Feature_PE23G011_Gobot"
+        },
+        "select_Guard_0": {
+          "Guard_0": "present"
+        },
+        "select_Guard_1": {
+          "Guard_1": "present"
+        },
+        "select_Guard_2": {
+          "Guard_2": "present"
+        },
+        "select_Pattern_entry1": {
+          "Pattern_entry1": "present"
+        },
+        "select_Pattern_code2": {
+          "Pattern_code2": "present"
+        },
+        "select_Pattern_data3": {
+          "Pattern_data3": "present"
+        },
+        "select_Pattern_code4": {
+          "Pattern_code4": "present"
+        },
+        "select_Pattern_code5": {
+          "Pattern_code5": "present"
+        },
+        "select_Pattern_code6": {
+          "Pattern_code6": "present"
+        },
+        "condition": "scope and (select_Guard_0 and select_Guard_1 and select_Guard_2 and (select_Pattern_entry1 and select_Pattern_code2 and select_Pattern_data3 and select_Pattern_code4 and select_Pattern_code5 and select_Pattern_code6))"
+      },
+      "rule_kind": "heuristic"
+    },
+    {
+      "feature_set": "Archive_Feature_PE24G017_Fragtor",
+      "source": "rules/yara/archive2025_candidates/zzzzzzzzzzzzzzz_missed_r18.yar",
+      "patterns": {
+        "entry1": {
+          "kind": "bytes",
+          "value": "c2e8c0f075fe0045bd06041d66b31c05b233cb54"
+        },
+        "code2": {
+          "kind": "bytes",
+          "value": "8fcac93187e9bb462ce53da77cad88b14c160f27"
+        },
+        "code3": {
+          "kind": "bytes",
+          "value": "992001383cc23223be2b9cae1e8e3ae9dca56809"
+        },
+        "code4": {
+          "kind": "bytes",
+          "value": "9eaf7f18c774e8dfd91f24f12750377da599a44a"
+        },
+        "code5": {
+          "kind": "bytes",
+          "value": "0c3c77e72e2d81b25ca6140afec9f667f9c47d21"
+        },
+        "code6": {
+          "kind": "bytes",
+          "value": "930f98cfce8483ae94c7af7a1f1677b999ac1809"
+        }
+      },
+      "predicates": {
+        "Guard_0": {
+          "op": "ge",
+          "args": [
+            {
+              "op": "size"
+            },
+            256
+          ]
+        },
+        "Guard_1": {
+          "op": "le",
+          "args": [
+            {
+              "op": "size"
+            },
+            50331648
+          ]
+        },
+        "Guard_2": {
+          "op": "pe_is_pe"
+        }
+      },
+      "detection": {
+        "scope": {
+          "FeatureSet": "Archive_Feature_PE24G017_Fragtor"
+        },
+        "select_Guard_0": {
+          "Guard_0": "present"
+        },
+        "select_Guard_1": {
+          "Guard_1": "present"
+        },
+        "select_Guard_2": {
+          "Guard_2": "present"
+        },
+        "select_Pattern_entry1": {
+          "Pattern_entry1": "present"
+        },
+        "select_Pattern_code2": {
+          "Pattern_code2": "present"
+        },
+        "select_Pattern_code3": {
+          "Pattern_code3": "present"
+        },
+        "select_Pattern_code4": {
+          "Pattern_code4": "present"
+        },
+        "select_Pattern_code5": {
+          "Pattern_code5": "present"
+        },
+        "select_Pattern_code6": {
+          "Pattern_code6": "present"
+        },
+        "condition": "scope and (select_Guard_0 and select_Guard_1 and select_Guard_2 and (select_Pattern_entry1 and select_Pattern_code2 and select_Pattern_code3 and select_Pattern_code4 and select_Pattern_code5 and select_Pattern_code6))"
+      },
+      "rule_kind": "heuristic"
+    },
+    {
+      "feature_set": "Archive_Feature_PE251G011_Mixed",
+      "source": "rules/yara/archive2025_candidates/zzzzzzzzzzzzzzz_missed_r18.yar",
+      "patterns": {
+        "code1": {
+          "kind": "bytes",
+          "value": "930257616974466f7253696e676c654f626a6563"
+        },
+        "code2": {
+          "kind": "bytes",
+          "value": "4c4c0041445641504933322e444c4c0043525444"
+        },
+        "code3": {
+          "kind": "bytes",
+          "value": "437265617465496e7374616e636500007c00434c"
+        },
+        "code4": {
+          "kind": "bytes",
+          "value": "6f7700005b0044656657696e646f7750726f6341"
+        },
+        "code5": {
+          "kind": "bytes",
+          "value": "74656d4469726563746f727941004d0147657454"
+        }
+      },
+      "predicates": {
+        "Guard_0": {
+          "op": "ge",
+          "args": [
+            {
+              "op": "size"
+            },
+            256
+          ]
+        },
+        "Guard_1": {
+          "op": "le",
+          "args": [
+            {
+              "op": "size"
+            },
+            50331648
+          ]
+        },
+        "Guard_2": {
+          "op": "pe_is_pe"
+        }
+      },
+      "detection": {
+        "scope": {
+          "FeatureSet": "Archive_Feature_PE251G011_Mixed"
+        },
+        "select_Guard_0": {
+          "Guard_0": "present"
+        },
+        "select_Guard_1": {
+          "Guard_1": "present"
+        },
+        "select_Guard_2": {
+          "Guard_2": "present"
+        },
+        "select_Pattern_code1": {
+          "Pattern_code1": "present"
+        },
+        "select_Pattern_code2": {
+          "Pattern_code2": "present"
+        },
+        "select_Pattern_code3": {
+          "Pattern_code3": "present"
+        },
+        "select_Pattern_code4": {
+          "Pattern_code4": "present"
+        },
+        "select_Pattern_code5": {
+          "Pattern_code5": "present"
+        },
+        "condition": "scope and (select_Guard_0 and select_Guard_1 and select_Guard_2 and (select_Pattern_code1 and select_Pattern_code2 and select_Pattern_code3 and select_Pattern_code4 and select_Pattern_code5))"
+      },
+      "rule_kind": "heuristic"
+    },
+    {
+      "feature_set": "Archive_Feature_PE24G019_Zusy",
+      "source": "rules/yara/archive2025_candidates/zzzzzzzzzzzzzzz_missed_r18.yar",
+      "patterns": {
+        "entry1": {
+          "kind": "bytes",
+          "value": "bbbf3c3f786d6c2076657273696f6e3d22312e30"
+        },
+        "code2": {
+          "kind": "bytes",
+          "value": "7a250e4512752c1f9bf50d5c164b2f1514106224"
+        },
+        "code3": {
+          "kind": "bytes",
+          "value": "720ce3a47c44f24f47530de391602d34622c3cd8"
+        },
+        "code4": {
+          "kind": "bytes",
+          "value": "6693d8ebbc5e17d8bbfb35d9a86147f2f06da215"
+        },
+        "code5": {
+          "kind": "bytes",
+          "value": "63297ea86565a2601332e6e7d74c50f0a9cc8977"
+        },
+        "code6": {
+          "kind": "bytes",
+          "value": "f61c10606069a01467e963e3a3648b810151a0a2"
+        }
+      },
+      "predicates": {
+        "Guard_0": {
+          "op": "ge",
+          "args": [
+            {
+              "op": "size"
+            },
+            256
+          ]
+        },
+        "Guard_1": {
+          "op": "le",
+          "args": [
+            {
+              "op": "size"
+            },
+            50331648
+          ]
+        },
+        "Guard_2": {
+          "op": "pe_is_pe"
+        }
+      },
+      "detection": {
+        "scope": {
+          "FeatureSet": "Archive_Feature_PE24G019_Zusy"
+        },
+        "select_Guard_0": {
+          "Guard_0": "present"
+        },
+        "select_Guard_1": {
+          "Guard_1": "present"
+        },
+        "select_Guard_2": {
+          "Guard_2": "present"
+        },
+        "select_Pattern_entry1": {
+          "Pattern_entry1": "present"
+        },
+        "select_Pattern_code2": {
+          "Pattern_code2": "present"
+        },
+        "select_Pattern_code3": {
+          "Pattern_code3": "present"
+        },
+        "select_Pattern_code4": {
+          "Pattern_code4": "present"
+        },
+        "select_Pattern_code5": {
+          "Pattern_code5": "present"
+        },
+        "select_Pattern_code6": {
+          "Pattern_code6": "present"
+        },
+        "condition": "scope and (select_Guard_0 and select_Guard_1 and select_Guard_2 and (select_Pattern_entry1 and select_Pattern_code2 and select_Pattern_code3 and select_Pattern_code4 and select_Pattern_code5 and select_Pattern_code6))"
+      },
+      "rule_kind": "heuristic"
+    },
+    {
+      "feature_set": "Archive_Feature_PE251G014_76082b",
+      "source": "rules/yara/archive2025_candidates/zzzzzzzzzzzzzzz_missed_r18.yar",
+      "patterns": {
+        "entry1": {
+          "kind": "bytes",
+          "value": "558bec83c4f053b85c8e4800e88bc4f7ff8b1db8"
+        },
+        "code2": {
+          "kind": "bytes",
+          "value": "6d73b8204500030b545072696e745363616c6501"
+        },
+        "data3": {
+          "kind": "bytes",
+          "value": "0fcf3fff8040b0708c4cbc7c8343b3738f4fbf7f"
+        },
+        "code4": {
+          "kind": "bytes",
+          "value": "5dc208005383c4f88bd8e8e137fbff890424c644"
+        },
+        "code5": {
+          "kind": "bytes",
+          "value": "d88d45e08b15887d4000e88fe6f9ff33c05568b2"
+        },
+        "code6": {
+          "kind": "bytes",
+          "value": "832d68294900017305e8ca54f8ffc390558bec33"
+        }
+      },
+      "predicates": {
+        "Guard_0": {
+          "op": "ge",
+          "args": [
+            {
+              "op": "size"
+            },
+            256
+          ]
+        },
+        "Guard_1": {
+          "op": "le",
+          "args": [
+            {
+              "op": "size"
+            },
+            50331648
+          ]
+        },
+        "Guard_2": {
+          "op": "pe_is_pe"
+        }
+      },
+      "detection": {
+        "scope": {
+          "FeatureSet": "Archive_Feature_PE251G014_76082b"
+        },
+        "select_Guard_0": {
+          "Guard_0": "present"
+        },
+        "select_Guard_1": {
+          "Guard_1": "present"
+        },
+        "select_Guard_2": {
+          "Guard_2": "present"
+        },
+        "select_Pattern_entry1": {
+          "Pattern_entry1": "present"
+        },
+        "select_Pattern_code2": {
+          "Pattern_code2": "present"
+        },
+        "select_Pattern_data3": {
+          "Pattern_data3": "present"
+        },
+        "select_Pattern_code4": {
+          "Pattern_code4": "present"
+        },
+        "select_Pattern_code5": {
+          "Pattern_code5": "present"
+        },
+        "select_Pattern_code6": {
+          "Pattern_code6": "present"
+        },
+        "condition": "scope and (select_Guard_0 and select_Guard_1 and select_Guard_2 and (select_Pattern_entry1 and select_Pattern_code2 and select_Pattern_data3 and select_Pattern_code4 and select_Pattern_code5 and select_Pattern_code6))"
+      },
+      "rule_kind": "heuristic"
+    },
+    {
+      "feature_set": "Archive_Feature_PE252G022_VBGeneric",
+      "source": "rules/yara/archive2025_candidates/zzzzzzzzzzzzzzz_missed_r18.yar",
+      "patterns": {
+        "entry1": {
+          "kind": "bytes",
+          "value": "7cbc7fe4bce08945844e7321b0f1d75c0a000200"
+        },
+        "code2": {
+          "kind": "bytes",
+          "value": "518d55b8526a02ff151411400083c40cc745ac04"
+        },
+        "code3": {
+          "kind": "bytes",
+          "value": "55d8518d45dc52506a03ff151411400083c4108d"
+        },
+        "code4": {
+          "kind": "bytes",
+          "value": "501140008d4d94518d55a4526a02ffd683c40c33"
+        },
+        "code5": {
+          "kind": "bytes",
+          "value": "8d4dd8ff1574114000c3668b45dc8b4de064890d"
+        },
+        "code6": {
+          "kind": "bytes",
+          "value": "00ffd6eb068b35481040008b55c08d4dd05152e8"
+        }
+      },
+      "predicates": {
+        "Guard_0": {
+          "op": "ge",
+          "args": [
+            {
+              "op": "size"
+            },
+            256
+          ]
+        },
+        "Guard_1": {
+          "op": "le",
+          "args": [
+            {
+              "op": "size"
+            },
+            50331648
+          ]
+        },
+        "Guard_2": {
+          "op": "pe_is_pe"
+        }
+      },
+      "detection": {
+        "scope": {
+          "FeatureSet": "Archive_Feature_PE252G022_VBGeneric"
+        },
+        "select_Guard_0": {
+          "Guard_0": "present"
+        },
+        "select_Guard_1": {
+          "Guard_1": "present"
+        },
+        "select_Guard_2": {
+          "Guard_2": "present"
+        },
+        "select_Pattern_entry1": {
+          "Pattern_entry1": "present"
+        },
+        "select_Pattern_code2": {
+          "Pattern_code2": "present"
+        },
+        "select_Pattern_code3": {
+          "Pattern_code3": "present"
+        },
+        "select_Pattern_code4": {
+          "Pattern_code4": "present"
+        },
+        "select_Pattern_code5": {
+          "Pattern_code5": "present"
+        },
+        "select_Pattern_code6": {
+          "Pattern_code6": "present"
+        },
+        "condition": "scope and (select_Guard_0 and select_Guard_1 and select_Guard_2 and (select_Pattern_entry1 and select_Pattern_code2 and select_Pattern_code3 and select_Pattern_code4 and select_Pattern_code5 and select_Pattern_code6))"
+      },
+      "rule_kind": "heuristic"
+    },
+    {
+      "feature_set": "Archive_Feature_PE23G019_QQpass",
+      "source": "rules/yara/archive2025_candidates/zzzzzzzzzzzzzzz_missed_r18.yar",
+      "patterns": {
+        "entry1": {
+          "kind": "bytes",
+          "value": "83c10203cd2bd97209568d3438f3a45eeb9c5858"
+        },
+        "code2": {
+          "kind": "bytes",
+          "value": "c188e1ae3829bc39360452a7d3c26ca38efab8a6"
+        },
+        "data3": {
+          "kind": "bytes",
+          "value": "69706c75732e646c6c004d53494d4733322e646c"
+        },
+        "code4": {
+          "kind": "bytes",
+          "value": "63ae62db8780da40994518b5211ce2e394ba960a"
+        },
+        "code5": {
+          "kind": "bytes",
+          "value": "78c8306467e149fbc7153e751a2793f2178f8cd3"
+        },
+        "code6": {
+          "kind": "bytes",
+          "value": "6443fb1450f1d075caeb6ccf35ed9447667d8be1"
+        }
+      },
+      "predicates": {
+        "Guard_0": {
+          "op": "ge",
+          "args": [
+            {
+              "op": "size"
+            },
+            256
+          ]
+        },
+        "Guard_1": {
+          "op": "le",
+          "args": [
+            {
+              "op": "size"
+            },
+            50331648
+          ]
+        },
+        "Guard_2": {
+          "op": "pe_is_pe"
+        }
+      },
+      "detection": {
+        "scope": {
+          "FeatureSet": "Archive_Feature_PE23G019_QQpass"
+        },
+        "select_Guard_0": {
+          "Guard_0": "present"
+        },
+        "select_Guard_1": {
+          "Guard_1": "present"
+        },
+        "select_Guard_2": {
+          "Guard_2": "present"
+        },
+        "select_Pattern_entry1": {
+          "Pattern_entry1": "present"
+        },
+        "select_Pattern_code2": {
+          "Pattern_code2": "present"
+        },
+        "select_Pattern_data3": {
+          "Pattern_data3": "present"
+        },
+        "select_Pattern_code4": {
+          "Pattern_code4": "present"
+        },
+        "select_Pattern_code5": {
+          "Pattern_code5": "present"
+        },
+        "select_Pattern_code6": {
+          "Pattern_code6": "present"
+        },
+        "condition": "scope and (select_Guard_0 and select_Guard_1 and select_Guard_2 and (select_Pattern_entry1 and select_Pattern_code2 and select_Pattern_data3 and select_Pattern_code4 and select_Pattern_code5 and select_Pattern_code6))"
+      },
+      "rule_kind": "heuristic"
+    },
+    {
+      "feature_set": "Archive_Feature_PE23G020_Generic",
+      "source": "rules/yara/archive2025_candidates/zzzzzzzzzzzzzzz_missed_r18.yar",
+      "patterns": {
+        "entry1": {
+          "kind": "bytes",
+          "value": "c498535657a1087442003145f833c5508d45f064"
+        },
+        "code2": {
+          "kind": "bytes",
+          "value": "e04100ffd083c4088b55fc0fbe0283f82d75158b"
+        },
+        "data3": {
+          "kind": "bytes",
+          "value": "939495969798999a9b9c9d9e9fa0a1a2a3a4a5a6"
+        },
+        "code4": {
+          "kind": "bytes",
+          "value": "c40c837dcc7b751f8b4dd40fb61183fa5d7514c6"
+        },
+        "code5": {
+          "kind": "bytes",
+          "value": "730b8b15d47b42008955e4eb098b450c83e80189"
+        },
+        "code6": {
+          "kind": "bytes",
+          "value": "8d4dc0e8ba63feff508b4dfc518b15087c420052"
+        }
+      },
+      "predicates": {
+        "Guard_0": {
+          "op": "ge",
+          "args": [
+            {
+              "op": "size"
+            },
+            256
+          ]
+        },
+        "Guard_1": {
+          "op": "le",
+          "args": [
+            {
+              "op": "size"
+            },
+            50331648
+          ]
+        },
+        "Guard_2": {
+          "op": "pe_is_pe"
+        }
+      },
+      "detection": {
+        "scope": {
+          "FeatureSet": "Archive_Feature_PE23G020_Generic"
+        },
+        "select_Guard_0": {
+          "Guard_0": "present"
+        },
+        "select_Guard_1": {
+          "Guard_1": "present"
+        },
+        "select_Guard_2": {
+          "Guard_2": "present"
+        },
+        "select_Pattern_entry1": {
+          "Pattern_entry1": "present"
+        },
+        "select_Pattern_code2": {
+          "Pattern_code2": "present"
+        },
+        "select_Pattern_data3": {
+          "Pattern_data3": "present"
+        },
+        "select_Pattern_code4": {
+          "Pattern_code4": "present"
+        },
+        "select_Pattern_code5": {
+          "Pattern_code5": "present"
+        },
+        "select_Pattern_code6": {
+          "Pattern_code6": "present"
+        },
+        "condition": "scope and (select_Guard_0 and select_Guard_1 and select_Guard_2 and (select_Pattern_entry1 and select_Pattern_code2 and select_Pattern_data3 and select_Pattern_code4 and select_Pattern_code5 and select_Pattern_code6))"
+      },
+      "rule_kind": "heuristic"
+    },
+    {
+      "feature_set": "Archive_Feature_PE251G019_Drixed",
+      "source": "rules/yara/archive2025_candidates/zzzzzzzzzzzzzzz_missed_r18.yar",
+      "patterns": {
+        "entry1": {
+          "kind": "bytes",
+          "value": "ca0301c2ffe0cc5589e553565783e4f881ecd000"
+        },
+        "code2": {
+          "kind": "bytes",
+          "value": "897ba27e4ed70f40b65a23bcdf53b4151f46c622"
+        },
+        "data3": {
+          "kind": "bytes",
+          "value": "0537df3c2ff564af3d060896201ccdfc166c4378"
+        },
+        "code4": {
+          "kind": "bytes",
+          "value": "7ba27e4ed70f40b65a23bcdf53b4151f46c6224f"
+        },
+        "code5": {
+          "kind": "bytes",
+          "value": "81f662b1376a668994248c0200000fb77f0c39f7"
+        },
+        "code6": {
+          "kind": "bytes",
+          "value": "cccc5589e553565783e4f883ec688b4508b9fe29"
+        }
+      },
+      "predicates": {
+        "Guard_0": {
+          "op": "ge",
+          "args": [
+            {
+              "op": "size"
+            },
+            256
+          ]
+        },
+        "Guard_1": {
+          "op": "le",
+          "args": [
+            {
+              "op": "size"
+            },
+            50331648
+          ]
+        },
+        "Guard_2": {
+          "op": "pe_is_pe"
+        }
+      },
+      "detection": {
+        "scope": {
+          "FeatureSet": "Archive_Feature_PE251G019_Drixed"
+        },
+        "select_Guard_0": {
+          "Guard_0": "present"
+        },
+        "select_Guard_1": {
+          "Guard_1": "present"
+        },
+        "select_Guard_2": {
+          "Guard_2": "present"
+        },
+        "select_Pattern_entry1": {
+          "Pattern_entry1": "present"
+        },
+        "select_Pattern_code2": {
+          "Pattern_code2": "present"
+        },
+        "select_Pattern_data3": {
+          "Pattern_data3": "present"
+        },
+        "select_Pattern_code4": {
+          "Pattern_code4": "present"
+        },
+        "select_Pattern_code5": {
+          "Pattern_code5": "present"
+        },
+        "select_Pattern_code6": {
+          "Pattern_code6": "present"
+        },
+        "condition": "scope and (select_Guard_0 and select_Guard_1 and select_Guard_2 and (select_Pattern_entry1 and select_Pattern_code2 and select_Pattern_data3 and select_Pattern_code4 and select_Pattern_code5 and select_Pattern_code6))"
+      },
+      "rule_kind": "heuristic"
+    },
+    {
+      "feature_set": "Archive_Feature_PE23G021_Generic",
+      "source": "rules/yara/archive2025_candidates/zzzzzzzzzzzzzzz_missed_r18.yar",
+      "patterns": {
+        "entry1": {
+          "kind": "bytes",
+          "value": "4e182bf8493bfb894e047e1d5750ff750ce8374d"
+        },
+        "code2": {
+          "kind": "bytes",
+          "value": "6bf6288b0b0fb64c310483e10174bf50e8ad3900"
+        },
+        "data3": {
+          "kind": "bytes",
+          "value": "9495969798999a9b9c9d9e9fa0a1a2a3a4a5a6a7"
+        },
+        "code4": {
+          "kind": "bytes",
+          "value": "c383ec18a1fc10410033c489442414538b1d00e0"
+        },
+        "code5": {
+          "kind": "bytes",
+          "value": "a8184100890833c05ec38b4424045633f63bc675"
+        },
+        "code6": {
+          "kind": "bytes",
+          "value": "243c22750929c985ff0f94c1515f0fb6c050e87f"
+        }
+      },
+      "predicates": {
+        "Guard_0": {
+          "op": "ge",
+          "args": [
+            {
+              "op": "size"
+            },
+            256
+          ]
+        },
+        "Guard_1": {
+          "op": "le",
+          "args": [
+            {
+              "op": "size"
+            },
+            50331648
+          ]
+        },
+        "Guard_2": {
+          "op": "pe_is_pe"
+        }
+      },
+      "detection": {
+        "scope": {
+          "FeatureSet": "Archive_Feature_PE23G021_Generic"
+        },
+        "select_Guard_0": {
+          "Guard_0": "present"
+        },
+        "select_Guard_1": {
+          "Guard_1": "present"
+        },
+        "select_Guard_2": {
+          "Guard_2": "present"
+        },
+        "select_Pattern_entry1": {
+          "Pattern_entry1": "present"
+        },
+        "select_Pattern_code2": {
+          "Pattern_code2": "present"
+        },
+        "select_Pattern_data3": {
+          "Pattern_data3": "present"
+        },
+        "select_Pattern_code4": {
+          "Pattern_code4": "present"
+        },
+        "select_Pattern_code5": {
+          "Pattern_code5": "present"
+        },
+        "select_Pattern_code6": {
+          "Pattern_code6": "present"
+        },
+        "condition": "scope and (select_Guard_0 and select_Guard_1 and select_Guard_2 and (select_Pattern_entry1 and select_Pattern_code2 and select_Pattern_data3 and select_Pattern_code4 and select_Pattern_code5 and select_Pattern_code6))"
+      },
+      "rule_kind": "heuristic"
+    },
+    {
+      "feature_set": "Archive_Feature_PE23G022_Generickdz",
+      "source": "rules/yara/archive2025_candidates/zzzzzzzzzzzzzzz_missed_r18.yar",
+      "patterns": {
+        "entry1": {
+          "kind": "bytes",
+          "value": "51498a44390688043175f62bc0ac8bc880e1f024"
+        },
+        "code2": {
+          "kind": "bytes",
+          "value": "08d31e2f54950d71336741c812ada8d79d3d1dc7"
+        },
+        "code3": {
+          "kind": "bytes",
+          "value": "a51b7ca7f3098aa806bbb9fd400ea2b549ec79ae"
+        },
+        "code4": {
+          "kind": "bytes",
+          "value": "044b89ec9e56101ad90fb58e55f87457e6422e49"
+        },
+        "code5": {
+          "kind": "bytes",
+          "value": "93fe0154ad1b9d3343829ca4f0f4ba429908b0f8"
+        },
+        "code6": {
+          "kind": "bytes",
+          "value": "248478b8bc37e0075e7244dab0a39e3f276b6e1d"
+        }
+      },
+      "predicates": {
+        "Guard_0": {
+          "op": "ge",
+          "args": [
+            {
+              "op": "size"
+            },
+            256
+          ]
+        },
+        "Guard_1": {
+          "op": "le",
+          "args": [
+            {
+              "op": "size"
+            },
+            50331648
+          ]
+        },
+        "Guard_2": {
+          "op": "pe_is_pe"
+        }
+      },
+      "detection": {
+        "scope": {
+          "FeatureSet": "Archive_Feature_PE23G022_Generickdz"
+        },
+        "select_Guard_0": {
+          "Guard_0": "present"
+        },
+        "select_Guard_1": {
+          "Guard_1": "present"
+        },
+        "select_Guard_2": {
+          "Guard_2": "present"
+        },
+        "select_Pattern_entry1": {
+          "Pattern_entry1": "present"
+        },
+        "select_Pattern_code2": {
+          "Pattern_code2": "present"
+        },
+        "select_Pattern_code3": {
+          "Pattern_code3": "present"
+        },
+        "select_Pattern_code4": {
+          "Pattern_code4": "present"
+        },
+        "select_Pattern_code5": {
+          "Pattern_code5": "present"
+        },
+        "select_Pattern_code6": {
+          "Pattern_code6": "present"
+        },
+        "condition": "scope and (select_Guard_0 and select_Guard_1 and select_Guard_2 and (select_Pattern_entry1 and select_Pattern_code2 and select_Pattern_code3 and select_Pattern_code4 and select_Pattern_code5 and select_Pattern_code6))"
+      },
+      "rule_kind": "heuristic"
+    },
+    {
+      "feature_set": "Archive_Feature_PE24G022_Generic",
+      "source": "rules/yara/archive2025_candidates/zzzzzzzzzzzzzzz_missed_r18.yar",
+      "patterns": {
+        "entry1": {
+          "kind": "bytes",
+          "value": "863805000083f801b8870ab748b94bf012be0f44"
+        },
+        "code2": {
+          "kind": "bytes",
+          "value": "05ffef23222d842edfb68b8e440300000fafc883"
+        },
+        "code3": {
+          "kind": "bytes",
+          "value": "c201be050de874bfe5e9ce570f45fe89bd98feff"
+        },
+        "code4": {
+          "kind": "bytes",
+          "value": "3022ba81c7e354a3482d8b7997b629c70fafcf83"
+        },
+        "code5": {
+          "kind": "bytes",
+          "value": "83f90a0f9cc788d820f830fb08d8a801b976389f"
+        },
+        "code6": {
+          "kind": "bytes",
+          "value": "c788d820f830fb08d8a801b96e541646baf0b14f"
+        }
+      },
+      "predicates": {
+        "Guard_0": {
+          "op": "ge",
+          "args": [
+            {
+              "op": "size"
+            },
+            256
+          ]
+        },
+        "Guard_1": {
+          "op": "le",
+          "args": [
+            {
+              "op": "size"
+            },
+            50331648
+          ]
+        },
+        "Guard_2": {
+          "op": "pe_is_pe"
+        }
+      },
+      "detection": {
+        "scope": {
+          "FeatureSet": "Archive_Feature_PE24G022_Generic"
+        },
+        "select_Guard_0": {
+          "Guard_0": "present"
+        },
+        "select_Guard_1": {
+          "Guard_1": "present"
+        },
+        "select_Guard_2": {
+          "Guard_2": "present"
+        },
+        "select_Pattern_entry1": {
+          "Pattern_entry1": "present"
+        },
+        "select_Pattern_code2": {
+          "Pattern_code2": "present"
+        },
+        "select_Pattern_code3": {
+          "Pattern_code3": "present"
+        },
+        "select_Pattern_code4": {
+          "Pattern_code4": "present"
+        },
+        "select_Pattern_code5": {
+          "Pattern_code5": "present"
+        },
+        "select_Pattern_code6": {
+          "Pattern_code6": "present"
+        },
+        "condition": "scope and (select_Guard_0 and select_Guard_1 and select_Guard_2 and (select_Pattern_entry1 and select_Pattern_code2 and select_Pattern_code3 and select_Pattern_code4 and select_Pattern_code5 and select_Pattern_code6))"
+      },
+      "rule_kind": "heuristic"
+    },
+    {
+      "feature_set": "Archive_Feature_PE252G026_Nevereg",
+      "source": "rules/yara/archive2025_candidates/zzzzzzzzzzzzzzz_missed_r18.yar",
+      "patterns": {
+        "entry1": {
+          "kind": "bytes",
+          "value": "c8cdcedbd8dad9cadcdddedfe0e1e300e4e58d40"
+        },
+        "code2": {
+          "kind": "bytes",
+          "value": "f0ff49f875275089c831c98a4a018b54110685d2"
+        },
+        "data3": {
+          "kind": "bytes",
+          "value": "28b140003cc84000ccc840000c104100a0d04000"
+        },
+        "code4": {
+          "kind": "bytes",
+          "value": "2c017220fec87402eb0e33c9bae45d40008bc3e8"
+        },
+        "code5": {
+          "kind": "bytes",
+          "value": "fa047c0a8bca81c902000080890803c28320fec3"
+        },
+        "code6": {
+          "kind": "bytes",
+          "value": "f3a659740b83c304403b421872e9eb20d1e00342"
+        }
+      },
+      "predicates": {
+        "Guard_0": {
+          "op": "ge",
+          "args": [
+            {
+              "op": "size"
+            },
+            256
+          ]
+        },
+        "Guard_1": {
+          "op": "le",
+          "args": [
+            {
+              "op": "size"
+            },
+            50331648
+          ]
+        },
+        "Guard_2": {
+          "op": "pe_is_pe"
+        }
+      },
+      "detection": {
+        "scope": {
+          "FeatureSet": "Archive_Feature_PE252G026_Nevereg"
+        },
+        "select_Guard_0": {
+          "Guard_0": "present"
+        },
+        "select_Guard_1": {
+          "Guard_1": "present"
+        },
+        "select_Guard_2": {
+          "Guard_2": "present"
+        },
+        "select_Pattern_entry1": {
+          "Pattern_entry1": "present"
+        },
+        "select_Pattern_code2": {
+          "Pattern_code2": "present"
+        },
+        "select_Pattern_data3": {
+          "Pattern_data3": "present"
+        },
+        "select_Pattern_code4": {
+          "Pattern_code4": "present"
+        },
+        "select_Pattern_code5": {
+          "Pattern_code5": "present"
+        },
+        "select_Pattern_code6": {
+          "Pattern_code6": "present"
+        },
+        "condition": "scope and (select_Guard_0 and select_Guard_1 and select_Guard_2 and (select_Pattern_entry1 and select_Pattern_code2 and select_Pattern_data3 and select_Pattern_code4 and select_Pattern_code5 and select_Pattern_code6))"
+      },
+      "rule_kind": "heuristic"
+    },
+    {
+      "feature_set": "Archive_Feature_PE23G023_Agent",
+      "source": "rules/yara/archive2025_candidates/zzzzzzzzzzzzzzz_missed_r18.yar",
+      "patterns": {
+        "entry1": {
+          "kind": "bytes",
+          "value": "cc310001d70f7f73a6f97b438c2022b879f1b404"
+        },
+        "code2": {
+          "kind": "bytes",
+          "value": "86f82c0826478b0097dd1766f6c52a4fad339966"
+        },
+        "code3": {
+          "kind": "bytes",
+          "value": "284cff01005dfb333518ff1cf8010498fefd0068"
+        },
+        "code4": {
+          "kind": "bytes",
+          "value": "ff1b22002a4630ff04e0fefbef20fffdfe40ff0b"
+        },
+        "code5": {
+          "kind": "bytes",
+          "value": "040054ff24ff1c35050016f4ff210ffc021978ff"
+        },
+        "code6": {
+          "kind": "bytes",
+          "value": "000dfd16100058fffc023168ff000ef4010468ff"
+        }
+      },
+      "predicates": {
+        "Guard_0": {
+          "op": "ge",
+          "args": [
+            {
+              "op": "size"
+            },
+            256
+          ]
+        },
+        "Guard_1": {
+          "op": "le",
+          "args": [
+            {
+              "op": "size"
+            },
+            50331648
+          ]
+        },
+        "Guard_2": {
+          "op": "pe_is_pe"
+        }
+      },
+      "detection": {
+        "scope": {
+          "FeatureSet": "Archive_Feature_PE23G023_Agent"
+        },
+        "select_Guard_0": {
+          "Guard_0": "present"
+        },
+        "select_Guard_1": {
+          "Guard_1": "present"
+        },
+        "select_Guard_2": {
+          "Guard_2": "present"
+        },
+        "select_Pattern_entry1": {
+          "Pattern_entry1": "present"
+        },
+        "select_Pattern_code2": {
+          "Pattern_code2": "present"
+        },
+        "select_Pattern_code3": {
+          "Pattern_code3": "present"
+        },
+        "select_Pattern_code4": {
+          "Pattern_code4": "present"
+        },
+        "select_Pattern_code5": {
+          "Pattern_code5": "present"
+        },
+        "select_Pattern_code6": {
+          "Pattern_code6": "present"
+        },
+        "condition": "scope and (select_Guard_0 and select_Guard_1 and select_Guard_2 and (select_Pattern_entry1 and select_Pattern_code2 and select_Pattern_code3 and select_Pattern_code4 and select_Pattern_code5 and select_Pattern_code6))"
+      },
+      "rule_kind": "heuristic"
+    },
+    {
+      "feature_set": "Archive_Feature_PE252G027_Picsys",
+      "source": "rules/yara/archive2025_candidates/zzzzzzzzzzzzzzz_missed_r18.yar",
+      "patterns": {
+        "entry1": {
+          "kind": "bytes",
+          "value": "09c0743c8b5f048d8430f021060001f35083c708"
+        },
+        "code2": {
+          "kind": "bytes",
+          "value": "ed6844066c6a00a88bc885c9750533c05e64a1d8"
+        },
+        "code3": {
+          "kind": "bytes",
+          "value": "032bad7636bcc061e1483b3d1470752cce7a9850"
+        },
+        "code4": {
+          "kind": "bytes",
+          "value": "bf99ed945a4851a83639d0736b80bc061c0e05e4"
+        },
+        "code5": {
+          "kind": "bytes",
+          "value": "35aeca7bc35183910d5f5053976becb78e2021bc"
+        },
+        "code6": {
+          "kind": "bytes",
+          "value": "4a0bb836cc00ef33c205d06a1e68ba7e588c98c9"
+        }
+      },
+      "predicates": {
+        "Guard_0": {
+          "op": "ge",
+          "args": [
+            {
+              "op": "size"
+            },
+            256
+          ]
+        },
+        "Guard_1": {
+          "op": "le",
+          "args": [
+            {
+              "op": "size"
+            },
+            50331648
+          ]
+        },
+        "Guard_2": {
+          "op": "pe_is_pe"
+        }
+      },
+      "detection": {
+        "scope": {
+          "FeatureSet": "Archive_Feature_PE252G027_Picsys"
+        },
+        "select_Guard_0": {
+          "Guard_0": "present"
+        },
+        "select_Guard_1": {
+          "Guard_1": "present"
+        },
+        "select_Guard_2": {
+          "Guard_2": "present"
+        },
+        "select_Pattern_entry1": {
+          "Pattern_entry1": "present"
+        },
+        "select_Pattern_code2": {
+          "Pattern_code2": "present"
+        },
+        "select_Pattern_code3": {
+          "Pattern_code3": "present"
+        },
+        "select_Pattern_code4": {
+          "Pattern_code4": "present"
+        },
+        "select_Pattern_code5": {
+          "Pattern_code5": "present"
+        },
+        "select_Pattern_code6": {
+          "Pattern_code6": "present"
+        },
+        "condition": "scope and (select_Guard_0 and select_Guard_1 and select_Guard_2 and (select_Pattern_entry1 and select_Pattern_code2 and select_Pattern_code3 and select_Pattern_code4 and select_Pattern_code5 and select_Pattern_code6))"
+      },
+      "rule_kind": "heuristic"
+    },
+    {
+      "feature_set": "Archive_Feature_PE252G031_TinyBanker",
+      "source": "rules/yara/archive2025_candidates/zzzzzzzzzzzzzzz_missed_r18.yar",
+      "patterns": {
+        "entry1": {
+          "kind": "bytes",
+          "value": "8955b8e81cfcffff8b4db839c8741f8b45f42500"
+        },
+        "code2": {
+          "kind": "bytes",
+          "value": "8001f08945bc66c745a23660b0008d4da18b55cc"
+        },
+        "data3": {
+          "kind": "bytes",
+          "value": "f45cb28fd349b300aeebb41b5baaa7a5e561e99b"
+        },
+        "code4": {
+          "kind": "bytes",
+          "value": "668955d20fb7018b4da439c875688b45c08b403c"
+        },
+        "code5": {
+          "kind": "bytes",
+          "value": "55b02b4de4c745889d6000008b75948b7db88a5d"
+        },
+        "code6": {
+          "kind": "bytes",
+          "value": "5f5b5dc204000f1f4400005589e553575681ecf4"
+        }
+      },
+      "predicates": {
+        "Guard_0": {
+          "op": "ge",
+          "args": [
+            {
+              "op": "size"
+            },
+            256
+          ]
+        },
+        "Guard_1": {
+          "op": "le",
+          "args": [
+            {
+              "op": "size"
+            },
+            50331648
+          ]
+        },
+        "Guard_2": {
+          "op": "pe_is_pe"
+        }
+      },
+      "detection": {
+        "scope": {
+          "FeatureSet": "Archive_Feature_PE252G031_TinyBanker"
+        },
+        "select_Guard_0": {
+          "Guard_0": "present"
+        },
+        "select_Guard_1": {
+          "Guard_1": "present"
+        },
+        "select_Guard_2": {
+          "Guard_2": "present"
+        },
+        "select_Pattern_entry1": {
+          "Pattern_entry1": "present"
+        },
+        "select_Pattern_code2": {
+          "Pattern_code2": "present"
+        },
+        "select_Pattern_data3": {
+          "Pattern_data3": "present"
+        },
+        "select_Pattern_code4": {
+          "Pattern_code4": "present"
+        },
+        "select_Pattern_code5": {
+          "Pattern_code5": "present"
+        },
+        "select_Pattern_code6": {
+          "Pattern_code6": "present"
+        },
+        "condition": "scope and (select_Guard_0 and select_Guard_1 and select_Guard_2 and (select_Pattern_entry1 and select_Pattern_code2 and select_Pattern_data3 and select_Pattern_code4 and select_Pattern_code5 and select_Pattern_code6))"
+      },
+      "rule_kind": "heuristic"
+    },
+    {
+      "feature_set": "Archive_Feature_PE23G027_Msilperseus",
+      "source": "rules/yara/archive2025_candidates/zzzzzzzzzzzzzzz_missed_r18.yar",
+      "patterns": {
+        "entry1": {
+          "kind": "bytes",
+          "value": "e8db702024eecebdc1af0f7cf52ac68747134630"
+        },
+        "code2": {
+          "kind": "bytes",
+          "value": "47420074757664414a4968466959713731663065"
+        },
+        "data3": {
+          "kind": "bytes",
+          "value": "00003020300c06082a864886f70d020005000410"
+        },
+        "code4": {
+          "kind": "bytes",
+          "value": "ebbb598e1a38f1af8ae4f05f95a2bff3b58547c8"
+        },
+        "code5": {
+          "kind": "bytes",
+          "value": "9ae3c272c4d61d8e6133d0955843c0af213732ce"
+        },
+        "code6": {
+          "kind": "bytes",
+          "value": "676635373633523864454a6253004175746f5363"
+        }
+      },
+      "predicates": {
+        "Guard_0": {
+          "op": "ge",
+          "args": [
+            {
+              "op": "size"
+            },
+            256
+          ]
+        },
+        "Guard_1": {
+          "op": "le",
+          "args": [
+            {
+              "op": "size"
+            },
+            50331648
+          ]
+        },
+        "Guard_2": {
+          "op": "pe_is_pe"
+        }
+      },
+      "detection": {
+        "scope": {
+          "FeatureSet": "Archive_Feature_PE23G027_Msilperseus"
+        },
+        "select_Guard_0": {
+          "Guard_0": "present"
+        },
+        "select_Guard_1": {
+          "Guard_1": "present"
+        },
+        "select_Guard_2": {
+          "Guard_2": "present"
+        },
+        "select_Pattern_entry1": {
+          "Pattern_entry1": "present"
+        },
+        "select_Pattern_code2": {
+          "Pattern_code2": "present"
+        },
+        "select_Pattern_data3": {
+          "Pattern_data3": "present"
+        },
+        "select_Pattern_code4": {
+          "Pattern_code4": "present"
+        },
+        "select_Pattern_code5": {
+          "Pattern_code5": "present"
+        },
+        "select_Pattern_code6": {
+          "Pattern_code6": "present"
+        },
+        "condition": "scope and (select_Guard_0 and select_Guard_1 and select_Guard_2 and (select_Pattern_entry1 and select_Pattern_code2 and select_Pattern_data3 and select_Pattern_code4 and select_Pattern_code5 and select_Pattern_code6))"
+      },
+      "rule_kind": "heuristic"
+    },
+    {
+      "feature_set": "Archive_Feature_PE252G033_Lmir",
+      "source": "rules/yara/archive2025_candidates/zzzzzzzzzzzzzzz_missed_r18.yar",
+      "patterns": {
+        "code1": {
+          "kind": "bytes",
+          "value": "746d31db648b1b535052518b5424288348040256"
+        },
+        "code2": {
+          "kind": "bytes",
+          "value": "85c0750f8bc7bae0934000e890b2ffff43eb308a"
+        },
+        "code3": {
+          "kind": "bytes",
+          "value": "5dc2080090558bec535684d2740883c4f0e81773"
+        },
+        "code4": {
+          "kind": "bytes",
+          "value": "5568e075410064ff306489208d45fc8bd7e826d5"
+        },
+        "code5": {
+          "kind": "bytes",
+          "value": "048b480881f9001000007f383bc2751785c97903"
+        }
+      },
+      "predicates": {
+        "Guard_0": {
+          "op": "ge",
+          "args": [
+            {
+              "op": "size"
+            },
+            256
+          ]
+        },
+        "Guard_1": {
+          "op": "le",
+          "args": [
+            {
+              "op": "size"
+            },
+            50331648
+          ]
+        },
+        "Guard_2": {
+          "op": "pe_is_pe"
+        }
+      },
+      "detection": {
+        "scope": {
+          "FeatureSet": "Archive_Feature_PE252G033_Lmir"
+        },
+        "select_Guard_0": {
+          "Guard_0": "present"
+        },
+        "select_Guard_1": {
+          "Guard_1": "present"
+        },
+        "select_Guard_2": {
+          "Guard_2": "present"
+        },
+        "select_Pattern_code1": {
+          "Pattern_code1": "present"
+        },
+        "select_Pattern_code2": {
+          "Pattern_code2": "present"
+        },
+        "select_Pattern_code3": {
+          "Pattern_code3": "present"
+        },
+        "select_Pattern_code4": {
+          "Pattern_code4": "present"
+        },
+        "select_Pattern_code5": {
+          "Pattern_code5": "present"
+        },
+        "condition": "scope and (select_Guard_0 and select_Guard_1 and select_Guard_2 and (select_Pattern_code1 and select_Pattern_code2 and select_Pattern_code3 and select_Pattern_code4 and select_Pattern_code5))"
+      },
+      "rule_kind": "heuristic"
+    },
+    {
+      "feature_set": "Archive_Feature_PE252G035_Barys",
+      "source": "rules/yara/archive2025_candidates/zzzzzzzzzzzzzzz_missed_r18.yar",
+      "patterns": {
+        "entry1": {
+          "kind": "bytes",
+          "value": "6f6d7061637432008584f458fd10411a538e1dd0"
+        },
+        "code2": {
+          "kind": "bytes",
+          "value": "7b92069c4b93aa10f4624da4368c0584c2edc67e"
+        },
+        "code3": {
+          "kind": "bytes",
+          "value": "0d3253050c93af13aeaac649bf6ff3f279a49e4c"
+        },
+        "code4": {
+          "kind": "bytes",
+          "value": "9e7c6699a06df329a3ab0bc93e2b500559c5e19b"
+        },
+        "code5": {
+          "kind": "bytes",
+          "value": "88ace7fd2e67a7d49b7701b093c97c6812baeb65"
+        },
+        "code6": {
+          "kind": "bytes",
+          "value": "dc108543caae98df282dced676263b52e15f0d33"
+        }
+      },
+      "predicates": {
+        "Guard_0": {
+          "op": "ge",
+          "args": [
+            {
+              "op": "size"
+            },
+            256
+          ]
+        },
+        "Guard_1": {
+          "op": "le",
+          "args": [
+            {
+              "op": "size"
+            },
+            50331648
+          ]
+        },
+        "Guard_2": {
+          "op": "pe_is_pe"
+        }
+      },
+      "detection": {
+        "scope": {
+          "FeatureSet": "Archive_Feature_PE252G035_Barys"
+        },
+        "select_Guard_0": {
+          "Guard_0": "present"
+        },
+        "select_Guard_1": {
+          "Guard_1": "present"
+        },
+        "select_Guard_2": {
+          "Guard_2": "present"
+        },
+        "select_Pattern_entry1": {
+          "Pattern_entry1": "present"
+        },
+        "select_Pattern_code2": {
+          "Pattern_code2": "present"
+        },
+        "select_Pattern_code3": {
+          "Pattern_code3": "present"
+        },
+        "select_Pattern_code4": {
+          "Pattern_code4": "present"
+        },
+        "select_Pattern_code5": {
+          "Pattern_code5": "present"
+        },
+        "select_Pattern_code6": {
+          "Pattern_code6": "present"
+        },
+        "condition": "scope and (select_Guard_0 and select_Guard_1 and select_Guard_2 and (select_Pattern_entry1 and select_Pattern_code2 and select_Pattern_code3 and select_Pattern_code4 and select_Pattern_code5 and select_Pattern_code6))"
+      },
+      "rule_kind": "heuristic"
+    },
+    {
+      "feature_set": "Archive_Feature_PE252G036_Agent",
+      "source": "rules/yara/archive2025_candidates/zzzzzzzzzzzzzzz_missed_r18.yar",
+      "patterns": {
+        "entry1": {
+          "kind": "bytes",
+          "value": "08ba1e50400059e857250000740431c0eb05b801"
+        },
+        "code2": {
+          "kind": "bytes",
+          "value": "53ff15545240008bf0eb6383fe02751d6a006880"
+        },
+        "data3": {
+          "kind": "bytes",
+          "value": "41000057616974466f7253696e676c654f626a65"
+        },
+        "code4": {
+          "kind": "bytes",
+          "value": "4450ff157452400085c0741c8b455c0975088d7d"
+        },
+        "code5": {
+          "kind": "bytes",
+          "value": "188b110fafd603511c833a0074048bc28937ff41"
+        },
+        "code6": {
+          "kind": "bytes",
+          "value": "8b44241c50e8440c000021c0740431c0eb05b801"
+        }
+      },
+      "predicates": {
+        "Guard_0": {
+          "op": "ge",
+          "args": [
+            {
+              "op": "size"
+            },
+            256
+          ]
+        },
+        "Guard_1": {
+          "op": "le",
+          "args": [
+            {
+              "op": "size"
+            },
+            50331648
+          ]
+        },
+        "Guard_2": {
+          "op": "pe_is_pe"
+        }
+      },
+      "detection": {
+        "scope": {
+          "FeatureSet": "Archive_Feature_PE252G036_Agent"
+        },
+        "select_Guard_0": {
+          "Guard_0": "present"
+        },
+        "select_Guard_1": {
+          "Guard_1": "present"
+        },
+        "select_Guard_2": {
+          "Guard_2": "present"
+        },
+        "select_Pattern_entry1": {
+          "Pattern_entry1": "present"
+        },
+        "select_Pattern_code2": {
+          "Pattern_code2": "present"
+        },
+        "select_Pattern_data3": {
+          "Pattern_data3": "present"
+        },
+        "select_Pattern_code4": {
+          "Pattern_code4": "present"
+        },
+        "select_Pattern_code5": {
+          "Pattern_code5": "present"
+        },
+        "select_Pattern_code6": {
+          "Pattern_code6": "present"
+        },
+        "condition": "scope and (select_Guard_0 and select_Guard_1 and select_Guard_2 and (select_Pattern_entry1 and select_Pattern_code2 and select_Pattern_data3 and select_Pattern_code4 and select_Pattern_code5 and select_Pattern_code6))"
+      },
+      "rule_kind": "heuristic"
+    },
+    {
+      "feature_set": "Archive_Feature_PE251G032_Agent",
+      "source": "rules/yara/archive2025_candidates/zzzzzzzzzzzzzzz_missed_r18.yar",
+      "patterns": {
+        "entry1": {
+          "kind": "bytes",
+          "value": "85c07502893183c1204281f980e040007cce5f33"
+        },
+        "code2": {
+          "kind": "bytes",
+          "value": "0059897dfc8b03f644300401740eff7508e8cbfe"
+        },
+        "data3": {
+          "kind": "bytes",
+          "value": "6e6f707172737475767778797a7b7c7d7e7f0006"
+        },
+        "code4": {
+          "kind": "bytes",
+          "value": "88024289550c8a1e0fb6c35046e8684a00005985"
+        },
+        "code5": {
+          "kind": "bytes",
+          "value": "431c5650e85d0a00008b4de483c40c6bc9308975"
+        },
+        "code6": {
+          "kind": "bytes",
+          "value": "8dc0fa400083e61fc1e60689040e8bc35f5e5bc9"
+        }
+      },
+      "predicates": {
+        "Guard_0": {
+          "op": "ge",
+          "args": [
+            {
+              "op": "size"
+            },
+            256
+          ]
+        },
+        "Guard_1": {
+          "op": "le",
+          "args": [
+            {
+              "op": "size"
+            },
+            50331648
+          ]
+        },
+        "Guard_2": {
+          "op": "pe_is_pe"
+        }
+      },
+      "detection": {
+        "scope": {
+          "FeatureSet": "Archive_Feature_PE251G032_Agent"
+        },
+        "select_Guard_0": {
+          "Guard_0": "present"
+        },
+        "select_Guard_1": {
+          "Guard_1": "present"
+        },
+        "select_Guard_2": {
+          "Guard_2": "present"
+        },
+        "select_Pattern_entry1": {
+          "Pattern_entry1": "present"
+        },
+        "select_Pattern_code2": {
+          "Pattern_code2": "present"
+        },
+        "select_Pattern_data3": {
+          "Pattern_data3": "present"
+        },
+        "select_Pattern_code4": {
+          "Pattern_code4": "present"
+        },
+        "select_Pattern_code5": {
+          "Pattern_code5": "present"
+        },
+        "select_Pattern_code6": {
+          "Pattern_code6": "present"
+        },
+        "condition": "scope and (select_Guard_0 and select_Guard_1 and select_Guard_2 and (select_Pattern_entry1 and select_Pattern_code2 and select_Pattern_data3 and select_Pattern_code4 and select_Pattern_code5 and select_Pattern_code6))"
+      },
+      "rule_kind": "heuristic"
+    },
+    {
+      "feature_set": "Archive_Feature_PE23G029_Mira",
+      "source": "rules/yara/archive2025_candidates/zzzzzzzzzzzzzzz_missed_r18.yar",
+      "patterns": {
+        "entry1": {
+          "kind": "bytes",
+          "value": "a8c0545a8b7cf1f5694889b057203e66f717c3aa"
+        },
+        "code2": {
+          "kind": "bytes",
+          "value": "d666510d7b75ad81000e5283991e4a1a799dfcae"
+        },
+        "code3": {
+          "kind": "bytes",
+          "value": "5d1925545b2b599316fe7747c09009aea81c55f0"
+        },
+        "code4": {
+          "kind": "bytes",
+          "value": "739ebbd0547bb0d3651a299d76ee4b42a66f278b"
+        },
+        "code5": {
+          "kind": "bytes",
+          "value": "f89e7be3530ad5abc9bccb27106eb3a3ed126bcc"
+        },
+        "code6": {
+          "kind": "bytes",
+          "value": "770d430aa9223220129153f0595fdef73e38c661"
+        }
+      },
+      "predicates": {
+        "Guard_0": {
+          "op": "ge",
+          "args": [
+            {
+              "op": "size"
+            },
+            256
+          ]
+        },
+        "Guard_1": {
+          "op": "le",
+          "args": [
+            {
+              "op": "size"
+            },
+            50331648
+          ]
+        },
+        "Guard_2": {
+          "op": "pe_is_pe"
+        }
+      },
+      "detection": {
+        "scope": {
+          "FeatureSet": "Archive_Feature_PE23G029_Mira"
+        },
+        "select_Guard_0": {
+          "Guard_0": "present"
+        },
+        "select_Guard_1": {
+          "Guard_1": "present"
+        },
+        "select_Guard_2": {
+          "Guard_2": "present"
+        },
+        "select_Pattern_entry1": {
+          "Pattern_entry1": "present"
+        },
+        "select_Pattern_code2": {
+          "Pattern_code2": "present"
+        },
+        "select_Pattern_code3": {
+          "Pattern_code3": "present"
+        },
+        "select_Pattern_code4": {
+          "Pattern_code4": "present"
+        },
+        "select_Pattern_code5": {
+          "Pattern_code5": "present"
+        },
+        "select_Pattern_code6": {
+          "Pattern_code6": "present"
+        },
+        "condition": "scope and (select_Guard_0 and select_Guard_1 and select_Guard_2 and (select_Pattern_entry1 and select_Pattern_code2 and select_Pattern_code3 and select_Pattern_code4 and select_Pattern_code5 and select_Pattern_code6))"
+      },
+      "rule_kind": "heuristic"
+    },
+    {
+      "feature_set": "Archive_Feature_PE24G035_Agent",
+      "source": "rules/yara/archive2025_candidates/zzzzzzzzzzzzzzz_missed_r18.yar",
+      "patterns": {
+        "entry1": {
+          "kind": "bytes",
+          "value": "792025730052ba8e243b9cac0ac0741432d0b008"
+        },
+        "code2": {
+          "kind": "bytes",
+          "value": "e98ad31709f320868eed23c55c2e161bd52b9b60"
+        },
+        "data3": {
+          "kind": "bytes",
+          "value": "4d15e2645df4edffae75c848a85f5090810a1086"
+        },
+        "code4": {
+          "kind": "bytes",
+          "value": "25d5085ec7a688398976512a6bd21c32491f7d1b"
+        },
+        "code5": {
+          "kind": "bytes",
+          "value": "888f2e8547e4b1aa5dff4cbe5c69b498febfdd1a"
+        },
+        "code6": {
+          "kind": "bytes",
+          "value": "60a3f1ef78d2af0beeb54ba2c53749979b7be34f"
+        }
+      },
+      "predicates": {
+        "Guard_0": {
+          "op": "ge",
+          "args": [
+            {
+              "op": "size"
+            },
+            256
+          ]
+        },
+        "Guard_1": {
+          "op": "le",
+          "args": [
+            {
+              "op": "size"
+            },
+            50331648
+          ]
+        },
+        "Guard_2": {
+          "op": "pe_is_pe"
+        }
+      },
+      "detection": {
+        "scope": {
+          "FeatureSet": "Archive_Feature_PE24G035_Agent"
+        },
+        "select_Guard_0": {
+          "Guard_0": "present"
+        },
+        "select_Guard_1": {
+          "Guard_1": "present"
+        },
+        "select_Guard_2": {
+          "Guard_2": "present"
+        },
+        "select_Pattern_entry1": {
+          "Pattern_entry1": "present"
+        },
+        "select_Pattern_code2": {
+          "Pattern_code2": "present"
+        },
+        "select_Pattern_data3": {
+          "Pattern_data3": "present"
+        },
+        "select_Pattern_code4": {
+          "Pattern_code4": "present"
+        },
+        "select_Pattern_code5": {
+          "Pattern_code5": "present"
+        },
+        "select_Pattern_code6": {
+          "Pattern_code6": "present"
+        },
+        "condition": "scope and (select_Guard_0 and select_Guard_1 and select_Guard_2 and (select_Pattern_entry1 and select_Pattern_code2 and select_Pattern_data3 and select_Pattern_code4 and select_Pattern_code5 and select_Pattern_code6))"
+      },
+      "rule_kind": "heuristic"
+    },
+    {
+      "feature_set": "Archive_Feature_PE24G039_Generic",
+      "source": "rules/yara/archive2025_candidates/zzzzzzzzzzzzzzz_missed_r18.yar",
+      "patterns": {
+        "entry1": {
+          "kind": "bytes",
+          "value": "2df7d983e10374082bd18807474975fa8bc8c1e0"
+        },
+        "code2": {
+          "kind": "bytes",
+          "value": "450883e01f8d34c08b03c1e602f644300420740e"
+        },
+        "data3": {
+          "kind": "bytes",
+          "value": "69746f72496e666f4100456e756d446973706c61"
+        },
+        "code4": {
+          "kind": "bytes",
+          "value": "750c33c05d5f5e5b83c404c22000536a40ff1580"
+        },
+        "code5": {
+          "kind": "bytes",
+          "value": "c9752eff761cff15b03f49008d4801518b4c240c"
+        },
+        "code6": {
+          "kind": "bytes",
+          "value": "5ec20400b82a8a4300e85deefcff51568bf15789"
+        }
+      },
+      "predicates": {
+        "Guard_0": {
+          "op": "ge",
+          "args": [
+            {
+              "op": "size"
+            },
+            256
+          ]
+        },
+        "Guard_1": {
+          "op": "le",
+          "args": [
+            {
+              "op": "size"
+            },
+            50331648
+          ]
+        },
+        "Guard_2": {
+          "op": "pe_is_pe"
+        }
+      },
+      "detection": {
+        "scope": {
+          "FeatureSet": "Archive_Feature_PE24G039_Generic"
+        },
+        "select_Guard_0": {
+          "Guard_0": "present"
+        },
+        "select_Guard_1": {
+          "Guard_1": "present"
+        },
+        "select_Guard_2": {
+          "Guard_2": "present"
+        },
+        "select_Pattern_entry1": {
+          "Pattern_entry1": "present"
+        },
+        "select_Pattern_code2": {
+          "Pattern_code2": "present"
+        },
+        "select_Pattern_data3": {
+          "Pattern_data3": "present"
+        },
+        "select_Pattern_code4": {
+          "Pattern_code4": "present"
+        },
+        "select_Pattern_code5": {
+          "Pattern_code5": "present"
+        },
+        "select_Pattern_code6": {
+          "Pattern_code6": "present"
+        },
+        "condition": "scope and (select_Guard_0 and select_Guard_1 and select_Guard_2 and (select_Pattern_entry1 and select_Pattern_code2 and select_Pattern_data3 and select_Pattern_code4 and select_Pattern_code5 and select_Pattern_code6))"
+      },
+      "rule_kind": "heuristic"
+    },
+    {
+      "feature_set": "Archive_Feature_PE23G036_Mira",
+      "source": "rules/yara/archive2025_candidates/zzzzzzzzzzzzzzz_missed_r18.yar",
+      "patterns": {
+        "entry1": {
+          "kind": "bytes",
+          "value": "efc9c35589e557565381ec6c010000c785ccfeff"
+        },
+        "code2": {
+          "kind": "bytes",
+          "value": "780d0fb7116685d279e183c801ebdc4783ff607f"
+        },
+        "data3": {
+          "kind": "bytes",
+          "value": "7eaa51436fc6df8ce980c947ba93a841bf3cd5a6"
+        },
+        "code4": {
+          "kind": "bytes",
+          "value": "e98ffbffff8b5594807a100074093842250f84f3"
+        },
+        "code5": {
+          "kind": "bytes",
+          "value": "8b95f0feffffa140fd430029d083f8017313c704"
+        },
+        "code6": {
+          "kind": "bytes",
+          "value": "74104239da730b0fb6020fb7044185c675f02b95"
+        }
+      },
+      "predicates": {
+        "Guard_0": {
+          "op": "ge",
+          "args": [
+            {
+              "op": "size"
+            },
+            256
+          ]
+        },
+        "Guard_1": {
+          "op": "le",
+          "args": [
+            {
+              "op": "size"
+            },
+            50331648
+          ]
+        },
+        "Guard_2": {
+          "op": "pe_is_pe"
+        }
+      },
+      "detection": {
+        "scope": {
+          "FeatureSet": "Archive_Feature_PE23G036_Mira"
+        },
+        "select_Guard_0": {
+          "Guard_0": "present"
+        },
+        "select_Guard_1": {
+          "Guard_1": "present"
+        },
+        "select_Guard_2": {
+          "Guard_2": "present"
+        },
+        "select_Pattern_entry1": {
+          "Pattern_entry1": "present"
+        },
+        "select_Pattern_code2": {
+          "Pattern_code2": "present"
+        },
+        "select_Pattern_data3": {
+          "Pattern_data3": "present"
+        },
+        "select_Pattern_code4": {
+          "Pattern_code4": "present"
+        },
+        "select_Pattern_code5": {
+          "Pattern_code5": "present"
+        },
+        "select_Pattern_code6": {
+          "Pattern_code6": "present"
+        },
+        "condition": "scope and (select_Guard_0 and select_Guard_1 and select_Guard_2 and (select_Pattern_entry1 and select_Pattern_code2 and select_Pattern_data3 and select_Pattern_code4 and select_Pattern_code5 and select_Pattern_code6))"
+      },
+      "rule_kind": "heuristic"
+    },
+    {
+      "feature_set": "Archive_Feature_PE24G041_Avlj",
+      "source": "rules/yara/archive2025_candidates/zzzzzzzzzzzzzzz_missed_r18.yar",
+      "patterns": {
+        "code1": {
+          "kind": "bytes",
+          "value": "fef517d17747bfc6eff437e32f8abb7e93dff1d7"
+        },
+        "code2": {
+          "kind": "bytes",
+          "value": "b7e07fd7fcef1ff263a0c93ff7633382f32fd2bf"
+        },
+        "code3": {
+          "kind": "bytes",
+          "value": "3f586b6c284e00000ab7130408071104936f4f00"
+        },
+        "code4": {
+          "kind": "bytes",
+          "value": "049a0c2b3a0402281d00000a10010406189a6f1e"
+        },
+        "code5": {
+          "kind": "bytes",
+          "value": "284e00000ab7130408071104936f4f00000a2609"
+        }
+      },
+      "predicates": {
+        "Guard_0": {
+          "op": "ge",
+          "args": [
+            {
+              "op": "size"
+            },
+            256
+          ]
+        },
+        "Guard_1": {
+          "op": "le",
+          "args": [
+            {
+              "op": "size"
+            },
+            50331648
+          ]
+        },
+        "Guard_2": {
+          "op": "pe_is_pe"
+        }
+      },
+      "detection": {
+        "scope": {
+          "FeatureSet": "Archive_Feature_PE24G041_Avlj"
+        },
+        "select_Guard_0": {
+          "Guard_0": "present"
+        },
+        "select_Guard_1": {
+          "Guard_1": "present"
+        },
+        "select_Guard_2": {
+          "Guard_2": "present"
+        },
+        "select_Pattern_code1": {
+          "Pattern_code1": "present"
+        },
+        "select_Pattern_code2": {
+          "Pattern_code2": "present"
+        },
+        "select_Pattern_code3": {
+          "Pattern_code3": "present"
+        },
+        "select_Pattern_code4": {
+          "Pattern_code4": "present"
+        },
+        "select_Pattern_code5": {
+          "Pattern_code5": "present"
+        },
+        "condition": "scope and (select_Guard_0 and select_Guard_1 and select_Guard_2 and (select_Pattern_code1 and select_Pattern_code2 and select_Pattern_code3 and select_Pattern_code4 and select_Pattern_code5))"
+      },
+      "rule_kind": "heuristic"
+    },
+    {
+      "feature_set": "Archive_Feature_PE24G042_Fareit",
+      "source": "rules/yara/archive2025_candidates/zzzzzzzzzzzzzzz_missed_r18.yar",
+      "patterns": {
+        "entry1": {
+          "kind": "bytes",
+          "value": "558bec83c4f0b848fe4600e8ac63f9ffa1082447"
+        },
+        "code2": {
+          "kind": "bytes",
+          "value": "04b201a1bc5f4100e86fedfdff8946088b0d3809"
+        },
+        "data3": {
+          "kind": "bytes",
+          "value": "bf3329367bd211b20e00c04f983e60f8fd450018"
+        },
+        "code4": {
+          "kind": "bytes",
+          "value": "a010010050e8a265fdff8945f833d255685f0843"
+        },
+        "code5": {
+          "kind": "bytes",
+          "value": "3bfaffebe85f5e5b8be55dc381bf3329367bd211"
+        },
+        "code6": {
+          "kind": "bytes",
+          "value": "8d442408525150e828daffff83f800595a587470"
+        }
+      },
+      "predicates": {
+        "Guard_0": {
+          "op": "ge",
+          "args": [
+            {
+              "op": "size"
+            },
+            256
+          ]
+        },
+        "Guard_1": {
+          "op": "le",
+          "args": [
+            {
+              "op": "size"
+            },
+            50331648
+          ]
+        },
+        "Guard_2": {
+          "op": "pe_is_pe"
+        }
+      },
+      "detection": {
+        "scope": {
+          "FeatureSet": "Archive_Feature_PE24G042_Fareit"
+        },
+        "select_Guard_0": {
+          "Guard_0": "present"
+        },
+        "select_Guard_1": {
+          "Guard_1": "present"
+        },
+        "select_Guard_2": {
+          "Guard_2": "present"
+        },
+        "select_Pattern_entry1": {
+          "Pattern_entry1": "present"
+        },
+        "select_Pattern_code2": {
+          "Pattern_code2": "present"
+        },
+        "select_Pattern_data3": {
+          "Pattern_data3": "present"
+        },
+        "select_Pattern_code4": {
+          "Pattern_code4": "present"
+        },
+        "select_Pattern_code5": {
+          "Pattern_code5": "present"
+        },
+        "select_Pattern_code6": {
+          "Pattern_code6": "present"
+        },
+        "condition": "scope and (select_Guard_0 and select_Guard_1 and select_Guard_2 and (select_Pattern_entry1 and select_Pattern_code2 and select_Pattern_data3 and select_Pattern_code4 and select_Pattern_code5 and select_Pattern_code6))"
+      },
+      "rule_kind": "heuristic"
+    },
+    {
+      "feature_set": "Archive_Feature_PE252G045_Changeup",
+      "source": "rules/yara/archive2025_candidates/zzzzzzzzzzzzzzz_missed_r18.yar",
+      "patterns": {
+        "entry1": {
+          "kind": "bytes",
+          "value": "00152ddbe2eacd6e4dba3a09314b2a958dd89175"
+        },
+        "code2": {
+          "kind": "bytes",
+          "value": "4b2a958dd89175483ee99c44bf5cd17af518d44e"
+        },
+        "code3": {
+          "kind": "bytes",
+          "value": "818184bec0c2cad1d3d87ecb949c3034b2b7e8e6"
+        },
+        "code4": {
+          "kind": "bytes",
+          "value": "73706968bacfd0d0cdcab5b2a8b0a75f53524e05"
+        },
+        "code5": {
+          "kind": "bytes",
+          "value": "a1a85641000bc07402ffe068842b4000b8a01040"
+        },
+        "code6": {
+          "kind": "bytes",
+          "value": "a1d05641000bc07402ffe0687c4b4000b8a01040"
+        }
+      },
+      "predicates": {
+        "Guard_0": {
+          "op": "ge",
+          "args": [
+            {
+              "op": "size"
+            },
+            256
+          ]
+        },
+        "Guard_1": {
+          "op": "le",
+          "args": [
+            {
+              "op": "size"
+            },
+            50331648
+          ]
+        },
+        "Guard_2": {
+          "op": "pe_is_pe"
+        }
+      },
+      "detection": {
+        "scope": {
+          "FeatureSet": "Archive_Feature_PE252G045_Changeup"
+        },
+        "select_Guard_0": {
+          "Guard_0": "present"
+        },
+        "select_Guard_1": {
+          "Guard_1": "present"
+        },
+        "select_Guard_2": {
+          "Guard_2": "present"
+        },
+        "select_Pattern_entry1": {
+          "Pattern_entry1": "present"
+        },
+        "select_Pattern_code2": {
+          "Pattern_code2": "present"
+        },
+        "select_Pattern_code3": {
+          "Pattern_code3": "present"
+        },
+        "select_Pattern_code4": {
+          "Pattern_code4": "present"
+        },
+        "select_Pattern_code5": {
+          "Pattern_code5": "present"
+        },
+        "select_Pattern_code6": {
+          "Pattern_code6": "present"
+        },
+        "condition": "scope and (select_Guard_0 and select_Guard_1 and select_Guard_2 and (select_Pattern_entry1 and select_Pattern_code2 and select_Pattern_code3 and select_Pattern_code4 and select_Pattern_code5 and select_Pattern_code6))"
+      },
+      "rule_kind": "heuristic"
+    },
+    {
+      "feature_set": "Archive_Feature_PE24G043_Dinwod",
+      "source": "rules/yara/archive2025_candidates/zzzzzzzzzzzzzzz_missed_r18.yar",
+      "patterns": {
+        "entry1": {
+          "kind": "bytes",
+          "value": "60feff5789e58d9c2480c1ffff31c05039dc75fb"
+        },
+        "code2": {
+          "kind": "bytes",
+          "value": "1b3389e072d1ff16bcea13640bd58dfa7a78f41a"
+        },
+        "data3": {
+          "kind": "bytes",
+          "value": "45524e454c33322e444c4c004d53564352542e64"
+        },
+        "code4": {
+          "kind": "bytes",
+          "value": "2a3dfac8b521dc7f3c8e551765398f821b0d7832"
+        },
+        "code5": {
+          "kind": "bytes",
+          "value": "3e245a763d425fc9ee10c3d873c8a00c9248a605"
+        },
+        "code6": {
+          "kind": "bytes",
+          "value": "2d5e4587b690490a4b9c9584ee21e43572296118"
+        }
+      },
+      "predicates": {
+        "Guard_0": {
+          "op": "ge",
+          "args": [
+            {
+              "op": "size"
+            },
+            256
+          ]
+        },
+        "Guard_1": {
+          "op": "le",
+          "args": [
+            {
+              "op": "size"
+            },
+            50331648
+          ]
+        },
+        "Guard_2": {
+          "op": "pe_is_pe"
+        }
+      },
+      "detection": {
+        "scope": {
+          "FeatureSet": "Archive_Feature_PE24G043_Dinwod"
+        },
+        "select_Guard_0": {
+          "Guard_0": "present"
+        },
+        "select_Guard_1": {
+          "Guard_1": "present"
+        },
+        "select_Guard_2": {
+          "Guard_2": "present"
+        },
+        "select_Pattern_entry1": {
+          "Pattern_entry1": "present"
+        },
+        "select_Pattern_code2": {
+          "Pattern_code2": "present"
+        },
+        "select_Pattern_data3": {
+          "Pattern_data3": "present"
+        },
+        "select_Pattern_code4": {
+          "Pattern_code4": "present"
+        },
+        "select_Pattern_code5": {
+          "Pattern_code5": "present"
+        },
+        "select_Pattern_code6": {
+          "Pattern_code6": "present"
+        },
+        "condition": "scope and (select_Guard_0 and select_Guard_1 and select_Guard_2 and (select_Pattern_entry1 and select_Pattern_code2 and select_Pattern_data3 and select_Pattern_code4 and select_Pattern_code5 and select_Pattern_code6))"
+      },
+      "rule_kind": "heuristic"
+    },
+    {
+      "feature_set": "Archive_Feature_PE252G048_Bymqszfb",
+      "source": "rules/yara/archive2025_candidates/zzzzzzzzzzzzzzz_missed_r18.yar",
+      "patterns": {
+        "entry1": {
+          "kind": "bytes",
+          "value": "bddccb1158740bffe3f703fa1a567e6d61b5adc9"
+        },
+        "code2": {
+          "kind": "bytes",
+          "value": "e81fe93a39bc727afc3ee12810a119325fb82c62"
+        },
+        "code3": {
+          "kind": "bytes",
+          "value": "f9f400055e73c6e5a86989b96893eb4427c9e8d4"
+        },
+        "code4": {
+          "kind": "bytes",
+          "value": "67eb6a55c10cdba1b9ff07aecedf649b007047d7"
+        },
+        "code5": {
+          "kind": "bytes",
+          "value": "db01637e6b1ef70dde4094422782df698b92f500"
+        },
+        "code6": {
+          "kind": "bytes",
+          "value": "6c3415a0ce6696adf110993720acdbdd8bc75c70"
+        }
+      },
+      "predicates": {
+        "Guard_0": {
+          "op": "ge",
+          "args": [
+            {
+              "op": "size"
+            },
+            256
+          ]
+        },
+        "Guard_1": {
+          "op": "le",
+          "args": [
+            {
+              "op": "size"
+            },
+            50331648
+          ]
+        },
+        "Guard_2": {
+          "op": "pe_is_pe"
+        }
+      },
+      "detection": {
+        "scope": {
+          "FeatureSet": "Archive_Feature_PE252G048_Bymqszfb"
+        },
+        "select_Guard_0": {
+          "Guard_0": "present"
+        },
+        "select_Guard_1": {
+          "Guard_1": "present"
+        },
+        "select_Guard_2": {
+          "Guard_2": "present"
+        },
+        "select_Pattern_entry1": {
+          "Pattern_entry1": "present"
+        },
+        "select_Pattern_code2": {
+          "Pattern_code2": "present"
+        },
+        "select_Pattern_code3": {
+          "Pattern_code3": "present"
+        },
+        "select_Pattern_code4": {
+          "Pattern_code4": "present"
+        },
+        "select_Pattern_code5": {
+          "Pattern_code5": "present"
+        },
+        "select_Pattern_code6": {
+          "Pattern_code6": "present"
+        },
+        "condition": "scope and (select_Guard_0 and select_Guard_1 and select_Guard_2 and (select_Pattern_entry1 and select_Pattern_code2 and select_Pattern_code3 and select_Pattern_code4 and select_Pattern_code5 and select_Pattern_code6))"
+      },
+      "rule_kind": "heuristic"
+    },
+    {
+      "feature_set": "Archive_Feature_PE252G049_Urelas",
+      "source": "rules/yara/archive2025_candidates/zzzzzzzzzzzzzzz_missed_r18.yar",
+      "patterns": {
+        "entry1": {
+          "kind": "bytes",
+          "value": "df8d78fb33f66afc5aeb648a042e24fe3ce8740d"
+        },
+        "code2": {
+          "kind": "bytes",
+          "value": "e07562edc84dffd344a2af9416b0a551c20b3620"
+        },
+        "code3": {
+          "kind": "bytes",
+          "value": "62fba3775139aeed56dc24aa4b1f288f0f4989b9"
+        },
+        "code4": {
+          "kind": "bytes",
+          "value": "ca82279ce6293bd534742f238cfcc777f71216e0"
+        },
+        "code5": {
+          "kind": "bytes",
+          "value": "052ed466380a1c41a7498622ddba5b5f1f8b429a"
+        },
+        "code6": {
+          "kind": "bytes",
+          "value": "be2df41d387e7a858bd27f070e26985b2a3bbda2"
+        }
+      },
+      "predicates": {
+        "Guard_0": {
+          "op": "ge",
+          "args": [
+            {
+              "op": "size"
+            },
+            256
+          ]
+        },
+        "Guard_1": {
+          "op": "le",
+          "args": [
+            {
+              "op": "size"
+            },
+            50331648
+          ]
+        },
+        "Guard_2": {
+          "op": "pe_is_pe"
+        }
+      },
+      "detection": {
+        "scope": {
+          "FeatureSet": "Archive_Feature_PE252G049_Urelas"
+        },
+        "select_Guard_0": {
+          "Guard_0": "present"
+        },
+        "select_Guard_1": {
+          "Guard_1": "present"
+        },
+        "select_Guard_2": {
+          "Guard_2": "present"
+        },
+        "select_Pattern_entry1": {
+          "Pattern_entry1": "present"
+        },
+        "select_Pattern_code2": {
+          "Pattern_code2": "present"
+        },
+        "select_Pattern_code3": {
+          "Pattern_code3": "present"
+        },
+        "select_Pattern_code4": {
+          "Pattern_code4": "present"
+        },
+        "select_Pattern_code5": {
+          "Pattern_code5": "present"
+        },
+        "select_Pattern_code6": {
+          "Pattern_code6": "present"
+        },
+        "condition": "scope and (select_Guard_0 and select_Guard_1 and select_Guard_2 and (select_Pattern_entry1 and select_Pattern_code2 and select_Pattern_code3 and select_Pattern_code4 and select_Pattern_code5 and select_Pattern_code6))"
+      },
+      "rule_kind": "heuristic"
+    },
+    {
+      "feature_set": "Archive_Feature_PE252G051_Ulise",
+      "source": "rules/yara/archive2025_candidates/zzzzzzzzzzzzzzz_missed_r18.yar",
+      "patterns": {
+        "entry1": {
+          "kind": "bytes",
+          "value": "fa23f90bdf0358088b7df88dbc3bdb702024c1cf"
+        },
+        "code2": {
+          "kind": "bytes",
+          "value": "75c833c0405f5e5bc9c3558bec518365fc008d45"
+        },
+        "data3": {
+          "kind": "bytes",
+          "value": "4f983e6085f45030b598cf11bb8200aa00bdce0b"
+        },
+        "code4": {
+          "kind": "bytes",
+          "value": "8d4dfc51535668989f410050e86dfbffff83c414"
+        },
+        "code5": {
+          "kind": "bytes",
+          "value": "50ff514885c07c3b8b45fc8b088d55f85268e8e1"
+        },
+        "code6": {
+          "kind": "bytes",
+          "value": "c38b4424046880f04000e869b9ffff85c0597501"
+        }
+      },
+      "predicates": {
+        "Guard_0": {
+          "op": "ge",
+          "args": [
+            {
+              "op": "size"
+            },
+            256
+          ]
+        },
+        "Guard_1": {
+          "op": "le",
+          "args": [
+            {
+              "op": "size"
+            },
+            50331648
+          ]
+        },
+        "Guard_2": {
+          "op": "pe_is_pe"
+        }
+      },
+      "detection": {
+        "scope": {
+          "FeatureSet": "Archive_Feature_PE252G051_Ulise"
+        },
+        "select_Guard_0": {
+          "Guard_0": "present"
+        },
+        "select_Guard_1": {
+          "Guard_1": "present"
+        },
+        "select_Guard_2": {
+          "Guard_2": "present"
+        },
+        "select_Pattern_entry1": {
+          "Pattern_entry1": "present"
+        },
+        "select_Pattern_code2": {
+          "Pattern_code2": "present"
+        },
+        "select_Pattern_data3": {
+          "Pattern_data3": "present"
+        },
+        "select_Pattern_code4": {
+          "Pattern_code4": "present"
+        },
+        "select_Pattern_code5": {
+          "Pattern_code5": "present"
+        },
+        "select_Pattern_code6": {
+          "Pattern_code6": "present"
+        },
+        "condition": "scope and (select_Guard_0 and select_Guard_1 and select_Guard_2 and (select_Pattern_entry1 and select_Pattern_code2 and select_Pattern_data3 and select_Pattern_code4 and select_Pattern_code5 and select_Pattern_code6))"
+      },
+      "rule_kind": "heuristic"
+    },
+    {
+      "feature_set": "Archive_Feature_PE23G048_Urelas",
+      "source": "rules/yara/archive2025_candidates/zzzzzzzzzzzzzzz_missed_r18.yar",
+      "patterns": {
+        "entry1": {
+          "kind": "bytes",
+          "value": "5fac93f6da0e49b88870b97f02e4d4e7a309ecc0"
+        },
+        "code2": {
+          "kind": "bytes",
+          "value": "a264edf2c81c3c4a5cf8ba16231de7e50b7846bf"
+        },
+        "code3": {
+          "kind": "bytes",
+          "value": "01709bb3e518784617ef232b5bd011077c2f5383"
+        },
+        "code4": {
+          "kind": "bytes",
+          "value": "b755e528170371f98904def783af900b2e09aaed"
+        },
+        "code5": {
+          "kind": "bytes",
+          "value": "e13d5ab4ea7a60a50bc58ddc377983fe64e2cc63"
+        },
+        "code6": {
+          "kind": "bytes",
+          "value": "72af149b43ef769dce835245c8f3bda0e1921c3a"
+        }
+      },
+      "predicates": {
+        "Guard_0": {
+          "op": "ge",
+          "args": [
+            {
+              "op": "size"
+            },
+            256
+          ]
+        },
+        "Guard_1": {
+          "op": "le",
+          "args": [
+            {
+              "op": "size"
+            },
+            50331648
+          ]
+        },
+        "Guard_2": {
+          "op": "pe_is_pe"
+        }
+      },
+      "detection": {
+        "scope": {
+          "FeatureSet": "Archive_Feature_PE23G048_Urelas"
+        },
+        "select_Guard_0": {
+          "Guard_0": "present"
+        },
+        "select_Guard_1": {
+          "Guard_1": "present"
+        },
+        "select_Guard_2": {
+          "Guard_2": "present"
+        },
+        "select_Pattern_entry1": {
+          "Pattern_entry1": "present"
+        },
+        "select_Pattern_code2": {
+          "Pattern_code2": "present"
+        },
+        "select_Pattern_code3": {
+          "Pattern_code3": "present"
+        },
+        "select_Pattern_code4": {
+          "Pattern_code4": "present"
+        },
+        "select_Pattern_code5": {
+          "Pattern_code5": "present"
+        },
+        "select_Pattern_code6": {
+          "Pattern_code6": "present"
+        },
+        "condition": "scope and (select_Guard_0 and select_Guard_1 and select_Guard_2 and (select_Pattern_entry1 and select_Pattern_code2 and select_Pattern_code3 and select_Pattern_code4 and select_Pattern_code5 and select_Pattern_code6))"
+      },
+      "rule_kind": "heuristic"
+    },
+    {
+      "feature_set": "Archive_Feature_PE23G051_Urelas",
+      "source": "rules/yara/archive2025_candidates/zzzzzzzzzzzzzzz_missed_r18.yar",
+      "patterns": {
+        "entry1": {
+          "kind": "bytes",
+          "value": "c93b04cd5020420074134183f92d72f18d48ed83"
+        },
+        "code2": {
+          "kind": "bytes",
+          "value": "3d2d66b69041dc760671db01bc20d2982a10d5ef"
+        },
+        "code3": {
+          "kind": "bytes",
+          "value": "dfe9622d17e49dd334699a4d4337d7d2b4efc9ba"
+        },
+        "code4": {
+          "kind": "bytes",
+          "value": "fa845e2c7b2155668f3334eb38d59e1dca2d7201"
+        },
+        "code5": {
+          "kind": "bytes",
+          "value": "645f5bb32bfe1c93ed927f080c79d6bd136501f0"
+        },
+        "code6": {
+          "kind": "bytes",
+          "value": "e1a6280dba80753ee5cd305644b388bc26d1343c"
+        }
+      },
+      "predicates": {
+        "Guard_0": {
+          "op": "ge",
+          "args": [
+            {
+              "op": "size"
+            },
+            256
+          ]
+        },
+        "Guard_1": {
+          "op": "le",
+          "args": [
+            {
+              "op": "size"
+            },
+            50331648
+          ]
+        },
+        "Guard_2": {
+          "op": "pe_is_pe"
+        }
+      },
+      "detection": {
+        "scope": {
+          "FeatureSet": "Archive_Feature_PE23G051_Urelas"
+        },
+        "select_Guard_0": {
+          "Guard_0": "present"
+        },
+        "select_Guard_1": {
+          "Guard_1": "present"
+        },
+        "select_Guard_2": {
+          "Guard_2": "present"
+        },
+        "select_Pattern_entry1": {
+          "Pattern_entry1": "present"
+        },
+        "select_Pattern_code2": {
+          "Pattern_code2": "present"
+        },
+        "select_Pattern_code3": {
+          "Pattern_code3": "present"
+        },
+        "select_Pattern_code4": {
+          "Pattern_code4": "present"
+        },
+        "select_Pattern_code5": {
+          "Pattern_code5": "present"
+        },
+        "select_Pattern_code6": {
+          "Pattern_code6": "present"
+        },
+        "condition": "scope and (select_Guard_0 and select_Guard_1 and select_Guard_2 and (select_Pattern_entry1 and select_Pattern_code2 and select_Pattern_code3 and select_Pattern_code4 and select_Pattern_code5 and select_Pattern_code6))"
+      },
+      "rule_kind": "heuristic"
+    },
+    {
+      "feature_set": "Archive_Feature_PE23G052_Msilkrypt",
+      "source": "rules/yara/archive2025_candidates/zzzzzzzzzzzzzzz_missed_r18.yar",
+      "patterns": {
+        "entry1": {
+          "kind": "bytes",
+          "value": "000000efbbbf3c3f786d6c2076657273696f6e3d"
+        },
+        "code2": {
+          "kind": "bytes",
+          "value": "00417373656d626c79436f6e6669677572617469"
+        },
+        "code3": {
+          "kind": "bytes",
+          "value": "068e6917592e0e11047261000070283200000a13"
+        },
+        "code4": {
+          "kind": "bytes",
+          "value": "372f5365727665722e4d6f64656c730420010208"
+        },
+        "code5": {
+          "kind": "bytes",
+          "value": "6c4164647265737300476574506879736963616c"
+        },
+        "code6": {
+          "kind": "bytes",
+          "value": "b301f501e00133024602d1000b01d201e3010300"
+        }
+      },
+      "predicates": {
+        "Guard_0": {
+          "op": "ge",
+          "args": [
+            {
+              "op": "size"
+            },
+            256
+          ]
+        },
+        "Guard_1": {
+          "op": "le",
+          "args": [
+            {
+              "op": "size"
+            },
+            50331648
+          ]
+        },
+        "Guard_2": {
+          "op": "pe_is_pe"
+        }
+      },
+      "detection": {
+        "scope": {
+          "FeatureSet": "Archive_Feature_PE23G052_Msilkrypt"
+        },
+        "select_Guard_0": {
+          "Guard_0": "present"
+        },
+        "select_Guard_1": {
+          "Guard_1": "present"
+        },
+        "select_Guard_2": {
+          "Guard_2": "present"
+        },
+        "select_Pattern_entry1": {
+          "Pattern_entry1": "present"
+        },
+        "select_Pattern_code2": {
+          "Pattern_code2": "present"
+        },
+        "select_Pattern_code3": {
+          "Pattern_code3": "present"
+        },
+        "select_Pattern_code4": {
+          "Pattern_code4": "present"
+        },
+        "select_Pattern_code5": {
+          "Pattern_code5": "present"
+        },
+        "select_Pattern_code6": {
+          "Pattern_code6": "present"
+        },
+        "condition": "scope and (select_Guard_0 and select_Guard_1 and select_Guard_2 and (select_Pattern_entry1 and select_Pattern_code2 and select_Pattern_code3 and select_Pattern_code4 and select_Pattern_code5 and select_Pattern_code6))"
+      },
+      "rule_kind": "heuristic"
+    },
+    {
+      "feature_set": "Archive_Feature_PE251G045_Acnu",
+      "source": "rules/yara/archive2025_candidates/zzzzzzzzzzzzzzz_missed_r18.yar",
+      "patterns": {
+        "entry1": {
+          "kind": "bytes",
+          "value": "0f26f8e650a0ef6f904f42b39594cab621055a17"
+        },
+        "code2": {
+          "kind": "bytes",
+          "value": "144291a1b1c109233352f0156272d10a162434e1"
+        },
+        "code3": {
+          "kind": "bytes",
+          "value": "c9f892be372be24c74f0d89c4641394e96068ce5"
+        },
+        "code4": {
+          "kind": "bytes",
+          "value": "b0cc72bc3d64d35cf1f68e0e9de095aa28a2a0fe"
+        },
+        "code5": {
+          "kind": "bytes",
+          "value": "4f876c9709e2ff0019c51166fb32b7930b802761"
+        },
+        "code6": {
+          "kind": "bytes",
+          "value": "c4705a4635c078cff64bd57c5df1b0fc4e9fc742"
+        }
+      },
+      "predicates": {
+        "Guard_0": {
+          "op": "ge",
+          "args": [
+            {
+              "op": "size"
+            },
+            256
+          ]
+        },
+        "Guard_1": {
+          "op": "le",
+          "args": [
+            {
+              "op": "size"
+            },
+            50331648
+          ]
+        },
+        "Guard_2": {
+          "op": "pe_is_pe"
+        }
+      },
+      "detection": {
+        "scope": {
+          "FeatureSet": "Archive_Feature_PE251G045_Acnu"
+        },
+        "select_Guard_0": {
+          "Guard_0": "present"
+        },
+        "select_Guard_1": {
+          "Guard_1": "present"
+        },
+        "select_Guard_2": {
+          "Guard_2": "present"
+        },
+        "select_Pattern_entry1": {
+          "Pattern_entry1": "present"
+        },
+        "select_Pattern_code2": {
+          "Pattern_code2": "present"
+        },
+        "select_Pattern_code3": {
+          "Pattern_code3": "present"
+        },
+        "select_Pattern_code4": {
+          "Pattern_code4": "present"
+        },
+        "select_Pattern_code5": {
+          "Pattern_code5": "present"
+        },
+        "select_Pattern_code6": {
+          "Pattern_code6": "present"
+        },
+        "condition": "scope and (select_Guard_0 and select_Guard_1 and select_Guard_2 and (select_Pattern_entry1 and select_Pattern_code2 and select_Pattern_code3 and select_Pattern_code4 and select_Pattern_code5 and select_Pattern_code6))"
+      },
+      "rule_kind": "heuristic"
+    },
+    {
+      "feature_set": "Archive_Feature_PE23G054_Unruy",
+      "source": "rules/yara/archive2025_candidates/zzzzzzzzzzzzzzz_missed_r18.yar",
+      "patterns": {
+        "entry1": {
+          "kind": "bytes",
+          "value": "8955dc0fb6c3f64441018074198d45ec50ff7508"
+        },
+        "code2": {
+          "kind": "bytes",
+          "value": "6140009023d18a06880746c1e9024783f908728c"
+        },
+        "data3": {
+          "kind": "bytes",
+          "value": "fd56fcaea7251dcd284510394fcebd4622e74bf6"
+        },
+        "code4": {
+          "kind": "bytes",
+          "value": "d7217cb044fe09752b8b4d082139eb2483c1e0bf"
+        },
+        "code5": {
+          "kind": "bytes",
+          "value": "44fe0f75388b5d088b4dec210beb318d4fe0bb00"
+        },
+        "code6": {
+          "kind": "bytes",
+          "value": "0685c07402ffd083c604ebed5ec3558bec53ff75"
+        }
+      },
+      "predicates": {
+        "Guard_0": {
+          "op": "ge",
+          "args": [
+            {
+              "op": "size"
+            },
+            256
+          ]
+        },
+        "Guard_1": {
+          "op": "le",
+          "args": [
+            {
+              "op": "size"
+            },
+            50331648
+          ]
+        },
+        "Guard_2": {
+          "op": "pe_is_pe"
+        }
+      },
+      "detection": {
+        "scope": {
+          "FeatureSet": "Archive_Feature_PE23G054_Unruy"
+        },
+        "select_Guard_0": {
+          "Guard_0": "present"
+        },
+        "select_Guard_1": {
+          "Guard_1": "present"
+        },
+        "select_Guard_2": {
+          "Guard_2": "present"
+        },
+        "select_Pattern_entry1": {
+          "Pattern_entry1": "present"
+        },
+        "select_Pattern_code2": {
+          "Pattern_code2": "present"
+        },
+        "select_Pattern_data3": {
+          "Pattern_data3": "present"
+        },
+        "select_Pattern_code4": {
+          "Pattern_code4": "present"
+        },
+        "select_Pattern_code5": {
+          "Pattern_code5": "present"
+        },
+        "select_Pattern_code6": {
+          "Pattern_code6": "present"
+        },
+        "condition": "scope and (select_Guard_0 and select_Guard_1 and select_Guard_2 and (select_Pattern_entry1 and select_Pattern_code2 and select_Pattern_data3 and select_Pattern_code4 and select_Pattern_code5 and select_Pattern_code6))"
+      },
+      "rule_kind": "heuristic"
+    },
+    {
+      "feature_set": "Archive_Feature_PE23G055_Padodor",
+      "source": "rules/yara/archive2025_candidates/zzzzzzzzzzzzzzz_missed_r18.yar",
+      "patterns": {
+        "entry1": {
+          "kind": "bytes",
+          "value": "768b5df0eb5489df31c0f919c9f2aef7d98d41fe"
+        },
+        "code2": {
+          "kind": "bytes",
+          "value": "31c0408b4c2404f7410406000000740f8b442408"
+        },
+        "code3": {
+          "kind": "bytes",
+          "value": "8b042466810c240003ebe00000ff25c440001090"
+        },
+        "code4": {
+          "kind": "bytes",
+          "value": "088d0c768b348fe962ffffff31c0eb19558d6b10"
+        },
+        "code5": {
+          "kind": "bytes",
+          "value": "e38985dcfeffff89c331c040e9de00000089d831"
+        }
+      },
+      "predicates": {
+        "Guard_0": {
+          "op": "ge",
+          "args": [
+            {
+              "op": "size"
+            },
+            256
+          ]
+        },
+        "Guard_1": {
+          "op": "le",
+          "args": [
+            {
+              "op": "size"
+            },
+            50331648
+          ]
+        },
+        "Guard_2": {
+          "op": "pe_is_pe"
+        }
+      },
+      "detection": {
+        "scope": {
+          "FeatureSet": "Archive_Feature_PE23G055_Padodor"
+        },
+        "select_Guard_0": {
+          "Guard_0": "present"
+        },
+        "select_Guard_1": {
+          "Guard_1": "present"
+        },
+        "select_Guard_2": {
+          "Guard_2": "present"
+        },
+        "select_Pattern_entry1": {
+          "Pattern_entry1": "present"
+        },
+        "select_Pattern_code2": {
+          "Pattern_code2": "present"
+        },
+        "select_Pattern_code3": {
+          "Pattern_code3": "present"
+        },
+        "select_Pattern_code4": {
+          "Pattern_code4": "present"
+        },
+        "select_Pattern_code5": {
+          "Pattern_code5": "present"
+        },
+        "condition": "scope and (select_Guard_0 and select_Guard_1 and select_Guard_2 and (select_Pattern_entry1 and select_Pattern_code2 and select_Pattern_code3 and select_Pattern_code4 and select_Pattern_code5))"
+      },
+      "rule_kind": "heuristic"
+    },
+    {
+      "feature_set": "Archive_Feature_PE252G055_Agent",
+      "source": "rules/yara/archive2025_candidates/zzzzzzzzzzzzzzz_missed_r18.yar",
+      "patterns": {
+        "entry1": {
+          "kind": "bytes",
+          "value": "08ba1e50400059e857250000740431c0eb05b801"
+        },
+        "code2": {
+          "kind": "bytes",
+          "value": "bb1175e4410a1bc083d8ff6008fedb865813cd33"
+        },
+        "data3": {
+          "kind": "bytes",
+          "value": "466f7253696e676c654f626a656374000000456e"
+        },
+        "code4": {
+          "kind": "bytes",
+          "value": "e9dd5a73ec7c20f45842b0252fac5750513f0476"
+        },
+        "code5": {
+          "kind": "bytes",
+          "value": "186e56ca33c1f6b6058c491074afffa001cd4065"
+        },
+        "code6": {
+          "kind": "bytes",
+          "value": "13eb0e9b311603e177c6008dc3cc0fac06821b83"
+        }
+      },
+      "predicates": {
+        "Guard_0": {
+          "op": "ge",
+          "args": [
+            {
+              "op": "size"
+            },
+            256
+          ]
+        },
+        "Guard_1": {
+          "op": "le",
+          "args": [
+            {
+              "op": "size"
+            },
+            50331648
+          ]
+        },
+        "Guard_2": {
+          "op": "pe_is_pe"
+        }
+      },
+      "detection": {
+        "scope": {
+          "FeatureSet": "Archive_Feature_PE252G055_Agent"
+        },
+        "select_Guard_0": {
+          "Guard_0": "present"
+        },
+        "select_Guard_1": {
+          "Guard_1": "present"
+        },
+        "select_Guard_2": {
+          "Guard_2": "present"
+        },
+        "select_Pattern_entry1": {
+          "Pattern_entry1": "present"
+        },
+        "select_Pattern_code2": {
+          "Pattern_code2": "present"
+        },
+        "select_Pattern_data3": {
+          "Pattern_data3": "present"
+        },
+        "select_Pattern_code4": {
+          "Pattern_code4": "present"
+        },
+        "select_Pattern_code5": {
+          "Pattern_code5": "present"
+        },
+        "select_Pattern_code6": {
+          "Pattern_code6": "present"
+        },
+        "condition": "scope and (select_Guard_0 and select_Guard_1 and select_Guard_2 and (select_Pattern_entry1 and select_Pattern_code2 and select_Pattern_data3 and select_Pattern_code4 and select_Pattern_code5 and select_Pattern_code6))"
+      },
+      "rule_kind": "heuristic"
+    },
+    {
+      "feature_set": "Archive_Feature_PE251G048_Zusy",
+      "source": "rules/yara/archive2025_candidates/zzzzzzzzzzzzzzz_missed_r18.yar",
+      "patterns": {
+        "entry1": {
+          "kind": "bytes",
+          "value": "6a008b45f850ff152083410083c40c3bf4e8d6fc"
+        },
+        "code2": {
+          "kind": "bytes",
+          "value": "138b0685c07402ffd083c60481fe0867410072ed"
+        },
+        "data3": {
+          "kind": "bytes",
+          "value": "52534453ea12a73a3d0d724d8001d01595ad9520"
+        },
+        "code4": {
+          "kind": "bytes",
+          "value": "6a1c8d45bc5033c94e5666890aff15ec81410085"
+        },
+        "code5": {
+          "kind": "bytes",
+          "value": "83ec24535657a12c7041003145f833c5508d45f0"
+        },
+        "code6": {
+          "kind": "bytes",
+          "value": "ec8b4df88d540101528b45b050e822f6ffff83c4"
+        }
+      },
+      "predicates": {
+        "Guard_0": {
+          "op": "ge",
+          "args": [
+            {
+              "op": "size"
+            },
+            256
+          ]
+        },
+        "Guard_1": {
+          "op": "le",
+          "args": [
+            {
+              "op": "size"
+            },
+            50331648
+          ]
+        },
+        "Guard_2": {
+          "op": "pe_is_pe"
+        }
+      },
+      "detection": {
+        "scope": {
+          "FeatureSet": "Archive_Feature_PE251G048_Zusy"
+        },
+        "select_Guard_0": {
+          "Guard_0": "present"
+        },
+        "select_Guard_1": {
+          "Guard_1": "present"
+        },
+        "select_Guard_2": {
+          "Guard_2": "present"
+        },
+        "select_Pattern_entry1": {
+          "Pattern_entry1": "present"
+        },
+        "select_Pattern_code2": {
+          "Pattern_code2": "present"
+        },
+        "select_Pattern_data3": {
+          "Pattern_data3": "present"
+        },
+        "select_Pattern_code4": {
+          "Pattern_code4": "present"
+        },
+        "select_Pattern_code5": {
+          "Pattern_code5": "present"
+        },
+        "select_Pattern_code6": {
+          "Pattern_code6": "present"
+        },
+        "condition": "scope and (select_Guard_0 and select_Guard_1 and select_Guard_2 and (select_Pattern_entry1 and select_Pattern_code2 and select_Pattern_data3 and select_Pattern_code4 and select_Pattern_code5 and select_Pattern_code6))"
+      },
+      "rule_kind": "heuristic"
+    },
+    {
+      "feature_set": "Archive_Feature_PE252G057_Changeup",
+      "source": "rules/yara/archive2025_candidates/zzzzzzzzzzzzzzz_missed_r18.yar",
+      "patterns": {
+        "entry1": {
+          "kind": "bytes",
+          "value": "005cc4fe1027d5f646937386139a58d822000000"
+        },
+        "code2": {
+          "kind": "bytes",
+          "value": "8aebe1b9fa6485532650045a4a8c2a86c9f003bb"
+        },
+        "code3": {
+          "kind": "bytes",
+          "value": "08004c009e4630ff5dfb331d4b0c04d0fef50900"
+        },
+        "code4": {
+          "kind": "bytes",
+          "value": "2f30ff351cff00133a44ff6601f5b70200000708"
+        },
+        "code5": {
+          "kind": "bytes",
+          "value": "52040c004d24ff0340fc8f44ff0200f4002b4aff"
+        },
+        "code6": {
+          "kind": "bytes",
+          "value": "0708000400520009fdf49b011978ff00106354ff"
+        }
+      },
+      "predicates": {
+        "Guard_0": {
+          "op": "ge",
+          "args": [
+            {
+              "op": "size"
+            },
+            256
+          ]
+        },
+        "Guard_1": {
+          "op": "le",
+          "args": [
+            {
+              "op": "size"
+            },
+            50331648
+          ]
+        },
+        "Guard_2": {
+          "op": "pe_is_pe"
+        }
+      },
+      "detection": {
+        "scope": {
+          "FeatureSet": "Archive_Feature_PE252G057_Changeup"
+        },
+        "select_Guard_0": {
+          "Guard_0": "present"
+        },
+        "select_Guard_1": {
+          "Guard_1": "present"
+        },
+        "select_Guard_2": {
+          "Guard_2": "present"
+        },
+        "select_Pattern_entry1": {
+          "Pattern_entry1": "present"
+        },
+        "select_Pattern_code2": {
+          "Pattern_code2": "present"
+        },
+        "select_Pattern_code3": {
+          "Pattern_code3": "present"
+        },
+        "select_Pattern_code4": {
+          "Pattern_code4": "present"
+        },
+        "select_Pattern_code5": {
+          "Pattern_code5": "present"
+        },
+        "select_Pattern_code6": {
+          "Pattern_code6": "present"
+        },
+        "condition": "scope and (select_Guard_0 and select_Guard_1 and select_Guard_2 and (select_Pattern_entry1 and select_Pattern_code2 and select_Pattern_code3 and select_Pattern_code4 and select_Pattern_code5 and select_Pattern_code6))"
+      },
+      "rule_kind": "heuristic"
+    },
+    {
+      "feature_set": "Archive_Feature_ELF252G058_Mixed",
+      "source": "rules/yara/archive2025_candidates/zzzzzzzzzzzzzzz_missed_r18.yar",
+      "patterns": {
+        "body1": {
+          "kind": "bytes",
+          "value": "47fed550f37304a31074004560ffdb16babbe45b"
+        },
+        "body2": {
+          "kind": "bytes",
+          "value": "a282981512520b2ce3384c28cc2b87af971a606f"
+        },
+        "body3": {
+          "kind": "bytes",
+          "value": "8a9b41061cc830afb55a023a9613b4efb3f3b2de"
+        },
+        "body4": {
+          "kind": "bytes",
+          "value": "b401583473ec4fa754274bc002d7c1c5afcd37e7"
+        },
+        "body5": {
+          "kind": "bytes",
+          "value": "035b755edf44db6558b5b611fdbba4c3cf040f74"
+        },
+        "body6": {
+          "kind": "bytes",
+          "value": "136f8388ef6a6004dcae1bafa2db24403110bef3"
+        }
+      },
+      "predicates": {
+        "Guard_0": {
+          "op": "ge",
+          "args": [
+            {
+              "op": "size"
+            },
+            256
+          ]
+        },
+        "Guard_1": {
+          "op": "le",
+          "args": [
+            {
+              "op": "size"
+            },
+            50331648
+          ]
+        },
+        "Guard_2": {
+          "op": "eq",
+          "args": [
+            {
+              "op": "uint32",
+              "args": [
+                0
+              ]
+            },
+            1179403647
+          ]
+        }
+      },
+      "detection": {
+        "scope": {
+          "FeatureSet": "Archive_Feature_ELF252G058_Mixed"
+        },
+        "select_Guard_0": {
+          "Guard_0": "present"
+        },
+        "select_Guard_1": {
+          "Guard_1": "present"
+        },
+        "select_Guard_2": {
+          "Guard_2": "present"
+        },
+        "select_Pattern_body1": {
+          "Pattern_body1": "present"
+        },
+        "select_Pattern_body2": {
+          "Pattern_body2": "present"
+        },
+        "select_Pattern_body3": {
+          "Pattern_body3": "present"
+        },
+        "select_Pattern_body4": {
+          "Pattern_body4": "present"
+        },
+        "select_Pattern_body5": {
+          "Pattern_body5": "present"
+        },
+        "select_Pattern_body6": {
+          "Pattern_body6": "present"
+        },
+        "condition": "scope and (select_Guard_0 and select_Guard_1 and select_Guard_2 and (select_Pattern_body1 and select_Pattern_body2 and select_Pattern_body3 and select_Pattern_body4 and select_Pattern_body5 and select_Pattern_body6))"
+      },
+      "rule_kind": "heuristic"
+    },
+    {
+      "feature_set": "Archive_Feature_ELF23G060_Dakkatoni",
+      "source": "rules/yara/archive2025_candidates/zzzzzzzzzzzzzzz_missed_r18.yar",
+      "patterns": {
+        "body1": {
+          "kind": "bytes",
+          "value": "378f442f17fb079a1d9b5f4702ae8203973fb684"
+        },
+        "body2": {
+          "kind": "bytes",
+          "value": "af699aa6dadbdcddde472d6149750bdfa76371fe"
+        },
+        "body3": {
+          "kind": "bytes",
+          "value": "43c1503056bf25270b62b884c03bd39f9aa669ba"
+        },
+        "body4": {
+          "kind": "bytes",
+          "value": "004088900b64596fcaa8a061ea99a7b833def7af"
+        },
+        "body5": {
+          "kind": "bytes",
+          "value": "580611d100174f024e37495bf98daa48b3091042"
+        },
+        "body6": {
+          "kind": "bytes",
+          "value": "d3545f15dad581d72f26477f52b1f01e87bffbc8"
+        }
+      },
+      "predicates": {
+        "Guard_0": {
+          "op": "ge",
+          "args": [
+            {
+              "op": "size"
+            },
+            256
+          ]
+        },
+        "Guard_1": {
+          "op": "le",
+          "args": [
+            {
+              "op": "size"
+            },
+            50331648
+          ]
+        },
+        "Guard_2": {
+          "op": "eq",
+          "args": [
+            {
+              "op": "uint32",
+              "args": [
+                0
+              ]
+            },
+            1179403647
+          ]
+        }
+      },
+      "detection": {
+        "scope": {
+          "FeatureSet": "Archive_Feature_ELF23G060_Dakkatoni"
+        },
+        "select_Guard_0": {
+          "Guard_0": "present"
+        },
+        "select_Guard_1": {
+          "Guard_1": "present"
+        },
+        "select_Guard_2": {
+          "Guard_2": "present"
+        },
+        "select_Pattern_body1": {
+          "Pattern_body1": "present"
+        },
+        "select_Pattern_body2": {
+          "Pattern_body2": "present"
+        },
+        "select_Pattern_body3": {
+          "Pattern_body3": "present"
+        },
+        "select_Pattern_body4": {
+          "Pattern_body4": "present"
+        },
+        "select_Pattern_body5": {
+          "Pattern_body5": "present"
+        },
+        "select_Pattern_body6": {
+          "Pattern_body6": "present"
+        },
+        "condition": "scope and (select_Guard_0 and select_Guard_1 and select_Guard_2 and (select_Pattern_body1 and select_Pattern_body2 and select_Pattern_body3 and select_Pattern_body4 and select_Pattern_body5 and select_Pattern_body6))"
+      },
+      "rule_kind": "heuristic"
+    },
+    {
+      "feature_set": "Archive_Feature_LNK24G051_LNKAgent",
+      "source": "rules/yara/archive2025_candidates/zzzzzzzzzzzzzzz_missed_r18.yar",
+      "patterns": {
+        "body1": {
+          "kind": "bytes",
+          "value": "40e17a468e788122a1634bf6dc3a71dad3eeeb11"
+        },
+        "body2": {
+          "kind": "bytes",
+          "value": "57696e646f777300400009000400efbe874f7748"
+        },
+        "body3": {
+          "kind": "bytes",
+          "value": "003ddba60d696b754fadb393d67004ca96000000"
+        },
+        "body4": {
+          "kind": "bytes",
+          "value": "77735c53797374656d33325c6d7369657865632e"
+        },
+        "body5": {
+          "kind": "bytes",
+          "value": "003153505330f125b7ef471a10a5f102608c9eeb"
+        },
+        "body6": {
+          "kind": "bytes",
+          "value": "6200320000100100874f374920006d7369657865"
+        }
+      },
+      "predicates": {
+        "Guard_0": {
+          "op": "ge",
+          "args": [
+            {
+              "op": "size"
+            },
+            256
+          ]
+        },
+        "Guard_1": {
+          "op": "le",
+          "args": [
+            {
+              "op": "size"
+            },
+            50331648
+          ]
+        },
+        "Guard_2": {
+          "op": "eq",
+          "args": [
+            {
+              "op": "uint32",
+              "args": [
+                0
+              ]
+            },
+            76
+          ]
+        },
+        "Guard_3": {
+          "op": "eq",
+          "args": [
+            {
+              "op": "uint32",
+              "args": [
+                4
+              ]
+            },
+            136193
+          ]
+        }
+      },
+      "detection": {
+        "scope": {
+          "FeatureSet": "Archive_Feature_LNK24G051_LNKAgent"
+        },
+        "select_Guard_0": {
+          "Guard_0": "present"
+        },
+        "select_Guard_1": {
+          "Guard_1": "present"
+        },
+        "select_Guard_2": {
+          "Guard_2": "present"
+        },
+        "select_Guard_3": {
+          "Guard_3": "present"
+        },
+        "select_Pattern_body1": {
+          "Pattern_body1": "present"
+        },
+        "select_Pattern_body2": {
+          "Pattern_body2": "present"
+        },
+        "select_Pattern_body3": {
+          "Pattern_body3": "present"
+        },
+        "select_Pattern_body4": {
+          "Pattern_body4": "present"
+        },
+        "select_Pattern_body5": {
+          "Pattern_body5": "present"
+        },
+        "select_Pattern_body6": {
+          "Pattern_body6": "present"
+        },
+        "condition": "scope and (select_Guard_0 and select_Guard_1 and select_Guard_2 and select_Guard_3 and (select_Pattern_body1 and select_Pattern_body2 and select_Pattern_body3 and select_Pattern_body4 and select_Pattern_body5 and select_Pattern_body6))"
+      },
+      "rule_kind": "heuristic"
+    },
+    {
+      "feature_set": "Archive_Feature_ELF251G053_Mixed",
+      "source": "rules/yara/archive2025_candidates/zzzzzzzzzzzzzzz_missed_r18.yar",
+      "patterns": {
+        "body1": {
+          "kind": "bytes",
+          "value": "08eb6d4889d84a8d5435004c29f04983ce014889"
+        },
+        "body2": {
+          "kind": "bytes",
+          "value": "61104989c04983e0fea8014a8d34014c8b5e0875"
+        },
+        "body3": {
+          "kind": "bytes",
+          "value": "83fa047e9b4885f6b8010000007409410fc84489"
+        },
+        "body4": {
+          "kind": "bytes",
+          "value": "c1f802488d04808d04018942fc8b47fc41b80500"
+        },
+        "body5": {
+          "kind": "bytes",
+          "value": "d2740b40883148ffc148ffca75f54889f8c36666"
+        },
+        "body6": {
+          "kind": "bytes",
+          "value": "e8440c0000e9e6000000488b5d08488b55184883"
+        }
+      },
+      "predicates": {
+        "Guard_0": {
+          "op": "ge",
+          "args": [
+            {
+              "op": "size"
+            },
+            256
+          ]
+        },
+        "Guard_1": {
+          "op": "le",
+          "args": [
+            {
+              "op": "size"
+            },
+            50331648
+          ]
+        },
+        "Guard_2": {
+          "op": "eq",
+          "args": [
+            {
+              "op": "uint32",
+              "args": [
+                0
+              ]
+            },
+            1179403647
+          ]
+        }
+      },
+      "detection": {
+        "scope": {
+          "FeatureSet": "Archive_Feature_ELF251G053_Mixed"
+        },
+        "select_Guard_0": {
+          "Guard_0": "present"
+        },
+        "select_Guard_1": {
+          "Guard_1": "present"
+        },
+        "select_Guard_2": {
+          "Guard_2": "present"
+        },
+        "select_Pattern_body1": {
+          "Pattern_body1": "present"
+        },
+        "select_Pattern_body2": {
+          "Pattern_body2": "present"
+        },
+        "select_Pattern_body3": {
+          "Pattern_body3": "present"
+        },
+        "select_Pattern_body4": {
+          "Pattern_body4": "present"
+        },
+        "select_Pattern_body5": {
+          "Pattern_body5": "present"
+        },
+        "select_Pattern_body6": {
+          "Pattern_body6": "present"
+        },
+        "condition": "scope and (select_Guard_0 and select_Guard_1 and select_Guard_2 and (select_Pattern_body1 and select_Pattern_body2 and select_Pattern_body3 and select_Pattern_body4 and select_Pattern_body5 and select_Pattern_body6))"
+      },
+      "rule_kind": "heuristic"
+    },
+    {
+      "feature_set": "Archive_Feature_ELF24G052_Mirai",
+      "source": "rules/yara/archive2025_candidates/zzzzzzzzzzzzzzz_missed_r18.yar",
+      "patterns": {
+        "body1": {
+          "kind": "bytes",
+          "value": "511364236515d10b410900e9520172291ee362f8"
+        },
+        "body2": {
+          "kind": "bytes",
+          "value": "ec311f512364336513661ee714d10b4109000820"
+        },
+        "body3": {
+          "kind": "bytes",
+          "value": "1821f48fff7173601fc9036102a0094132220472"
+        },
+        "body4": {
+          "kind": "bytes",
+          "value": "e62f224f1493f36e336010c382e116300363068f"
+        },
+        "body5": {
+          "kind": "bytes",
+          "value": "780f8f114937d00b4050e40820e78d036c00e112"
+        },
+        "body6": {
+          "kind": "bytes",
+          "value": "f0e12360192005cb0223e361d0711f5332624d91"
+        }
+      },
+      "predicates": {
+        "Guard_0": {
+          "op": "ge",
+          "args": [
+            {
+              "op": "size"
+            },
+            256
+          ]
+        },
+        "Guard_1": {
+          "op": "le",
+          "args": [
+            {
+              "op": "size"
+            },
+            50331648
+          ]
+        },
+        "Guard_2": {
+          "op": "eq",
+          "args": [
+            {
+              "op": "uint32",
+              "args": [
+                0
+              ]
+            },
+            1179403647
+          ]
+        }
+      },
+      "detection": {
+        "scope": {
+          "FeatureSet": "Archive_Feature_ELF24G052_Mirai"
+        },
+        "select_Guard_0": {
+          "Guard_0": "present"
+        },
+        "select_Guard_1": {
+          "Guard_1": "present"
+        },
+        "select_Guard_2": {
+          "Guard_2": "present"
+        },
+        "select_Pattern_body1": {
+          "Pattern_body1": "present"
+        },
+        "select_Pattern_body2": {
+          "Pattern_body2": "present"
+        },
+        "select_Pattern_body3": {
+          "Pattern_body3": "present"
+        },
+        "select_Pattern_body4": {
+          "Pattern_body4": "present"
+        },
+        "select_Pattern_body5": {
+          "Pattern_body5": "present"
+        },
+        "select_Pattern_body6": {
+          "Pattern_body6": "present"
+        },
+        "condition": "scope and (select_Guard_0 and select_Guard_1 and select_Guard_2 and (select_Pattern_body1 and select_Pattern_body2 and select_Pattern_body3 and select_Pattern_body4 and select_Pattern_body5 and select_Pattern_body6))"
+      },
+      "rule_kind": "heuristic"
+    },
+    {
+      "feature_set": "Archive_Feature_ELF251G056_Mirai",
+      "source": "rules/yara/archive2025_candidates/zzzzzzzzzzzzzzz_missed_r18.yar",
+      "patterns": {
+        "body1": {
+          "kind": "bytes",
+          "value": "302028636f6d70617469626c653b204d53494520"
+        },
+        "body2": {
+          "kind": "bytes",
+          "value": "2f3533372e333620284b48544d4c2c206c696b65"
+        },
+        "body3": {
+          "kind": "bytes",
+          "value": "4e5420362e313b2072763a322e3229204765636b"
+        },
+        "body4": {
+          "kind": "bytes",
+          "value": "4e6f206c6f636b7320617661696c61626c650046"
+        },
+        "body5": {
+          "kind": "bytes",
+          "value": "2062792070726f746f636f6c0041646472657373"
+        },
+        "body6": {
+          "kind": "bytes",
+          "value": "66676574732e630066666c7573685f756e6c6f63"
+        }
+      },
+      "predicates": {
+        "Guard_0": {
+          "op": "ge",
+          "args": [
+            {
+              "op": "size"
+            },
+            256
+          ]
+        },
+        "Guard_1": {
+          "op": "le",
+          "args": [
+            {
+              "op": "size"
+            },
+            50331648
+          ]
+        },
+        "Guard_2": {
+          "op": "eq",
+          "args": [
+            {
+              "op": "uint32",
+              "args": [
+                0
+              ]
+            },
+            1179403647
+          ]
+        }
+      },
+      "detection": {
+        "scope": {
+          "FeatureSet": "Archive_Feature_ELF251G056_Mirai"
+        },
+        "select_Guard_0": {
+          "Guard_0": "present"
+        },
+        "select_Guard_1": {
+          "Guard_1": "present"
+        },
+        "select_Guard_2": {
+          "Guard_2": "present"
+        },
+        "select_Pattern_body1": {
+          "Pattern_body1": "present"
+        },
+        "select_Pattern_body2": {
+          "Pattern_body2": "present"
+        },
+        "select_Pattern_body3": {
+          "Pattern_body3": "present"
+        },
+        "select_Pattern_body4": {
+          "Pattern_body4": "present"
+        },
+        "select_Pattern_body5": {
+          "Pattern_body5": "present"
+        },
+        "select_Pattern_body6": {
+          "Pattern_body6": "present"
+        },
+        "condition": "scope and (select_Guard_0 and select_Guard_1 and select_Guard_2 and (select_Pattern_body1 and select_Pattern_body2 and select_Pattern_body3 and select_Pattern_body4 and select_Pattern_body5 and select_Pattern_body6))"
+      },
+      "rule_kind": "heuristic"
+    },
+    {
+      "feature_set": "Archive_Feature_ELF24G053_Mirai",
+      "source": "rules/yara/archive2025_candidates/zzzzzzzzzzzzzzz_missed_r18.yar",
+      "patterns": {
+        "body1": {
+          "kind": "bytes",
+          "value": "ffff39c37f11486344240c4963d68b5494404189"
+        },
+        "body2": {
+          "kind": "bytes",
+          "value": "1feb5489f889f229f0f7daffc648984803442418"
+        },
+        "body3": {
+          "kind": "bytes",
+          "value": "d85bc390555389fb4881ec480100004883feff0f"
+        },
+        "body4": {
+          "kind": "bytes",
+          "value": "4863d00fb6450983c104498d141488028b450888"
+        },
+        "body5": {
+          "kind": "bytes",
+          "value": "38365f36342f7374727062726b2e53006c696263"
+        },
+        "body6": {
+          "kind": "bytes",
+          "value": "8578efffffc9c3554889e54883ec2048897de8c7"
+        }
+      },
+      "predicates": {
+        "Guard_0": {
+          "op": "ge",
+          "args": [
+            {
+              "op": "size"
+            },
+            256
+          ]
+        },
+        "Guard_1": {
+          "op": "le",
+          "args": [
+            {
+              "op": "size"
+            },
+            50331648
+          ]
+        },
+        "Guard_2": {
+          "op": "eq",
+          "args": [
+            {
+              "op": "uint32",
+              "args": [
+                0
+              ]
+            },
+            1179403647
+          ]
+        }
+      },
+      "detection": {
+        "scope": {
+          "FeatureSet": "Archive_Feature_ELF24G053_Mirai"
+        },
+        "select_Guard_0": {
+          "Guard_0": "present"
+        },
+        "select_Guard_1": {
+          "Guard_1": "present"
+        },
+        "select_Guard_2": {
+          "Guard_2": "present"
+        },
+        "select_Pattern_body1": {
+          "Pattern_body1": "present"
+        },
+        "select_Pattern_body2": {
+          "Pattern_body2": "present"
+        },
+        "select_Pattern_body3": {
+          "Pattern_body3": "present"
+        },
+        "select_Pattern_body4": {
+          "Pattern_body4": "present"
+        },
+        "select_Pattern_body5": {
+          "Pattern_body5": "present"
+        },
+        "select_Pattern_body6": {
+          "Pattern_body6": "present"
+        },
+        "condition": "scope and (select_Guard_0 and select_Guard_1 and select_Guard_2 and (select_Pattern_body1 and select_Pattern_body2 and select_Pattern_body3 and select_Pattern_body4 and select_Pattern_body5 and select_Pattern_body6))"
+      },
+      "rule_kind": "heuristic"
+    },
+    {
+      "feature_set": "Archive_Feature_ELF251G057_Mixed",
+      "source": "rules/yara/archive2025_candidates/zzzzzzzzzzzzzzz_missed_r18.yar",
+      "patterns": {
+        "body1": {
+          "kind": "bytes",
+          "value": "204d53494520392e303b2057696e646f7773204e"
+        },
+        "body2": {
+          "kind": "bytes",
+          "value": "544d4c2c206c696b65204765636b6f2920436872"
+        },
+        "body3": {
+          "kind": "bytes",
+          "value": "4b69742f3630302e312e3420284b48544d4c2c20"
+        },
+        "body4": {
+          "kind": "bytes",
+          "value": "6f6f206d616e79206c696e6b730042726f6b656e"
+        },
+        "body5": {
+          "kind": "bytes",
+          "value": "65642062792070726f746f636f6c004164647265"
+        },
+        "body6": {
+          "kind": "bytes",
+          "value": "636174696f6e206572726f72206f6e2073656e64"
+        }
+      },
+      "predicates": {
+        "Guard_0": {
+          "op": "ge",
+          "args": [
+            {
+              "op": "size"
+            },
+            256
+          ]
+        },
+        "Guard_1": {
+          "op": "le",
+          "args": [
+            {
+              "op": "size"
+            },
+            50331648
+          ]
+        },
+        "Guard_2": {
+          "op": "eq",
+          "args": [
+            {
+              "op": "uint32",
+              "args": [
+                0
+              ]
+            },
+            1179403647
+          ]
+        }
+      },
+      "detection": {
+        "scope": {
+          "FeatureSet": "Archive_Feature_ELF251G057_Mixed"
+        },
+        "select_Guard_0": {
+          "Guard_0": "present"
+        },
+        "select_Guard_1": {
+          "Guard_1": "present"
+        },
+        "select_Guard_2": {
+          "Guard_2": "present"
+        },
+        "select_Pattern_body1": {
+          "Pattern_body1": "present"
+        },
+        "select_Pattern_body2": {
+          "Pattern_body2": "present"
+        },
+        "select_Pattern_body3": {
+          "Pattern_body3": "present"
+        },
+        "select_Pattern_body4": {
+          "Pattern_body4": "present"
+        },
+        "select_Pattern_body5": {
+          "Pattern_body5": "present"
+        },
+        "select_Pattern_body6": {
+          "Pattern_body6": "present"
+        },
+        "condition": "scope and (select_Guard_0 and select_Guard_1 and select_Guard_2 and (select_Pattern_body1 and select_Pattern_body2 and select_Pattern_body3 and select_Pattern_body4 and select_Pattern_body5 and select_Pattern_body6))"
+      },
+      "rule_kind": "heuristic"
+    },
+    {
+      "feature_set": "Archive_Feature_ELF251G058_Mixed",
+      "source": "rules/yara/archive2025_candidates/zzzzzzzzzzzzzzz_missed_r18.yar",
+      "patterns": {
+        "body1": {
+          "kind": "bytes",
+          "value": "6eec3820e203a000e308418c313221ff721142f9"
+        },
+        "body2": {
+          "kind": "bytes",
+          "value": "ff888362f58f08420dd11261182101890b410900"
+        },
+        "body3": {
+          "kind": "bytes",
+          "value": "a001282c911823038916d017d40b400900825283"
+        },
+        "body4": {
+          "kind": "bytes",
+          "value": "0c31136403e536d10b4109005e915b92ec322c31"
+        },
+        "body5": {
+          "kind": "bytes",
+          "value": "018b4ba109000d91ec311f51067111611d611364"
+        },
+        "body6": {
+          "kind": "bytes",
+          "value": "2f224f1493f36e336012c382e116300363068f03"
+        }
+      },
+      "predicates": {
+        "Guard_0": {
+          "op": "ge",
+          "args": [
+            {
+              "op": "size"
+            },
+            256
+          ]
+        },
+        "Guard_1": {
+          "op": "le",
+          "args": [
+            {
+              "op": "size"
+            },
+            50331648
+          ]
+        },
+        "Guard_2": {
+          "op": "eq",
+          "args": [
+            {
+              "op": "uint32",
+              "args": [
+                0
+              ]
+            },
+            1179403647
+          ]
+        }
+      },
+      "detection": {
+        "scope": {
+          "FeatureSet": "Archive_Feature_ELF251G058_Mixed"
+        },
+        "select_Guard_0": {
+          "Guard_0": "present"
+        },
+        "select_Guard_1": {
+          "Guard_1": "present"
+        },
+        "select_Guard_2": {
+          "Guard_2": "present"
+        },
+        "select_Pattern_body1": {
+          "Pattern_body1": "present"
+        },
+        "select_Pattern_body2": {
+          "Pattern_body2": "present"
+        },
+        "select_Pattern_body3": {
+          "Pattern_body3": "present"
+        },
+        "select_Pattern_body4": {
+          "Pattern_body4": "present"
+        },
+        "select_Pattern_body5": {
+          "Pattern_body5": "present"
+        },
+        "select_Pattern_body6": {
+          "Pattern_body6": "present"
+        },
+        "condition": "scope and (select_Guard_0 and select_Guard_1 and select_Guard_2 and (select_Pattern_body1 and select_Pattern_body2 and select_Pattern_body3 and select_Pattern_body4 and select_Pattern_body5 and select_Pattern_body6))"
+      },
+      "rule_kind": "heuristic"
+    },
+    {
+      "feature_set": "Archive_Feature_ELF251G061_Mixed",
+      "source": "rules/yara/archive2025_candidates/zzzzzzzzzzzzzzz_missed_r18.yar",
+      "patterns": {
+        "body1": {
+          "kind": "bytes",
+          "value": "072409f82003010031261000bc8ff5ff32160400"
+        },
+        "body2": {
+          "kind": "bytes",
+          "value": "200211000624ffff073409f8200321a040001800"
+        },
+        "body3": {
+          "kind": "bytes",
+          "value": "a38fff00043c2428040240210300c01803002320"
+        },
+        "body4": {
+          "kind": "bytes",
+          "value": "2130a0022138800209f82003100040a62000a38f"
+        },
+        "body5": {
+          "kind": "bytes",
+          "value": "07000624ffff073409f8200321a840001800bc8f"
+        },
+        "body6": {
+          "kind": "bytes",
+          "value": "c0102110d1001c0044803a000324f2ff83143e00"
+        }
+      },
+      "predicates": {
+        "Guard_0": {
+          "op": "ge",
+          "args": [
+            {
+              "op": "size"
+            },
+            256
+          ]
+        },
+        "Guard_1": {
+          "op": "le",
+          "args": [
+            {
+              "op": "size"
+            },
+            50331648
+          ]
+        },
+        "Guard_2": {
+          "op": "eq",
+          "args": [
+            {
+              "op": "uint32",
+              "args": [
+                0
+              ]
+            },
+            1179403647
+          ]
+        }
+      },
+      "detection": {
+        "scope": {
+          "FeatureSet": "Archive_Feature_ELF251G061_Mixed"
+        },
+        "select_Guard_0": {
+          "Guard_0": "present"
+        },
+        "select_Guard_1": {
+          "Guard_1": "present"
+        },
+        "select_Guard_2": {
+          "Guard_2": "present"
+        },
+        "select_Pattern_body1": {
+          "Pattern_body1": "present"
+        },
+        "select_Pattern_body2": {
+          "Pattern_body2": "present"
+        },
+        "select_Pattern_body3": {
+          "Pattern_body3": "present"
+        },
+        "select_Pattern_body4": {
+          "Pattern_body4": "present"
+        },
+        "select_Pattern_body5": {
+          "Pattern_body5": "present"
+        },
+        "select_Pattern_body6": {
+          "Pattern_body6": "present"
+        },
+        "condition": "scope and (select_Guard_0 and select_Guard_1 and select_Guard_2 and (select_Pattern_body1 and select_Pattern_body2 and select_Pattern_body3 and select_Pattern_body4 and select_Pattern_body5 and select_Pattern_body6))"
+      },
+      "rule_kind": "heuristic"
+    },
+    {
       "feature_set": "Feedback_Feature_PingPongClient",
       "source": "rules/yara/batch_candidates/client_features.yar",
       "patterns": {
@@ -18323,6 +23968,7 @@
     "rules/yara/archive2025_candidates/zzzzzzzzzzzz_missed_r15.yar": "742b34401bed05ab46085abe0bb5ba3cbcb78d02077331fbec43f6f7081c778a",
     "rules/yara/archive2025_candidates/zzzzzzzzzzzzz_missed_r16.yar": "7bb15ca2f847a8fc228bc48219de1c6b051ec63b460e4910b9550996e9a506e5",
     "rules/yara/archive2025_candidates/zzzzzzzzzzzzzz_missed_r17.yar": "749054bb53470bcd85126abb2cd2f0a014301078ede86fc36d0c6e185016f428",
+    "rules/yara/archive2025_candidates/zzzzzzzzzzzzzzz_missed_r18.yar": "dc77b6f9d90e5d898f7505f3ededc80f31f919ef1369d864e321c43656ea462b",
     "rules/yara/batch_candidates/client_features.yar": "5d1638a0a86fe4e94cfc3ede91c0f791dc71369ae2524a37774b374873807056",
     "rules/yara/batch_candidates/launcher_features.yar": "7edf4f6e05bef83a0920d75f7d10d3b09ce82ae9144187e071bad25a05336718",
     "rules/yara/batch_candidates/poker_dns_features.yar": "e8cdf2105a6c2ec1a253cabe429965c55353c8824243c736ee16515eb1f902a3",

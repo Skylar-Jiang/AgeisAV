@@ -1,0 +1,47 @@
+status: experimental
+author: AegisAV course integration
+references:
+- archive:Malware2024/index4187/r18-static-review; archive:Malware2024/index21075/r18-static-review; archive:Malware2024/index49177/r18-static-review
+level: medium
+falsepositives:
+- Authorized research or legitimate software with the same feature/API combination; corroboration required
+title: AegisAV 2025 Static - Archive_Feature_PE24G042_Fareit
+id: 5270404d-18d2-59bd-a9f2-b119959ddb92
+description: Non-hash literal and structural predicates, with independently parsed PE imports where required. No
+  YARA matching is invoked and no runtime calls are inferred.
+logsource:
+  product: aegisav
+  category: static_file
+detection:
+  scope:
+    FeatureSet: Archive_Feature_PE24G042_Fareit
+  select_Guard_0:
+    Guard_0: present
+  select_Guard_1:
+    Guard_1: present
+  select_Guard_2:
+    Guard_2: present
+  select_Pattern_entry1:
+    Pattern_entry1: present
+  select_Pattern_code2:
+    Pattern_code2: present
+  select_Pattern_data3:
+    Pattern_data3: present
+  select_Pattern_code4:
+    Pattern_code4: present
+  select_Pattern_code5:
+    Pattern_code5: present
+  select_Pattern_code6:
+    Pattern_code6: present
+  condition: scope and (select_Guard_0 and select_Guard_1 and select_Guard_2 and (select_Pattern_entry1 and select_Pattern_code2
+    and select_Pattern_data3 and select_Pattern_code4 and select_Pattern_code5 and select_Pattern_code6))
+x_aegisav:
+  feature_set: Archive_Feature_PE24G042_Fareit
+  rule_kind: heuristic
+  samples:
+  - archive:Malware2024/index4187/r18-static-review
+  runtime_behavior_claim: false
+  automatic_malware_verdict_allowed: false
+  reference_label: unknown
+  validation: original_static_validation_pending
+  rule_origin: project_authored_reviewed_candidate
