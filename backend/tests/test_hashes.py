@@ -3,6 +3,7 @@ import json
 
 import pytest
 
+from aegisav import pe
 from aegisav.hashes import HashDatabase, compute_fuzzy, hash_scan
 from aegisav.pe import validate_pe
 
@@ -25,6 +26,16 @@ def test_rejects_non_pe():
 def test_rejects_pe_with_section_data_past_end_of_file(pe_bytes):
     with pytest.raises(ValueError, match="PE"):
         validate_pe(pe_bytes[:512])
+
+
+def test_rejects_uninitialized_pefile_header(monkeypatch):
+    class IncompleteParser:
+        def __init__(self, **kwargs):
+            self.header
+
+    monkeypatch.setattr(pe.pefile, "PE", IncompleteParser)
+    with pytest.raises(ValueError, match="PE header could not be parsed"):
+        validate_pe(b"MZ mock parser input")
 
 
 def test_unmatched_file_has_no_exact_evidence(pe_bytes):

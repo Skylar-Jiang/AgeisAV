@@ -17,8 +17,21 @@ def infer(root, profile, artifact, data, health=False):
     if not registry.ready or registry.artifact_version != artifact:
         return {'status': 'error', 'reason': 'worker_registry_mismatch'}
     try:
-        import numpy as np
-        import lightgbm as lgb
+        # Only this disposable Linux interpreter may freeze its import graph.
+        # Restore cyclic collection before parsing any untrusted PE structures.
+        disposable = __name__ == '__main__' and sys.platform == 'linux'
+        if disposable:
+            import gc
+            gc.disable()
+        try:
+            import numpy as np
+            import lightgbm as lgb
+            if disposable:
+                import signify.authenticode
+                gc.freeze()
+        finally:
+            if disposable:
+                gc.enable()
         from importlib.metadata import version
         for name, expected in {'lightgbm': '4.6.0', 'numpy': '2.2.6', 'pefile': '2024.8.26',
                                'scikit-learn': '1.6.1', 'signify': '0.7.1'}.items():

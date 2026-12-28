@@ -41,7 +41,7 @@ def test_every_rule_is_non_hash_and_separate_from_sysmon(runtime_rules, static_a
         assert 'hash' not in json.dumps(rule['detection']).casefold()
         assert rule['logsource']['product'] == 'aegisav'
         assert rule['x_aegisav']['automatic_malware_verdict_allowed'] is False
-    assert len(behavior.load_rules(rule_profile='textbook')) == 78
+    assert len(behavior.load_rules(rule_profile='textbook')) == 79
     assert len(behavior.load_rules()) == 24
 
 

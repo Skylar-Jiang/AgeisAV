@@ -1,0 +1,57 @@
+[
+  {
+    "rule_id": "PDF_Content_ActiveJavaScript",
+    "family": "PDF",
+    "feature_type": "Content",
+    "description": "Generic raw-byte review candidate; not a family signature",
+    "author": "AegisAV course project",
+    "source": "local:rules/static_features/manifest.json",
+    "version": "content-review-v1",
+    "confidence": "Function fixtures only; real recall/FPR pending",
+    "scope": "Generic document or script raw-byte review"
+  },
+  {
+    "rule_id": "PDF_Content_ActiveLaunch",
+    "family": "PDF",
+    "feature_type": "Content",
+    "description": "Generic raw-byte review candidate; not a family signature",
+    "author": "AegisAV course project",
+    "source": "local:rules/static_features/manifest.json",
+    "version": "content-review-v1",
+    "confidence": "Function fixtures only; real recall/FPR pending",
+    "scope": "Generic document or script raw-byte review"
+  },
+  {
+    "rule_id": "PDF_Content_EmbeddedLaunch",
+    "family": "PDF",
+    "feature_type": "Content",
+    "description": "Generic raw-byte review candidate; not a family signature",
+    "author": "AegisAV course project",
+    "source": "local:rules/static_features/manifest.json",
+    "version": "content-review-v1",
+    "confidence": "Function fixtures only; real recall/FPR pending",
+    "scope": "Generic document or script raw-byte review"
+  },
+  {
+    "rule_id": "HTML_Content_HiddenFrame",
+    "family": "HTML",
+    "feature_type": "Content",
+    "description": "Generic raw-byte review candidate; not a family signature",
+    "author": "AegisAV course project",
+    "source": "local:rules/static_features/manifest.json",
+    "version": "content-review-v1",
+    "confidence": "Function fixtures only; real recall/FPR pending",
+    "scope": "Generic document or script raw-byte review"
+  },
+  {
+    "rule_id": "Script_Content_EncodedEvaluation",
+    "family": "Script",
+    "feature_type": "Content",
+    "description": "Generic raw-byte review candidate; not a family signature",
+    "author": "AegisAV course project",
+    "source": "local:rules/static_features/manifest.json",
+    "version": "content-review-v1",
+    "confidence": "Function fixtures only; real recall/FPR pending",
+    "scope": "Generic document or script raw-byte review"
+  }
+]

@@ -228,3 +228,41 @@ def test_queued_request_does_not_launch_after_cleanup_disables_ml(tmp_path, monk
     assert result['status'] == 'unavailable'
     assert result['evidence'] == ['worker_disabled_restart_required']
     assert queue.released
+
+@pytest.mark.parametrize("failed_import", [False, True])
+def test_disposable_ml_restores_gc_before_parsing(monkeypatch, failed_import):
+    import gc
+    from types import SimpleNamespace
+    from aegisav import ml_engine, ml_worker
+
+    calls = []
+    registry = SimpleNamespace(ready=True, artifact_version="test")
+    monkeypatch.setattr(ml_engine, "MLEngine", lambda *a, **kw: registry)
+    monkeypatch.setattr(ml_worker, "__name__", "__main__")
+    monkeypatch.setattr(sys, "platform", "linux")
+    for name in ("disable", "freeze", "enable"):
+        monkeypatch.setattr(gc, name, lambda name=name: calls.append(name))
+    monkeypatch.setitem(sys.modules, "numpy", SimpleNamespace())
+    monkeypatch.setitem(sys.modules, "lightgbm", None if failed_import else SimpleNamespace())
+    monkeypatch.setitem(sys.modules, "signify", SimpleNamespace())
+    monkeypatch.setitem(sys.modules, "signify.authenticode", SimpleNamespace())
+    import importlib.metadata
+    versions = {"lightgbm": "4.6.0", "numpy": "2.2.6", "pefile": "2024.8.26",
+                "scikit-learn": "1.6.1", "signify": "0.7.1"}
+    monkeypatch.setattr(importlib.metadata, "version", versions.__getitem__)
+
+    class ReachedParser(Exception):
+        pass
+
+    def parse(data):
+        assert calls == ["disable", "freeze", "enable"]
+        raise ReachedParser
+
+    monkeypatch.setattr(ml_engine, "pe_scope", parse)
+    if failed_import:
+        result = ml_worker.infer(None, "general", "test", b"inert")
+        assert result["status"] == "unavailable"
+        assert calls == ["disable", "enable"]
+    else:
+        with pytest.raises(ReachedParser):
+            ml_worker.infer(None, "general", "test", b"inert")
