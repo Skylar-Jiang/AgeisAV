@@ -1,0 +1,59 @@
+{
+  "version": "content-review-v1",
+  "implementation": "backend/aegisav/file_features.py",
+  "admission": "review_only; not part of the malicious verdict or engine match counts",
+  "historical_basis": "quality/evidence/REPORT_METADATA_AUDIT.json",
+  "source_limit": "Report contains digest, routing, status, elapsed time and signature IDs, but no original byte strings, imports, PDF object contents, or independent labels.",
+  "features": [
+    {
+      "id": "PDF_ActiveAction_JavaScript",
+      "scope": "PDF signature, bounded raw name tokens",
+      "condition": "OpenAction or AA, JavaScript and JS names",
+      "basis": "PDFs dominate observed ClamAV alerts; generic review feature, not a reproduction of ClamAV signatures.",
+      "positive": "synthetic PDF names including escaped PDF name",
+      "negative": "ordinary PDF and single JavaScript name",
+      "near_negative": "plain text mentioning the names",
+      "limitations": "Not full object/stream parsing; names can occur in comments or data."
+    },
+    {
+      "id": "PDF_ActiveAction_Launch",
+      "scope": "PDF signature, raw names",
+      "condition": "Launch plus OpenAction or AA",
+      "basis": "active action review; no actual sample proof",
+      "positive": "synthetic raw PDF names",
+      "negative": "single Launch name",
+      "limitations": "No payload execution or inferred object linkage."
+    },
+    {
+      "id": "PDF_EmbeddedFile_Launch",
+      "scope": "PDF signature, raw names",
+      "condition": "EmbeddedFile plus Launch",
+      "basis": "embedded object review; no actual sample proof",
+      "positive": "synthetic raw PDF names",
+      "negative": "single EmbeddedFile name",
+      "limitations": "Cannot prove the launch targets the embedded file."
+    },
+    {
+      "id": "HTML_HiddenExternalFrame",
+      "scope": "HTML-like UTF-8/UTF-16 text",
+      "condition": "iframe with HTTP(S) source and hidden attribute or hidden style or zero dimensions",
+      "basis": "HTML iframe signatures appear in historical aggregate; candidate only.",
+      "positive": "inert example.invalid frame",
+      "negative": "normal external form",
+      "near_negative": "visible frame",
+      "limitations": "External frame may be legitimate."
+    },
+    {
+      "id": "Script_EncodedContent_DynamicEvaluation",
+      "scope": "script-like UTF-8/UTF-16 prefix",
+      "condition": "dynamic-evaluation token plus encoded-content token",
+      "basis": "Generic static feature combination.",
+      "positive": "inert text marker fixture",
+      "negative": "single token",
+      "limitations": "May occur in benign administration or comments; not an executable parser."
+    }
+  ],
+  "feature_status": "implemented; benign fixture tests only",
+  "new_yara_family_signatures": 0,
+  "real_sample_validation": "pending"
+}

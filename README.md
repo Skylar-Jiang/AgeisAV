@@ -1,10 +1,19 @@
 ## 当前源码进展
 
+队友的[离线课程扫描入口](course-runtime/scan.py)和[首包实验记录](docs/benchmarks/2026-12-04-handoff/README.md)已并入。课程批处理使用独立的 [course_scanner](backend/aegisav/course_scanner.py)，保留成员级覆盖、断点校验与审计。Web 仍使用原扫描流程，报告页可展示带覆盖字段的报告。已有便携包未重新发布。
+
+在已有隔离 Ubuntu 的非特权课程环境中，使用已安装的后端或将仓库的 `backend` 加入 `PYTHONPATH`。课程入口依赖本地隔离检查、libarchive 和健康的 ClamAV。默认仅对有效 PE 运行 YARA。选择 `AEGISAV_RULE_PROFILE=multiformat` 可启用多格式档，或单独设置 `AEGISAV_ENABLE_GENERIC_YARA=1` 复测队友的 5 条通用候选规则。两者互斥。原交接脚本依赖队友的专用服务路径，请勿直接套用到其他虚拟机。
+
+```sh
+PYTHONPATH=backend AEGISAV_RULE_PROFILE=multiformat python -B course-runtime/scan.py benign-control.zip new-report /path/to/protected-password-file
+python quality/audit_members.py new-report/members.jsonl --output audit.json
+```
+
 Web 服务启动时默认把当前规则档编译一次，扫描进程独立校验并加载本次启动生成的 YARA-X 规则包。规则变更后重启服务。显式指定的包优先，设置 `AEGISAV_AUTO_YARA_BUNDLE=0` 后重启可关闭自动打包。见[配对实测与回退说明](docs/PERFORMANCE.md)。
 
 一次性 PE 扫描进程现在并行启动模型和 ClamAV 探测。Windows 的 8 个系统文件配对中，ClamAV 不可用时累计耗时缩短 12.8%，健康时缩短 4.0%，两种场景均无非计时报告差异。见[测量范围与局限](docs/PERFORMANCE.md)。离线自适应延后模型仍需显式开启。通用扫描增加 ELF、LNK 和 RAR 格式提示，不参与恶意判定。已有便携 ZIP 未更新。
 
-可选的 [多格式 YARA 与脚本静态分析](docs/MULTIFORMAT.md) 在报告候选档之上增加 49 条自编规则。覆盖网页解码、脚本跳转、PDF 链接布局、邮件与 ZIP 内容以及 Android 清单和主 DEX 检查。默认配置不变。脚本解析只输出特征类别和行号，解析提示不参与融合。详见 [Malware2023 配对评测](docs/EVALUATION.md)。
+可选的 [多格式 YARA 与脚本静态分析](docs/MULTIFORMAT.md) 在报告候选档之上增加 51 条自编规则。覆盖网页解码、脚本跳转、PDF 链接布局、邮件与 ZIP 内容以及 Android 清单和主 DEX 检查。默认配置不变。脚本解析只输出特征类别和行号，解析提示不参与融合。详见 [Malware2023 配对评测](docs/EVALUATION.md)。
 
 Sigma 在公共、课程、报告候选和教材档分别为 24、39、54、78 条。支持进程访问、远程线程及 PDF 阅读器或 Java 运行时创建脚本解释器的检测，详见 [Sysmon 回放](docs/BEHAVIOR_ANALYSIS.md)。隔离 Ubuntu 可显式选择[原生 SSDeep](docs/PERFORMANCE.md#隔离-ubuntu-的原生-ssdeep-候选2026-12-16)。
 

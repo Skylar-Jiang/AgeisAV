@@ -46,6 +46,9 @@ Android 新增后台短信、悬浮窗与系统设置权限组合规则，相关
 多格式档新增 51 条项目规则。独立审核共 399 条，应用还会载入 5 条仅作分析提示的 PE 规则。
 以下规则仅给出可疑提示，见[配对复测](EVALUATION.md)。
 
+- `Aegis_HTML_ArithmeticEval` 和 `Aegis_HTML_ArrayCoercion` 检查密集拼接与解码、动态求值或脚本加载的组合。混淆教学页面也可能命中。
+- `Aegis_PDF_DecoyBibliography` 对短查询参数额外要求独立的 HTTPS 大幅点击区、位置在全部引用之上，以及密集的跨站混合协议 PDF 引用。
+
 - `Aegis_Office_XLMAutoOpen` 检查 OLE 文件中工作簿、Excel 4.0 宏表和自动打开名称记录的组合。
   仅检查字节特征和顺序，未还原整个工作簿。合法的旧宏自动化文档也可能命中。
 - `Aegis_DEX_TelephonyLoader` 检查主 DEX 中短信、设备标识、动态加载和网页接口的组合。

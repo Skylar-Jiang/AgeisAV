@@ -1,0 +1,186 @@
+{
+  "pe": {
+    "top_level_entries": 12,
+    "bytes": 63440,
+    "runs": {
+      "before": [
+        {
+          "seconds": 3.8979,
+          "counts": {
+            "clamav_no_match": 12,
+            "aegisav_scanned": 12,
+            "member_processed": 12
+          },
+          "clamav": "ClamAV 1.5.5",
+          "database": "28199",
+          "fuzzy_engine": "tlsh-python/0.1.0 ppdeep/20260221 native-ssdeep/abi1+fbdfe86f2e0510ce"
+        },
+        {
+          "seconds": 3.9619,
+          "counts": {
+            "clamav_no_match": 12,
+            "aegisav_scanned": 12,
+            "member_processed": 12
+          },
+          "clamav": "ClamAV 1.5.5",
+          "database": "28199",
+          "fuzzy_engine": "tlsh-python/0.1.0 ppdeep/20260221 native-ssdeep/abi1+fbdfe86f2e0510ce"
+        },
+        {
+          "seconds": 3.8319,
+          "counts": {
+            "clamav_no_match": 12,
+            "aegisav_scanned": 12,
+            "member_processed": 12
+          },
+          "clamav": "ClamAV 1.5.5",
+          "database": "28199",
+          "fuzzy_engine": "tlsh-python/0.1.0 ppdeep/20260221 native-ssdeep/abi1+fbdfe86f2e0510ce"
+        }
+      ],
+      "after": [
+        {
+          "seconds": 4.0008,
+          "counts": {
+            "clamav_no_match": 12,
+            "aegisav_scanned": 12,
+            "incomplete_detection": 12,
+            "member_processed": 12
+          },
+          "clamav": "ClamAV 1.5.5",
+          "database": "28199",
+          "fuzzy_engine": "tlsh-python/0.1.0 ppdeep/20260221 native-ssdeep/abi1+fbdfe86f2e0510ce"
+        },
+        {
+          "seconds": 4.0056,
+          "counts": {
+            "clamav_no_match": 12,
+            "aegisav_scanned": 12,
+            "incomplete_detection": 12,
+            "member_processed": 12
+          },
+          "clamav": "ClamAV 1.5.5",
+          "database": "28199",
+          "fuzzy_engine": "tlsh-python/0.1.0 ppdeep/20260221 native-ssdeep/abi1+fbdfe86f2e0510ce"
+        },
+        {
+          "seconds": 3.8996,
+          "counts": {
+            "clamav_no_match": 12,
+            "aegisav_scanned": 12,
+            "incomplete_detection": 12,
+            "member_processed": 12
+          },
+          "clamav": "ClamAV 1.5.5",
+          "database": "28199",
+          "fuzzy_engine": "tlsh-python/0.1.0 ppdeep/20260221 native-ssdeep/abi1+fbdfe86f2e0510ce"
+        }
+      ]
+    },
+    "median_seconds": {
+      "before": 3.8979,
+      "after": 4.0008
+    }
+  },
+  "mixed": {
+    "top_level_entries": 49,
+    "bytes": 389592,
+    "runs": {
+      "before": [
+        {
+          "seconds": 3.9896,
+          "counts": {
+            "clamav_no_match": 52,
+            "aegisav_scanned": 12,
+            "member_processed": 52,
+            "aegisav_non_pe": 40
+          },
+          "clamav": "ClamAV 1.5.5",
+          "database": "28199",
+          "fuzzy_engine": "tlsh-python/0.1.0 ppdeep/20260221 native-ssdeep/abi1+fbdfe86f2e0510ce"
+        },
+        {
+          "seconds": 4.5157,
+          "counts": {
+            "clamav_no_match": 52,
+            "aegisav_scanned": 12,
+            "member_processed": 52,
+            "aegisav_non_pe": 40
+          },
+          "clamav": "ClamAV 1.5.5",
+          "database": "28199",
+          "fuzzy_engine": "tlsh-python/0.1.0 ppdeep/20260221 native-ssdeep/abi1+fbdfe86f2e0510ce"
+        },
+        {
+          "seconds": 4.1278,
+          "counts": {
+            "clamav_no_match": 52,
+            "aegisav_scanned": 12,
+            "member_processed": 52,
+            "aegisav_non_pe": 40
+          },
+          "clamav": "ClamAV 1.5.5",
+          "database": "28199",
+          "fuzzy_engine": "tlsh-python/0.1.0 ppdeep/20260221 native-ssdeep/abi1+fbdfe86f2e0510ce"
+        }
+      ],
+      "after": [
+        {
+          "seconds": 4.1001,
+          "counts": {
+            "clamav_no_match": 52,
+            "aegisav_scanned": 12,
+            "incomplete_detection": 55,
+            "member_processed": 52,
+            "aegisav_non_pe_scanned": 40,
+            "container_clamav_no_match": 3,
+            "container_aegisav_non_pe_scanned": 3,
+            "container_incomplete": 3,
+            "container_processed": 3
+          },
+          "clamav": "ClamAV 1.5.5",
+          "database": "28199",
+          "fuzzy_engine": "tlsh-python/0.1.0 ppdeep/20260221 native-ssdeep/abi1+fbdfe86f2e0510ce"
+        },
+        {
+          "seconds": 4.1656,
+          "counts": {
+            "clamav_no_match": 52,
+            "aegisav_scanned": 12,
+            "incomplete_detection": 55,
+            "member_processed": 52,
+            "aegisav_non_pe_scanned": 40,
+            "container_clamav_no_match": 3,
+            "container_aegisav_non_pe_scanned": 3,
+            "container_incomplete": 3,
+            "container_processed": 3
+          },
+          "clamav": "ClamAV 1.5.5",
+          "database": "28199",
+          "fuzzy_engine": "tlsh-python/0.1.0 ppdeep/20260221 native-ssdeep/abi1+fbdfe86f2e0510ce"
+        },
+        {
+          "seconds": 4.4914,
+          "counts": {
+            "clamav_no_match": 52,
+            "aegisav_scanned": 12,
+            "incomplete_detection": 55,
+            "member_processed": 52,
+            "aegisav_non_pe_scanned": 40,
+            "container_clamav_no_match": 3,
+            "container_aegisav_non_pe_scanned": 3,
+            "container_incomplete": 3,
+            "container_processed": 3
+          },
+          "clamav": "ClamAV 1.5.5",
+          "database": "28199",
+          "fuzzy_engine": "tlsh-python/0.1.0 ppdeep/20260221 native-ssdeep/abi1+fbdfe86f2e0510ce"
+        }
+      ]
+    },
+    "median_seconds": {
+      "before": 4.1278,
+      "after": 4.1656
+    }
+  }
+}
