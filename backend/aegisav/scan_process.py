@@ -86,12 +86,91 @@ def contain_worker():
         os.umask(0o077)
 
 
+def asset_stamp():
+    """Cheap identity of the files a standby worker loads, so an edited rule or model never meets a stale worker."""
+    root = Path(__file__).resolve().parents[2]
+    model = Path(os.environ.get('AEGISAV_MODEL_DIR', str(root / 'models/ember2024')))
+    paths = [root/'rules/hashes.json']
+    for folder in (root/'rules/yara', model):
+        if folder.is_dir():
+            paths += [path for path in folder.rglob('*') if path.is_file() and '__pycache__' not in path.parts]
+    stamp = []
+    for path in sorted(paths):
+        try:
+            info = path.stat()
+            stamp.append((str(path), info.st_mtime_ns, info.st_size))
+        except OSError:
+            stamp.append((str(path), None, None))
+    return tuple(stamp)
+
+
+class Worker:
+    """One contained process for one input; closing its job ends the whole tree."""
+    def __init__(self, command, env, memory_bytes, key=None):
+        self.key = key
+        self.process = self.output = self.writer = None
+        self.job = create_job(memory_bytes) if os.name == 'nt' else None
+        try:
+            if self.job:
+                env = dict(env, AEGISAV_SCAN_JOB=self.job[2])
+            self.output = tempfile.TemporaryFile()
+            command = command if os.name=='nt' else [sys.executable,'-m','aegisav.scan_supervisor',*command]
+            self.process = subprocess.Popen(command,stdin=subprocess.PIPE,stdout=self.output,stderr=subprocess.DEVNULL,
+                                            env=env,start_new_session=os.name!='nt',
+                                            creationflags=subprocess.CREATE_NO_WINDOW if os.name=='nt' else 0)
+        except BaseException:
+            self.close()
+            raise
+
+    def close(self):
+        """Returns the list of cleanup steps that could not be confirmed."""
+        errors = []
+        process, writer = self.process, self.writer
+        try:
+            if self.job and not self.job[0].CloseHandle(self.job[1]):
+                errors.append('job handle')
+            if process:
+                if os.name != 'nt':
+                    try:
+                        os.killpg(process.pid,signal.SIGKILL)
+                    except ProcessLookupError:
+                        pass
+                if process.poll() is None:
+                    process.kill()
+                process.wait(timeout=5)
+                if writer:
+                    writer.join(timeout=2)
+                    if writer.is_alive():
+                        errors.append('input writer')
+                if not writer or not writer.is_alive():
+                    process.stdin.close()
+        except Exception:
+            errors.append('process termination')
+        finally:
+            if self.output:
+                self.output.close()
+        return errors
+
+
 class ProcessScanner:
     include_other = False
     service_bundle = None
+    standby_size = 0      # Workers kept loaded while the service runs; each still handles one input.
+    standby_active = False
 
     @contextmanager
     def service_rules(self, engine):
+        with self._service_bundle(engine):
+            self.standby_active = self.standby_size > 0
+            try:
+                self._refill()
+                yield
+            finally:
+                self.standby_active = False
+                self._discard_standby()
+
+    @contextmanager
+    def _service_bundle(self, engine):
         # Explicit pins (even incomplete ones) must still go through runtime validation.
         from .yara_engine import YaraEngine
         if (not isinstance(engine, YaraEngine) or os.getenv('AEGISAV_AUTO_YARA_BUNDLE', '1') != '1'
@@ -117,6 +196,11 @@ class ProcessScanner:
         if value not in ('0', '1'):
             raise ValueError('AEGISAV_INCLUDE_OTHER must be 0 or 1')
         runner = cls([sys.executable, '-B', '-m', 'aegisav.scan_worker'])
+        standby = os.getenv('AEGISAV_SCAN_STANDBY', '1' if os.name == 'nt' else '0')
+        if standby not in ('0', '1', '2'):
+            raise ValueError('AEGISAV_SCAN_STANDBY must be 0, 1 or 2')
+        # Linux scans run under a separate lifetime supervisor and keep cold workers.
+        runner.standby_size = int(standby) if os.name == 'nt' else 0
         if value == '1':
             runner.command.append('--include-other')
             runner.include_other = True
@@ -132,10 +216,9 @@ class ProcessScanner:
         self.memory_bytes = memory_bytes
         self.active_pid = None
         self.healthy = True
+        self.standby = []
 
-    def scan(self, data, cancel, deadline):
-        if not self.healthy:
-            raise RuntimeError('Scan worker cleanup previously failed; restart and inspect resources')
+    def _environment(self):
         env = os.environ.copy()
         if self.service_bundle is not None:
             env['AEGISAV_YARA_BUNDLE'], env['AEGISAV_YARA_BUNDLE_SHA256'] = self.service_bundle
@@ -147,18 +230,49 @@ class ProcessScanner:
         env['PYTHONPATH'] = str(Path(__file__).resolve().parents[1])
         for key in ('OMP_NUM_THREADS','OPENBLAS_NUM_THREADS','MKL_NUM_THREADS'):
             env[key] = '1'
-        job = create_job(self.memory_bytes) if os.name == 'nt' else None
-        if job:
-            env['AEGISAV_SCAN_JOB'] = job[2]
-        process = None
-        writer = None
-        output = None
+        return env
+
+    def _standby_key(self, env):
+        return tuple(self.command), self.memory_bytes, tuple(sorted(env.items())), asset_stamp()
+
+    def _refill(self):
+        """Best effort: without a standby worker the next scan simply starts cold."""
+        if not self.standby_active or not self.healthy:
+            return
         try:
-            output = tempfile.TemporaryFile()
-            command = self.command if os.name=='nt' else [sys.executable,'-m','aegisav.scan_supervisor',*self.command]
-            process = subprocess.Popen(command,stdin=subprocess.PIPE,stdout=output,stderr=subprocess.DEVNULL,
-                                       env=env,start_new_session=os.name!='nt',
-                                       creationflags=subprocess.CREATE_NO_WINDOW if os.name=='nt' else 0)
+            env = self._environment()
+            key = self._standby_key(env)
+            while len(self.standby) < self.standby_size:
+                self.standby.append(Worker([*self.command, '--standby'], env, self.memory_bytes, key))
+        except Exception:
+            pass
+
+    def _discard_standby(self):
+        workers, self.standby = self.standby, []
+        for worker in workers:
+            if worker.close():
+                self.healthy = False
+
+    def _take_standby(self, env):
+        """Hand out an unused, still running worker that loaded exactly the current configuration."""
+        if not self.standby:
+            return None
+        key = self._standby_key(env)
+        while self.standby:
+            worker = self.standby.pop(0)
+            if worker.key == key and worker.process.poll() is None:
+                return worker
+            if worker.close():
+                self.healthy = False
+        return None
+
+    def scan(self, data, cancel, deadline):
+        if not self.healthy:
+            raise RuntimeError('Scan worker cleanup previously failed; restart and inspect resources')
+        env = self._environment()
+        worker = self._take_standby(env) or Worker(self.command, env, self.memory_bytes)
+        process, output = worker.process, worker.output
+        try:
             self.active_pid = process.pid
             failures = []
             def deliver():
@@ -167,8 +281,9 @@ class ProcessScanner:
                 except Exception as error:
                     failures.append(error)
             # Windows communicate() may block while writing stdin, even with a timeout.
-            writer = Thread(target=deliver,name='aegisav-pipe',daemon=True)
+            writer = worker.writer = Thread(target=deliver,name='aegisav-pipe',daemon=True)
             writer.start()
+            self._refill()  # The next worker loads while this one scans.
             while writer.is_alive():
                 if cancel.is_set():
                     raise ScanStopped('cancelled')
@@ -189,32 +304,9 @@ class ProcessScanner:
                 raise ValueError(message['invalid'])
             return message['report']
         finally:
-            cleanup_errors = []
-            try:
-                if job and not job[0].CloseHandle(job[1]):
-                    cleanup_errors.append('job handle')
-                if process:
-                    if os.name != 'nt':
-                        try:
-                            os.killpg(process.pid,signal.SIGKILL)
-                        except ProcessLookupError:
-                            pass
-                    if process.poll() is None:
-                        process.kill()
-                    process.wait(timeout=5)
-                    if writer:
-                        writer.join(timeout=2)
-                        if writer.is_alive():
-                            cleanup_errors.append('input writer')
-                    if not writer or not writer.is_alive():
-                        process.stdin.close()
-            except Exception:
-                cleanup_errors.append('process termination')
-            finally:
-                if output:
-                    output.close()
-                self.healthy = not cleanup_errors
-                if self.healthy:
-                    self.active_pid = None
+            cleanup_errors = worker.close()
+            self.healthy = self.healthy and not cleanup_errors
+            if not cleanup_errors:
+                self.active_pid = None
             if cleanup_errors:
                 raise RuntimeError('Scan worker cleanup not confirmed; further scanning disabled')

@@ -17,14 +17,19 @@ class WorkerCleanupError(RuntimeError):
     pass
 
 
-def run_worker(command, data, timeout, env):
+def start_worker(command, env, output):
+    return subprocess.Popen(command, stdin=subprocess.PIPE, stdout=output,
+                            stderr=subprocess.DEVNULL, env=env)
+
+
+def run_worker(command, data, timeout, env, standby=None):
+    """Run one worker for one input. `standby` is an unused (process, output) pair started earlier."""
     # A regular output file avoids Windows pipe-reader threads waiting on orphaned
     # inherited handles during timeout cleanup. PE input still travels through stdin.
-    output = tempfile.TemporaryFile()
-    process = None
+    process, output = standby or (None, tempfile.TemporaryFile())
     try:
-        process = subprocess.Popen(command, stdin=subprocess.PIPE, stdout=output,
-                                   stderr=subprocess.DEVNULL, env=env)
+        if process is None:
+            process = start_worker(command, env, output)
         try:
             process.communicate(data, timeout=timeout)
         except subprocess.TimeoutExpired as original:
@@ -81,6 +86,7 @@ class MLEngine:
         self.health_reason = 'model_registry_unavailable'
         self._runtime_health = None
         self._health_lock = threading.Lock()
+        self._standby = None
         self.artifact_version = 'unconfigured:' + profile
         try:
             raw = (self.root / 'registry.json').read_bytes()
@@ -166,12 +172,35 @@ class MLEngine:
                 'risk_signal': 'suspicious' if status == 'matched' else None,
                 'score': None, 'threshold': None, 'profile': self.profile, **fields}
 
-    def _run(self, data, remaining):
+    def _worker(self):
         env = dict(os.environ, OMP_NUM_THREADS='1', OPENBLAS_NUM_THREADS='1')
         env['PYTHONPATH'] = str(Path(__file__).resolve().parents[1])
-        return run_worker([self.python_executable, str(Path(__file__).with_name('ml_worker.py')),
-                           str(self.root), self.profile, self.artifact_version],
-                          data=data, timeout=remaining, env=env)
+        return [self.python_executable, str(Path(__file__).with_name('ml_worker.py')),
+                str(self.root), self.profile, self.artifact_version], env
+
+    def start_standby(self):
+        """Load the model ahead of the next scan. The worker still sees one input and then exits.
+
+        Only for a caller that is itself contained and disposable: its job object reaps an unused worker.
+        """
+        if not self.ready or self._standby is not None:
+            return
+        command, env = self._worker()
+        output = tempfile.TemporaryFile()
+        try:
+            self._standby = start_worker(command + ['--standby'], env, output), output
+        except OSError:
+            output.close()  # The scan starts its own worker as usual.
+
+    def _run(self, data, remaining):
+        command, env = self._worker()
+        standby, self._standby = self._standby, None
+        if standby is not None and standby[0].poll() is not None:
+            standby[0].stdin.close()
+            standby[1].close()
+            standby = None
+        return run_worker(command, data=data, timeout=remaining, env=env,
+                          **({'standby': standby} if standby is not None else {}))
 
     def scan(self, data):
         started = time.perf_counter()

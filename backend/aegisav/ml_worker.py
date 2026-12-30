@@ -104,7 +104,34 @@ def infer(root, profile, artifact, data, health=False):
         return {'status': 'error', 'reason': 'feature_extraction_or_prediction_failed'}
 
 
+def infer_prepared(prepared, profile, data):
+    """Score the single input of a standby worker whose assets were verified and loaded beforehand."""
+    from aegisav.ml_engine import pe_scope
+    registry, failure, models = prepared
+    if failure:
+        return failure
+    scope = pe_scope(data)
+    selected = select_model(profile, scope)
+    try:
+        return predict(registry, selected, scope, *models[selected], data)
+    except Exception:
+        return {'status': 'error', 'reason': 'feature_extraction_or_prediction_failed'}
+
+
+def prepare(root, profile, artifact):
+    registry, failure = verified_registry(root, profile, artifact)
+    if failure:
+        return registry, failure, {}
+    try:
+        names = {select_model(profile, scope) for scope in ('win32', 'win64')}
+        return registry, None, {name: load_model(registry, root, name) for name in names}
+    except Exception:
+        return registry, {'status': 'error', 'reason': 'feature_extraction_or_prediction_failed'}, {}
+
+
 def main():
+    from aegisav.process_qos import request_full_speed
+    request_full_speed()
     if sys.platform == 'linux':
         import resource
         resource.setrlimit(resource.RLIMIT_CORE, (0, 0))
@@ -112,12 +139,18 @@ def main():
         resource.setrlimit(resource.RLIMIT_CPU, (60, 60))
         resource.setrlimit(resource.RLIMIT_FSIZE, (65536, 65536))
     root, profile, artifact = Path(sys.argv[1]), sys.argv[2], sys.argv[3]
+    prepared = None
+    if '--standby' in sys.argv[4:]:
+        # Load everything first, then read exactly one input and exit like any other worker.
+        with open(os.devnull, 'w') as sink, contextlib.redirect_stdout(sink), contextlib.redirect_stderr(sink):
+            prepared = prepare(root, profile, artifact)
     data = sys.stdin.buffer.read(64 * 1024**2 + 1)
     if len(data) > 64 * 1024**2:
         result = {'status': 'error', 'reason': 'input_size_limit'}
     else:
         with open(os.devnull, 'w') as sink, contextlib.redirect_stdout(sink), contextlib.redirect_stderr(sink):
-            result = infer(root, profile, artifact, data,health='--health' in sys.argv[4:])
+            result = (infer_prepared(prepared, profile, data) if prepared is not None else
+                      infer(root, profile, artifact, data,health='--health' in sys.argv[4:]))
     sys.stdout.write(json.dumps(result, allow_nan=False))
 
 
