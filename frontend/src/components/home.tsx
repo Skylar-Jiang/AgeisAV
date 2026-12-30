@@ -4,12 +4,13 @@ import { bytesText, engines, Inventory, reportHref, statusText, TaskList, timeTe
 import { useApi, useTaskDetails } from '@/lib/use-api';
 import { AccessGate, Chip, ErrorBar, Shell } from './shell';
 import { DotNumber } from './dot-number';
+import { EngineLamps } from './charts';
 import { ScanComposer } from './scan-composer';
 
 export function Home() {
   const list = useApi<TaskList>('/v1/tasks?limit=12', 3000);
   const inventory = useApi<Inventory>('/v1/engines');
-  const details = useTaskDetails(list.data?.tasks.slice(0, 4) ?? []);
+  const details = useTaskDetails(list.data?.tasks ?? []);
   const reload = () => { list.reload(); inventory.reload(); };
   if (list.status === 'unauthorized') return <Shell view="home" title="扫描工作台"><AccessGate onConnected={reload}/></Shell>;
 
@@ -23,7 +24,7 @@ export function Home() {
       <ScanComposer className="span-8 composer-hero" title="开始分析" limits={inventory.data?.task_limits} cancellation={inventory.data?.task_limits.cancellation} onSubmitted={list.reload}/>
 
       <section className="card span-4" data-tint="violet">
-        <div className="card-head"><div><h2>引擎就绪</h2><p className="card-sub">以服务实际返回为准</p></div><DotNumber value={inventory.data ? `${ready}/5` : '-'} size={26}/></div>
+        <div className="card-head"><div><h2>引擎就绪</h2><p className="card-sub">以服务实际返回为准</p></div><DotNumber value={inventory.data ? `${ready}/5` : '-'} size={34}/></div>
         {engines.map(engine => {
           const state = inventory.data?.engines.find(item => item.id === engine.id)?.status;
           return <div key={engine.id} className="insight"><strong>{engine.name}</strong><Chip tone={tone(state)}>{state ? statusText[state] ?? state : '待核验'}</Chip><p>{engine.kind}</p></div>;
@@ -36,8 +37,8 @@ export function Home() {
           const verdict = file.verdict ?? report?.verdict;
           const positives = report?.fusion?.positive_engines ?? [];
           return <a key={task.id + index} className="feed-row" href={reportHref(task.id, index)} data-highlight={verdict === 'suspicious' || verdict === 'malicious'} aria-label={`查看 ${file.name} 检测详情`}>
-            <div style={{ minWidth: 0, display: 'flex', gap: 12, alignItems: 'center' }}><FileIcon aria-hidden="true" style={{ width: 18, height: 18, color: 'var(--faint)', flex: 'none' }}/><div style={{ minWidth: 0 }}><div className="feed-title">{file.name}</div><div className="feed-meta">{bytesText(file.size_bytes)} · {timeText(task.created_at)}{positives.length ? ' · ' + positives.map(id => engines.find(e => e.id === id)?.name).join(' · ') : ''}</div></div></div>
-            <span className="feed-score">{file.elapsed_ms != null ? `${(file.elapsed_ms / 1000).toFixed(2)} s` : ''}</span>
+            <div style={{ minWidth: 0, display: 'flex', gap: 12, alignItems: 'center' }}><FileIcon aria-hidden="true" style={{ width: 18, height: 18, color: 'var(--faint)', flex: 'none' }}/><div style={{ minWidth: 0 }}><div className="feed-title">{file.name}</div><div className="feed-meta">{bytesText(file.size_bytes)} · {timeText(task.created_at)}{positives.length ? ` · ${positives.length} 个引擎产生信号` : ''}</div></div></div>
+            <EngineLamps report={report}/>
             <span className="chip" data-tone={tone(verdict ?? file.status)}>{statusText[verdict ?? file.status] ?? file.status}</span>
             <span className="feed-open"><ArrowUpRight aria-hidden="true"/></span>
           </a>;

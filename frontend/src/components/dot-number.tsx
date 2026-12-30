@@ -1,6 +1,6 @@
 // 5x7 dot-matrix glyphs, one string per row ('1' = lit dot).
 const GLYPHS: Record<string, string[]> = {
-  '0': ['01110', '10001', '10011', '10101', '11001', '10001', '01110'],
+  '0': ['01110', '10001', '10001', '10001', '10001', '10001', '01110'],
   '1': ['00100', '01100', '00100', '00100', '00100', '00100', '01110'],
   '2': ['01110', '10001', '00001', '00010', '00100', '01000', '11111'],
   '3': ['11110', '00001', '00001', '01110', '00001', '00001', '11110'],
@@ -17,18 +17,19 @@ const GLYPHS: Record<string, string[]> = {
   ' ': ['00000', '00000', '00000', '00000', '00000', '00000', '00000'],
 };
 
-/** Dot-matrix numerals (digits, %, /, ., -). Unknown characters render blank. */
+/** Dot-matrix numerals (digits, %, /, ., -). Unknown characters render blank; a "/total" part is dimmed. */
 export function DotNumber({ value, size = 34, dim = false, label }: { value: string | number; size?: number; dim?: boolean; label?: string }) {
   const text = String(value);
   const pitch = size / 7;
-  const radius = pitch * 0.34;
-  const glyphWidth = 5 * pitch + pitch * 0.9;
+  const radius = pitch * 0.42;
+  const glyphWidth = 6 * pitch;
+  const slash = text.indexOf('/');
   const dots: React.ReactNode[] = [];
   [...text].forEach((char, index) => {
     const rows = GLYPHS[char] ?? GLYPHS[' '];
     rows.forEach((row, y) => [...row].forEach((bit, x) => {
-      if (bit === '1' || dim) dots.push(<circle key={`${index}-${x}-${y}`} className={bit === '1' ? undefined : 'off'} cx={index * glyphWidth + x * pitch + pitch / 2} cy={y * pitch + pitch / 2} r={radius}/>);
+      if (bit === '1' || dim) dots.push(<circle key={`${index}-${x}-${y}`} className={bit !== '1' ? 'off' : slash > 0 && index >= slash ? 'rest' : undefined} cx={index * glyphWidth + x * pitch + pitch / 2} cy={y * pitch + pitch / 2} r={radius}/>);
     }));
   });
-  return <svg className="dot-number" role="img" aria-label={label ?? text} width={text.length * glyphWidth - pitch * 0.9} height={size} viewBox={`0 0 ${text.length * glyphWidth - pitch * 0.9} ${size}`}>{dots}</svg>;
+  return <svg className="dot-number" role="img" aria-label={label ?? text} width={text.length * glyphWidth - pitch} height={size} viewBox={`0 0 ${text.length * glyphWidth - pitch} ${size}`}>{dots}</svg>;
 }

@@ -2,7 +2,7 @@
 import { useState } from 'react';
 import { useSearchParams } from 'next/navigation';
 import { ArrowLeft, ChevronRight, Copy, Download, ShieldAlert, ShieldCheck, ShieldQuestion } from 'lucide-react';
-import { bytesText, engines, evidenceSources, msText, ScanTask, statusText, tone } from '@/lib/api';
+import { bytesText, durationParts, engines, evidenceSources, msText, ScanTask, statusText, tone } from '@/lib/api';
 import { BehaviorSummary, behaviorStatus } from '@/lib/behavior';
 import { useApi } from '@/lib/use-api';
 import { AccessGate, Chip, ErrorBar, Shell } from './shell';
@@ -38,7 +38,7 @@ export function ReportDetail() {
     anchor.href = url; anchor.download = 'aegisav-report.json'; anchor.click(); setTimeout(() => URL.revokeObjectURL(url), 0);
   }
   const actions = <div className="top-actions">{back}{report && <button className="btn" onClick={download}><Download/>导出 JSON</button>}</div>;
-  const subtitle = `${bytesText(file.size_bytes)} · ${statusText[file.status] ?? file.status}${file.elapsed_ms != null ? ' · 文件墙钟 ' + msText(file.elapsed_ms) : ''}`;
+  const subtitle = `${bytesText(file.size_bytes)} · ${statusText[file.status] ?? file.status}${file.elapsed_ms != null ? ' · 扫描用时 ' + durationParts(file.elapsed_ms).join(' ') : ''}`;
 
   if (!report) return <Shell view="report" title={file.name} subtitle={subtitle} actions={actions}>
     <div className="card empty" role="status"><h3>{statusText[file.status] ?? file.status}</h3><p>{file.status === 'interrupted' ? '服务重启后上传字节已丢失，请重新提交该文件。' : file.status === 'timed_out' ? '扫描进程超过截止时间并已终止，此文件没有检测结论。' : file.error ?? '等待服务完成当前文件；尚未返回报告，不计为阴性。'}</p><p>未获得检测报告，不能据此判断文件安全。</p></div>
@@ -89,7 +89,7 @@ export function ReportDetail() {
         <section className="card">
           <div className="card-head"><div><h2>模型风险仪表</h2><p className="card-sub">LightGBM · EMBER2024 静态特征</p></div><Chip tone={tone(ml?.status)}>{ml ? statusText[ml.status] ?? ml.status : '未配置'}</Chip></div>
           <div className="gauge"><ScoreGauge score={ml?.score ?? null} threshold={ml?.threshold ?? null}/>
-            <dl className="gauge-side"><dt>冻结阈值</dt><dd className="mono">{ml?.threshold ?? '—'}</dd><dt>模型配置</dt><dd style={{ fontSize: 15 }}>{ml?.model_id ?? ml?.profile ?? '—'}</dd></dl></div>
+            <dl className="gauge-side"><dt>冻结阈值</dt><dd title={ml?.threshold == null ? undefined : String(ml.threshold)}>{ml?.threshold == null ? '—' : Number(ml.threshold.toFixed(4))}</dd><dt>模型配置</dt><dd className="small">{ml?.model_id ?? ml?.profile ?? '—'}</dd></dl></div>
           <p className="notice">{report.file_format === 'other' ? '通用静态扫描使用哈希、YARA-X 和 ClamAV。PE 模型不适用，压缩包内文件的覆盖取决于引擎。'
             : report.file_format === 'pdf' ? 'EMBER2024 模型仅适用于 PE。PDF 的结论来自适用引擎。' : '分数不是校准后的恶意概率；模型弃权时以其他引擎证据为准。'}</p>
         </section>
@@ -102,29 +102,6 @@ export function ReportDetail() {
           <div className="card-head"><div><h2>离线行为证据</h2><p className="card-sub">独立于静态裁决，仅按日志声明的精确 SHA-256 关联</p></div><a className="btn" href={`/behavior/?task=${id}&file=${index}`}>导入日志</a></div>
           {behavior.status === 'loading' ? <p className="card-sub">正在查询…</p> : behavior.data?.reports.length ? behavior.data.reports.map(row => <a key={row.id} className="insight" href={'/behavior/?report=' + row.id}><strong>{behaviorStatus[row.status] ?? row.status}</strong><span className="card-sub">{new Date(row.created_at).toLocaleString('zh-CN')}</span></a>) : <p className="card-sub">{behavior.status === 'error' ? '行为报告不可用，不计作阴性。' : '没有关联的行为日志（not_observed），不能判定行为安全。'}</p>}
         </section>
-      </div>
-
-      <div className="span-7 stack">
-        {script && <section className="card">
-          <div className="card-head"><h2>脚本静态分析</h2></div>
-          <p className="card-sub">{script.method === 'python_ast' ? 'Python 语法树' : '文本特征匹配'} · {script.encoding.toUpperCase()} · {script.truncated ? '仅检查开头 ' : '已检查 '}{bytesText(script.bytes_inspected)} · {script.lines_inspected} 行</p>
-          {script.method === 'python_ast' && <p>导入 {script.imports} 处 · 函数 {script.functions} 个 · 调用 {script.calls} 处</p>}
-          <ul>{script.features.map(item => <li key={item.line + '-' + item.category}>第 {item.line} 行 · {featureNames[item.category] ?? item.category}</li>)}</ul>
-          <p className="notice">{script.features.length ? '最多展示 16 处代码线索，文本匹配可能包含字符串或注释。' : '检查范围内没有识别到已知特征。'}这些线索不代表操作实际发生，不参与恶意判定。</p>
-        </section>}
-        <section className="card">
-          <div className="card-head"><div><h2>五引擎证据</h2><p className="card-sub">命中、未命中、超时、错误、不可用与不适用都单独保留</p></div></div>
-          <div className="engine-list">{engines.map(engine => {
-            const result = report.engines[engine.id];
-            return <details key={engine.id} className="engine-row" data-hit={Boolean(result?.risk_signal)} open={Boolean(result?.risk_signal)}>
-              <summary><span className="engine-badge">{engine.short}</span><div><strong>{engine.name}</strong><small>{engine.kind}</small></div><Chip tone={result?.informational_only ? 'info' : tone(result?.status)}>{result?.informational_only ? '仅提示' : result ? statusText[result.status] ?? result.status : '未返回（弃权）'}</Chip><span className="ms">{msText(result?.elapsed_ms)}</span><ChevronRight className="chev" aria-hidden="true"/></summary>
-              <div className="engine-body"><dl className="meta"><div><dt>引擎版本</dt><dd className="mono">{result?.engine_version ?? '未返回'}</dd></div><div><dt>资产版本</dt><dd className="mono">{result?.artifact_version ?? '未配置'}</dd></div></dl>
-                {result?.evidence.length ? <pre tabIndex={0} aria-label={`${engine.name} 原始证据`}>{JSON.stringify(result.evidence, null, 2)}</pre> : <p className="card-sub">无返回证据；请结合状态阅读，不能据此认定安全。</p>}</div>
-            </details>;
-          })}</div>
-          <p className="notice">各引擎并行执行，耗时不能相加为总时延。</p>
-        </section>
-
         {report.scan_coverage && <section className="card">
           <div className="card-head"><h2>检测覆盖状态</h2></div>
           <p className="notice">字节检测：{report.scan_coverage.byte_engines} · 归档成员：{report.scan_coverage.container_members}</p>
@@ -140,13 +117,44 @@ export function ReportDetail() {
           {report.file_analysis.observations.length > 0 && <pre>{JSON.stringify(report.file_analysis.observations, null, 2)}</pre>}
           {report.file_analysis.limitations.length > 0 && <p className="notice">局限：{report.file_analysis.limitations.join('、')}</p>}
         </section>}
+      </div>
+
+      <div className="span-7 stack">
         <section className="card">
           <div className="card-head"><div><h2>检测来源图</h2><p className="card-sub">{sources.length ? `${sources.length} 条具体证据来自 ${new Set(sources.map(s => s.engine)).size} 个引擎` : '没有引擎给出风险证据'}</p></div></div>
-          <SourceMap nodes={nodes} sources={sources} coreValue={statusText[report.verdict] ?? report.verdict} coreLabel="本文件"/>
-          {sources.length > 0 && <div className="table-wrap" style={{ marginTop: 10 }}><table><thead><tr><th>引擎</th><th>证据</th><th>来源</th></tr></thead><tbody>{sources.map((source, i) => <tr key={i}><td>{engines.find(e => e.id === source.engine)?.name}</td><td className="mono">{source.label}</td><td style={{ overflowWrap: 'anywhere', color: 'var(--muted)' }}>{source.detail || '—'}</td></tr>)}</tbody></table></div>}
+          <SourceMap nodes={nodes} sources={sources} coreValue={statusText[report.verdict] ?? report.verdict} coreLabel="本文件" coreTone={verdictTone}/>
+        </section>
+        {script && <section className="card">
+          <div className="card-head"><h2>脚本静态分析</h2></div>
+          <p className="card-sub">{script.method === 'python_ast' ? 'Python 语法树' : '文本特征匹配'} · {script.encoding.toUpperCase()} · {script.truncated ? '仅检查开头 ' : '已检查 '}{bytesText(script.bytes_inspected)} · {script.lines_inspected} 行</p>
+          {script.method === 'python_ast' && <p>导入 {script.imports} 处 · 函数 {script.functions} 个 · 调用 {script.calls} 处</p>}
+          <ul>{script.features.map(item => <li key={item.line + '-' + item.category}>第 {item.line} 行 · {featureNames[item.category] ?? item.category}</li>)}</ul>
+          <p className="notice">{script.features.length ? '最多展示 16 处代码线索，文本匹配可能包含字符串或注释。' : '检查范围内没有识别到已知特征。'}这些线索不代表操作实际发生，不参与恶意判定。</p>
+        </section>}
+        <section className="card">
+          <div className="card-head"><div><h2>五引擎证据</h2><p className="card-sub">命中、未命中、超时、错误、不可用与不适用都单独保留</p></div></div>
+          <div className="engine-list">{engines.map(engine => {
+            const result = report.engines[engine.id];
+            return <details key={engine.id} className="engine-row" data-hit={Boolean(result?.risk_signal)} open={Boolean(result?.risk_signal)}>
+              <summary><span className="engine-badge">{engine.short}</span><div><strong>{engine.name}</strong><small>{engine.kind}</small></div><Chip tone={result?.informational_only ? 'info' : tone(result?.status)}>{result?.informational_only ? '仅提示' : result ? statusText[result.status] ?? result.status : '未返回（弃权）'}</Chip><span className="ms">{msText(result?.elapsed_ms)}</span><ChevronRight className="chev" aria-hidden="true"/></summary>
+              <div className="engine-body"><dl className="meta"><div><dt>引擎版本</dt><dd className="mono">{result?.engine_version ?? '未返回'}</dd></div><div><dt>资产版本</dt><dd className="mono">{result?.artifact_version ?? '未配置'}</dd></div></dl>
+                {result?.evidence.length ? <Evidence items={result.evidence} name={engine.name}/> : <p className="card-sub">无返回证据；请结合状态阅读，不能据此认定安全。</p>}</div>
+            </details>;
+          })}</div>
+          <p className="notice">各引擎并行执行，耗时不能相加为总时延。</p>
         </section>
 
       </div>
     </div>
   </Shell>;
+}
+
+/** Evidence as readable fields first; the untouched JSON stays one click away. */
+function Evidence({ items, name }: { items: unknown[]; name: string }) {
+  const shown = items.slice(0, 12);
+  return <><ul className="evidence">{shown.map((item, index) => {
+    const fields = item && typeof item === 'object' && !Array.isArray(item) ? Object.entries(item).filter(([, value]) => value != null && typeof value !== 'object') : [['', String(item)]];
+    return <li key={index}><dl>{fields.map(([key, value]) => <div key={key}>{key && <dt>{key}</dt>}<dd>{String(value)}</dd></div>)}</dl></li>;
+  })}</ul>
+  <details className="raw"><summary>原始 JSON{items.length > shown.length ? `（共 ${items.length} 条，上方显示前 ${shown.length} 条）` : ''}</summary><pre tabIndex={0} aria-label={`${name} 原始证据`}>{JSON.stringify(items, null, 2)}</pre></details></>;
 }

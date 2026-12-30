@@ -42,6 +42,8 @@ export function tone(status?: string | null): Tone {
 export const terminal = (status?: string) => ['completed', 'completed_with_errors', 'cancelled', 'interrupted', 'timed_out', 'failed'].includes(status ?? '');
 export const bytesText = (bytes: number) => bytes < 1024 ? `${bytes} B` : bytes < 1024 ** 2 ? `${(bytes / 1024).toFixed(1)} KB` : `${(bytes / 1024 ** 2).toFixed(2)} MB`;
 export const msText = (value: number | null | undefined) => value == null ? '—' : `${value.toLocaleString('zh-CN', { maximumFractionDigits: 1 })} ms`;
+/** Headline durations: seconds once milliseconds stop being readable. Tables keep msText so columns share one unit. */
+export const durationParts = (value: number | null | undefined): [string, string] => value == null ? ['—', ''] : value >= 1000 ? [(value / 1000).toFixed(2), 's'] : [value.toFixed(value < 10 ? 1 : 0), 'ms'];
 export const timeText = (iso: string) => new Date(iso).toLocaleString('zh-CN', { hour12: false });
 export const reportHref = (task: string, file: number) => `/report/?task=${task}&file=${file}`;
 

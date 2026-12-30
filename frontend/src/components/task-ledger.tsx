@@ -22,13 +22,13 @@ export function TaskLedger() {
   }
   if (resource.status === 'unauthorized') return <Shell view="tasks" title="任务与历史"><AccessGate onConnected={resource.reload}/></Shell>;
   const jobs = resource.data?.tasks.slice(0, 20) ?? [];
-  return <Shell view="tasks" title="任务与历史" subtitle="每批最多 20 个文件。完成、错误、中断与取消都完整保留。"
+  return <Shell view="tasks" title="任务与历史" subtitle="每个方块是一个文件：红 = 恶意，金 = 需复核，绿 = 良性参考，灰 = 未定。完成、错误、中断与取消都完整保留。"
     actions={<div className="top-actions"><nav className="tabs" aria-label="任务状态筛选">{TABS.map(([id, label]) => <a key={id} href={`/tasks/?state=${id}`} aria-current={state === id ? 'page' : undefined}>{label}</a>)}</nav><button className="btn" onClick={resource.reload}><RefreshCw/>刷新</button></div>}>
     {resource.status === 'error' && <ErrorBar message={resource.error} onRetry={resource.reload}/>}
     {notice && <p className="notice" role="status">{notice}</p>}
     <section className="card">
       {resource.status === 'loading' ? <div className="skeleton" style={{ height: 240 }}/> : jobs.length ? jobs.map(job => <details key={job.id} className="task" open={!terminal(job.status)}>
-        <summary><div><strong>{job.files.map(file => file.name).slice(0, 3).join('、')}{job.files.length > 3 ? ` 等 ${job.total} 个` : ''}</strong><small>{timeText(job.created_at)} · 任务 <span className="mono">{job.id.slice(0, 12)}</span></small></div><span className="mono card-sub">{job.finished} / {job.total}</span><Chip tone={tone(job.status)}>{statusText[job.status] ?? job.status}</Chip><ChevronRight aria-hidden="true" style={{ width: 16, color: 'var(--faint)' }}/></summary>
+        <summary><div><strong>{job.files.map(file => file.name).slice(0, 3).join('、')}{job.files.length > 3 ? ` 等 ${job.total} 个` : ''}</strong><small>{timeText(job.created_at)} · 任务 <span className="mono">{job.id.slice(0, 12)}</span></small></div><span className="pips" role="img" aria-label={`${job.total} 个文件：${job.files.map(file => statusText[file.verdict ?? file.status] ?? file.status).join('、')}`}>{job.files.map((file, index) => <i key={index} data-tone={tone(file.verdict ?? file.status)} title={`${file.name} · ${statusText[file.verdict ?? file.status] ?? file.status}`}/>)}</span><span className="count">{job.finished}<small> / {job.total}</small></span><Chip tone={tone(job.status)}>{statusText[job.status] ?? job.status}</Chip><ChevronRight aria-hidden="true" style={{ width: 16, color: 'var(--faint)' }}/></summary>
         <div className="task-body">
           <progress aria-label={`任务 ${job.id} 文件进度`} max={job.total} value={job.finished}/>
           {job.status === 'interrupted' && <p className="notice">服务重启后上传字节已丢失，已完成报告保留。请重新提交未完成文件。</p>}

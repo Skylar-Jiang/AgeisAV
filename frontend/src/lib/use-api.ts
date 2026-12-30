@@ -1,19 +1,23 @@
 'use client';
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { api, ApiError, ScanTask, terminal } from './api';
 
-/** Full reports for the given task summaries; refetched whenever a task's progress changes. */
+/** Full reports for the given task summaries; only tasks whose progress changed are fetched again. */
 export function useTaskDetails(summaries: ScanTask[]) {
   const [details, setDetails] = useState<Record<string, ScanTask>>({});
+  const loaded = useRef<Record<string, { stamp: string; task: ScanTask }>>({});
   const key = summaries.map(task => `${task.id}:${task.status}:${task.finished}`).join(',');
   useEffect(() => {
     const controller = new AbortController();
-    const ids = key ? key.split(',').map(part => part.split(':')[0]) : [];
-    Promise.allSettled(ids.map(id => api<ScanTask>(`/v1/tasks/${id}`, { signal: controller.signal }))).then(results => {
+    const wanted = (key ? key.split(',') : []).map(stamp => ({ stamp, id: stamp.split(':')[0] }));
+    const stale = wanted.filter(({ id, stamp }) => loaded.current[id]?.stamp !== stamp);
+    Promise.allSettled(stale.map(({ id }) => api<ScanTask>(`/v1/tasks/${id}`, { signal: controller.signal }))).then(results => {
       if (controller.signal.aborted) return;
-      const next: Record<string, ScanTask> = {};
-      for (const result of results) if (result.status === 'fulfilled') next[result.value.id] = result.value;
-      setDetails(next);
+      const next: typeof loaded.current = {};
+      for (const { id } of wanted) if (loaded.current[id]) next[id] = loaded.current[id];
+      results.forEach((result, index) => { if (result.status === 'fulfilled') next[stale[index].id] = { stamp: stale[index].stamp, task: result.value }; });
+      loaded.current = next;
+      setDetails(Object.fromEntries(Object.entries(next).map(([id, item]) => [id, item.task])));
     });
     return () => controller.abort();
   }, [key]);

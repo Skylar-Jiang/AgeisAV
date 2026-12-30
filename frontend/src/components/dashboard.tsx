@@ -1,11 +1,11 @@
 'use client';
 import { useState } from 'react';
-import { ArrowUpRight, Cpu, FileWarning, MapPin, ShieldAlert, Zap } from 'lucide-react';
-import { bytesText, engines, evidenceSources, Inventory, msText, reportHref, RuntimeStatistics, ScanReport, statusText, TaskList, timeText, tone } from '@/lib/api';
+import { ArrowUpRight, Cpu, FileWarning, ShieldAlert, Zap } from 'lucide-react';
+import { bytesText, durationParts, engines, evidenceSources, Inventory, msText, reportHref, RuntimeStatistics, ScanReport, statusText, TaskList, timeText, tone } from '@/lib/api';
 import { useApi, useTaskDetails } from '@/lib/use-api';
 import { AccessGate, Chip, ErrorBar, Shell } from './shell';
 import { DotNumber } from './dot-number';
-import { PostureMesh, Ticks } from './charts';
+import { EngineLamps, PostureMesh, Ticks } from './charts';
 import { MapEngine, MapSource, SourceMap } from './source-map';
 
 type Row = { task: string; index: number; name: string; size: number; created: string; status: string; verdict: string | null; report: ScanReport | null };
@@ -15,7 +15,7 @@ export function Dashboard() {
   const list = useApi<TaskList>('/v1/tasks?limit=20', 3000);
   const inventory = useApi<Inventory>('/v1/engines');
   const stats = useApi<RuntimeStatistics>('/v1/statistics', 10000);
-  const details = useTaskDetails(list.data?.tasks.slice(0, 8) ?? []);
+  const details = useTaskDetails(list.data?.tasks ?? []);
   const [filter, setFilter] = useState<'all' | 'flagged' | 'abstain'>('all');
   const reload = () => { list.reload(); inventory.reload(); stats.reload(); };
 
@@ -48,8 +48,9 @@ export function Dashboard() {
   }
   const filteredFeed = recent.filter(row => filter === 'all' || (filter === 'flagged' ? FLAGGED.has(row.verdict ?? '') : !row.verdict)).slice(0, 7);
 
+  const riskReports = reports.filter(row => FLAGGED.has(row.report.verdict));
   const insights = [
-    ...reports.filter(row => FLAGGED.has(row.report.verdict)).slice(0, 3).map(row => ({
+    ...[...riskReports].sort((a, b) => Number(b.report.verdict === 'malicious') - Number(a.report.verdict === 'malicious')).slice(0, 3).map(row => ({
       key: row.task + row.index, href: reportHref(row.task, row.index), title: row.name, tone: tone(row.report.verdict), chip: statusText[row.report.verdict],
       text: evidenceSources(row.report).map(source => `${engines.find(e => e.id === source.engine)?.name}：${source.label}`).slice(0, 3).join('；') || '有引擎产生风险信号',
     })),
@@ -59,6 +60,7 @@ export function Dashboard() {
     })),
   ].slice(0, 4);
 
+  const p50 = durationParts(stats.data?.recent.file_wall.p50_ms), p95 = durationParts(stats.data?.recent.file_wall.p95_ms);
   const actions = <div className="top-actions"><a className="btn btn-primary" href="/"><Zap/>快速扫描</a><a className="btn" href="/tasks/">全部任务</a></div>;
   if (list.status === 'unauthorized') return <Shell view="dashboard" title="态势总览"><AccessGate onConnected={reload}/></Shell>;
 
@@ -67,29 +69,28 @@ export function Dashboard() {
     <div className="grid">
       <section className="card span-4 posture" data-tint="violet">
         <div className="card-head"><div><h2>检测态势</h2><p className="card-sub">最近 {recent.length} 个文件的证据分布</p></div>{malicious ? <Chip tone="critical">恶意参考命中</Chip> : flagged.length ? <Chip tone="review">有待复核</Chip> : <Chip tone="info">暂无风险信号</Chip>}</div>
-        <div className="posture-score"><DotNumber value={`${flagged.length}/${recent.length}`} size={30} label={`${recent.length} 个文件中 ${flagged.length} 个产生风险信号`}/><small>产生风险信号 / 已分析</small></div>
-        <PostureMesh peaks={recent.map(row => ({ weight: FLAGGED.has(row.verdict ?? '') ? 1 : row.verdict ? 0.25 : 0.08 }))}/>
-        <p className="posture-text">{recent.length ? <>最近 <strong>{recent.length}</strong> 个文件中 <strong>{flagged.length}</strong> 个产生风险信号，{failedRows.length} 个没有结论；文件扫描 P50 <strong>{msText(stats.data?.recent.file_wall.p50_ms)}</strong>。</> : '还没有扫描记录。点击「快速扫描」提交第一个文件。'}</p>
+        <div className="posture-score"><DotNumber value={`${flagged.length}/${recent.length}`} size={44} label={`${recent.length} 个文件中 ${flagged.length} 个产生风险信号`}/><small>产生风险信号 / 最近文件</small></div>
+        <PostureMesh peaks={[...recent].reverse().map(row => ({ name: row.name, tone: row.verdict === 'malicious' ? 'critical' : row.verdict === 'suspicious' ? 'review' : row.verdict ? 'quiet' : 'none' }))}/>
+        {recent.length ? <dl className="figures posture-figures"><div><dt>单文件 P50</dt><dd>{p50[0]}<small>{p50[1]}</small></dd></div><div><dt>单文件 P95</dt><dd>{p95[0]}<small>{p95[1]}</small></dd></div><div><dt>没有结论</dt><dd>{failedRows.length}<small>个</small></dd></div></dl> : <p className="posture-text">还没有扫描记录。点击「快速扫描」提交第一个文件。</p>}
       </section>
 
-      <div className="span-3 stack">
+      <div className="span-3 stack stack-fill">
         <a className="card kpi" data-tint="amber" href="/tasks/"><div className="kpi-top"><ShieldAlert aria-hidden="true"/><ArrowUpRight aria-hidden="true"/></div>
-          <div className="kpi-bottom"><div><DotNumber value={flagged.length} size={34}/><div className="kpi-label">需复核文件</div></div><div className="kpi-break">恶意 {malicious}<br/>可疑 {flagged.length - malicious}<br/>未定 {recent.filter(row => row.verdict === 'undetermined').length}</div></div></a>
+          <div className="kpi-bottom"><div><DotNumber value={flagged.length} size={42}/><div className="kpi-label">需复核文件</div></div><div className="kpi-break">恶意 {malicious}<br/>可疑 {flagged.length - malicious}<br/>未定 {recent.filter(row => row.verdict === 'undetermined').length}</div></div></a>
         <a className="card kpi" data-tint="violet" href="/statistics/"><div className="kpi-top"><FileWarning aria-hidden="true"/><ArrowUpRight aria-hidden="true"/></div>
-          <div className="kpi-bottom"><div><DotNumber value={abstentions} size={34}/><div className="kpi-label">引擎弃权次数</div></div><div className="kpi-break">最近 {stats.data?.recent.reports ?? 0} 份报告<br/>不计为阴性</div></div></a>
+          <div className="kpi-bottom"><div><DotNumber value={abstentions} size={42}/><div className="kpi-label">引擎弃权次数</div></div><div className="kpi-break">最近 {stats.data?.recent.reports ?? 0} 份报告<br/>不计为阴性</div></div></a>
         <a className="card kpi" data-tint="teal" href="/assets/"><div className="kpi-top"><Cpu aria-hidden="true"/><ArrowUpRight aria-hidden="true"/></div>
-          <div className="kpi-bottom"><div><DotNumber value={inventory.data ? `${ready}/5` : '-'} size={34}/><div className="kpi-label">引擎就绪</div></div><div className="kpi-break">{!inventory.data ? (inventory.status === 'error' ? '资产读取失败' : '正在核验') : unavailable.length ? unavailable.join('、') + ' 不可用' : ready === 5 ? '全部就绪' : '状态不完整'}<br/>{inventory.data?.rules.count ?? '—'} 条 YARA 规则</div></div></a>
+          <div className="kpi-bottom"><div><DotNumber value={inventory.data ? `${ready}/5` : '-'} size={42}/><div className="kpi-label">引擎就绪</div></div><div className="kpi-break">{!inventory.data ? (inventory.status === 'error' ? '资产读取失败' : '正在核验') : unavailable.length ? unavailable.join('、') + ' 不可用' : ready === 5 ? '全部就绪' : '状态不完整'}<br/>{inventory.data?.rules.count ?? '—'} 条 YARA 规则</div></div></a>
       </div>
 
       <section className="card span-5">
-        <div className="card-head"><h2>实时扫描流 <span className="live-tag">Live</span></h2>
+        <div className="card-head"><h2>实时扫描流 <span className="live-tag">实时</span></h2>
           <select className="select" value={filter} aria-label="筛选扫描流" onChange={event => setFilter(event.target.value as typeof filter)}><option value="all">全部文件</option><option value="flagged">需复核</option><option value="abstain">无结论</option></select></div>
         {list.status === 'loading' ? <div className="skeleton" style={{ height: 280 }}/> : filteredFeed.length ? <div className="feed">{filteredFeed.map(row => {
-          const positives = row.report?.fusion?.positive_engines ?? [];
           const score = row.report?.engines.lightgbm?.score;
           return <a key={row.task + row.index} className="feed-row" href={reportHref(row.task, row.index)} data-highlight={FLAGGED.has(row.verdict ?? '')} aria-label={`查看 ${row.name} 检测详情`}>
-            <div style={{ minWidth: 0 }}><div className="feed-title">{row.name}</div><div className="feed-meta"><MapPin aria-hidden="true"/>{positives.length ? positives.map(id => engines.find(e => e.id === id)?.name).join(' · ') : row.report ? '无引擎命中' : statusText[row.status] ?? row.status} · {bytesText(row.size)}</div></div>
-            <span className="feed-score">{score != null ? <>ML <b>{score.toFixed(2)}</b></> : timeText(row.created).slice(-8, -3)}</span>
+            <div style={{ minWidth: 0 }}><div className="feed-title">{row.name}</div><div className="feed-meta">{timeText(row.created).slice(-8, -3)} · {bytesText(row.size)}{score != null && <> · 模型分 {score.toFixed(2)}</>}</div></div>
+            <EngineLamps report={row.report}/>
             <span className="chip" data-tone={tone(row.verdict ?? row.status)}>{statusText[row.verdict ?? row.status] ?? row.status}</span>
             <span className="feed-open"><ArrowUpRight aria-hidden="true"/></span>
           </a>;
@@ -97,8 +98,8 @@ export function Dashboard() {
       </section>
 
       <section className="card span-7">
-        <div className="card-head"><div><h2>检测来源图 <span className="live-tag">Live</span></h2><p className="card-sub">哪些引擎、凭哪条证据发出提示 · 基于最近 {reports.length} 份完整报告</p></div></div>
-        <SourceMap nodes={nodes} sources={[...sourceCounts.values()].sort((a, b) => (b.count ?? 0) - (a.count ?? 0))} coreValue={String(reports.filter(row => FLAGGED.has(row.report.verdict)).length)} coreLabel="份风险报告"/>
+        <div className="card-head"><div><h2>检测来源图</h2><p className="card-sub">哪些引擎、凭哪条证据发出提示 · 基于最近 {reports.length} 份完整报告</p></div></div>
+        <SourceMap nodes={nodes} sources={[...sourceCounts.values()].sort((a, b) => (b.count ?? 0) - (a.count ?? 0))} coreValue={String(riskReports.length)} coreTone={riskReports.some(row => row.report.verdict === 'malicious') ? 'critical' : riskReports.length ? 'review' : 'info'} coreLabel="风险报告"/>
       </section>
 
       <section className="card span-5">
@@ -110,7 +111,7 @@ export function Dashboard() {
       </section>
 
       <section className="card span-12">
-        <div className="card-head"><div><h2>引擎状态</h2><p className="card-sub">柱条为最近报告：亮色 = 正常返回，金色 = 命中证据，暗色 = 弃权或无报告</p></div><a className="btn btn-ghost" href="/statistics/">运行统计<ArrowUpRight/></a></div>
+        <div className="card-head"><div><h2>引擎状态</h2><p className="card-sub">柱条为最近报告：绿色 = 正常返回，金色 = 产生风险信号，暗色 = 弃权或无报告</p></div><a className="btn btn-ghost" href="/statistics/">运行统计<ArrowUpRight/></a></div>
         <div className="engine-health">{engines.map(engine => {
           const state = inventory.data?.engines.find(item => item.id === engine.id)?.status;
           const cost = stats.data?.recent.engines[engine.id]?.cost;
