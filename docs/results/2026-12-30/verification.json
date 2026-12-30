@@ -1,0 +1,484 @@
+{
+  "Textbook72": {
+    "scan_commit": "94688cb4b9a731861fc3eba92324c99779a3962b",
+    "profile_id": "ce36e8c7579db3e30b6d8151643877d0e8dc42e3e6cdf63e03116fb2e7220906",
+    "verified_utc": "2026-12-28T15:37:04.644578+00:00",
+    "top_level_rows": 72,
+    "top_level_any_alert": 67,
+    "valid_rows": 72,
+    "coverage_complete": true,
+    "record_counts": {
+      "member_processed": 72
+    },
+    "engine_checks_incomplete": 0,
+    "container_incomplete": 0,
+    "fresh_leaves": 72,
+    "reused_leaves": 0,
+    "fusion_counts": {
+      "full_alert": 67,
+      "without_clamav_alert": 67,
+      "full_no_alert": 5,
+      "without_clamav_no_alert": 5
+    },
+    "feature_files": {
+      "own_yara": 64,
+      "candidate_yara": 1,
+      "yara_feature": 65,
+      "sigma_feature": 65,
+      "feature_union": 65
+    },
+    "unique_valid_sha256": 68,
+    "unique_sha256_with_any_alert": 63,
+    "sole_positive_engine": {
+      "yara_x": 11,
+      "lightgbm": 2
+    },
+    "engine_statuses": {
+      "sha256": {
+        "no_match": 72
+      },
+      "fuzzy": {
+        "no_match": 72
+      },
+      "yara_x": {
+        "matched": 72
+      },
+      "clamav": {
+        "no_match": 44,
+        "matched": 28
+      },
+      "lightgbm": {
+        "no_match": 11,
+        "matched": 53,
+        "not_applicable": 8
+      },
+      "sigma_static": {
+        "matched": 72
+      }
+    },
+    "match_combinations": {
+      "yara_x+sigma_static": 16,
+      "yara_x+clamav+lightgbm+sigma_static": 25,
+      "yara_x+lightgbm+sigma_static": 28,
+      "yara_x+clamav+sigma_static": 3
+    },
+    "scan_workers": 2,
+    "scan_seconds": 11.432603,
+    "engine_asset_versions": {
+      "yara-x": "1.20.0",
+      "pefile": "2024.8.26",
+      "ppdeep": "20260221",
+      "tlsh-python": "0.1.0",
+      "PyYAML": "6.0.3",
+      "lightgbm": "4.6.0",
+      "numpy": "2.2.6",
+      "scikit-learn": "1.6.1",
+      "scipy": "1.15.3",
+      "signify": "0.7.1"
+    },
+    "clamav": "ClamAV 1.5.5",
+    "clamav_db": "28199",
+    "sample_execution": false,
+    "source_report_sha256": {
+      "members.jsonl": "ef12bde3addf7ee67240cf5cb263d8e700eb1b248788b710e853ded2f7328c90",
+      "status.json": "cf025d2a0d2ca9e8313452d3e24f06dfb227f0be44575515710aa48309e5e3e4",
+      "reports.jsonl.gz": "0d87c4fcedaddcbf25c5a7d5c79adb96646ecb2ff71d9a19d0426af9f8e59cb1",
+      "positions.jsonl.gz": "608e391795ebcb22d5cd695acb98d4ce783d28c9c0ca7e0a39960b43b400999c",
+      "audit.json": "cda210881399c21f9a8a847c7eb2413f2e0b93b22c586d5f0fc4364a8ec1883c"
+    },
+    "delivery_files": [
+      "SmallBatches.csv"
+    ]
+  },
+  "Controls49": {
+    "scan_commit": "94688cb4b9a731861fc3eba92324c99779a3962b",
+    "profile_id": "ce36e8c7579db3e30b6d8151643877d0e8dc42e3e6cdf63e03116fb2e7220906",
+    "verified_utc": "2026-12-28T15:37:13.147811+00:00",
+    "top_level_rows": 49,
+    "top_level_any_alert": 0,
+    "valid_rows": 49,
+    "coverage_complete": true,
+    "record_counts": {
+      "member_processed": 49
+    },
+    "engine_checks_incomplete": 0,
+    "container_incomplete": 0,
+    "fresh_leaves": 49,
+    "reused_leaves": 0,
+    "fusion_counts": {
+      "full_no_alert": 49,
+      "without_clamav_no_alert": 49
+    },
+    "feature_files": {
+      "own_yara": 0,
+      "candidate_yara": 0,
+      "yara_feature": 0,
+      "sigma_feature": 0,
+      "feature_union": 0
+    },
+    "unique_valid_sha256": 45,
+    "unique_sha256_with_any_alert": 0,
+    "sole_positive_engine": {},
+    "engine_statuses": {
+      "sha256": {
+        "no_match": 49
+      },
+      "fuzzy": {
+        "no_match": 49
+      },
+      "yara_x": {
+        "no_match": 49
+      },
+      "clamav": {
+        "no_match": 49
+      },
+      "lightgbm": {
+        "not_applicable": 24,
+        "no_match": 25
+      },
+      "sigma_static": {
+        "no_match": 49
+      }
+    },
+    "match_combinations": {
+      "no_engine_match": 49
+    },
+    "scan_workers": 2,
+    "scan_seconds": 6.630262,
+    "engine_asset_versions": {
+      "yara-x": "1.20.0",
+      "pefile": "2024.8.26",
+      "ppdeep": "20260221",
+      "tlsh-python": "0.1.0",
+      "PyYAML": "6.0.3",
+      "lightgbm": "4.6.0",
+      "numpy": "2.2.6",
+      "scikit-learn": "1.6.1",
+      "scipy": "1.15.3",
+      "signify": "0.7.1"
+    },
+    "clamav": "ClamAV 1.5.5",
+    "clamav_db": "28199",
+    "sample_execution": false,
+    "source_report_sha256": {
+      "members.jsonl": "3d49f8a9c6c2230e7887b3b512dec3cb7fe3b8a183988d4041d001726914e0a0",
+      "status.json": "fb8ca2067352763f73db5fcd7782bc4788da69cc47e29db8440f6fbc081814ac",
+      "reports.jsonl.gz": "ab108f6433ccf6638addb61b46781f47508302ae29097507706ec319cfb3a5ff",
+      "positions.jsonl.gz": "d8f7f78d43801ffc42968500baec7d54173c412e5e552c80d0fe3e35e469b3d7",
+      "audit.json": "0e3a996e641f82bb84f3a6ac05c548f039c75f0fdb53f7563cd0630b95307aa0"
+    },
+    "delivery_files": [
+      "SmallBatches.csv"
+    ]
+  },
+  "Malware2023": {
+    "scan_commit": "94688cb4b9a731861fc3eba92324c99779a3962b",
+    "profile_id": "ce36e8c7579db3e30b6d8151643877d0e8dc42e3e6cdf63e03116fb2e7220906",
+    "verified_utc": "2026-12-29T14:43:22.696174+00:00",
+    "top_level_rows": 65536,
+    "top_level_any_alert": 60919,
+    "valid_rows": 1063823,
+    "coverage_complete": false,
+    "record_counts": {
+      "member_processed": 1059707,
+      "container_processed": 3844,
+      "member_read_error": 156,
+      "archive_error": 71,
+      "skipped_size_limit": 2,
+      "skipped_unsafe_path": 43
+    },
+    "engine_checks_incomplete": 596,
+    "container_incomplete": 166,
+    "fresh_leaves": 1059707,
+    "reused_leaves": 0,
+    "fusion_counts": {
+      "full_alert": 60989,
+      "without_clamav_alert": 59565,
+      "without_clamav_no_alert": 1000036,
+      "full_no_alert": 998641,
+      "without_clamav_incomplete": 106,
+      "full_incomplete": 77
+    },
+    "feature_files": {
+      "own_yara": 32684,
+      "candidate_yara": 42170,
+      "yara_feature": 45292,
+      "sigma_feature": 42218,
+      "feature_union": 45292
+    },
+    "unique_valid_sha256": 715527,
+    "unique_sha256_with_any_alert": 60923,
+    "sole_positive_engine": {
+      "lightgbm": 3830,
+      "yara_x": 4669,
+      "clamav": 1424
+    },
+    "engine_statuses": {
+      "sha256": {
+        "no_match": 1059707
+      },
+      "fuzzy": {
+        "no_match": 1059599,
+        "not_applicable": 108
+      },
+      "yara_x": {
+        "matched": 45374,
+        "no_match": 1014332,
+        "error": 1
+      },
+      "clamav": {
+        "matched": 52487,
+        "no_match": 1007150,
+        "timeout": 70
+      },
+      "lightgbm": {
+        "not_applicable": 1033627,
+        "matched": 24112,
+        "no_match": 1968
+      },
+      "sigma_static": {
+        "matched": 42218,
+        "no_match": 1017487,
+        "size_limit": 2
+      }
+    },
+    "match_combinations": {
+      "yara_x+clamav+sigma_static": 30450,
+      "lightgbm": 3830,
+      "yara_x+sigma_static": 1930,
+      "clamav+lightgbm": 10361,
+      "clamav": 1424,
+      "yara_x+clamav+lightgbm+sigma_static": 9835,
+      "yara_x": 2739,
+      "no_engine_match": 998718,
+      "yara_x+clamav": 334,
+      "yara_x+lightgbm+sigma_static": 3,
+      "yara_x+clamav+lightgbm": 83
+    },
+    "scan_workers": 2,
+    "scan_seconds": 80772.293811,
+    "engine_asset_versions": {
+      "yara-x": "1.20.0",
+      "pefile": "2024.8.26",
+      "ppdeep": "20260221",
+      "tlsh-python": "0.1.0",
+      "PyYAML": "6.0.3",
+      "lightgbm": "4.6.0",
+      "numpy": "2.2.6",
+      "scikit-learn": "1.6.1",
+      "scipy": "1.15.3",
+      "signify": "0.7.1"
+    },
+    "clamav": "ClamAV 1.5.5",
+    "clamav_db": "28199",
+    "sample_execution": false,
+    "source_report_sha256": {
+      "members.jsonl": "03bad785404327aedbaf404fd17f3076292e137e77c1d549a81ff4bf8c37b7d4",
+      "status.json": "2771956d4d247afc430f87e4baa0c43b1abe9a80d1f057c30ed0c9eaaf897272",
+      "reports.jsonl.gz": "ccfc75fd9cd1791448cad8dd1e963504f13d80ac0a07c5f237be2a8adca2c1fd",
+      "positions.jsonl.gz": "0a27ee5632649d904356e3992f0c679e62fb5fbf53257aae6213bffb81961145",
+      "audit.json": "f4391ce2addfee71ac1ed127c8e0074f934914960932d848fa8b301b37202c93"
+    },
+    "delivery_files": [
+      "Malware2023-1.csv.gz",
+      "Malware2023-2.csv.gz",
+      "Malware2023-3.csv.gz"
+    ]
+  },
+  "Malware2024": {
+    "scan_commit": "94688cb4b9a731861fc3eba92324c99779a3962b",
+    "profile_id": "7a3cd2b9156d1bfef738f2f93d59ea55f0842d3174f26d12f434ffcf420eab4e",
+    "verified_utc": "2026-12-30T04:34:50.588971+00:00",
+    "top_level_rows": 65536,
+    "top_level_any_alert": 58319,
+    "valid_rows": 214089,
+    "coverage_complete": false,
+    "record_counts": {
+      "member_processed": 213551,
+      "container_processed": 416,
+      "member_read_error": 106,
+      "archive_error": 5,
+      "skipped_unsafe_path": 2,
+      "skipped_non_regular": 9
+    },
+    "engine_checks_incomplete": 285,
+    "container_incomplete": 21,
+    "fresh_leaves": 213551,
+    "reused_leaves": 0,
+    "fusion_counts": {
+      "full_alert": 58362,
+      "without_clamav_alert": 56068,
+      "full_no_alert": 155136,
+      "without_clamav_no_alert": 157405,
+      "full_incomplete": 53,
+      "without_clamav_incomplete": 78
+    },
+    "feature_files": {
+      "own_yara": 27418,
+      "candidate_yara": 39702,
+      "yara_feature": 42111,
+      "sigma_feature": 39728,
+      "feature_union": 42111
+    },
+    "unique_valid_sha256": 159276,
+    "unique_sha256_with_any_alert": 58310,
+    "sole_positive_engine": {
+      "yara_x": 5504,
+      "lightgbm": 3022,
+      "clamav": 2294
+    },
+    "engine_statuses": {
+      "sha256": {
+        "no_match": 213551
+      },
+      "fuzzy": {
+        "no_match": 213433,
+        "not_applicable": 118
+      },
+      "yara_x": {
+        "matched": 42169,
+        "no_match": 171382
+      },
+      "clamav": {
+        "matched": 49833,
+        "no_match": 163594,
+        "timeout": 124
+      },
+      "lightgbm": {
+        "not_applicable": 187607,
+        "matched": 25208,
+        "no_match": 736
+      },
+      "sigma_static": {
+        "matched": 39728,
+        "no_match": 173823
+      }
+    },
+    "match_combinations": {
+      "yara_x+clamav+sigma_static": 25163,
+      "yara_x+sigma_static": 3314,
+      "no_engine_match": 155189,
+      "lightgbm": 3022,
+      "yara_x+clamav+lightgbm+sigma_static": 11248,
+      "clamav+lightgbm": 10893,
+      "clamav": 2278,
+      "yara_x": 2190,
+      "yara_x+clamav+lightgbm": 42,
+      "yara_x+clamav": 209,
+      "yara_x+lightgbm+sigma_static": 3
+    },
+    "scan_workers": 4,
+    "scan_seconds": 48936.073407,
+    "engine_asset_versions": {
+      "yara-x": "1.20.0",
+      "pefile": "2024.8.26",
+      "ppdeep": "20260221",
+      "tlsh-python": "0.1.0",
+      "PyYAML": "6.0.3",
+      "lightgbm": "4.6.0",
+      "numpy": "2.2.6",
+      "scikit-learn": "1.6.1",
+      "scipy": "1.15.3",
+      "signify": "0.7.1"
+    },
+    "clamav": "ClamAV 1.5.5",
+    "clamav_db": "28199",
+    "sample_execution": false,
+    "source_report_sha256": {
+      "members.jsonl": "91f1a1d289baae019d76905386aa4f65667ba3c95de010cef09ce7e3b660789b",
+      "status.json": "c0ca04c983d1a4aaee97e523147924a2dafacd0161b810b1f9b55b43629c1a47",
+      "reports.jsonl.gz": "2bb922bcb72428a8cb2dc7e16efa4b6b49ed55964f3e05f304badc195b6a3e5b",
+      "positions.jsonl.gz": "76b8fe7a5cc3f93d3ef06dc8d0101ca2d721423eb5da695222e7c9b42aa973ff",
+      "audit.json": "89a475d88cfd1fa409b7ad179a1603a8d6c5237f6c49a6b8bcc90b587ea3fc96"
+    },
+    "delivery_files": [
+      "Malware2024-1.csv.gz"
+    ]
+  },
+  "Extra5": {
+    "scan_commit": "94688cb4b9a731861fc3eba92324c99779a3962b",
+    "profile_id": "ce36e8c7579db3e30b6d8151643877d0e8dc42e3e6cdf63e03116fb2e7220906",
+    "verified_utc": "2026-12-30T04:41:37.453694+00:00",
+    "top_level_rows": 5,
+    "top_level_any_alert": 5,
+    "valid_rows": 5,
+    "coverage_complete": false,
+    "record_counts": {
+      "member_processed": 5
+    },
+    "engine_checks_incomplete": 1,
+    "container_incomplete": 0,
+    "fresh_leaves": 5,
+    "reused_leaves": 0,
+    "fusion_counts": {
+      "full_alert": 5,
+      "without_clamav_alert": 5
+    },
+    "feature_files": {
+      "own_yara": 0,
+      "candidate_yara": 5,
+      "yara_feature": 5,
+      "sigma_feature": 5,
+      "feature_union": 5
+    },
+    "unique_valid_sha256": 5,
+    "unique_sha256_with_any_alert": 5,
+    "sole_positive_engine": {},
+    "engine_statuses": {
+      "sha256": {
+        "no_match": 5
+      },
+      "fuzzy": {
+        "no_match": 4,
+        "not_applicable": 1
+      },
+      "yara_x": {
+        "matched": 5
+      },
+      "clamav": {
+        "matched": 4,
+        "no_match": 1
+      },
+      "lightgbm": {
+        "matched": 4,
+        "not_applicable": 1
+      },
+      "sigma_static": {
+        "matched": 5
+      }
+    },
+    "match_combinations": {
+      "yara_x+clamav+lightgbm+sigma_static": 3,
+      "yara_x+clamav+sigma_static": 1,
+      "yara_x+lightgbm+sigma_static": 1
+    },
+    "scan_workers": 2,
+    "scan_seconds": 17.212064,
+    "engine_asset_versions": {
+      "yara-x": "1.20.0",
+      "pefile": "2024.8.26",
+      "ppdeep": "20260221",
+      "tlsh-python": "0.1.0",
+      "PyYAML": "6.0.3",
+      "lightgbm": "4.6.0",
+      "numpy": "2.2.6",
+      "scikit-learn": "1.6.1",
+      "scipy": "1.15.3",
+      "signify": "0.7.1"
+    },
+    "clamav": "ClamAV 1.5.5",
+    "clamav_db": "28199",
+    "sample_execution": false,
+    "source_report_sha256": {
+      "members.jsonl": "b39d531c4959e5224df9fb046b636d8d1f38c9ee288b015043275f3c0ddc9bbc",
+      "inventory.json": "05ebe799777a579c75d0ffb29102308e7a748f80e964816d0aef1b9fe554c2e9",
+      "status.json": "fa5ff90071dd2c2f6390517609501b81a6d9e35d526cb397588b1a49c863ca2b",
+      "reports.jsonl.gz": "eb65f8dda3ff87221abf3e9e08d47c6ae99dc23505b7d8813ed98dcd2fad4477",
+      "positions.jsonl.gz": "f94ee00beb4d6f66aab6ac1c932156642b115ff91345fbb496efa39e7032f6fc",
+      "audit.json": "6308d39437d37d7224f945472f5e64ea0dd1dfc143ceaff84eaa54025bb7ab0d"
+    },
+    "delivery_files": [
+      "SmallBatches.csv"
+    ]
+  }
+}
