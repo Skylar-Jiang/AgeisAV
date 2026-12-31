@@ -1,0 +1,110 @@
+{
+  "Malware2025_2": {
+    "scan_commit": "94688cb4b9a731861fc3eba92324c99779a3962b",
+    "profile_id": "7a3cd2b9156d1bfef738f2f93d59ea55f0842d3174f26d12f434ffcf420eab4e",
+    "verified_utc": "2026-12-30T22:43:24.824485+00:00",
+    "top_level_rows": 65536,
+    "top_level_any_alert": 49579,
+    "valid_rows": 146673,
+    "coverage_complete": false,
+    "record_counts": {
+      "member_processed": 146220,
+      "container_processed": 433,
+      "archive_error": 8,
+      "member_read_error": 12
+    },
+    "engine_checks_incomplete": 301,
+    "container_incomplete": 16,
+    "fresh_leaves": 146220,
+    "reused_leaves": 0,
+    "fusion_counts": {
+      "full_alert": 49594,
+      "without_clamav_alert": 47120,
+      "full_no_alert": 96599,
+      "without_clamav_no_alert": 99002,
+      "without_clamav_incomplete": 98,
+      "full_incomplete": 27
+    },
+    "feature_files": {
+      "own_yara": 20493,
+      "candidate_yara": 30672,
+      "yara_feature": 34319,
+      "sigma_feature": 30706,
+      "feature_union": 34319
+    },
+    "unique_valid_sha256": 127243,
+    "unique_sha256_with_any_alert": 49490,
+    "sole_positive_engine": {
+      "yara_x": 8795,
+      "clamav": 2474,
+      "lightgbm": 3232
+    },
+    "engine_statuses": {
+      "sha256": {
+        "no_match": 146220
+      },
+      "fuzzy": {
+        "no_match": 146053,
+        "not_applicable": 167
+      },
+      "yara_x": {
+        "matched": 34406,
+        "no_match": 111814
+      },
+      "clamav": {
+        "matched": 37561,
+        "no_match": 108538,
+        "timeout": 121
+      },
+      "lightgbm": {
+        "matched": 22422,
+        "not_applicable": 122749,
+        "no_match": 1049
+      },
+      "sigma_static": {
+        "matched": 30706,
+        "no_match": 115514
+      }
+    },
+    "match_combinations": {
+      "yara_x+clamav+lightgbm+sigma_static": 9615,
+      "yara_x+clamav+sigma_static": 15742,
+      "no_engine_match": 96626,
+      "yara_x+sigma_static": 5343,
+      "yara_x": 3452,
+      "yara_x+clamav+lightgbm": 68,
+      "clamav+lightgbm": 9501,
+      "clamav": 2455,
+      "lightgbm": 3232,
+      "yara_x+clamav": 180,
+      "yara_x+lightgbm+sigma_static": 6
+    },
+    "scan_workers": 4,
+    "scan_seconds": 44526.356622,
+    "engine_asset_versions": {
+      "yara-x": "1.20.0",
+      "pefile": "2024.8.26",
+      "ppdeep": "20260221",
+      "tlsh-python": "0.1.0",
+      "PyYAML": "6.0.3",
+      "lightgbm": "4.6.0",
+      "numpy": "2.2.6",
+      "scikit-learn": "1.6.1",
+      "scipy": "1.15.3",
+      "signify": "0.7.1"
+    },
+    "clamav": "ClamAV 1.5.5",
+    "clamav_db": "28199",
+    "sample_execution": false,
+    "source_report_sha256": {
+      "members.jsonl": "1e9ead49ffdfbeeb9148006f45749a4106b3dc56af3cff85213556012a978c18",
+      "status.json": "79e3c3b242fda251d1401511efee83de905fdd2f35e3cb5d81c56d90dd4afa44",
+      "reports.jsonl.gz": "ab2d2b0b57e7ecff71ee1bf5d398176ab8235b6a0d9fb8eda6088ff599e2d2cb",
+      "positions.jsonl.gz": "b0b7faee7c8b3cfd0503c1eeacd1369fd4988cd74d882973c306d74e0a0747e2",
+      "audit.json": "3ee750d0dfb3b0199dcfc55fb2505f422a05a41a8ece7320d408a6955d54bb99"
+    },
+    "delivery_files": [
+      "Malware2025_2-1.csv.gz"
+    ]
+  }
+}

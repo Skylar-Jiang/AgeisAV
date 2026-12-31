@@ -1,0 +1,7 @@
+﻿批次,引擎,叶文件总数,matched,no_match,not_applicable,timeout,error,size_limit,unavailable
+Malware2025_2,sha256,146220,0,146220,0,0,0,0,0
+Malware2025_2,fuzzy,146220,0,146053,167,0,0,0,0
+Malware2025_2,yara_x,146220,34406,111814,0,0,0,0,0
+Malware2025_2,sigma_static,146220,30706,115514,0,0,0,0,0
+Malware2025_2,clamav,146220,37561,108538,0,121,0,0,0
+Malware2025_2,lightgbm,146220,22422,1049,122749,0,0,0,0
